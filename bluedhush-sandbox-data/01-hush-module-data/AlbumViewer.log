@@ -1,0 +1,56 @@
+2026-10-09 00:35:00 +0000 return.afterReset visible=1 top=Blued.BDSCallPhotoBrowserController presented=(null)
+safeTransition=0 coordinator=0
+leftBtn enabled=1 hidden=0 alpha=1.00 hit=UIButton insideButton=1 frame={{47.666666666666657, 826.66666666666663}, {120, 44}}
+ target=Blued.BDSCallPhotoBrowserController actions=(
+    "leftButtonAction:"
+)
+ hitPath=UIButton interaction=1 hidden=0 alpha=1.00
+ hitPath=UIView interaction=1 hidden=0 alpha=1.00
+ hitPath=UIView interaction=1 hidden=0 alpha=1.00
+ hitPath=UIView interaction=1 hidden=0 alpha=1.00
+ hitPath=UIViewControllerWrapperView interaction=1 hidden=0 alpha=1.00
+ hitPath=UINavigationTransitionView interaction=1 hidden=0 alpha=1.00
+ hitPath=UILayoutContainerView interaction=1 hidden=0 alpha=1.00
+ hitPath=UITransitionView interaction=1 hidden=0 alpha=1.00
+ hitPath=UIWindow interaction=1 hidden=0 alpha=1.00
+rightBtn enabled=1 hidden=0 alpha=1.00 hit=UIButton insideButton=1 frame={{179.66666666666666, 826.66666666666663}, {212.99999999999997, 44}}
+ target=Blued.BDSCallPhotoBrowserController actions=(
+    "rightButtonAction:"
+)
+ hitPath=UIButton interaction=1 hidden=0 alpha=1.00
+ hitPath=UIView interaction=1 hidden=0 alpha=1.00
+ hitPath=UIView interaction=1 hidden=0 alpha=1.00
+ hitPath=UIView interaction=1 hidden=0 alpha=1.00
+ hitPath=UIViewControllerWrapperView interaction=1 hidden=0 alpha=1.00
+ hitPath=UINavigationTransitionView interaction=1 hidden=0 alpha=1.00
+ hitPath=UILayoutContainerView interaction=1 hidden=0 alpha=1.00
+ hitPath=UITransitionView interaction=1 hidden=0 alpha=1.00
+ hitPath=UIWindow interaction=1 hidden=0 alpha=1.00
+2026-10-09 00:35:00 +0000 afterTransition visible=1 top=Blued.BDSCallPhotoBrowserController presented=(null)
+safeTransition=0 coordinator=0
+leftBtn enabled=1 hidden=0 alpha=1.00 hit=UIButton insideButton=1 frame={{47.666666666666657, 826.66666666666663}, {120, 44}}
+ target=Blued.BDSCallPhotoBrowserController actions=(
+    "leftButtonAction:"
+)
+ hitPath=UIButton interaction=1 hidden=0 alpha=1.00
+ hitPath=UIView interaction=1 hidden=0 alpha=1.00
+ hitPath=UIView interaction=1 hidden=0 alpha=1.00
+ hitPath=UIView interaction=1 hidden=0 alpha=1.00
+ hitPath=UIViewControllerWrapperView interaction=1 hidden=0 alpha=1.00
+ hitPath=UINavigationTransitionView interaction=1 hidden=0 alpha=1.00
+ hitPath=UILayoutContainerView interaction=1 hidden=0 alpha=1.00
+ hitPath=UITransitionView interaction=1 hidden=0 alpha=1.00
+ hitPath=UIWindow interaction=1 hidden=0 alpha=1.00
+rightBtn enabled=1 hidden=0 alpha=1.00 hit=UIButton insideButton=1 frame={{179.66666666666666, 826.66666666666663}, {212.99999999999997, 44}}
+ target=Blued.BDSCallPhotoBrowserController actions=(
+    "rightButtonAction:"
+)
+ hitPath=UIButton interaction=1 hidden=0 alpha=1.00
+ hitPath=UIView interaction=1 hidden=0 alpha=1.00
+ hitPath=UIView interaction=1 hidden=0 alpha=1.00
+ hitPath=UIView interaction=1 hidden=0 alpha=1.00
+ hitPath=UIViewControllerWrapperView interaction=1 hidden=0 alpha=1.00
+ hitPath=UINavigationTransitionView interaction=1 hidden=0 alpha=1.00
+ hitPath=UILayoutContainerView interaction=1 hidden=0 alpha=1.00
+ hitPath=UITransitionView interaction=1 hidden=0 alpha=1.00
+ hitPath=UIWindow interaction=1 hidden=0 alpha=1.00

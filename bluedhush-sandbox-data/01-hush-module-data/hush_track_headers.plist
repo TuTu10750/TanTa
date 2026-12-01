@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Accept-Encoding</key>
+	<string>br, gzip, deflate</string>
+	<key>Accept-Language</key>
+	<string>zh-CN</string>
+	<key>Authorization</key>
+	<string>Basic MTAwOTM4MzY3OnJIM1BkMUVmL2lEME43dzZ4eWtIUWpQQUdhK3laM1lEeXd4MkdORnpSY0RodkRvRWJtOE1laGU5Z3dqWEQxbnFIWFdrMVNoa0Q4YmgxZHJPcWcxd0xnSHRWcVVzYXA1bitEVk9FYmhKbmo4VWJiNW15bGlxMGVxbzd1NFJVNFlPclR0TEZnUUROd0RFWFJCZEc4ZC9CcHdYR0tSaFFiMzFpNWdLN2sxaEMzMzZBdGRaT205SnZNckdBeFludU9lNWVMSERYSlVrUER0c0IzdkZBZGhDVDdxb25iWEFTNUt0VGRkakRoRFpVaExuc2l4c0JLUGZUK2JDMXp1dWdYdC9BeWQzSUtLWGFkcCtIV21LUjBTZVMyTFpSODlxUW0ybmJPSUtYUkVOSUk2S0JMUDZZNGVzK3hUNldqenhKS0RaY0x1eEs0RnE2NzhsUmtNZWp2TGFIRVpqMG9NdURZQ3FLSms0NXhBSmRBVC8zK25ad01YRUNVblNmM1NVVENudWFsOFdwSmVmbVVkaFkyVGxRa2piWS9iOQ==</string>
+	<key>Channel</key>
+	<string>a0001i</string>
+	<key>Referer</key>
+	<string>https://social.irisgw.cn/users/tags</string>
+	<key>User-Agent</key>
+	<string>Mozilla/5.0 (iPhone; iOS 27.0.1; Scale/3.00; CPU iPhone OS 16_5 like Mac OS X) iOS/030057_3.05.7_8682_0231 (Asia/Shanghai) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 ibb/1.0.0 app/7</string>
+	<key>__uid</key>
+	<string>100938367</string>
+	<key>traceparent</key>
+	<string>00-967bdd729d7403839afedc642d77f3f3-7416a5f83d032446-01</string>
+	<key>ua</key>
+	<string>Mozilla/5.0 (iPhone; CPU iPhone OS 16_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148</string>
+	<key>x-bcsign-signature</key>
+	<string>djE6YzhkZDAwNGQyNDJhMGQyY2Q5YjE4NmIzMzZhYzIzY2U2MDI4NjU2OWU4MzEzMjk1NjJjOGY5MDU5ZjE1ZDAwMjozMDA=</string>
+	<key>x-bcsign-timestamp</key>
+	<string>1796152813</string>
+</dict>
+</plist>

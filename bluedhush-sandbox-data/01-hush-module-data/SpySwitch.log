@@ -1,0 +1,159 @@
+2026-10-21 12:11:15 +0000 selectTab action=0
+2026-10-21 12:11:15 +0000 pill move animated=0 from={{15, 56}, {95, 28}} to={{15, 56}, {95, 28}}
+2026-10-21 12:11:22 +0000 snapshot selected=0 transform=[1, 0, 0, 1, 0, 0]
+tab=0 frame={{15, 106}, {95, 28}} hit=UIButton inside=1 enabled=1 selected=1 pageHidden=0
+ ancestor=UIButton bounds={{0, 0}, {95, 28}} frame={{15, 106}, {95, 28}} hidden=0 alpha=1.00 interaction=1 gesture=UITapGestureRecognizer state=0 cancels=0 gesture=_UIFocusSelectObserverGestureRecognizer state=0 cancels=0
+ ancestor=luph bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=UIPanGestureRecognizer state=0 cancels=0
+ ancestor=UIView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UILongPressGestureRecognizer state=0 cancels=1
+ ancestor=UIViewControllerWrapperView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UINavigationTransitionView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UILayoutContainerView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=_UIParallaxTransitionPanGestureRecognizer state=0 cancels=1 gesture=_UIParallaxTransitionPanGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UILongPressGestureRecognizer state=0 cancels=1
+ ancestor=UIViewControllerWrapperView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UITransitionView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UILayoutContainerView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UILongPressGestureRecognizer state=0 cancels=1
+ ancestor=UIDropShadowView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UITransitionView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UIWindow bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=_UISystemGestureGateGestureRecognizer state=0 cancels=1 gesture=_UISystemGestureGateGestureRecognizer state=0 cancels=1 gesture=_UIHomeAffordanceGateGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=_UIDoubleTapInteractionGestureRecognizer state=0 cancels=0
+ hitAncestor=UIButton
+ hitAncestor=luph
+ hitAncestor=UIView
+ hitAncestor=UIViewControllerWrapperView
+ hitAncestor=UINavigationTransitionView
+ hitAncestor=UILayoutContainerView
+ hitAncestor=UIViewControllerWrapperView
+ hitAncestor=UITransitionView
+ hitAncestor=UILayoutContainerView
+ hitAncestor=UIDropShadowView
+ hitAncestor=UITransitionView
+ hitAncestor=UIWindow
+tab=1 frame={{114, 106}, {65, 28}} hit=UIButton inside=1 enabled=1 selected=0 pageHidden=1
+ ancestor=UIButton bounds={{0, 0}, {65, 28}} frame={{114, 106}, {65, 28}} hidden=0 alpha=1.00 interaction=1 gesture=UITapGestureRecognizer state=0 cancels=0 gesture=_UIFocusSelectObserverGestureRecognizer state=0 cancels=0
+ ancestor=luph bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=UIPanGestureRecognizer state=0 cancels=0
+ ancestor=UIView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UILongPressGestureRecognizer state=0 cancels=1
+ ancestor=UIViewControllerWrapperView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UINavigationTransitionView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UILayoutContainerView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=_UIParallaxTransitionPanGestureRecognizer state=0 cancels=1 gesture=_UIParallaxTransitionPanGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UILongPressGestureRecognizer state=0 cancels=1
+ ancestor=UIViewControllerWrapperView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UITransitionView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UILayoutContainerView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UILongPressGestureRecognizer state=0 cancels=1
+ ancestor=UIDropShadowView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UITransitionView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UIWindow bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=_UISystemGestureGateGestureRecognizer state=0 cancels=1 gesture=_UISystemGestureGateGestureRecognizer state=0 cancels=1 gesture=_UIHomeAffordanceGateGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=_UIDoubleTapInteractionGestureRecognizer state=0 cancels=0
+ hitAncestor=UIButton
+ hitAncestor=luph
+ hitAncestor=UIView
+ hitAncestor=UIViewControllerWrapperView
+ hitAncestor=UINavigationTransitionView
+ hitAncestor=UILayoutContainerView
+ hitAncestor=UIViewControllerWrapperView
+ hitAncestor=UITransitionView
+ hitAncestor=UILayoutContainerView
+ hitAncestor=UIDropShadowView
+ hitAncestor=UITransitionView
+ hitAncestor=UIWindow
+2026-10-21 19:03:47 +0000 selectTab action=0
+2026-10-21 19:03:47 +0000 pill move animated=0 from={{15, 56}, {95, 28}} to={{15, 56}, {95, 28}}
+2026-10-21 19:04:13 +0000 snapshot selected=0 transform=[1, 0, 0, 1, 0, 0]
+tab=0 frame={{15, 106}, {95, 28}} hit=UIButton inside=1 enabled=1 selected=1 pageHidden=0
+ ancestor=UIButton bounds={{0, 0}, {95, 28}} frame={{15, 106}, {95, 28}} hidden=0 alpha=1.00 interaction=1 gesture=UITapGestureRecognizer state=0 cancels=0 gesture=_UIFocusSelectObserverGestureRecognizer state=0 cancels=0
+ ancestor=luph bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=UIPanGestureRecognizer state=0 cancels=0
+ ancestor=UIView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UILongPressGestureRecognizer state=0 cancels=1
+ ancestor=UIViewControllerWrapperView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UINavigationTransitionView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UILayoutContainerView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=_UIParallaxTransitionPanGestureRecognizer state=0 cancels=1 gesture=_UIParallaxTransitionPanGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UILongPressGestureRecognizer state=0 cancels=1 gesture=UIPanGestureRecognizer state=0 cancels=1
+ ancestor=UIViewControllerWrapperView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UITransitionView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UILayoutContainerView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UILongPressGestureRecognizer state=0 cancels=1
+ ancestor=UIDropShadowView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UITransitionView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UIWindow bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=_UISystemGestureGateGestureRecognizer state=0 cancels=1 gesture=_UISystemGestureGateGestureRecognizer state=0 cancels=1 gesture=_UIHomeAffordanceGateGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=_UIDoubleTapInteractionGestureRecognizer state=0 cancels=0
+ hitAncestor=UIButton
+ hitAncestor=luph
+ hitAncestor=UIView
+ hitAncestor=UIViewControllerWrapperView
+ hitAncestor=UINavigationTransitionView
+ hitAncestor=UILayoutContainerView
+ hitAncestor=UIViewControllerWrapperView
+ hitAncestor=UITransitionView
+ hitAncestor=UILayoutContainerView
+ hitAncestor=UIDropShadowView
+ hitAncestor=UITransitionView
+ hitAncestor=UIWindow
+tab=1 frame={{114, 106}, {65, 28}} hit=UIButton inside=1 enabled=1 selected=0 pageHidden=1
+ ancestor=UIButton bounds={{0, 0}, {65, 28}} frame={{114, 106}, {65, 28}} hidden=0 alpha=1.00 interaction=1 gesture=UITapGestureRecognizer state=0 cancels=0 gesture=_UIFocusSelectObserverGestureRecognizer state=0 cancels=0
+ ancestor=luph bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=UIPanGestureRecognizer state=0 cancels=0
+ ancestor=UIView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UILongPressGestureRecognizer state=0 cancels=1
+ ancestor=UIViewControllerWrapperView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UINavigationTransitionView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UILayoutContainerView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=_UIParallaxTransitionPanGestureRecognizer state=0 cancels=1 gesture=_UIParallaxTransitionPanGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UILongPressGestureRecognizer state=0 cancels=1 gesture=UIPanGestureRecognizer state=0 cancels=1
+ ancestor=UIViewControllerWrapperView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UITransitionView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UILayoutContainerView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UILongPressGestureRecognizer state=0 cancels=1
+ ancestor=UIDropShadowView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UITransitionView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UIWindow bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=_UISystemGestureGateGestureRecognizer state=0 cancels=1 gesture=_UISystemGestureGateGestureRecognizer state=0 cancels=1 gesture=_UIHomeAffordanceGateGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=_UIDoubleTapInteractionGestureRecognizer state=0 cancels=0
+ hitAncestor=UIButton
+ hitAncestor=luph
+ hitAncestor=UIView
+ hitAncestor=UIViewControllerWrapperView
+ hitAncestor=UINavigationTransitionView
+ hitAncestor=UILayoutContainerView
+ hitAncestor=UIViewControllerWrapperView
+ hitAncestor=UITransitionView
+ hitAncestor=UILayoutContainerView
+ hitAncestor=UIDropShadowView
+ hitAncestor=UITransitionView
+ hitAncestor=UIWindow
+2026-10-22 05:38:10 +0000 selectTab action=0
+2026-10-22 05:38:10 +0000 pill move animated=0 from={{15, 56}, {95, 28}} to={{15, 56}, {95, 28}}
+2026-10-22 05:38:17 +0000 snapshot selected=0 transform=[1, 0, 0, 1, 0, 0]
+tab=0 frame={{15, 106}, {95, 28}} hit=UIButton inside=1 enabled=1 selected=1 pageHidden=0
+ ancestor=UIButton bounds={{0, 0}, {95, 28}} frame={{15, 106}, {95, 28}} hidden=0 alpha=1.00 interaction=1 gesture=UITapGestureRecognizer state=0 cancels=0 gesture=_UIFocusSelectObserverGestureRecognizer state=0 cancels=0
+ ancestor=luph bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=UIPanGestureRecognizer state=0 cancels=0
+ ancestor=UIView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UILongPressGestureRecognizer state=0 cancels=1
+ ancestor=UIViewControllerWrapperView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UINavigationTransitionView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UILayoutContainerView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=_UIParallaxTransitionPanGestureRecognizer state=0 cancels=1 gesture=_UIParallaxTransitionPanGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UILongPressGestureRecognizer state=0 cancels=1
+ ancestor=UIViewControllerWrapperView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UITransitionView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UILayoutContainerView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UILongPressGestureRecognizer state=0 cancels=1
+ ancestor=UIDropShadowView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UITransitionView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UIWindow bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=_UISystemGestureGateGestureRecognizer state=0 cancels=1 gesture=_UISystemGestureGateGestureRecognizer state=0 cancels=1 gesture=_UIHomeAffordanceGateGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=_UIDoubleTapInteractionGestureRecognizer state=0 cancels=0
+ hitAncestor=UIButton
+ hitAncestor=luph
+ hitAncestor=UIView
+ hitAncestor=UIViewControllerWrapperView
+ hitAncestor=UINavigationTransitionView
+ hitAncestor=UILayoutContainerView
+ hitAncestor=UIViewControllerWrapperView
+ hitAncestor=UITransitionView
+ hitAncestor=UILayoutContainerView
+ hitAncestor=UIDropShadowView
+ hitAncestor=UITransitionView
+ hitAncestor=UIWindow
+tab=1 frame={{114, 106}, {65, 28}} hit=UIButton inside=1 enabled=1 selected=0 pageHidden=1
+ ancestor=UIButton bounds={{0, 0}, {65, 28}} frame={{114, 106}, {65, 28}} hidden=0 alpha=1.00 interaction=1 gesture=UITapGestureRecognizer state=0 cancels=0 gesture=_UIFocusSelectObserverGestureRecognizer state=0 cancels=0
+ ancestor=luph bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=UIPanGestureRecognizer state=0 cancels=0
+ ancestor=UIView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UILongPressGestureRecognizer state=0 cancels=1
+ ancestor=UIViewControllerWrapperView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UINavigationTransitionView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UILayoutContainerView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=_UIParallaxTransitionPanGestureRecognizer state=0 cancels=1 gesture=_UIParallaxTransitionPanGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UILongPressGestureRecognizer state=0 cancels=1
+ ancestor=UIViewControllerWrapperView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UITransitionView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UILayoutContainerView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=UILongPressGestureRecognizer state=0 cancels=1
+ ancestor=UIDropShadowView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UITransitionView bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1
+ ancestor=UIWindow bounds={{0, 0}, {440, 912}} frame={{0, 0}, {440, 912}} hidden=0 alpha=1.00 interaction=1 gesture=_UISystemGestureGateGestureRecognizer state=0 cancels=1 gesture=_UISystemGestureGateGestureRecognizer state=0 cancels=1 gesture=_UIHomeAffordanceGateGestureRecognizer state=0 cancels=1 gesture=UITapGestureRecognizer state=0 cancels=1 gesture=_UIDoubleTapInteractionGestureRecognizer state=0 cancels=0
+ hitAncestor=UIButton
+ hitAncestor=luph
+ hitAncestor=UIView
+ hitAncestor=UIViewControllerWrapperView
+ hitAncestor=UINavigationTransitionView
+ hitAncestor=UILayoutContainerView
+ hitAncestor=UIViewControllerWrapperView
+ hitAncestor=UITransitionView
+ hitAncestor=UILayoutContainerView
+ hitAncestor=UIDropShadowView
+ hitAncestor=UITransitionView
+ hitAncestor=UIWindow
