@@ -1,70 +1,50 @@
-# 任务 012 — 原版日志已给出正解：防撤回不是拦截，是快照 + 复检 + 还原（任务 011 作废）
+# 任务 013 — 快照模块加日志 + 还原后刷新界面（-31 测了，撤回还是没拦住，但日志太短判不了）
 
-**任务 011 作废，不要做。** 用户刚发来原版插件的日志（`Blued_20261201_175210.zip`，已解压，`hooo` + `hooo.1`，共 23901 行），里面把原版防撤回的做法写得清清楚楚——原版根本不是在 GRPC 入口拦撤回包，也不是拦 setContent / setRecallType，而是**快照 + 定期复检 + 还原**。我们之前三轮（009/010/011）全在拦“删线”，方向错了，所以一直不生效。
+## 背景：-31 测试日志的分析结论
 
-## 原版日志里的证据（直接引用的原话）
+用户用 -31 测完发来日志 `hush-1336c311.log`（2026-12-01 20:05:31–20:06:03，共 4108 行，32 秒），我逐行查过，结论如下：
 
-1. 定期全量复检（一直在跑）：
-```
-[Chat][防撤回] 前台全量复检开始（快照 5451 条；比对在后台队列，主线程零 I/O）
-[Chat][防撤回] 前台全量复检完成（快照 5451 条 / 库中撤回态 0 条 / 缺行 148 条（内存无撤回）/ 后台比对 228ms；主线程零 I/O）
-```
-——原版在内存里存了一份全部消息的快照（5451 条），定期在后台队列里拿快照跟数据库比对，主线程零 I/O。比对发现库里撤回态的行、或快照里有但库里缺的行，就是被撤回的消息。
+1. **-31 装上了，快照模块在跑**：`安装完成：119/119 条`；5 个快照钩子全显示 `OK(已装载)`（addMessages:、p_insertForMessages:、receiveNewMessage:、updateMessages:updateType:、setupData）；有一行 `[AntiRecall] 快照版防撤回已安装（快照+复检+还原）`；[Call] 里这些方法都在触发（addMessages: 在 20:05:34、20:05:53、20:06:01；updateMessages: 在 20:05:36、20:05:53、20:06:01；setupData 多次）。
+2. **20:06:01 发生了一次真撤回**：完整链 `didReceiveGRPCStreamMessage:` → `handleingGRPCPrivatePackage:` → `p_handlePushPackage:` → `initWithPushPackage:` → `setContent:`（空写被拦，`blocked, skip orig (setContent empty)`）→ `updateMessage:` → `GJIMDBService p_updateMessage:`（全日志只出现 1 次，就是这次撤回的 DB 更新）→ `updateMessages:updateType:`（界面刷新）。setRecallType 的拦截 0 次触发（`已拦截撤回标记写入` 0 行），跟之前结论一致：撤回标记不走 setter，走 DB 更新。
+3. **快照复检/还原全程 0 行日志**：`发现撤回` 0 行，`已还原` 0 行，`已拦截撤回` 0 行。
+4. **日志只到撤回后 2 秒就断了**（20:06:03 结束，之后一行都没有，很可能是用户测完立刻切出去拿日志，App 进后台，定时器停了）。5 秒定时器的下一跳（约 20:06:06）根本不在日志里；updateMessages: 触发的那次后台复检是异步的，2 秒内也未必跑完。所以**这次测试判不了快照模块是坏是好**——可能是它根本没抓到这条消息，也可能是它抓到了、但还没轮到复检、或者还原写库了但界面没刷新，用户看着还是“撤回了”。
 
-2. 被拦下的撤回消息会打角标（这条图片消息 msgId=79 就是被撤回后又显示出来的）：
-```
-[Chat][防撤回] 角标命中「已拦截撤回」sid=120159476 msgId=79
-[Chat][角标] 已加「已拦截撤回」角标 cell=BDMsgBigImageCellOther 锚点=imageContentView(54x60) 挂载层=BDMsgBigImageCellOther 字号10 底色#407EFD
-```
-——消息被撤回后，原版把它还原显示出来，并在 cell 上加一个「已拦截撤回」角标（字号 10，底色 #407EFD）。
+两个真缺口（本次任务就补这两个，别动别的）：
 
-3. 原版把消息流的每一步都记了日志（快照就是从这些点上抓的）：
-```
-SessionService.addMessages NSArray(0)
-DBService.gji_insertForMessages NSArray(1) [0]=GJIMMessageModel type=1 msgId=81 status=1 recallType=0 ...
-DBService.p_updateMessage GJIMMessageModel type=1 msgId=82 status=3 recallType=0 ...
-ChatVC.updateMessages updateType=1 NSArray(11) [0]=GJIMMessageModel type=55 msgId=72 status=4 recallType=0 ...
-ChatVC.receiveNewMessage GJIMMessageModel type=358 msgId=1796118670 status=3 recallType=0 ...
-```
-——每条消息经过 addMessages / 入库 / 更新 / 界面刷新时，原版都看得到它的 type、msgId、status、recallType、会话和发送者。
-
-结论：撤回不管走哪条线（GRPC 推送、同步补拉、DB 删除、DB 更新、setter、直接写 ivar），最终结果都是“库里那行没了或被标成撤回态”。原版不拦过程，只拦结果：快照里有、库里没了（或变撤回态）→ 从快照还原回来。**这才是正解。**
+**缺口一：快照模块全程不记日志，测了也看不见。** 抓快照时不记、复检跑没跑不记、库里几条不记。以后每次测试都是猜。
+**缺口二：还原只写数据库，不刷新界面。** 就算复检发现并写回去了，当前打开的聊天页还是显示“撤回了一条消息”，用户必须退出重进聊天才能看到——看着就像没生效。原版是还原后界面上就显示出来还带角标。
 
 ## 做
 
-在沙盒 1 的 `/root/bluedhush/project` 里，按原版的路子实现防撤回（新开一个模块文件，别把逻辑塞进 HushAntiRecall.m 的拦截钩子堆里）：
+在沙盒 1 的 `/root/bluedhush/project` 里，改 `HushAntiRecallSnapshot.m`（只改这个模块，别碰 HushAntiRecall.m 的 119 条拦截钩子，也别改快照抓取和还原的核心逻辑）：
 
-1. **快照库**：内存里一个字典，key 是（会话 token + msgId），value 是这条消息的完整内容（至少要有：msgId、会话 token、type、内容文本/图片 URL、发送者、发送时间、status）。只快照 recallType == 0 且内容非空的消息（撤回态的、空内容的不进快照）。
-2. **抓快照的钩子**（消息流过就抄一份，用现成的 hook 机制，只读不改，别影响原流程）：
-   - `GJIMSessionService addMessages:`、`GJIMDBService p_insertForMessages:`（新消息入库时抄一份）；
-   - `BDMessageViewController receiveNewMessage:`（收到新消息时抄一份）；
-   - `BDMessageViewController updateMessages:updateType:`（界面刷新时，把列表里 recallType == 0 的消息都抄一份——这是补快照的主力，打开聊天页就全量抓一次）。
-   - 注意：抓快照时只抄不改，别调 orig 之外的任何写操作，别动数据库。
-3. **定期复检**：用 NSTimer 或 dispatch 队列，每 5 秒跑一次（对标原版“前台全量复检”，也可以在 updateMessages: 里顺带触发一次）。复检在后台队列做，主线程零 I/O：拿快照里的每条消息去查库（用 GJIMDBService 现成的方法查，比如 `p_messageWithToken:msgId:`，只读），发现以下任一情况就判定为被撤回：库里查不到这行了；或查到了但 recallType != 0；或内容被清空了。判定后记一条日志 `[AntiRecall] 发现撤回 sid=<token> msgId=<id>`。
-4. **还原**：判定为被撤回后，立刻从快照把这条消息还原回去——优先写回数据库（调 DB 层现成的插入方法，把快照里的那份原内容插回去），同时把（会话 token + msgId）记进一个“已拦截撤回”集合。还原完记一条日志 `[AntiRecall] 已还原 sid=<token> msgId=<id>`。还原只针对被撤回的那一条，别动别的消息。
-5. **角标（次要，先保证消息能留下来，角标能做就一起做）**：在聊天 cell 渲染时（`BDChatBasicCell setupData` 或各 cell 的 setupData 里），如果这条消息在“已拦截撤回”集合里，就在 cell 上加一个「已拦截撤回」小角标（对标原版：字号 10，底色 #407EFD）。角标做不出来不卡主流程，先保证消息留下来。
-6. 现有的 119 条钩子一个都别动（setContent、isSuperRecallTip、setRecallType 的钩子都留着，它们不碍事）。新加的方法先在 `/root/blued/objc_meta.txt` 里核对类型编码再写 replacement，别再用默认模板。
-7. 编全量版：
+1. **加日志（[Snap] 前缀，跟 [AntiRecall] 区分开）**：
+   - 每次抓快照记一行：`[Snap] 快照已存 sid=<sid> msgId=<id> 库中条数=<n>`（addMessages: / p_insertForMessages: / receiveNewMessage: / updateMessages: 全量抓时，记抓到的条数和抓完库里总数，别逐条刷屏——全量抓只记总数+前 3 条的 sid|msgId）。
+   - 每次复检跑起来记一行：`[Snap] 复检开始 库中条数=<n>`；跑完记一行：`[Snap] 复检完成 检查=<n>条 发现撤回=<n>条 耗时=<ms>ms`。
+   - 还原每次记一行：`[Snap] 还原写库 sid=<sid> msgId=<id> 结果=<成功/失败>`。
+   - 定时器启动时记一行：`[Snap] 复检定时器已启动 间隔=5秒`。保留原有的 `[AntiRecall] 发现撤回` / `[AntiRecall] 已还原` 两行不动。
+2. **还原成功后刷新界面**：还原写库成功后，在主线程上让当前可见的 `BDMessageViewController` 刷新一次（调它现成的 `updateMessages:updateType:` 或等价的列表重载方法，让还原回来的消息当场显示出来，不用用户退出重进）。DB 写回继续走后台队列，界面刷新走主线程。刷新失败（拿不到可见的 ChatVC）不卡还原主流程，记一行日志就行。
+3. **核对复检定时器真的在跑**：确认 5 秒 NSTimer 挂在聊天打开时也会转的 runloop 上（别挂在一个不转的 runloop / 模式上）；updateMessages: 顺带触发的那次复检不要被节流/去重掉——撤回刚发生的那次 updateMessages: 必须立即触发一次复检，别等下一个 5 秒。
+4. 新加的方法先在 `/root/blued/objc_meta.txt` 里核对类型编码再写 replacement，别用默认模板。
+5. 编全量版：
 ```
 export THEOS=/root/theos && export PATH=/root/theos/toolchain/linux/iphone/bin:$PATH && make package -j1
 ```
-8. 解出最新那个 deb：
+6. 解出最新那个 deb：
 ```
 NEWDEB=$(ls -t packages/*.deb | head -1) && echo "$NEWDEB"
-dpkg-deb --fsys-tarfile "$NEWDEB" > /tmp/bh-antirecall4.tar
-python3 -c "import tarfile; tarfile.open('/tmp/bh-antirecall4.tar').extractall('/tmp/bh-antirecall4', filter='data')"
-ls -l /tmp/bh-antirecall4/var/jb/Library/MobileSubstrate/DynamicLibraries/
+dpkg-deb --fsys-tarfile "$NEWDEB" > /tmp/bh-antirecall5.tar
+python3 -c "import tarfile; tarfile.open('/tmp/bh-antirecall5.tar').extractall('/tmp/bh-antirecall5', filter='data')"
+ls -l /tmp/bh-antirecall5/var/jb/Library/MobileSubstrate/DynamicLibraries/
 ```
-9. 把新编的 `.deb` 和解出来的 `BluedHush.dylib`、`BluedHush.plist` 提交到 `bluedhush-exchange/builds/` 推上来（只留最新一个，旧的删掉）。
+7. 把新编的 `.deb` 和解出来的 `BluedHush.dylib`、`BluedHush.plist` 提交到 `bluedhush-exchange/builds/` 推上来（只留最新一个，旧的删掉）。
 
 ## 回
 
-把结果写进 `bluedhush-exchange/results/task-012-antirecall-snapshot.md` 并推到仓库，内容包括：
-- 快照库的数据结构（key 是什么、value 存了哪些字段）、存在哪个文件。
-- 抓快照的钩子是哪些方法、每个方法里抄了什么。
-- 复检的触发方式（定时器几秒 / 还是 updateMessages: 触发）、在哪个队列跑、查库用的哪个方法、判定被撤回的条件。
-- 还原用的哪个方法写回数据库（方法名、参数怎么填）。
-- 角标做了没有（做了：贴实现位置和样式；没做：说明原因）。
+把结果写进 `bluedhush-exchange/results/task-013-snapshot-logging.md` 并推到仓库，内容包括：
+- 加了哪些日志行（每行的格式、触发点）。
+- 还原后刷新界面用的哪个方法、怎么调到的可见 ChatVC。
+- 复检定时器挂在哪个 runloop / 模式上；updateMessages: 触发的复检有没有被节流（有就说明怎么改的）。
 - 编包成功还是失败；失败贴最后 20 行报错。
 - 成功的话：deb 文件名、dylib 字节数、dylib 和 plist 在沙盒上的完整路径；builds/ 里推上去的文件名。
 - 未注释安装调用数（现在是多少条，新增了几条）。
