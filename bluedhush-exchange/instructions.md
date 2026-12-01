@@ -1,45 +1,82 @@
-# 任务 015 — 快照 replacement 从来没跑过：-33 的抓入口日志是 0 行（先推翻任务 014 的结论，再修）
+# 任务 016 — -34 进聊天就卡死/闪退：合并进来的抓取调用没有 [Snap] 输出，且主线程在进聊天时堵死
 
-## 背景：-33 测试日志的分析结论（这次有决定性证据，任务 014 的结论是错的）
+## 背景：-34 真机测试日志的分析结论
 
-用户用 -33 测完发来日志 `hush-bdeed423.log`（2026-12-01 22:45:33–22:46:19，共 4465 行，46 秒），逐行查过：
+用户用 -34 测完发来日志 `hush-d17acab6.log`（2026-12-02 00:34:38–00:34:40，
+共 682 行，48,956 字节，只有 2 秒），逐行查过：
 
-1. **手机上跑的确实是 -33**：119/119 + 5 快照钩子 OK(已装载)，`[AntiRecall] 快照版防撤回已安装`；任务 014 加的“库空也记复检完成”生效了——9 次复检开始、9 次完成全记上了（-32 是 12 次开始 0 次完成）。
-2. **4 个抓快照的方法被调了 8 次**：addMessages: ×3（:36、:51、:58）、updateMessages: ×3（:40、:51、:58）、receiveNewMessage: ×1（:51）、p_insertForMessages: ×1（:51）。22:45:51 有新消息到（receiveNewMessage: + addMessages: + p_insertForMessages: + updateMessages: 全触发，p_handlePushPackage: + initWithPushPackage: ×2）；22:45:58 有一次真撤回（didReceiveGRPCStreamMessage: → handleingGRPCPrivatePackage: → p_handlePushPackage: → initWithPushPackage: → updateMessage: → p_updateMessage: 写库 → addMessages: + updateMessages:）。
-3. **但 `[Snap] 抓入口` = 0 行，快照已存 = 0，全量抓快照 = 0；9 次复检全是库中条数=0。**
-4. 任务 014 加的抓入口日志应该在任何过滤（sid、内容、开关）之前打印，方法被调 8 次它却 0 次——**快照那 5 个 replacement 根本没被执行过**。任务 014 的结论（“函数跑了但被 sid/内容筛掉”）是错的。连续三轮（-31、-32、-33）改的都是“抓取函数内部逻辑”，改的全是永远不执行的代码。
-5. 顺带：setRecallType 拦截 0 次（“已拦截撤回标记写入” 0 行），119 条里的拦截层在这次撤回链路上又是什么都没拦住——只作记录，本轮不动它。
+1. **手机上跑的确实是 -34**：`BluedHush 5.19.4 (rebuild) loaded`；
+   `[AntiRecall] 安装完成：119/119 条`；
+   `[AntiRecall] 快照版防撤回已初始化（复用 119 条钩子，不另装）`（这行是 -34 新的，
+   -33 是“快照版防撤回已安装”）。
+2. **进聊天了**：`BDMessageViewController_viewDidLoad` ×1、`viewWillAppear:` ×1、
+   `GJIMSessionService_addMessages_` ×1（日志第 495 行）、
+   `BDMessageViewController_updateMessages_updateType_` ×1（第 610 行）、
+   `setContent` ×41（历史消息加载）。`setupData` 的 [Call] 是 0 行——
+   消息 cell 还没渲染到。
+3. **日志在 00:34:40 戛然而止**：最后是连续的 `GJIMMessageModel_msgExtra` [Call]
+   洪水（全日志 69 次）+ `setMessages:` ×2 + `is_prohibit_chat_screenshot`，
+   然后断掉。5 秒复检定时器一次都没触发（初始化在 :38，第一次该在 :43；
+   用户 00:36 拉日志，中间 2 分钟没有任何定时器行）——主线程堵死或进程已死。
+4. **用户症状**：第一次进聊天卡死，一会后闪退；第二次点进去卡死但不闪退。
+   卡死后闪退符合 iOS 看门狗杀掉主线程长期阻塞的进程；第二次没闪退是还堵着。
+5. **最关键的异常：[Snap] 输出还是 0 行**——`抓入口` 0、`全量抓快照` 0、
+   `快照已存` 0、`复检开始/完成` 0。`[Snap]` 全日志只有初始化那 1 行。
+   宿主 replacement 明明跑了（addMessages:、updateMessages: 的 [Call] 行都在），
+   合并进去的抓取调用却一行日志都没打出。
+6. **对照**：-33（同样的 119 条钩子，快照是死的）跑了 46 秒不卡不闪。
+   -34 唯一的功能变化就是合并进来的抓取调用（+ setupData 里的角标调用，
+   但 setupData 一次都没跑到）。所以卡死的首要嫌疑就是合并进来的代码。
 
-## 第一性原理：为什么装上了却不跑
+## 做
 
-- 5 个快照钩子和 119 条钩子装在同一批方法上（addMessages:、p_insertForMessages:、receiveNewMessage:、updateMessages: 是重叠的）。如果两边用的安装机制不一样（比如一边 MSHookMessageEx、一边直接换 IMP），后装的会把先装的 replacement 整个顶掉，不走链——安装照样返回成功、OK(已装载) 照样打印，但被顶掉的代码永远不跑。
-- [Call] 日志能打印（46 秒里 3313 行），证明 119 条那边的 replacement 是活的；快照这边 0 行，证明它被顶掉了（或从来没链上）。
-- 所以这轮不准再改抓取函数内部。先证实、再修。
+1. **读源码，先定位两个问题，不要猜**：
+   - 读 `HushAntiRecall.m` 里 4 个 replacement 的实际函数体：
+     `HushRepl_GJIMSessionService_addMessages_`、
+     `HushRepl_GJIMDBService_p_insertForMessages_`、
+     `HushRepl_BDMessageViewController_receiveNewMessage_`、
+     `HushRepl_BDMessageViewController_updateMessages_updateType_`，
+     看抓取调用到底写在什么位置：是不是写在 `return` 之后（死代码）？
+     是不是包在某个不执行的条件分支里？是不是在 orig 之前？
+     再读 `HushSnapCaptureArray`、`HushSnapDiagEntry`、
+     `HushSnapCaptureMessageReason`、`HushSnapApplyBadge` 的实现。
+   - 回答两个问题：(a) 为什么宿主 replacement 跑了，抓取调用却一行 [Snap]
+     都不打（位置？条件？提前 return？）；(b) `HushSnapCaptureArray` 里有什么
+     能在进聊天时堵住主线程（主线程上遍历全量历史消息？每条消息做重操作？
+     调了会被钩子重入的方法？锁？DB 调用？）。注意：进聊天时
+     updateMessages: 拿到的是全量历史（可能几百条），不是一两条新消息。
+2. **修**：
+   - (a) 抓取调用必须放在 orig 之后、任何 return 之前，保证每次都跑到。
+   - (b) **抓取一律不许在主线程做**：replacement 里只把数组引用/消息 ID
+     交给快照串行队列就立即返回，队列里再做抓取 + 打日志。主线程只负责
+     把任务投递出去。
+   - (c) 加判别日志：每个 replacement 里抓取调用**之前**一行
+     `[Snap] 将调 capture <方法名>`；`HushSnapCaptureArray` /
+     `HushSnapDiagEntry` 的第一行 `[Snap] capture 已进 <函数名>`。
+     下次测试能分清“没调到”和“调到了但卡住”。
+   - (d) `[Snap] 抓入口` 日志放在每条消息处理的最开始、任何条件判断之前。
+   - (e) `HushSnapApplyBadge`（setupData 里）核对一次：不能重入 layout、
+     不能在 cell 渲染路径上做重操作；有疑问就先只记日志不加角标视图。
+3. 编全量版（同任务 015 的命令），解包、把新编的 `.deb` 和解出来的
+   `BluedHush.dylib`、`BluedHush.plist` 提交到 `bluedhush-exchange/builds/`
+   推上来（只留最新一个，旧的删掉）。
 
-## 做（只做这三件事，不重跑任务 014 的 (a)–(f)，不动 119 条钩子的逻辑）
+## 回（results/task-016-freeze-diagnosis.md）
 
-1. **证实**：读 `HushAntiRecallSnapshot.m` 的安装函数和 `HushPatch` 的实现，写清楚：快照 5 个钩子到底用什么机制装的、和 119 条是不是同一机制、%ctor 里谁先装谁后装。在每个快照 replacement 的第一行（任何判断、任何函数调用之前）加一行日志 `[Snap] 入口 <方法名>`；安装时记下每个方法装前/装后的 IMP（method_getImplementation），写进结果。
-2. **修（按这个顺序，先试第一个；第一个因结构原因做不了才试第二个）**：
-   - 首选：把抓快照改成在现有 119 条的 replacement 里顺手调——addMessages:、p_insertForMessages:、receiveNewMessage:、updateMessages: 这 4 个 replacement 本来就在跑（[Call] 为证），在里面 orig 之后调 `HushSnapCaptureMessage` / `HushSnapCaptureArray`。快照模块自己的 5 个独立安装全部删掉，不再装第二套钩子。复用已有的 `HushSnapCaptureMessageReason` / `HushSnapDiagEntry` 这些函数，只换调用点。
-   - 备选：如果首选因结构原因做不了：快照钩子改成和 119 条完全相同的机制（HushPatch + MSHookMessageEx），并且在 119 条装完之后再装；装完立即校验 method_getImplementation == 快照 replacement 的 IMP，不等就报错停下、写进结果，不要硬编。
-3. 编全量版：
-```
-export THEOS=/root/theos && export PATH=/root/theos/toolchain/linux/iphone/bin:$PATH && make package -j1
-```
-解包、把新编的 `.deb` 和解出来的 `BluedHush.dylib`、`BluedHush.plist` 提交到 `bluedhush-exchange/builds/` 推上来（只留最新一个，旧的删掉）。
-
-## 回（results/task-015-snapshot-merge.md）
-
-- 证实结果：快照钩子用的什么机制、安装顺序、装前/装后 IMP 对比，链断不断的结论。
-- 用的哪个修法、改了哪几个 replacement、快照独立安装删没删。
+- 两个问题的答案：抓取调用为什么 0 输出（贴出相关代码行/位置）；
+  主线程堵死的原因是什么（贴出堵点的代码）。
+- 修法：调用位置、线程模型（主线程只投递、队列里抓取）、判别日志。
 - 编包结果（deb 文件名、dylib 字节数、沙盒路径）；失败贴最后 20 行。
-- 119 条未注释安装调用数。
-- 下次真机测试的判据：进聊天后日志里必须先出现 `[Snap] 入口 updateMessages:updateType:` 和 `[Snap] 快照已存` / `[Snap] 全量抓快照`，库中条数 > 0，才轮到测撤回；如果入口日志还是 0，直接停，不要再测撤回。
+- 119 条未注释安装调用数；快照独立安装数（应为 0）。
+- 下次真机测试判据（按顺序）：进聊天**不卡死**；日志出现
+  `[Snap] 将调 capture` / `[Snap] capture 已进` / `[Snap] 抓入口`，
+  且库中条数 > 0；然后才测撤回。如果进聊天还卡死，直接停，把日志发回，
+  不要再测撤回。
 
-## 项目规则（以后每轮都遵守，在结果文件末尾逐条确认）
+## 项目规则（逐条确认，见任务 015）
 
-1. 每个新钩子/replacement 第一行先记入口日志，再写逻辑；没有入口日志的钩子不算装好。
-2. 先证明代码在跑（入口日志出现），再推理它的逻辑；入口日志为 0 时，问题在安装/链路，永远不在函数体内，不准改函数体。
-3. 同一个方法只装一套钩子；新行为一律写进已有的 replacement 里调函数，不另起一套安装。
-4. 同一个修法最多试两轮，两轮没 observable 变化就换思路、换假设。
-5. 新 replacement 写之前先在 `/root/blued/objc_meta.txt` 里核对类型编码。
+1. 每个新 replacement 第一行先记入口日志；本轮新增的判别日志也一样。
+2. 先证明代码在跑再推理逻辑；入口日志为 0 时只查安装/调用位置，不改函数体。
+3. 同一方法只装一套钩子；不新增安装。
+4. 同一修法最多两轮；本轮是换思路（从“合并调用”换成“查调用位置 + 移出主线程”）。
+5. 新 replacement 写前核对类型编码；本轮不新增 replacement。
