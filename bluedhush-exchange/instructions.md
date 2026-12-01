@@ -1,52 +1,45 @@
-# 任务 014 — 快照根本没存下来：抓快照那一步是坏的（-32 测了，库里一直是 0 条）
+# 任务 015 — 快照 replacement 从来没跑过：-33 的抓入口日志是 0 行（先推翻任务 014 的结论，再修）
 
-## 背景：-32 测试日志的分析结论（这次日志够长，根因定位了）
+## 背景：-33 测试日志的分析结论（这次有决定性证据，任务 014 的结论是错的）
 
-用户用 -32 测完发来日志 `hush-a2a49a5d.log`（2026-12-01 20:36:55–20:37:55，共 9333 行，60 秒），我逐行查过，结论如下：
+用户用 -33 测完发来日志 `hush-bdeed423.log`（2026-12-01 22:45:33–22:46:19，共 4465 行，46 秒），逐行查过：
 
-1. **定时器和复检都在跑，没问题**：`[Snap] 复检定时器已启动 间隔=5秒`（20:36:55）；之后每 5 秒一次复检，共 12 次（:00、:05、:10……:55），一次没落。
-2. **快照库全程是空的**：12 次复检全是 `库中条数=0`。`快照已存` 0 行，`全量抓快照` 0 行，`发现撤回` / `已还原` / `还原写库` / `刷新界面` 全是 0 行。
-3. **抓快照的机会明明很多，钩子也都触发了**：
-   - 20:36:57 `addMessages:`、20:36:58 `updateMessages:`（打开聊天，全量抓的时机）；
-   - 20:37:14 新消息到了：`receiveNewMessage:` + `addMessages:` + `p_insertForMessages:` + `updateMessages:` 全触发（同时有 `p_handlePushPackage:` + `initWithPushPackage:` ×2）；
-   - 20:37:22 一次真撤回：`didReceiveGRPCStreamMessage:` → `handleingGRPCPrivatePackage:` → `p_handlePushPackage:` → `initWithPushPackage:` → `setContent:` 空写被拦 1 次 → `updateMessage:` → `p_updateMessage:`（DB 更新）→ 随后 `addMessages:` + `updateMessages:`；
-   - 20:37:40、20:37:47 又两次 `updateMessages:`（每次伴随 11 次 setContent 空写拦截，是历史加载）。
-   - 开关是开的（日志里 `switch_anti_recall=1 explicit=1`），`isSuperRecallTip` 拦截了 340 次。
-4. **结论：问题不在复检、不在还原、不在定时器，在“抓”这一步**——钩子装上了、方法也跑了，但 `HushSnapCaptureMessage` / `HushSnapCaptureArray` 一条都没存下来，库一直是 0，所以复检没东西可查、还原无从谈起。还有一个小症状：12 次 `复检开始` 却 0 次 `复检完成`，说明复检在库空时提前返回了、没走到完成那行日志。
+1. **手机上跑的确实是 -33**：119/119 + 5 快照钩子 OK(已装载)，`[AntiRecall] 快照版防撤回已安装`；任务 014 加的“库空也记复检完成”生效了——9 次复检开始、9 次完成全记上了（-32 是 12 次开始 0 次完成）。
+2. **4 个抓快照的方法被调了 8 次**：addMessages: ×3（:36、:51、:58）、updateMessages: ×3（:40、:51、:58）、receiveNewMessage: ×1（:51）、p_insertForMessages: ×1（:51）。22:45:51 有新消息到（receiveNewMessage: + addMessages: + p_insertForMessages: + updateMessages: 全触发，p_handlePushPackage: + initWithPushPackage: ×2）；22:45:58 有一次真撤回（didReceiveGRPCStreamMessage: → handleingGRPCPrivatePackage: → p_handlePushPackage: → initWithPushPackage: → updateMessage: → p_updateMessage: 写库 → addMessages: + updateMessages:）。
+3. **但 `[Snap] 抓入口` = 0 行，快照已存 = 0，全量抓快照 = 0；9 次复检全是库中条数=0。**
+4. 任务 014 加的抓入口日志应该在任何过滤（sid、内容、开关）之前打印，方法被调 8 次它却 0 次——**快照那 5 个 replacement 根本没被执行过**。任务 014 的结论（“函数跑了但被 sid/内容筛掉”）是错的。连续三轮（-31、-32、-33）改的都是“抓取函数内部逻辑”，改的全是永远不执行的代码。
+5. 顺带：setRecallType 拦截 0 次（“已拦截撤回标记写入” 0 行），119 条里的拦截层在这次撤回链路上又是什么都没拦住——只作记录，本轮不动它。
 
-## 做
+## 第一性原理：为什么装上了却不跑
 
-在沙盒 1 的 `/root/bluedhush/project` 里，只改 `HushAntiRecallSnapshot.m`（别碰 HushAntiRecall.m 的 119 条拦截钩子，别改复检、还原、刷新、定时器的逻辑，只修“抓”）：
+- 5 个快照钩子和 119 条钩子装在同一批方法上（addMessages:、p_insertForMessages:、receiveNewMessage:、updateMessages: 是重叠的）。如果两边用的安装机制不一样（比如一边 MSHookMessageEx、一边直接换 IMP），后装的会把先装的 replacement 整个顶掉，不走链——安装照样返回成功、OK(已装载) 照样打印，但被顶掉的代码永远不跑。
+- [Call] 日志能打印（46 秒里 3313 行），证明 119 条那边的 replacement 是活的；快照这边 0 行，证明它被顶掉了（或从来没链上）。
+- 所以这轮不准再改抓取函数内部。先证实、再修。
 
-1. **先定位为什么一条都存不下来**（按这个顺序查，查到哪条就修哪条）：
-   - (a) 抓快照的 replacement 里到底调没调 capture 函数——确认 `HushSnapCaptureMessage` / `HushSnapCaptureArray` 的调用真的在 replacement 体内（不是只调了 orig 就返回了，也不是调用被条件挡住了）。
-   - (b) sid 是不是 nil——`updateMessages:` 里取 `currentSessionModel.roomID` 时 currentSessionModel 是不是 nil；`addMessages:` / `p_insertForMessages:` 里取 `session_common_status` 时是不是 nil/空串。如果 sid 取不到就导致整条被跳过，改成：sid 取不到时用消息自带的会话标识兜底，实在没有也先用 msgId 单独存下来（宁可 key 粗一点，也别一条都不存）；复检查库时用同一个 sid 规则。
-   - (c) 内容字段是不是 nil——抓的时候读的消息内容（文本/图片 URL）是不是空的（比如这个时机 content 还没填好），导致“内容非空”那条过滤把所有消息都筛掉了。确认读的是哪个字段、这个时机有没有值；如果这个时机确实没值，改到有值的时机/字段抓。
-   - (d) recallType 的判断是不是错了——确认抓的时候读到的 recallType 是不是 0（别把正常消息误判成撤回态筛掉）。
-   - (e) 抓快照是不是被某个开关 gate 住了——确认 capture 路径没有去查某个默认 OFF 的开关（比如 switch_msg_heal 之类）；快照抓取不该被任何面板开关 gate。
-   - (f) 快照字典是不是只有一个实例——确认抓和复检读写的是同一个字典（别出现抓进一个字典、复检读另一个空字典的情况）。
-2. **加诊断日志**：每个 capture replacement 入口记一行，带原始值：`[Snap] 抓入口 <方法名> sid=<sid或nil> msgId=<id> recallType=<n> 内容长度=<n> 存入=<是/否 原因>`。全量抓时每条都记原因太吵就记汇总：列表条数、跳过条数、跳过原因分布（sid空×n / 内容空×n / recallType非0×n / 其他×n）。这样下次测试一眼就能看出是哪条过滤在挡。
-3. **复检完成日志**：库空时也记一行 `[Snap] 复检完成 检查=0条 发现撤回=0条 耗时=<ms>ms`（别提前返回跳过完成日志）。
-4. 新加的方法先在 `/root/blued/objc_meta.txt` 里核对类型编码再写 replacement，别用默认模板。
-5. 编全量版：
+## 做（只做这三件事，不重跑任务 014 的 (a)–(f)，不动 119 条钩子的逻辑）
+
+1. **证实**：读 `HushAntiRecallSnapshot.m` 的安装函数和 `HushPatch` 的实现，写清楚：快照 5 个钩子到底用什么机制装的、和 119 条是不是同一机制、%ctor 里谁先装谁后装。在每个快照 replacement 的第一行（任何判断、任何函数调用之前）加一行日志 `[Snap] 入口 <方法名>`；安装时记下每个方法装前/装后的 IMP（method_getImplementation），写进结果。
+2. **修（按这个顺序，先试第一个；第一个因结构原因做不了才试第二个）**：
+   - 首选：把抓快照改成在现有 119 条的 replacement 里顺手调——addMessages:、p_insertForMessages:、receiveNewMessage:、updateMessages: 这 4 个 replacement 本来就在跑（[Call] 为证），在里面 orig 之后调 `HushSnapCaptureMessage` / `HushSnapCaptureArray`。快照模块自己的 5 个独立安装全部删掉，不再装第二套钩子。复用已有的 `HushSnapCaptureMessageReason` / `HushSnapDiagEntry` 这些函数，只换调用点。
+   - 备选：如果首选因结构原因做不了：快照钩子改成和 119 条完全相同的机制（HushPatch + MSHookMessageEx），并且在 119 条装完之后再装；装完立即校验 method_getImplementation == 快照 replacement 的 IMP，不等就报错停下、写进结果，不要硬编。
+3. 编全量版：
 ```
 export THEOS=/root/theos && export PATH=/root/theos/toolchain/linux/iphone/bin:$PATH && make package -j1
 ```
-6. 解出最新那个 deb：
-```
-NEWDEB=$(ls -t packages/*.deb | head -1) && echo "$NEWDEB"
-dpkg-deb --fsys-tarfile "$NEWDEB" > /tmp/bh-antirecall6.tar
-python3 -c "import tarfile; tarfile.open('/tmp/bh-antirecall6.tar').extractall('/tmp/bh-antirecall6', filter='data')"
-ls -l /tmp/bh-antirecall6/var/jb/Library/MobileSubstrate/DynamicLibraries/
-```
-7. 把新编的 `.deb` 和解出来的 `BluedHush.dylib`、`BluedHush.plist` 提交到 `bluedhush-exchange/builds/` 推上来（只留最新一个，旧的删掉）。
+解包、把新编的 `.deb` 和解出来的 `BluedHush.dylib`、`BluedHush.plist` 提交到 `bluedhush-exchange/builds/` 推上来（只留最新一个，旧的删掉）。
 
-## 回
+## 回（results/task-015-snapshot-merge.md）
 
-把结果写进 `bluedhush-exchange/results/task-014-snapshot-capture-fix.md` 并推到仓库，内容包括：
-- 根因是哪一条（上面 (a)–(f) 中的哪一个，贴出定位证据：比如抓入口日志、sid/content/recallType 的实测值）。
-- 改了什么（怎么修的、改了哪几行逻辑）。
-- 诊断日志的格式和触发点。
-- 编包成功还是失败；失败贴最后 20 行报错。
-- 成功的话：deb 文件名、dylib 字节数、dylib 和 plist 在沙盒上的完整路径；builds/ 里推上去的文件名。
-- 未注释安装调用数（现在是多少条，新增了几条）。
+- 证实结果：快照钩子用的什么机制、安装顺序、装前/装后 IMP 对比，链断不断的结论。
+- 用的哪个修法、改了哪几个 replacement、快照独立安装删没删。
+- 编包结果（deb 文件名、dylib 字节数、沙盒路径）；失败贴最后 20 行。
+- 119 条未注释安装调用数。
+- 下次真机测试的判据：进聊天后日志里必须先出现 `[Snap] 入口 updateMessages:updateType:` 和 `[Snap] 快照已存` / `[Snap] 全量抓快照`，库中条数 > 0，才轮到测撤回；如果入口日志还是 0，直接停，不要再测撤回。
+
+## 项目规则（以后每轮都遵守，在结果文件末尾逐条确认）
+
+1. 每个新钩子/replacement 第一行先记入口日志，再写逻辑；没有入口日志的钩子不算装好。
+2. 先证明代码在跑（入口日志出现），再推理它的逻辑；入口日志为 0 时，问题在安装/链路，永远不在函数体内，不准改函数体。
+3. 同一个方法只装一套钩子；新行为一律写进已有的 replacement 里调函数，不另起一套安装。
+4. 同一个修法最多试两轮，两轮没 observable 变化就换思路、换假设。
+5. 新 replacement 写之前先在 `/root/blued/objc_meta.txt` 里核对类型编码。
