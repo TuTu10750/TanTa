@@ -1,9 +1,9 @@
 # BluedHush 交换区 — Muse 与 Minis 的传话筒
 
-Arue 不用再在中间复制粘贴命令和输出。流程：
+Arue 不用再在中间复制粘贴命令和输出，也不用每轮下指令。流程：
 
-1. **Muse 出方案**：把下一步写进 `bluedhush-exchange/instructions.md`，推到这个仓库。
-2. **Minis 执行**：在沙盒 1 上 `git pull` 拉下来，照着跑，跑完把结果写进 `bluedhush-exchange/results/<任务名>.md`，推回仓库。
+1. **Muse 出方案**：把下一步写进 `bluedhush-exchange/instructions.md`，推到这个仓库。每次写新任务都标任务号（任务 001、任务 002……），只留当前任务，覆盖重写。
+2. **Minis 自动循环**：不用等 Arue 下指令。Minis 自己每 2 分钟拉一次仓库，看 `instructions.md` 的任务号是不是比上次执行过的新；有新任务就在沙盒 1 上照着跑，跑完把结果写进 `bluedhush-exchange/results/<任务名>.md`，推回仓库；没新任务就继续等。一直循环，直到 Arue 说停。
 3. **Muse 排错**：读结果，诊断，写下一条 `instructions.md`，循环。
 4. **Arue 只做真机测试**：手机上注入安装测，把结果和 hush.log 发给 Muse；拿到新包再测。
 
@@ -12,3 +12,5 @@ Arue 不用再在中间复制粘贴命令和输出。流程：
 - 编出的包 Minis 在结果文件里写清楚沙盒上的准确路径，Arue 用 Termius SFTP 自己下；或者 Minis 传到文件托管后把链接写进结果文件。
 - `instructions.md` 每轮由 Muse 覆盖重写，只留当前任务。`results/` 下按任务名留档，不删。
 - 沙盒 1 是唯一执行地（`/root/bluedhush/project`）。沙盒 2 不动。
+- 推送凭据：沙盒推 GitHub 用 GITHUB_TOKEN（Minis 配置里已配好）。不要用管道传 token——altare-run.sh 的 SSH 探测会把管道里的 token 先吃掉，远端读到空串就报 Invalid username or token；把 token 直接放进 git 命令参数里推。
+- 成品交付：每次编出新包，Minis 把 `.deb` 和解出来的 `BluedHush.dylib`、`BluedHush.plist` 一起提交到 `bluedhush-exchange/builds/` 推上来（只留最新一个，旧的删掉，不堆仓库）。Muse 从 GitHub 上拿下来直接发给 Arue，Arue 不用再去沙盒翻 SFTP。
