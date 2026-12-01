@@ -1,22 +1,17 @@
-# 任务 008 — float_ball 读出来是关的，修配置默认值
+# 任务 009 — 防撤回开关开了也不生效，查原因
 
-背景：-27 版日志（hush-95ca09ee.log）终于抓到真凶了：
-```
-[FloatBall] ctor calling inject
-[FloatBall] inject called, sBall=0x0
-[FloatBall] float_ball enabled=0
-```
-inject 调了 3 次（%ctor、3 秒重试、通知重试），sBall 一直是空，但 `isEnabled:@"float_ball"` 每次都返回 0，inject 直接回去了，球当然出不来。所谓“默认开”在真机上根本没生效。
-
-更严重的是：如果配置系统所有默认值都读不出来，那 136 个开关可能全是关的——用户说的“功能都未实现”就是真的。防撤回那些钩子装上了也在被调，但行为很可能都被开关门控着，全关着等于没实现。
+背景：用户把面板里所有开关都打开了，实测防撤回：对方撤回消息后，聊天里只剩“奔波尔灞___撤回了一条消息”，原消息内容没了，防撤回没生效。-28 版日志已确认球出来了、float_ball enabled=1。面板截图显示所有开关都是绿的（开）。
 
 ## 做
 
 在沙盒 1 的 `/root/bluedhush/project` 里：
 
-1. 找到 `HushConfig` 的 `isEnabled:` 实现和 `HushDefaults.inc`（或默认值注册的地方），把关键代码贴进结果。回答：默认值是怎么注册的（NSUserDefaults registerDefaults？写死字典？读 plist？），为什么 `float_ball` 会返回 0——是默认值没注册上，还是注册了但被别的什么覆盖了，还是读的键名不对。
-2. 修：让所有 136 个开关在真机上读出它们在深挖报告里记录的默认值（float_ball 开，switch_stuck_send_heal 开，switch_version_spoof 开，其余关）。修法不限（注册默认值、启动时补写缺失键、isEnabled 里对未设置过的键回默认值都行），但要保证：用户从没改过的开关，读出来就是文档里的默认值。
-3. 顺便核对：防撤回那 18 组真实行为（防撤回 5、闪照抢救 4、截屏保护 7、后悔 2）是不是也被开关门控着——如果是，贴出它们读的开关名，确认这次修完它们会按默认状态工作（防撤回那 5 个开关默认是关的，这没错，面板出来以后用户自己开；但要确认门控逻辑本身是通的，不是全读 0）。
+1. 先把 `Modules/HushAntiRecall.m` 里防撤回那 5 处真实行为的代码贴出来：钩的是哪几个方法、替换函数里干了什么、开关 `switch_anti_recall` 是怎么读的、开了以后到底拦了哪一步（是不删库、不删 UI、还是只改显示）。再把 `switch_msg_heal`、`switch_deleted_mark` 那几处也贴出来。
+2. 查撤回的真实路径：对方撤回一条消息，宿主 7.50.3 里是走哪条线——是 `GJIMDBService` 的 `p_deleteMessageForSession:msgId:msgLocalId:` / `p_deleteTempMessageForSession:msgId:msgLocalId:` 删库，还是 `BDChatMessageManager` 的 `didReceiveGRPCStreamMessage:` 收撤回包，还是 `BDMessageViewController` 的 `didReceivePhotoRevoke:` / `updateMessages:` 刷 UI？我们钩的 5 处覆盖的是哪一段、漏了哪一段。把判定依据（方法名、调用关系）写进结果。
+3. 给防撤回的替换函数加日志（用现成的日志宏，和 `[FloatBall]` 同一格式）：
+   - 每次进替换函数写：`[AntiRecall] <方法名> called, switch_anti_recall=%d`（读出来的开关值）。
+   - 决定拦截时写：`[AntiRecall] blocked, skip orig`；决定放行时写：`[AntiRecall] pass, call orig`。
+   - 另外在 `isEnabled:@"switch_anti_recall"` 的读值处确认：用户在面板里打开后，`hush_explicit_switch_anti_recall` 标记是不是真的写上了（面板开关的回调是不是调了 `setEnabled:forKey:`）。
 4. 编全量版（118 条钩子不动）：
 ```
 export THEOS=/root/theos && export PATH=/root/theos/toolchain/linux/iphone/bin:$PATH && make package -j1
@@ -24,19 +19,19 @@ export THEOS=/root/theos && export PATH=/root/theos/toolchain/linux/iphone/bin:$
 5. 解出最新那个 deb：
 ```
 NEWDEB=$(ls -t packages/*.deb | head -1) && echo "$NEWDEB"
-dpkg-deb --fsys-tarfile "$NEWDEB" > /tmp/bh-config.tar
-python3 -c "import tarfile; tarfile.open('/tmp/bh-config.tar').extractall('/tmp/bh-config', filter='data')"
-ls -l /tmp/bh-config/var/jb/Library/MobileSubstrate/DynamicLibraries/
+dpkg-deb --fsys-tarfile "$NEWDEB" > /tmp/bh-antirecall.tar
+python3 -c "import tarfile; tarfile.open('/tmp/bh-antirecall.tar').extractall('/tmp/bh-antirecall', filter='data')"
+ls -l /tmp/bh-antirecall/var/jb/Library/MobileSubstrate/DynamicLibraries/
 ```
 6. 把新编的 `.deb` 和解出来的 `BluedHush.dylib`、`BluedHush.plist` 提交到 `bluedhush-exchange/builds/` 推上来（只留最新一个，旧的删掉）。
 
 ## 回
 
-把结果写进 `bluedhush-exchange/results/task-008-config-defaults.md` 并推到仓库，内容包括：
-- HushConfig isEnabled 实现和默认值注册的关键代码。
-- float_ball 返回 0 的真正原因。
-- 改了什么（贴改动的那几行代码）。
-- 18 组真实行为的开关门控核对结果（开关名、默认状态、门控逻辑通不通）。
+把结果写进 `bluedhush-exchange/results/task-009-antirecall.md` 并推到仓库，内容包括：
+- 防撤回 5 处代码原文（方法名、替换函数、开关读法）。
+- 撤回真实路径的判定（走哪条线、我们覆盖哪段、漏了哪段）。
+- 加了哪些日志行。
+- 面板开关回调是不是调了 setEnabled:forKey:、显式标记写没写上。
 - 编包成功还是失败；失败贴最后 20 行报错。
 - 成功的话：deb 文件名、dylib 字节数、dylib 和 plist 在沙盒上的完整路径；builds/ 里推上去的文件名。
 - 未注释安装调用数（核对是不是 118 条）。
