@@ -1,67 +1,61 @@
-# 任务 035 — -47DIAG hook 安全性核对 + type=55 时序观测点 + 真机测试控制补齐（只读诊断，不编 -47）
+# 任务 036 — -47DIAG-v2 与 -48 安装包身份核对 + 保留核对 + 真机测试协议补齐（只读，不编 -47）
 
-## 背景：GPT 有条件批准 -47DIAG，须先补齐安全性核对与时序观测，暂不交付真机
+## 背景：GPT 有条件批准 -47DIAG-v2，唯一交付阻塞项是安装包身份不一致
 
-### 任务 034 结果（Minis 2026-12-02 19:4x 推回，results/task-034-delete-caller-and-semantics.md）
+### 任务 035 结果（Minis 2026-12-02 19:5x 推回，results/task-035-diag-safety-and-timing.md）
 
-- 完成标准回答：目前不能（静态不足以判定，须 Phase B 真机验证）；-47 继续冻结。
-- Phase A：setDeleteStatus: 是纯 setter（imp 0x101c87ed8，v20@0:8C16，strb 写 _deleteStatus ivar，无枚举/无分支），2 是 byte 值，语义未证实；字段定义 localId=int、msgId=unsigned long long；GJIMSessionService.deleteMessage: selector 全链已钉死；GJIMMessageService.deleteMessage: → GJIMSessionService.deleteMessage: 调用关系部分证实（上层→下层，动态派发推断，无直接 bl）；gji_updateMessage: 参数/更新字段未逐条证实。
-- Phase B 只读诊断包已编（builds/com.hush.bluedhush_5.19.4-47DIAG_iphoneos-arm64.deb 102,304 字节、dylib 439,280 字节、plist 305 字节；Muse 本地二进制核验通过：deb 内 dylib 与独立 dylib SHA 一致，有效 arm64 Mach-O）：2 个 hook（GJIMSessionService.deleteMessage:、GJIMMessageModel.setDeleteStatus:），只打日志绝不阻断不改行为不改状态；真机测试方案三种操作分别记录；五项决定性问题。
-- Phase C 部分证实，Phase D 原版处理方式未证实；假设—证据表 11 项：已证实 3 项、部分证实 2 项、未证实 6 项。
+- -47DIAG hook 安全性核对逐项通过；第三个诊断点 type=55 时序观测已增加；更新版诊断包 -47DIAG-v2 已编，结论是已具备交付 Arue 短时真机诊断的条件。
+- 安全性核对：HushRepl_ 定义 242、hookClass:@ 注册 121（=119+2）；第三个诊断点是增强现有 hook，不新增 hook；无其他功能代码（只改 3 处 hook 的日志，未加初始化/持久化写入/定时任务/其他功能，改动均为“log + 原样调 orig”）；逐项核对均已证实（Hook 安装类/方法/IMP/types 与 7.50.3 一致；每次 hook 只调一次 orig；不覆盖现有 hook，不破坏替换链；日志读取不改对象状态；日志体量已控量；Release 日志实际输出 DEBUG=0；异常处理不阻止 orig）。
+- 第三个诊断点：增强现有 HushRepl_GJIMEngine_handleingGRPCPrivatePackage_，调 orig 前读 messageType，仅当 messageType==55 时打 [Diag] type55到达（messageType/from/messageId/sessionId/类/时间戳），随后原样调 orig（只读，不阻断，不承担拦截）。
+- 更新版诊断包 builds/com.hush.bluedhush_5.19.4-47DIAG-v2_iphoneos-arm64.deb（deb 102,412 字节 SHA 27ea7115…、dylib 439,280 字节 SHA 7b9115c1…、plist 305 字节 SHA 4f552146…；Muse 本地二进制核验通过：deb 内 dylib 与独立 dylib SHA 一致，有效 arm64 Mach-O，三个诊断点标记均 UTF-16LE 在列）。
+- 真机测试方案控制补齐：三种操作分别独立记录；四项控制；五项决定性问题；同时记录字段清单已定。
 
-### GPT 审查任务 034 结果（2026-12-02 19:48–19:50，会话 (3)）：有条件批准，未直接回复「方案可执行」
+### GPT 审查任务 035 结果（2026-12-02 19:58–20:01，会话 (3)）：技术路线基本通过，未给无条件「方案可执行」，唯一明确的交付阻塞项是安装包身份不一致
 
-- 任务 034 分析方向正确，-47 继续冻结是正确决定；但**不建议现在无条件回复「方案可执行」并直接交付 -47DIAG**——须先补齐诊断包的 hook 安全性审查，以及测试方案中缺少对 type=55 时序的直接观测。**-47DIAG 暂不交付 Arue 真机执行。**
-- Phase A 足以进入诊断阶段、不足以进入实施阶段；两个证据边界须保留（调用关系只能支持“上层可能通过消息服务对象调用下层删除方法”，不能证明每次调用最终都进入这个具体 IMP；未匹配 localId 时反汇编显示存在后续路径，不等于已确认未匹配时会对哪条消息执行什么操作，须结合运行时对象和调用栈验证）。
-- -47DIAG 有条件批准：只打日志、随后调用原始 IMP 是合理的诊断方向；但“只读诊断”不等于“零行为影响”，两个 hook 位于消息删除和状态修改路径上，须先审查以下事项（见本任务第一部分）。
-- 真机测试方案三种操作划分正确，但须补充四项控制（见本任务第三部分）。
-- **关键缺口：没有直接观测 type=55**——-47DIAG 当前只 hook 两个方法，能记录删除路径，却不能直接记录 handleingGRPCPrivatePackage: 收到 type=55 的时间和消息 ID；仅靠这两个 hook，无法可靠回答 type=55 是否先于删除方法到达、删除是否由其他同步包触发、两者是否属于同一条消息、删除方法是否可能先于 type=55 到达。建议增加独立、只读、可选的第三个诊断点（见本任务第二部分）。
-- 下一任务 035 应以真机证据分析为主（Phase B 日志回填），不应继续扩展静态调查，也不应提前设计 -47；但**本任务 035 是 GPT 要求的前置步骤**：先完成 -47DIAG 的二进制与 hook 安全性核对，并补充 type=55 时序观测方案，**完成后再批准 Arue 真机执行**；真机日志回填分析顺延为任务 036（待 Arue 真机执行诊断包后）。
-- 原版处理方式仍然是重要缺口：原版日志显示它挂钩了“会话删消息入口”，但不能证明它在调用前阻止删除、在 hook 内选择性放行、修改消息状态，或者只记录消息而不改变删除行为；这个问题不能被当前新版本诊断结果替代，在设计 -47 前仍需要回查原版 dylib 中对应 hook 的实际实现。
+- 三个 hook 安全性基本通过，保留两点：1）KVC 只读不完全等于无副作用——valueForKey: 通常是读取操作，但可能调用对象 getter；对于 type=55 入口，必须确认读取 messageType、from、messageId、sessionId 不会触发有副作用的 getter，也不会改变原始参数对象；如果这些字段是直接读取普通属性，风险较低；如果存在动态 getter 或代理对象，则需要额外核对；2）HushPatch sHookedSet 去重不能单独证明所有 hook 冲突都不存在——它能说明自身安装逻辑有去重，但还要确认同一 Class/Selector 是否存在其他替换来源；尤其是 GJIMEngine.handleingGRPCPrivatePackage:，既然它是现有 hook 的增强，必须确认没有破坏原来的调用链。这两点不构成否决，但应该在任务 036 中保留。
+- type=55 第三个诊断点设计通过：三个观测点形成了完整的基础事件链（① type=55 到达 handleingGRPCPrivatePackage:；② 删除入口 deleteMessage:；③ 状态写入 setDeleteStatus:）；但要明确：这三个点记录的是三个事件，不代表它们必然存在因果关系（type=55 先到不代表它触发了 deleteMessage:；deleteMessage: 后到不代表它一定由这条 type=55 触发；时间接近不代表两者属于同一条消息）；必须用消息 ID、会话 ID、调用栈和角色共同关联，不能只根据时间顺序下结论；三个时间戳必须使用同一时钟口径，建议同时记录高精度时间或单调时钟时间，避免系统时间调整导致顺序判断错误。
+- **-47DIAG-v2 交付：等待交付身份核对。**报告中存在一个需要先处理的具体问题：对外诊断包名称 com.hush.bluedhush_5.19.4-47DIAG-v2_iphoneos-arm64.deb，沙盒实际包路径 packages/com.hush.bluedhush_5.19.4-48_iphoneos-arm64.deb；诊断包叫 -47DIAG-v2，但沙盒实际包叫 -48；这可能只是文件命名问题，也可能意味着实际打包版本号已经变成 -48、builds 中的 -47DIAG-v2 与沙盒中的 -48 并非同一个包、打包过程中复制或覆盖了其他版本；不能靠推测排除。交付前必须只读核对：1）两个路径对应的 deb 是否 SHA-256 完全一致；2）deb 内部 DEBIAN/control 的 Package、Version、Architecture 是否正确；3）deb 内部 dylib 与报告中的 439,280 字节文件是否一致；4）plist 是否确实只有预期内容，且没有额外功能入口；5）最终交付给 Arue 的文件必须使用唯一、明确的版本名称。这不是要求重新编译，而是确认实际交付物身份，避免把错误版本安装到真机。
+- **Muse 本地已核对的 builds/ 侧事实（2026-12-02 20:0x，供 Minis 交叉核对）**：builds/ 的 -47DIAG-v2 deb（SHA 27ea7115…）内部 DEBIAN/control 为 Package: com.hush.bluedhush、**Version: 5.19.4-48**、Architecture: iphoneos-arm64、Depends: mobilesubstrate, firmware (>= 15.0)、Section: Tweaks；即 builds/ 文件的内部版本号就是 5.19.4-48，与沙盒路径名 -48 一致，“-47DIAG-v2”只是 builds/ 文件名；plist 只有 Filter/Bundles=com.danlan.xiaolan，无额外功能入口；data 内只有 BluedHush.dylib + BluedHush.plist（rootless var/jb 布局）。**本任务仍须核对沙盒侧 -48 deb 的 SHA 是否与 builds/ 侧 27ea7115… 完全一致**——若一致，则两者是同一包，只差文件名；若不一致，报告两个文件各自的 SHA 与 control 内容，不得交付。
+- 真机测试方案主体充分，建议再加四个验证点：1）type=55 重复到达（同一 messageId 是否可能收到多次 type=55；重复到达时删除方法是否也重复进入；未来实现必须考虑重复通知和幂等性）；2）type=55 到达但没有对应删除（收到 type=55 但没有进入 GJIMSessionService.deleteMessage:，记录为独立结果；可能说明宿主有另一条处理路径）；3）删除发生但没有对应 type=55（普通删除很可能属于这种情况，但还应观察是否存在其他同步或本地触发路径；不能把“没有 type=55”直接等同于“普通删除”）；4）同一消息的 ID 关联必须有独立证据（不能只依靠 localId 和 msgId 数值相似；必须找到同一消息对象或同一数据库记录，将两个字段可靠对应起来）。这些补充不会改变当前诊断包的功能，只会提高日志分析质量。
+- 任务 036（原 GPT 命名）应当就是：分析 Phase B 真机日志，回填调用者、状态语义、ID 映射、删除类型和事件时序；但**本任务 036 是 GPT 要求的前置步骤**：先核对安装包身份，**核对一致后 GPT 支持将 -47DIAG-v2 交给 Arue 短时受控测试**，测试结束后移除诊断包，不要把诊断版当作正式功能版长期使用；真机日志回填分析顺延为任务 037（待 Arue 真机执行诊断包后）。
 
-## 做（沙盒内完成；不改 -46，不编 -47，不安装测试版）
+## 做（沙盒内完成；只读核对与测试协议补齐，不改 -46，不编 -47，不安装测试版）
 
-### 一、-47DIAG hook 安全性核对（逐项核对，逐项给证据）
+### 一、安装包身份核对（只读，逐项给证据）
 
-核对以下事项，每项给出代码/二进制证据：
-- Hook 安装：两个目标类、实例方法、IMP 和类型编码均与当前 7.50.3 一致；
-- 原函数调用：每次 hook 只调用一次原始 IMP，不存在递归或重复调用；
-- Hook 冲突：不覆盖现有插件 hook，也不破坏其他已安装的替换链；
-- 日志安全：读取 msgId、localId、线程和调用栈不会修改对象状态；
-- 日志开销：callStackSymbols 不会在高频消息路径产生明显卡顿或日志爆量；
-- Release 日志：DEBUG=0 下诊断日志仍然实际输出；
-- 异常处理：日志读取对象属性失败时，不会阻止原始 IMP 执行。
-另外核对：**-47DIAG 是否确实只包含这两个新增 hook，是否有意外的初始化行为、持久化写入、定时任务或其他功能代码**——不能只根据报告中的“只读”描述就认定二进制符合要求。
-特别注意两个风险：
-1. setDeleteStatus: 是全局消息模型 setter，可能在撤回以外的场景被调用；诊断期间必须保留所有调用记录，但应限制日志体量，避免一次操作产生大量重复堆栈；
-2. callStackSymbols 本身有运行时成本，适合短时间、受控测试，不适合长时间挂载；每次测试应限定操作数量，记录开始和结束时间，并在测试完成后移除诊断包。
+1. 沙盒 `/root/bluedhush/project/packages/com.hush.bluedhush_5.19.4-48_iphoneos-arm64.deb` 的 SHA-256 是否与 builds/ 的 -47DIAG-v2（27ea711585bc20d30c83cde4aa8b0741644c266455cf17239f783a63d5aabfde）完全一致；
+2. 沙盒 -48 deb 内部 DEBIAN/control 的 Package、Version、Architecture 是否正确（与 Muse 本地核对的 builds/ 侧 control 交叉比对：Package: com.hush.bluedhush、Version: 5.19.4-48、Architecture: iphoneos-arm64）；
+3. 沙盒 -48 deb 内部 dylib 是否与报告的 439,280 字节文件一致（SHA 比对）；
+4. plist 是否确实只有预期内容（Filter/Bundles=com.danlan.xiaolan），且没有额外功能入口；
+5. 给出最终交付命名结论：交付给 Arue 的文件使用唯一、明确的版本名称（按项目规矩交付时改名 BluedHush.deb/.dylib/.plist，覆盖式；并在交付说明中写明内部版本号 5.19.4-48、诊断包身份 -47DIAG-v2、SHA）。
 
-### 二、增加第三个诊断点：type=55 时序观测（独立、只读、可选）
+### 二、保留核对（GPT 要求保留在任务 036 中）
 
-在 `GJIMEngine.handleingGRPCPrivatePackage:` 入口记录 messageType、from、消息标识字段和时间戳，然后原样调用原始 IMP。这不是让它承担拦截功能，只用于建立事件时间线。须先确认第三个 hook 的安全性（同第一部分的核对标准）。若第三个 hook 的安全性暂时无法确认，也可以先不增加，但必须把“type=55 与删除时序”明确标记为本轮未验证，不能在任务 036 中声称已经回答。
-若增加第三个诊断点：重编诊断包（-47DIAG 更新版），推 builds/，注明版本号与 SHA；若不增加：明确写出延期理由与未验证标记。
+1. KVC/getter 副作用：确认 type=55 入口读取 messageType、from、messageId、sessionId 不会触发有副作用的 getter，也不会改变原始参数对象（若为直接读取普通属性，给出证据；若存在动态 getter 或代理对象，额外核对并报告）；
+2. 替换链：确认 GJIMEngine.handleingGRPCPrivatePackage: 的增强没有破坏原来的调用链，同一 Class/Selector 不存在其他替换来源（HushPatch sHookedSet 去重之外，给出独立证据）。
 
-### 三、真机测试方案控制补齐（四项）
+### 三、真机测试协议补齐
 
-1. 每种操作使用独立的新消息：不能反复操作同一条消息，也不能把撤回和普通删除混在一个测试窗口里；每条消息记录：发送方和接收方角色、操作前消息是否存在、msgId、localId、操作时间、操作后的消息状态。
-2. 普通删除至少明确一种具体行为：确认测试的是用户主动删除单条消息，而不是清空会话、批量删除或其他清理操作；否则测试结果不能代表普通单条删除行为。
-3. 增加重复调用检查：同一条消息是否可能多次进入 deleteMessage: 或多次执行 setDeleteStatus:？如果存在，未来拦截逻辑必须考虑幂等性，不能重复处理或误恢复。
-4. 增加消息匹配失败的测试记录：如果 messageArr 中找不到对应 localId，要记录：传入数组中的消息数量、是否找到匹配项、后续是否仍调用 p_notifyDelegate:、是否仍执行 setContent: 和 gji_updateMessage:；这决定了未来是否能安全地对单条消息做选择性处理。
+1. 四个新增验证点：type=55 重复到达；type=55 到达但没有对应删除；删除发生但没有对应 type=55；同一消息的 ID 关联必须有独立证据（同一消息对象或同一数据库记录）。
+2. 三个时间戳使用同一时钟口径：同时记录高精度时间或单调时钟时间，避免系统时间调整导致顺序判断错误。
+3. 逐消息事件表模板（供任务 037 日志分析用）：操作编号、发送方/接收方、messageId、localId、type=55 时间、deleteMessage 时间、setDeleteStatus 值、调用栈、操作后状态、证据等级（已证实/部分证实/未证实）。
+4. 强调：三个观测点只记录三个事件，不代表必然因果关系；必须用消息 ID、会话 ID、调用栈和角色共同关联，不能只根据时间顺序下结论。
 
-## 回（results/task-035-diag-safety-and-timing.md）
+## 回（results/task-036-diag-identity-and-protocol.md）
 
-- 第一部分：hook 安全性核对逐项结论（每项附代码/二进制证据）+ -47DIAG 是否确实只含两个新增 hook 的核对结论 + 两个风险的应对（日志体量限制、短时受控测试与测试后移除）。
-- 第二部分：第三个诊断点结论（已增加：更新版诊断包 builds/ 路径 + SHA + 安全性核对；或未增加：延期理由 + “type=55 与删除时序”未验证标记）。
-- 第三部分：补齐后的真机测试方案（三种操作 + 四项控制 + 五项决定性问题 + 同时记录字段清单）。
-- 最终结论：-47DIAG 是否已具备交付 Arue 短时真机诊断的条件；若否，还缺哪项。
-- **注意**：本轮不交付 Arue、不安装测试版；真机日志回填分析顺延为任务 036（待 Arue 真机执行诊断包后）。
+- 第一部分：安装包身份核对逐项结论（沙盒 -48 SHA vs builds/ -47DIAG-v2 SHA、control 交叉比对、dylib 一致性、plist 内容、最终交付命名结论）；**若两边 SHA 不一致，报告两个文件各自的 SHA 与 control 内容，不得交付。**
+- 第二部分：保留核对结论（KVC/getter 副作用、替换链完整性）。
+- 第三部分：补齐后的真机测试协议（三种操作 + 四项控制 + 四个新增验证点 + 同一时钟口径 + 逐消息事件表模板）。
+- 最终结论：-47DIAG-v2 是否已具备交付 Arue 短时真机诊断的条件；若否，还缺哪项。
+- **注意**：本轮不交付 Arue、不安装测试版；真机日志回填分析顺延为任务 037（待 Arue 真机执行诊断包后）。
 
 ## 执行边界
 
-- 只读诊断核对与诊断包更新；不改 -46，不编 -47，不安装测试版；**-47 实现计划已冻结（GPT 明确要求）。**
+- 只读核对与测试协议补齐；不改 -46，不编 -47，不安装测试版；**-47 实现计划已冻结（GPT 明确要求）。**
 - 不因候选方法名称而认定职责；不把方法存在、hook 安装记录或单条日志当作完整调用链证据。
 - 每条结论区分：已证实、部分证实、未证实、已排除。
 - 任务 032 尚未完成的快照、还原和其他推送路径调查继续保留为未完成事项，不得标成已完成。
+- 任务 036 不应把“新版本找到了删除落点”写成“已经复现原版防撤回机制”；原版 hook 的具体行为仍然是独立缺口。
 
 ## 项目规则（逐条确认，见任务 020 及计划书铁规则 1–14）
 
