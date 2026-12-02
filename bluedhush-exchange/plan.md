@@ -8,30 +8,30 @@
 
 ## 1. 现状（2026-12-02）
 
-- 任务 001–019 完成，构建走到 -38。-24 全量 118 钩子真机稳定；-28 悬浮球；-36/-37 面板关闭与 sid；-38 防撤回异步复检已交付，**等 Arue 真机重测，未确认稳定**。
+- 任务 001–020 完成，构建走到 -38。-24 全量 118 钩子真机稳定；-28 悬浮球；-36/-37 面板关闭与 sid。**-38 复测结果（2026-12-02 14:01–14:05，hush-f2d107da.log）**：卡死修好（58 次复检开始/完成，每 5 秒一次），快照正常（库 0→21 条，sid=100938367 真数字），但 56 次完成行是「无db实例 跳过」，比对 0、还原 0；测试里真撤回过一次，日志完全没显示——功能证实没生效。根因：复检拿数据库句柄走 `[GJIMDBService sharedInstance]`，返回 nil；原版不用单例，宿主数据库服务是自建实例。修法（GPT 审查通过，回复「方案可执行」）：改从已钩住的数据库方法缓存活实例，见任务 021。
 - 静态：82 个 Hush 类、136 项开关默认值（静态分析口径）、613 条 hook 清单（465 可直接用，真正丢的只有 2 个自有类）、GJIMDBService 74 方法、HushLicense 校验链已摸清、工程骨架 36 文件。
 - 运行时证据（TanTa 仓库 `bluedhush-sandbox-data/`）：模块数据 23 文件、宿主 12 个 SQLite 库、原版日志 hooo 19478 行、Preferences（宿主 plist 4224 键、**82 个 `switch_*` 运行时开关**、授权三键 `hush.license.code/activated_at/local`）。已验证：sid 取自 `BDMessageViewController.sessionId`（long long）；快照键 `sid:msgId`；原版复检是前台全量 + 后台队列比对、主线程零 I/O（180–210ms）；撤回通知 type=55，自撤放行；开关存宿主 NSUserDefaults 的 `switch_*` 键。
 - **强制前置条件（不限于阶段 0）：本地工程同步沙盒 1 的 -38 改动，是下次打包前的强制前置条件**，不只附属于阶段 0；否则沙盒验证通过、本地构建仍用旧代码。
 
 ## 2. 阶段划分（按顺序，一阶段一任务号，编号见第 3 节）
 
-- **阶段 0 — 门（任务 020）**：Arue 真机复测 -38（判据：进聊天不卡死 → 库填满真 sid → 每 5 秒一条复检完成且检查>0 → 真撤回一条 → 发现撤回>0 → 消息还原）。**「每 5 秒一条完成行」是监控窗口，不是复检周期**：原版复检周期约 180–210ms，-38 每轮完成日志要继续验证实际时序；验收记录同时保留待检数量、完成数量、耗时、异常数量（「检查>0」只证明复检执行过，不能证明数百条全覆盖）。通过进阶段 1；不通过则 Minis 按复测日志修 -38（同一修法最多两轮），修好重测。
-- **阶段 1 — UI 收尾（任务 021）**：面板中文标签；快滚行数翻倍。验收：面板全部中文显示；**相同屏幕尺寸、相同内容下记录原版与复刻版可见行数**（防字体/间距/适配歧义）；「不丢行」含快速滚动、连续加载、边界位置检查，不只静态显示。
-- **阶段 2 — HushLicense（任务 022）**：授权校验链复刻；`hush.license.*` 三键读写；`switch_license_bypass`、`switch_local_vip`、`switch_bypass_jailbreak`。验收：未激活态受限功能关闭（与原版 hush.log 一致）；激活态功能放开；绕过开关行为与原版一致；**对照用相同宿主状态；三键的读取、写入、状态转换分别核对，不只看最终功能开没开；授权持久化异常与功能钩子异常分开归类**。
-- **阶段 3 — Gallery（任务 023）**：相册四件套格式复刻（`hush_gallery_kv/index`、`hush_album_badge/pics`）；钩 `Blued.BDSCallPhotoBrowserController` 左右按钮；闪照抢救 `hush_flash_converted.plist`（`photo` 键，`sid:msgId`）。验收：角标三数（actual/locked/declared）**相互关系**与原版 JSON 一致；闪照区分**记录生成、记录读取、实际显示**三段行为分别验收。
-- **阶段 4 — Location（任务 024）**：`switch_virtual_location`、`switch_ip_location`、`switch_location_sim`、`switch_real_location_mask`、`switch_fold_coord`；高德偏好对照。验收四项：虚拟坐标是否生效；IP 定位与模拟定位是否相互影响；附近列表距离是否与坐标变化一致；**关闭开关后是否恢复宿主原始行为（回退）**。
-- **阶段 5 — Stalk+Spy（任务 025）**：访客侦测（`hush_spy_visitors.json`）、消失追踪（`hush_vanished.json`、`runtime_vanished_observed`）、关系事件（`hush_rel_events.json`）、签名变更追踪（`runtime_stalk_changes`）。验收：四种文件格式与原版一致；**区分「原版确实产生了该事件」与「复刻版正确记录了该事件」**，以后者为准。
-- **阶段 6 — Nearby（任务 026）**：附近签名缓存（`hush_nearby_sig_cache_v1.json`）、追踪请求模板（`hush_track_template.txt`、请求头 `hush_track_headers.plist`）、ProfileIntel、FindTarget、FanPai。**三个子模块保留独立身份、分别验收，不合并成一个整体验收。** ProfileIntel 验收：明确输入、输出、允许误差（日志 10410 行是体量，不是复杂度）；资料栏体型/角色锚点计算按输入输出对照核对。
-- **阶段 7 — Purify（任务 027）**：净化。验收：**先从 hooo 日志 Purify 3043 行里逐项建立净化行为清单**（每项对应原版日志证据位置、相关开关、复刻结果），区分成功执行 / 条件不满足 / 执行失败；所有已确认的净化行为均有对应验证结果。3043 行是证据规模，不是验收清单本身。
-- **阶段 8 — Unlock（任务 028）**：解锁类开关逐项复刻，以原版 82 个 `switch_*` 运行时键名为最终依据，不自行推断或创造键名：`switch_follow_unlock`、`switch_visitor_unlock`、`switch_blacklist_unlock`、`switch_blacklist_jump`、`switch_secret_view_all`、`switch_exchange_peek`、`switch_exchange_unlock`（两个独立键）、`switch_fair_exchange`、`switch_privacy_unlock`。验收：每项开关开/关行为与原版一致。
-- **阶段 9 — Privacy（任务 029）**：隐私类开关，按原版 Preferences 核对的三个独立键分别列入：`switch_screenshot`、`switch_block_device_upload`、`switch_no_data_collect`、`switch_bugly_off`、`switch_device_fake`、`switch_device_intercept`、`switch_device_empty`（三个独立键，各有含义）、`switch_chat_watermark`。验收：逐项核对原版开关行为。
-- **阶段 10 — Backup（任务 030）**：备份。验收结构清单：`uid_昵称` 目录命名、目录层级、`msg_backup_info` 文件结构、文件名、字段、记录关系、与原版备份元数据对照。边界保留：照片本身不入库、不验证内容、不增加照片内容验证任务。
-- **阶段 11 — Risk（任务 031）**：风险名单（`hush_risk_users.json`，source=诈骗）；RiskDevice / RiskEnv / RiskNet 各建原版日志对照项（分别对应设备 / 环境 / 网络风险行为），区分风险数据记录、风险判断、开关行为；`switch_risk_user_block`、`switch_risk_login_bypass` 分别验收，不以名单 JSON 格式正确代替功能验收。
-- **阶段 12 — 全量回归（任务 032）**：(a) 119 钩子逐项核对安装；(b) **613 条原版 hook 覆盖归档**：每条标明已直接复刻 / 已通过替代实现覆盖 / 原版已失效或不再使用 / 确认缺失及原因——不要求 613 条全装，也不改已确认的替代方案，证明的是功能覆盖率，不只是钩子安装数；(c) **82 个运行时 `switch_*` 开关逐项真机核对开/关**（136 项静态默认值只作参考，不相加、不当作新增实现量），并建立开关与各阶段的对应关系，防遗漏、防重复验收；(d) 各模块对照原版沙盒数据复核，出汇总报告。全部通过才算完成。
+- **阶段 0 — 门（任务 021，-38 修复与复测）**：Minis 按任务 021 修 -38（改拿活实例，见任务书），构建 -39，Arue 真机复测。判据分两级：链路恢复级（实例拿到→异步查询成功→`[Snap] 比对`>0）；最终功能级（真撤回一条 → 发现撤回>0 → 消息还原）。**「每 5 秒一条完成行」是监控窗口，不是复检周期**：原版复检周期约 180–210ms，-38 每轮完成日志要继续验证实际时序；验收记录同时保留待检数量、完成数量、耗时、异常数量（「检查>0」只证明复检执行过，不能证明数百条全覆盖）。通过进阶段 1；不通过则 Minis 按复测日志修 -39（同一修法最多两轮），修好重测。复测必须包含一次新的真实撤回事件。
+- **阶段 1 — UI 收尾（任务 022）**：面板中文标签；快滚行数翻倍。验收：面板全部中文显示；**相同屏幕尺寸、相同内容下记录原版与复刻版可见行数**（防字体/间距/适配歧义）；「不丢行」含快速滚动、连续加载、边界位置检查，不只静态显示。
+- **阶段 2 — HushLicense（任务 023）**：授权校验链复刻；`hush.license.*` 三键读写；`switch_license_bypass`、`switch_local_vip`、`switch_bypass_jailbreak`。验收：未激活态受限功能关闭（与原版 hush.log 一致）；激活态功能放开；绕过开关行为与原版一致；**对照用相同宿主状态；三键的读取、写入、状态转换分别核对，不只看最终功能开没开；授权持久化异常与功能钩子异常分开归类**。
+- **阶段 3 — Gallery（任务 024）**：相册四件套格式复刻（`hush_gallery_kv/index`、`hush_album_badge/pics`）；钩 `Blued.BDSCallPhotoBrowserController` 左右按钮；闪照抢救 `hush_flash_converted.plist`（`photo` 键，`sid:msgId`）。验收：角标三数（actual/locked/declared）**相互关系**与原版 JSON 一致；闪照区分**记录生成、记录读取、实际显示**三段行为分别验收。
+- **阶段 4 — Location（任务 025）**：`switch_virtual_location`、`switch_ip_location`、`switch_location_sim`、`switch_real_location_mask`、`switch_fold_coord`；高德偏好对照。验收四项：虚拟坐标是否生效；IP 定位与模拟定位是否相互影响；附近列表距离是否与坐标变化一致；**关闭开关后是否恢复宿主原始行为（回退）**。
+- **阶段 5 — Stalk+Spy（任务 026）**：访客侦测（`hush_spy_visitors.json`）、消失追踪（`hush_vanished.json`、`runtime_vanished_observed`）、关系事件（`hush_rel_events.json`）、签名变更追踪（`runtime_stalk_changes`）。验收：四种文件格式与原版一致；**区分「原版确实产生了该事件」与「复刻版正确记录了该事件」**，以后者为准。
+- **阶段 6 — Nearby（任务 027）**：附近签名缓存（`hush_nearby_sig_cache_v1.json`）、追踪请求模板（`hush_track_template.txt`、请求头 `hush_track_headers.plist`）、ProfileIntel、FindTarget、FanPai。**三个子模块保留独立身份、分别验收，不合并成一个整体验收。** ProfileIntel 验收：明确输入、输出、允许误差（日志 10410 行是体量，不是复杂度）；资料栏体型/角色锚点计算按输入输出对照核对。
+- **阶段 7 — Purify（任务 028）**：净化。验收：**先从 hooo 日志 Purify 3043 行里逐项建立净化行为清单**（每项对应原版日志证据位置、相关开关、复刻结果），区分成功执行 / 条件不满足 / 执行失败；所有已确认的净化行为均有对应验证结果。3043 行是证据规模，不是验收清单本身。
+- **阶段 8 — Unlock（任务 029）**：解锁类开关逐项复刻，以原版 82 个 `switch_*` 运行时键名为最终依据，不自行推断或创造键名：`switch_follow_unlock`、`switch_visitor_unlock`、`switch_blacklist_unlock`、`switch_blacklist_jump`、`switch_secret_view_all`、`switch_exchange_peek`、`switch_exchange_unlock`（两个独立键）、`switch_fair_exchange`、`switch_privacy_unlock`。验收：每项开关开/关行为与原版一致。
+- **阶段 9 — Privacy（任务 030）**：隐私类开关，按原版 Preferences 核对的三个独立键分别列入：`switch_screenshot`、`switch_block_device_upload`、`switch_no_data_collect`、`switch_bugly_off`、`switch_device_fake`、`switch_device_intercept`、`switch_device_empty`（三个独立键，各有含义）、`switch_chat_watermark`。验收：逐项核对原版开关行为。
+- **阶段 10 — Backup（任务 031）**：备份。验收结构清单：`uid_昵称` 目录命名、目录层级、`msg_backup_info` 文件结构、文件名、字段、记录关系、与原版备份元数据对照。边界保留：照片本身不入库、不验证内容、不增加照片内容验证任务。
+- **阶段 11 — Risk（任务 032）**：风险名单（`hush_risk_users.json`，source=诈骗）；RiskDevice / RiskEnv / RiskNet 各建原版日志对照项（分别对应设备 / 环境 / 网络风险行为），区分风险数据记录、风险判断、开关行为；`switch_risk_user_block`、`switch_risk_login_bypass` 分别验收，不以名单 JSON 格式正确代替功能验收。
+- **阶段 12 — 全量回归（任务 033）**：(a) 119 钩子逐项核对安装；(b) **613 条原版 hook 覆盖归档**：每条标明已直接复刻 / 已通过替代实现覆盖 / 原版已失效或不再使用 / 确认缺失及原因——不要求 613 条全装，也不改已确认的替代方案，证明的是功能覆盖率，不只是钩子安装数；(c) **82 个运行时 `switch_*` 开关逐项真机核对开/关**（136 项静态默认值只作参考，不相加、不当作新增实现量），并建立开关与各阶段的对应关系，防遗漏、防重复验收；(d) 各模块对照原版沙盒数据复核，出汇总报告。全部通过才算完成。
 
 ## 3. 执行格式（每阶段固定）
 
-- 一阶段 = 一个任务号：**阶段 0=020、1=021、2=022、3=023、4=024、5=025、6=026、7=027、8=028、9=029、10=030、11=031、12=032**。任务书沿用 019 的格式（背景 / 做 / 回 / 项目规则），只写当前阶段，覆盖重写 `instructions.md`；**每次覆盖时必须保留 019 中的项目规则及本计划的铁规则，只替换当前阶段的任务内容**，不丢全局规则。
+- 一阶段 = 一个任务号：**阶段 0=021、1=022、2=023、3=024、4=025、5=026、6=027、7=028、8=029、9=030、10=031、11=032、12=033**（任务 020 保留为阶段 0 历史记录，不覆盖、不删除）。任务书沿用 019 的格式（背景 / 做 / 回 / 项目规则），只写当前阶段，覆盖重写 `instructions.md`；**每次覆盖时必须保留 019 中的项目规则及本计划的铁规则，只替换当前阶段的任务内容**，不丢全局规则。
 - 每阶段交付：全量 `.deb` + 解出的 `BluedHush.dylib`、`BluedHush.plist` 到 `bluedhush-exchange/builds/`（只留最新一个）；结果写 `bluedhush-exchange/results/<任务名>.md`。
 - 每阶段 Arue 真机测，通过才进下一阶段；不通过按日志修，同一修法最多两轮。
 - 构建产物统一只叫 `BluedHush.deb` / `BluedHush.dylib` / `BluedHush.plist`（覆盖式，不带版本号）；本地存档保留带版本号的原文件。
