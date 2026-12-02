@@ -11,7 +11,7 @@
 ### 输入
 
 - 原版沙盒（/var/minis/mounts/blued 原版插件，原版插件正在运行）；逆向沙盒（/var/minis/mounts/逆向插件测试）；原版自己的日志（hooo、hooo.1）；原版 dylib（课程起始材料，arm64 2.7MB，SHA-256 57c990af…——只是前缀，须取得完整哈希）。
-- 任务 039 报告（results/task-039-recall-persistence-and-display-semantics.md）、两轮真机日志（logs/hush-88262996.log、logs/hush-c60ef412.log）、任务 032–038 报告。
+- 任务 039 报告（results/task-039-recall-persistence-and-display-semantics.md）、旧版任务 040 结果（results/task-040-recall-db-write-read-closure.md，P2 后备路线输入；经 GPT 审查：C 只能算“部分排除”，A/D 未区分）、两轮真机日志（logs/hush-88262996.log、logs/hush-c60ef412.log）、任务 032–038 报告。
 
 ## 做（沙盒内完成；只读分析与对照，不改代码，不重编正式功能包，不新增大范围 hook）
 
@@ -45,9 +45,9 @@ P0 开始前必须记录：原版沙盒宿主 App 版本、Build 号、架构；
 
 把对照结果映射为重建版与原版的差距清单：对照中发现的每一处差异，写明重建版须改什么（hook 点、replacement 行为）。差异分三类（见 P0-0）：插件自身实现差异、宿主版本差异、无法归因的差异。本任务仍是只读与对照，不实施；-47 继续冻结。
 
-### P2（仅当 P0 对照仍答不出数据库问题时，才回落）：原 040 草案的 P0/P1
+### P2（仅当 P0 对照仍答不出数据库问题时，才回落）：原 040 旧版结果的部分静态成果 + A/D 判别条件
 
-静态数据库写入—查询映射闭环分析 + 最小只读数据库核验，含防“检查错数据库副本”（记文件路径/名/大小、WAL/SHM 状态、未 checkpoint 的 WAL 内容、连接/事务快照/读取时间、副本一致性说明，优先原始连接或一致性副本只读核验，不得主动 checkpoint/修复/重建/写入）、SQL 参数绑定顺序与类型（转换类型、numberWithUnsignedChar: 实际输入值、占位符完整顺序、deleteState 是第几个绑定参数、是否被覆盖或错位、executeUpdate: 返回值/错误码/错误信息；仅凭 selector 链出现 numberWithUnsignedChar: 不能证明传入值是 2 或写入成功）、“后续覆盖”与“查询映射丢失”分开判断。P2 是后备路线，不是主路线。
+静态数据库写入—查询映射闭环分析 + 最小只读数据库核验，含防“检查错数据库副本”（记文件路径/名/大小、WAL/SHM 状态、未 checkpoint 的 WAL 内容、连接/事务快照/读取时间、副本一致性说明，优先原始连接或一致性副本只读核验，不得主动 checkpoint/修复/重建/写入）、SQL 参数绑定顺序与类型（转换类型、numberWithUnsignedChar: 实际输入值、占位符完整顺序、deleteState 是第几个绑定参数、是否被覆盖或错位、executeUpdate: 返回值/错误码/错误信息；仅凭 selector 链出现 numberWithUnsignedChar: 不能证明传入值是 2 或写入成功）、“后续覆盖”与“查询映射丢失”分开判断。**旧版任务 040 结果（results/task-040-recall-db-write-read-closure.md）已完成部分静态工作，可复用，不从零重做**：p_updateMessage: 的 SQL 模板；deleteState 的绑定位置；查询使用 SELECT *；查询路径存在 setDeleteStatus:；事务队列和 inDatabase: 调用边界。**但它没有完成数据库写入—提交—读取的物理闭环，也没有解决 A/D，因此不能将 P2 标记为完成。**旧版结果经 GPT 审查须修正：C（查询映射丢失）只能算“部分排除”，精确映射关系仍需列名及参数数据流证据（B 基本成立：SELECT * 在目标表确为 messageTable 且查询正常命中目标行前提下，排除“SQL 根本没有读取该列”，但不能证明读取到的值一定正确）。**A/D 判别条件保留在 P2 后备路线中**：0x101c7431c 分支的 WHERE 条件数据流（114 localId=0 走该分支，该分支用 msgLocalId 还是 messageId WHERE 未证实）、deleteState 实际绑定值、executeUpdate: 返回值及错误状态、事务是否提交、提交后是否有后续更新覆盖（影响行数 0 支持“该次 UPDATE 未匹配到行”；影响行数 1 只能证明一行受影响，不能单独证明写入值为 2 或随后发生覆盖）。**0x101c7431c 不并入 P0-5**（它是逆向版宿主数据库路径的分支，不应混入原版二进制分析），**不提升为修订版 P1 的必做事项**（修订版首先完成原版沙盒直接对照；若修订版 P0 仍无法解释逆向版数据库状态，再复用旧版成果补齐 A/D 判别）。P2 是后备路线，不是主路线。
 
 ### Arue 界面复核（并行收集，不作为本任务的前置条件；Minis 不负责执行，只在报告中预留对照位置）
 
