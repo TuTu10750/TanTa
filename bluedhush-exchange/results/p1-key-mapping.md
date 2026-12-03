@@ -135,3 +135,14 @@
 | switch_chat_watermark | 未匹配 | 唯一→聊天页资料行（隐私与特权·资料透视） | 升级闭合 | 第 11 批 [Panel] 行序第 7 位 |
 
 注：switch_version_spoof → 伪装客户端版本保持唯一匹配与冻结状态不变，本批未拨动。
+
+## 第 13 批分类记录（2026-12-03 18:09，GPT 会话 (10) 裁决：阶段性通过）
+
+本节为增量修订记录，不修改上方原始 116 行表、不覆盖历史状态。49 项（原表 19 候选 + 30 未匹配）分类：已证实归属 27 + 候选归属 2 + 未归属 14 + 非开关行 6。
+
+- 已证实归属 27（运行时证据闭合，见 results/task-048-ab-r1-runtime-evidence.md 第 1–12 批）：switch_watermark（52，去水印存图，批 1）、switch_scheduled_recall（68，后悔药，批 1）、switch_blacklist_jump（17，长按「我的」跳黑名单，批 2）、switch_avatar_long_press_area（88，长按底栏「身边」，批 2）、switch_nearby_mark（23，卡片样式（一屏一人），批 2）、switch_past_entangle（66，聊天状态标记，批 2）、switch_chat_album_strip（38，聊天页相册 + 备注，批 2）、switch_real_location_mask（75，真实位置混淆，批 3）、switch_track_instant（73，快速定位，批 3）、switch_chat_gallery（82，展览馆入口，批 4）、switch_chat_album（80，普通照片入库，批 5）、switch_auto_pick_photo（79，发布时核对已选张数，批 5）、ball_icon（2，悬浮球样式，批 6）、longpress_nearby（90，长按动作，批 6）、switch_auto_select_burn（15，自动勾选闪照，批 7）、switch_no_data_collect（115，拦截事件上报，批 8）、purify_chat_emoji（107，聊天大表情静止，批 8）、purify_match_emoji_bar（108，移除大表情发送栏，批 8）、purify_sensitive_alert（109，敏感照片免提醒，批 8）、switch_hide_live_entry（112，隐藏直播内容，批 8）、switch_auto_visit（76，寻找目标，批 9）、switch_spoof_lite（40，显示对方属性，批 11，推翻原候选归属伪装客户端版本）、switch_follow_unlock（47，关注粉丝数解锁，批 11）、switch_deleted_mark（34，注册用户标记，批 11）、switch_chat_watermark（36，聊天页资料行，批 11）、switch_private_photo（50，解锁隐私相册，批 11）、switch_exchange_peek（45，免交换直看，批 11）。
+- 候选归属 2：switch_image_save_menu（49，CANDIDATE_UNVERIFIED；保存照片菜单项三次视觉确认，运行时 Key 证据 NOT_OBSERVED；本轮重复观察结束，A/B 测试暂不批准）、stalk_name_color（89；昵称颜色三值已观测，Key 未观测）。
+- 未归属 14（原版存在，无 UI 行绑定；R2 不建 UI，全部保留；“内部配置”为未证实语义判断，不得与“不建 UI”的工程决策混写）：switch_debug_log（93，候选；与 switch_log_level 关系未证实，log_level 仅 CLOSURE 建议关联日志等级选择器）、switch_lite（3）、qq_home（4）、switch_chat_button_style（5）、switch_flash_thumb（18）、switch_nearby_chat（20）、switch_nearby_sort（29，不得塞进已闭合的在线列表按距离排序行）、switch_rewrite_host（58）、switch_capture_ssl（59）、switch_anti_kick（60）、switch_force_push_group（62）、switch_push_takeover（63）、switch_keep_alive（64）、switch_keep_alive_relaunch（65）。
+- 非开关行 6（值类型，非开关；R2 不得建开关行）：switch_nearby_page_bg（6，页面背景）、switch_msg_page_bg（8，页面背景）、nearby_mark_label_1–4（25–28，卡片标记按钮文案值；四值成组输出已观测，逐 Key 顺序对应仅为推断，未闭合）。
+- 另记（非 49 项）：跳过显示方式——独立的非开关选择器（两值隐藏用户/仅划线已观测，Key 未观测），不进入 49 项总数，不得并入 switch_skip_list；longpress_nearby 的 module 值——直接打开「模块单」的值未观测，module 仅命名推断，属枚举完整性问题，需实际选中核对 [TabLP] 输出。
+- 剩余证据缺口（唯一）：switch_image_save_menu。R1/R2 继续冻结。九组面板不重复拨动，不寻找第 110 个开关。
