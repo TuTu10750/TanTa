@@ -179,3 +179,24 @@
 - 累计闭合：第一批 3 项 + 第二批 8 项 + 第三批 7 项 + 第四批 2 项 + 第五批 3 项 + 第六批 3 项 = 26 项关联闭合；推翻 3 项；chat_album、longpress_nearby 两本尊均已找到；照片与相册、定位与追踪、入口与手势三组全部闭合。
 - R1 最终冻结暂不批准，R2 启动暂不批准。剩余阻塞：仅 switch_image_save_menu 一键行归属 + 49 项 UI 归属。
 - 不需重跑 EVIDENCE-CLOSURE，不需再做静态扫描。本记录为增量追加，不改冻结基线。
+
+## 第七批运行时证据（2026-12-03 16:47–16:53，GPT 裁决 16:53，新会话 (10)）
+
+### 聊天增强（4 小分类 / 23 项；视频 48.6 秒 + 日志 16 条 [Panel]，顺序一一对应；入组 0/16 → 出组 16/16）
+- 消息处理（9 开关）：消息防撤回=switch_anti_recall；消息补拉=switch_msg_heal；发送卡住自愈=switch_stuck_send_heal；去除截屏限制=switch_screenshot；关闭对话爱心=switch_chat_heart_off；闪照转照片=switch_flash_photo；闪文转普通消息=switch_flash_text；闪照免广告=switch_flash_ad_skip；显示具体时间=switch_msg_timestamp。
+- 已读与撤回（2 开关）：悄悄查看=switch_read_receipt（再确认）；悄悄看全部=switch_secret_view_all（再确认）。
+- 发送增强（5 开关）：快捷短语=switch_quick_phrase；自动选中最近照片=switch_auto_select_photo；自动勾选闪照=switch_auto_select_burn；后悔药=switch_scheduled_recall（再确认）；后悔药·自动撤回=switch_regret_auto（再确认）。
+- 12 项新闭合（映射表原状态：11 项唯一匹配，auto_select_burn 候选匹配）；4 项再确认维持。
+- 证据层级区分：switch_auto_select_burn 由候选升级为运行时归属闭合，不得反向声称映射表此前已唯一匹配。switch_auto_select_photo 与 switch_auto_pick_photo 必须保留为两个独立 UI 项，不得混淆。
+- 非开关行（不计入 16 开关统计）：自动选图数量=SelectorRow（独立保留，不分配开关 key）；历史闪照转照片、历史闪文转普通消息=ActionRow（不分配开关 key）；已读后延迟秒数=设置导航行（key 未闭合）；备份聊天记录、还原聊天记录、管理备份=ActionRow。
+- 执行结果 ≠ 归属证据：历史转换成功 0 不代表转换功能不存在，也不代表对应开关关闭；解密失败与取数上限属执行结果。已读后延迟秒数弹框显示 1 但无确认动作与对应日志，继续保持未闭合。
+
+### GPT 裁决（新会话 (10)「裁决聊天增强闭合」https://chatgpt.com/c/6b112da3-7d0c-83ec-8db6-c0a78bbd0fa6，2026-12-03 16:53）
+- 阶段性通过：聊天增强组 16/16 全闭（第四个全闭合分组）；12 项新关联闭合；4 项再确认维持；本批不需要补做、不需要重复测试、不需要扩大实验范围。
+- R1 最终冻结仍 NO，R2 启动仍 NO。已闭合的四组锁定本轮裁决，不因后续其他组的调查而重复拨动；本批 16 个开关纳入正式映射基线。
+- 审查要求：49 项必须区分已证实归属、候选归属、未归属、非开关行，不能只给出一个完成率数字。后续严格限定：只读核对现有映射表和证据索引；仅对 switch_image_save_menu 补充必要运行时证据；49 项逐条核对，不重复已闭合的四组；不修改功能代码、不新增 hook、不重编试包；不把 SelectorRow、ActionRow、导航行强行纳入开关 key 统计。
+
+## 最终状态（第七批后）
+- 累计闭合：第一批 3 项 + 第二批 8 项 + 第三批 7 项 + 第四批 2 项 + 第五批 3 项 + 第六批 3 项 + 第七批 12 项 = 38 项关联闭合；推翻 3 项；照片与相册、定位与追踪、入口与手势、聊天增强四组全部闭合。
+- R1 最终冻结暂不批准，R2 启动暂不批准。剩余阻塞：仅 switch_image_save_menu 一键行归属 + 49 项 UI 归属（须按已证实/候选/未归属/非开关行四类逐条核对）。
+- 不需重跑 EVIDENCE-CLOSURE，不需再做静态扫描。本记录为增量追加，不改冻结基线。
