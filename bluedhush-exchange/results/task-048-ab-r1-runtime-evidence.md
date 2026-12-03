@@ -200,3 +200,24 @@
 - 累计闭合：第一批 3 项 + 第二批 8 项 + 第三批 7 项 + 第四批 2 项 + 第五批 3 项 + 第六批 3 项 + 第七批 12 项 = 38 项关联闭合；推翻 3 项；照片与相册、定位与追踪、入口与手势、聊天增强四组全部闭合。
 - R1 最终冻结暂不批准，R2 启动暂不批准。剩余阻塞：仅 switch_image_save_menu 一键行归属 + 49 项 UI 归属（须按已证实/候选/未归属/非开关行四类逐条核对）。
 - 不需重跑 EVIDENCE-CLOSURE，不需再做静态扫描。本记录为增量追加，不改冻结基线。
+
+## 第八批运行时证据（2026-12-03 16:52–16:58，GPT 裁决 16:58，会话 (10)）
+
+### 净化中心（4 小分类 / 36 项；视频 52.3 秒 + 日志 36 条 [Panel]，顺序一一对应；入组 0/36 → 出组 36/36）
+- 广告位（10）：净化总开关=purify_master；开屏广告与启动图=purify_splash_ad；动态流广告=purify_feed_ad；身边列表广告=purify_nearby_ad；来访页广告=purify_visitor_ad；全局横幅=purify_banner；身边页悬浮层=purify_float_layer；地图找人·引导弹窗=purify_map_guide；我的页广告=purify_mine_ad；动画广告位=purify_svg_ad。
+- 界面元素（14）：安全提示条=purify_safe_tip；推广红点提示=purify_new_nav_tag；模糊标签=purify_blur_label；会话列表通话入口=purify_call_header；会话顶部卡片=purify_session_card；敏感内容净化=purify_sensitive；隐藏呼叫界面=switch_hide_calling_ui；隐藏紫色卡片=switch_hide_purple_card；欢迎奖励弹窗=purify_welcome_pop；详情页关注卡片=purify_follow_card；聊天大表情静止=purify_chat_emoji；移除大表情发送栏=purify_match_emoji_bar；敏感照片免提醒=purify_sensitive_alert；擦肩而过提示=purify_passby_tip。
+- 入口与 Tab（7）：直播 / 服务入口=purify_live_entry；隐藏发现 Tab=switch_hide_discover_tab；隐藏直播 Tab=switch_hide_live_tab；隐藏直播内容=switch_hide_live_entry；我的页整体净化=switch_purify_mine_page；我的页 VIP 版块=purify_mine_vip；设置页精简=purify_set_items。
+- 网络拦截（5）：拦截语音房请求=purify_block_voice；拦截直播请求=switch_block_live_request；拦截呼叫请求=purify_block_call；拦截事件上报=switch_no_data_collect；拦截广告 SDK 加载=purify_ad_sdk_load。
+- 36 项全部为新闭合（映射表原状态：19 项无表内行、5 项候选、11 项唯一、1 项未匹配）。行名以视频为准：switch_hide_live_entry 对应「隐藏直播内容」（不得按 key 字面改写 UI 名）；switch_no_data_collect 对应「拦截事件上报」（原未匹配不影响本次闭合）。
+
+### GPT 裁决（会话 (10)，2026-12-03 16:58）
+- 阶段性通过：净化中心组 36/36 全闭（第五个全闭合分组）；36 项新关联全部通过；本批无需要补做的开关关联实验。
+- 锁定事项一：purify_master 的 UI—Key 关联闭合，但其副标题「只开关本大类净化细项（23 项；独立项不受控）」的实际控制范围未证实——不得推断具体是哪 23 项，不得把副标题扩展成已验证的运行时控制关系。
+- 锁定事项二：purify_ad_sdk_load（P1 净化组唯一原本关闭的开关）关联已闭合；原始状态（关）与本次试验结束状态（开）须分别保存，不得把本次拨动结果覆盖成原始默认状态；建议映射表分 original_state 与 runtime_test_state 两栏。
+- 锁定事项三：防撤回前台全量复检（快照 3487 / 库中撤回态 0 / 缺行 131 / 后台比对 202ms）仅为进入净化中心时触发的独立旁证，与 36 项关联隔离——不得据此推断 131 条全部属于撤回消息、不得推断防撤回功能存在故障、不得推断净化开关改变了防撤回行为、不得作为任何净化 key 的归属证据。
+- R1 最终冻结仍 NO，R2 启动仍 NO；五组锁定，不重复拨动；不得因本批 36 项全过就提前宣布映射工程完成。
+
+## 最终状态（第八批后）
+- 累计闭合：第一批 3 项 + 第二批 8 项 + 第三批 7 项 + 第四批 2 项 + 第五批 3 项 + 第六批 3 项 + 第七批 12 项 + 第八批 36 项 = 74 项关联闭合；推翻 3 项；照片与相册、定位与追踪、入口与手势、聊天增强、净化中心五组全部闭合。
+- R1 最终冻结暂不批准，R2 启动暂不批准。剩余阻塞：仅 switch_image_save_menu 一键行归属 + 49 项 UI 归属（须按已证实/候选/未归属/非开关行四类逐条核对）。
+- 不需重跑 EVIDENCE-CLOSURE，不需再做静态扫描。本记录为增量追加，不改冻结基线。

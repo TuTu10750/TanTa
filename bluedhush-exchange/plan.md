@@ -83,3 +83,5 @@
 【2026-12-03 16:48 运行时证据第六批】GPT 裁决（会话 (9)）：入口与手势 5/5 全闭（float_ball = 悬浮球入口；ball_icon = 悬浮球样式，6 值映射全闭；longpress_nearby = 长按动作，menu/stalk 已证实，module 推断待证实不自动补齐）；area、blacklist_jump 再确认。R1 最终冻结仍 NO，R2 启动仍 NO。累计 26 项关联闭合。剩余阻塞：仅 switch_image_save_menu 一键 + 49 项 UI 归属。会话 (9) 本批回复后出现上下文已达上限提示，下一批裁决须开新会话 (10)。增量记录 results/task-048-ab-r1-runtime-evidence.md 第六批已追加。
 
 【2026-12-03 16:53 运行时证据第七批】GPT 裁决（新会话 (10)「裁决聊天增强闭合」）：阶段性通过，聊天增强 16/16 全闭（第四组）；12 项新关联闭合（auto_select_burn 由候选升级，不得反向声称映射表此前已唯一；auto_select_photo 与 auto_pick_photo 保持两个独立 UI 项）；4 项再确认维持；非开关行不计入开关统计；历史转换 0 成功 ≠ 功能不存在；已读后延迟秒数继续未闭合。R1 最终冻结仍 NO，R2 启动仍 NO；四组锁定不再重复拨动。审查要求：49 项须按已证实/候选/未归属/非开关行四类逐条核对。剩余阻塞：仅 switch_image_save_menu 一键 + 49 项。增量记录 results/task-048-ab-r1-runtime-evidence.md 第七批已追加。
+
+【2026-12-03 16:59 运行时证据第八批】GPT 裁决（会话 (10)）：阶段性通过，净化中心 36/36 全闭（第五组）；36 项新关联全部通过，无补做。锁定三项：purify_master 实际控制的 23 项范围不作推断；purify_ad_sdk_load 原始关态与试验开态分别保存；防撤回复检数据仅为独立旁证，不得作任何 key 的归属证据。R1 最终冻结仍 NO，R2 启动仍 NO；五组锁定不再重复拨动。剩余阻塞：仅 switch_image_save_menu 一键 + 49 项。增量记录 results/task-048-ab-r1-runtime-evidence.md 第八批已追加。
