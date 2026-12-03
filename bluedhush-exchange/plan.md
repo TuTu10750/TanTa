@@ -79,3 +79,5 @@
 【2026-12-03 16:31 运行时证据第四批】GPT 裁决（会话 (9)）：照片与相册 2 项关联闭合（switch_chat_gallery = 展览馆入口，候选转闭合；switch_chat_gallery_ball = 聊天页照片墙球，唯一匹配闭合）；[Vanished] 入口刷新旁证口径可接受（行为证据，不扩展 key 归属）；switch_chat_album 三候选均排除（≠展览馆入口、≠照片墙球、≠聊天页相册 + 备注），本尊仍未知。R1 最终冻结仍 NO，R2 启动仍 NO。累计 20 项关联闭合。增量记录 results/task-048-ab-r1-runtime-evidence.md 第四批已追加。
 
 【2026-12-03 16:34 运行时证据第五批】GPT 裁决（会话 (9)）：照片与相册剩余 3 项关联全部闭合（switch_chat_album = 普通照片入库，本尊找到；switch_legacy_auto_import = 自动导入 Eric 大佬插件的闪照；switch_auto_pick_photo = 发布时核对已选张数，不得再与自动选中最近照片混淆）；导入 Eric 的闪照暂记 ActionRow 口径可接受；照片与相册 5/5 全闭。R1 最终冻结仍 NO，R2 启动仍 NO。累计 23 项关联闭合。剩余阻塞：switch_image_save_menu、longpress_nearby 两键 + 49 项 UI 归属。增量记录 results/task-048-ab-r1-runtime-evidence.md 第五批已追加。
+
+【2026-12-03 16:48 运行时证据第六批】GPT 裁决（会话 (9)）：入口与手势 5/5 全闭（float_ball = 悬浮球入口；ball_icon = 悬浮球样式，6 值映射全闭；longpress_nearby = 长按动作，menu/stalk 已证实，module 推断待证实不自动补齐）；area、blacklist_jump 再确认。R1 最终冻结仍 NO，R2 启动仍 NO。累计 26 项关联闭合。剩余阻塞：仅 switch_image_save_menu 一键 + 49 项 UI 归属。会话 (9) 本批回复后出现上下文已达上限提示，下一批裁决须开新会话 (10)。增量记录 results/task-048-ab-r1-runtime-evidence.md 第六批已追加。
