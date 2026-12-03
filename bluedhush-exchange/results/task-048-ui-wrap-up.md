@@ -1,48 +1,37 @@
-# 任务 048 — UI 收尾（第四轮 B 执行记录：task_id=048 / task_revision=4B）
+# 任务 048 — 执行记录（含轮次历史索引 + 第四轮 C）
 
-> 本轮按 4B 补充执行：填 66 项唯一匹配标题 + diff 审计 + 编 -48 试包。保留第一、二、三轮与 4A 历史。P0 已闭合不重复备份；不启动 049；-47 冻结；P2 未实现（只读调查已关闭，需新增 hook 另行授权）。
+## 轮次历史索引（4C-D，简洁；git 保留完整原始记录）
+- **第一轮**（P0/P1受阻/P2定义）：P0 备份完成（project-48.tar.gz，SHA `e46c1f131cf339477ddcd7f468c8e97d1c3846a03f1633cfc54367f32da8a86d`，已推 project-sync/，不覆盖-38）；P1 因当时无原版源受阻（未编造）；P2 定义指标未实现。关键教训：不得按 key 直译。仍有效限制：P0 已闭合不重复备份。
+- **第二轮**（commit 032f456）：曾按 key 直译 65 项被 GPT 否 → 回滚；随后获原版源 `docs/p1-panel-labels.md`。教训：不许按 key 猜。仍有效：映射须以 docs 为唯一来源。
+- **第三轮**（commit 162e468）：交付完整 116 行映射表 `results/p1-key-mapping.md`（唯一 67 / 候选 19 / 未匹配 30），未填代码未编译。
+- **4A**（commit fc9fc4f、96bf26d）：只读核对——spoof 冲突裁决（version_spoof↔spoof_lite 冻结，剔除 version_spoof）、read_receipt 维持「悄悄查看」唯一、可填 66、P2 四项只读（无免 hook 路径，需新增 hook）、定时核对、旧表 p1-key-label-mapping.md 加 superseded 标注。
+- **4B**（commit aebf025）：填 66 项唯一标题（来源 p1-key-mapping 唯一列）+ diff 审计（136 行 key 零改/仅 66 title 变/AntiRecall 三文件零变更）+ 编 -51 试包（deb 103258 SHA `bf3be3e4…`，dylib 439488 SHA `fd97266a…`）推 builds。真机验收不通过（见 4C 背景）。
+- **4C**（commit 93f076d 任务书；本轮只读调查）：见下。
 
-## 历史（前几轮，保留摘要）
-- 一轮：P0 备份（project-48.tar.gz，SHA e46c1f131cf339477ddcd7f468c8e97d1c3846a03f1633cfc54367f32da8a86d）；P1 受阻；P2 定义。
-- 二轮：key 直译被否→回滚；获原版源 docs/p1-panel-labels.md。
-- 三轮：交付完整映射表 results/p1-key-mapping.md（唯一67/候选19/未匹配30）。
-- 4A：只读核对（spoof 冲突裁决、read_receipt 说明、可填 66、P2 四查、定时核对、旧表 superseded 标注）。
+仍长期有效的限制：-47 冻结；AntiRecall 三文件零改动；66 已填不改；30 未匹配保持原值；spoof 冻结；不启动 049；P0 已闭合。
 
-## 4B-1 填充（66 项唯一匹配标题）
-- 来源：仅 results/p1-key-mapping.md 的「唯一匹配」列；按 4A-3 清单（66 项，已剔除 version_spoof），**逐项照抄，不增不减**。脚本从映射表解析 66 条 key→标题并填入 HushSettingsRows.inc 第 3 列（title），第 2 列 key 不动。
-- 结果：**filled 66**（已填=86 = 原净化组 20 + 66）。抽样：switch_anti_recall→消息防撤回、switch_device_fake→伪装设备指纹、purify_passby_tip→擦肩而过提示。
-- 标题来源只引用 p1-key-mapping.md（唯一匹配列），未按 key 直译、未用旧表。
+## 第四轮 C 节（task_id=048 / task_revision=4C，只读调查，不改代码/不编译/不产包/不推 builds）
+> 完整裁决与审计见新建 `results/task-048-4c-adjudication.md`；本节为摘要。
 
-## 4B-2 保持原值（未填）
-- 19 候选匹配、30 未匹配、2 个 spoof 冲突项（switch_spoof_lite、switch_version_spoof）**全部保持原值（`, 0 }` + 英文 key）**，未填。66 项不代表 spoof 冲突已解决。
-- 核验：剩余 TODO=50（=19候选+30未匹配+1 其中… 实际=116-66=50），spoof 两项仍 TODO。
+### 背景
+4B 真机验收（Arue 12:13–12:14 视频）不通过：①约 50 行仍英文 key（与 4B TODO=50 一致）；②面板单层长列表，与原版 9 组入口+子面板结构差距大；③虚拟定位等功能点不开（行点击无子面板/选择器）。
 
-## 4B-3 分组
-- 保留工程现有分组，未重排为原版 9 组。
+### 4C-A 19 项候选裁决（结论：升级唯一 0 项 / 需新证据 17 / spoof 冻结 2 / 保留 0）
+- 事实（已证实）：19 候选 key 绝大多数仅为 HushKeys/HushConfig 配置键定义，**无功能实现代码**；docs 对应标签多为操作/数值行或与相邻 key 语义重叠，缺 key↔标签直接对应。
+- 故 17 项判「需新证据」，缺：①原版 key↔标签直接对应表；②工程各 key 功能实现代码。争用对（image_save_menu/watermark、chat_emoji/match_emoji_bar、hide_live_entry/purify_live_entry）一并需新证据。spoof_lite/version_spoof 继续冻结。逐项见 4c-adjudication.md 表。
 
-## 4B-4 diff 审计（硬性门槛3）
-- 审计1：136 行 每行 (group,key) 与改前 rows_before **完全一致**（key/分组零改动）→ True。
-- 审计2：**仅 66 行发生变化**（正好是填入的 66 条 title）。
-- 审计3：AntiRecall 三文件 vs P0 备份 **零变更**：HushAntiRecall.m 未变、HushAntiRecallSnapshot.m 未变、Tweak.x 未变。
-- 结论：仅改第 3 列 title 显示文案，key/逻辑/AntiRecall 全部零改动；-47 冻结。
+### 4C-B 交互审计（已证实）
+- `didSelectRowAtIndexPath` **为空**（仅 deselectRow）→ 点击任何行无动作。
+- 所有行统一渲染为开关（showSwitch:YES），无操作行/选择器/子面板/导航。
+- `Modules/HushLocation.m` 为 hook 登记骨架，replacement=NULL，注释「替换函数待实现」→ 定位功能未实现；virtual_location/altitude_sim/location_sim 仅配置键、无实现。
+- 归属：虚拟定位等**主要是功能未实现（051 定位）**；"行点击无子面板/无长按选址"属 UI 入口缺失（048），但底层功能未实现时单做 UI 入口无实效。开关状态可存取但无消费者。
 
-## 4B-5 编译 -48 试包（身份与验证）
-- 试包：`com.hush.bluedhush_5.19.4-51_iphoneos-arm64.deb`，103258 字节，SHA-256 `bf3be3e48519741e9e56c7ef259b6da64a689c4c7b9a5981763725743c24b6f8`。
-- 内部 dylib 439488 字节 SHA-256 `fd97266afc3641b792c31e7f2a2c5a522f6d85bf187e5ac95bd391c6bb50243a`；plist 305 字节（Filter/Bundles=com.danlan.xiaolan）。
-- 包结构/产物身份/UI 标签验证通过：dylib 内 UTF-16LE 成功编入 消息防撤回/伪装设备指纹/擦肩而过提示/虚拟定位/本地 VIP（各 1）。
-- **已推送 builds/（只留此 -51 试包，替换旧 -47DIAG-v2 诊断包）**；builds 内容：BluedHush.dylib(439488) + BluedHush.plist(305) + com.hush.bluedhush_5.19.4-51_iphoneos-arm64.deb(103258)。
+### 4C-C 三份清单
+1. 标签缺口：可填 0；需新证据 17；spoof 冻结 2；30 未匹配保持原值；66 已填不改。
+2. 交互故障：①didSelectRow 空（048 UI）；②全行当开关无操作/选择器（048 UI 接线）；③虚拟定位/海拔/位置功能未实现（051）；④无长按选址入口（048，依赖051）。
+3. 架构差异：原版 9 组入口+子面板 vs 工程单层平铺 10 组、无二级导航/返回路径 → 属独立「面板架构任务」，4C 不实施重构。
 
-## 4B-6 验收口径
-- 本试包仅供 **UI 标题显示与面板可用性** 验收（需 Arue 真机目视 66 项中文是否正常显示、面板可用）。
-- **不宣称 P2 快滚已完成**；048 整体完成状态需按 P2 原始验收要求单独判定。P2 仍为未实现（只读结论：需新增 hook + 真机调参，另行授权）。
-
-## 执行器自查（4B 要求四项）
-1）当前唯一活跃定时 job = bluedhush-adaptic（5m 轮，本轮由它触发）；无旧 job 同时运行（旧 30m/诊断 job 已删）。
-2）本轮读取的是含「第四轮 B 补充」的最新 instructions.md（commit 23a95f2）。
-3）本次为单次执行；不重复 4A。
-4）结果明确记录 task_id=048、task_revision=4B。
-- 说明：`git fetch/reset` 时远端另有 commit「048 round 4B execution mode: timer auto-execution by task_revision」，已同步读取；本轮以手动单次执行记录 revision=4B。
-
-## 结论
-- task_id=048 / revision=4B 执行完成：66 项唯一标题已填、候选/未匹配/spoof 保持原值、仅 title 变、AntiRecall 三文件零变更、-51 试包编译验证并推 builds。
-- P2 未实现；-47 冻结；不启动 049；048 整体未标完成（待 P2 + UI 真机验收）。
+### 复核
+- 本轮无代码修改、无 inc 变更、未编译、未产 -51/新包、未推 builds；AntiRecall 三文件零改动；-47 冻结；不启动 049；P0 已闭合。
+- `.last_task` 保持 task-048（4C 为同号新 revision，按 task_id+revision 识别，未改 .last_task 触发）。
+- 结论：4C 只读调查完成；4A 升级 0 项，交互问题主体归 051/架构任务；后续按 Muse/GPT 决定（补证据、或转 051/架构任务）。
