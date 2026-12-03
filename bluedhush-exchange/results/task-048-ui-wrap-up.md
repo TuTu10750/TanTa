@@ -62,3 +62,11 @@
 - AntiRecall 三文件零改动；-47 冻结；-51 不改；不启动 049；P0 已闭合。
 - `.last_task` 保持 task-048（048-S 为同号新 revision，按 task_id+revision 识别；定时器任务号比对漏检问题不在本轮修）。
 - 结果记录 task_id=048、task_revision=048-S。
+## 048-AB 节（面板架构实施；task_id=048 / task_revision=048-AB / build=-52）
+- **第0步备份**：proj-48AB.tar.gz（80586B，SHA `e9afca34…`）已推 project-sync、SHA 一致、解压验证 29 文件；改前关键 SHA：inc `9b689dc1…`、AntiRecall `05b0b583…`、Snapshot `54a877a0…`、Tweak.x `a07f4205…`、-51 dylib `fd97266a…`。白名单=仅 HushSettingsPanel.m。
+- **A 主面板 9 组**：buildModel 改 9 组（顺序同 048-S：净化中心/聊天增强/隐私与特权/定位与追踪/自动化与筛选/视奸与访问/照片与相册/入口与手势/风控与设备）；每组 `__group__` NavigationRow（组名+副标题+已开x/y）；点→push 子面板。组内容=原10组近似并入9组（**近似映射，未逐项对齐，待核**）。搜索复用现有 UISearchController（过滤9组入口）。
+- **B 子面板**：新增 HushSubpanelController（同文件）；按组过滤 kHushRows 建行；SwitchRow 走 HushConfig（未接消费者）；点击仅日志不执行业务。**行类型未区分**：全部 SwitchRow，ActionRow/SelectorRow/InfoRow 标记待实现（无 key↔类型证据，不猜）。
+- **diff 审计**：仅 HushSettingsPanel.m 变（275→374）；inc/AntiRecall.m/Snapshot.m/Tweak.x 零 diff。
+- **试包 -52**（仅静态检查+真机候选，非验收版）：deb 105900B SHA `530e90c9…`；dylib 439792B SHA `a0b612f3…`；plist 305；已推 builds。编入验证：HushSubpanelController/__group__/9组名/中文标题均在。
+- **未完成**：行类型区分、二级页/弹层容器（名单/设备检测/选址/相册管理/备份等）、组内容逐项对齐、搜索导航、Arue 真机回归；048 结案五项未全达。
+- 约束遵守：inc 不变、无虚假业务、入口复用未变、UI 状态 static 非业务键、不改 AntiRecall/-47、不启 P2/051/049。
