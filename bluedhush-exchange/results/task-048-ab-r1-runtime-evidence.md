@@ -137,3 +137,23 @@
 - 累计闭合：第一批 3 项 + 第二批 8 项 + 第三批 7 项 + 第四批 2 项 = 20 项关联闭合；推翻 3 项；chat_album 三候选均排除。
 - R1 最终冻结暂不批准，R2 启动暂不批准。剩余阻塞：switch_chat_album、switch_image_save_menu、longpress_nearby 三键行归属 + 49 项 UI 归属。
 - 不需重跑 EVIDENCE-CLOSURE，不需再做静态扫描。本记录为增量追加，不改冻结基线。
+
+## 第五批运行时证据（2026-12-03 16:31–16:33，GPT 裁决 16:33）
+
+### 照片与相册剩余三行
+- 面板：3 小分类 / 11 项；拨前 Arue 已清空日志；Arue 确认拨动行序：普通照片入库 → 自动导入 Eric → 导入 Eric 的闪照 → 发布核对张数。
+- switch_chat_album = 普通照片入库（拨动 OFF→ON，16:31:08）。**chat_album 本尊找到**；此前三个候选（展览馆入口、照片墙球、聊天页相册 + 备注）全部排除，不再保留为候选。
+- switch_legacy_auto_import = 自动导入 Eric 大佬插件的闪照（mapping 唯一匹配→闭合；拨动 OFF→ON，16:31:11–12；拨动时弹出玻璃确认卡，确认后日志记“用户已确认；下次启动生效”——支持该开关存在确认及延迟生效行为，不进一步推断其内部持久化机制）。
+- switch_auto_pick_photo = 发布时核对已选张数（拨动 OFF→ON，16:31:14–15）。mapping 表曾记其与「自动选中最近照片」重叠无法区分——本次按面板归属 + Arue 确认行序判定为照片与相册内发布时核对已选张数；不得再与聊天增强中的「自动选中最近照片」混淆。
+- 导入 Eric 的闪照为操作行：点按无 [Panel] switch 行，暂记无关联开关 key 的 ActionRow（与定位清理行同口径：未观测到 key ≠ 证实不存在 key，不得自行构造 key）。
+- 照片与相册 5 个开关全部闭合：switch_chat_gallery—展览馆入口；switch_chat_gallery_ball—聊天页照片墙球；switch_chat_album—普通照片入库；switch_legacy_auto_import—自动导入 Eric 大佬插件的闪照；switch_auto_pick_photo—发布时核对已选张数。
+
+### GPT 裁决（会话 (9)，2026-12-03 16:33）
+- 3 项关联全部闭合；导入 Eric 的闪照暂记 ActionRow 口径可接受；R1 最终冻结仍 NO，R2 启动仍 NO。
+- 剩余阻塞：switch_image_save_menu 行归属未闭合；longpress_nearby 行归属未闭合；49 项 UI 归属未闭合，仍需逐项核验。switch_chat_album 已闭合，从阻塞清单移除。
+- 执行边界：批准本批作为 R1 增量运行时证据，更新 mapping 中三项关联，撤销 switch_chat_album 的全部旧候选记录；不得修改冻结的 A/B/C/D 基线，不重复静态扫描，不启动 R2。
+
+## 最终状态（第五批后）
+- 累计闭合：第一批 3 项 + 第二批 8 项 + 第三批 7 项 + 第四批 2 项 + 第五批 3 项 = 23 项关联闭合；推翻 3 项；chat_album 本尊找到；照片与相册、定位与追踪两组开关全部闭合。
+- R1 最终冻结暂不批准，R2 启动暂不批准。剩余阻塞：switch_image_save_menu、longpress_nearby 两键行归属 + 49 项 UI 归属。
+- 不需重跑 EVIDENCE-CLOSURE，不需再做静态扫描。本记录为增量追加，不改冻结基线。
