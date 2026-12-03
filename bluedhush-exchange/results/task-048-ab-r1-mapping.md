@@ -179,4 +179,79 @@
 ## 结论
 - 四张表齐全，逐项可追溯到冻结 048-S 02（SHA e033a536…）；无 key 的 UI 行有独立 19 字段定义（∅ 语义明确）；ActionRow 有 nav_target、SelectorRow 有 selector 容器、InfoRow/SectionHeader 规则明确；无法映射/证据不足逐项标原因/待证实。
 - 未闭合项已在「未证实清单」列明；R2 可据表B/C/D 实施，无需重新分析原版或猜测（除已标待证实项需补证据）。
-- 本轮只读：未改代码/inc/控制器/hook、未增删 key、未编包、未推 builds；-47 冻结；-52 未动；不启 049/051/C/E。
+- 本轮只读：未改代码/inc/控制器/hook、未增删 key、未编包、未推 builds；-47 冻结；-52 未动；不启 049/051/C/E。---
+
+# 048-AB-R1-SUPPLEMENT 补充节（-52 实机证据核对；以 R1 f90be1cb 为基础，只做增量）
+
+## 第0步 备份文件数（已在 R1 更正，保留）
+- 原 29 → 实际 39（依据：`tar tzf proj-48AB.tar.gz | grep -v '/$' | wc -l`=39；SHA `e9afca34…` 已核；已完成不重备）。
+
+## 1) 十张截图 S01–S10 转录（实机事实，来源 Muse 2026-12-03 13:51–13:52 逐张转录）
+> 标注：可滚动组仅列可见部分，不把可见行数当该组总数；看不清/裁切标待证实。
+
+| 编号 | 组 | 实机可见 | 行数 | 状态 | 备注 |
+|---|---|---|---|---|---|
+|S01|主面板|9组入口：分组标题+单行(组名+方格图标)|9|—|**无副标题/无已开x/y/无chevron；未见搜索框；模态(关闭/完成)**|
+|S02|净化中心|净化总开关…详情页关注卡片…直播/服务入口(底部部分可见)|约21(原版36)|全开|中文、图标各异；**最接近原版**|
+|S03|聊天增强|switch_lite/switch_chat_button_style/消息防撤回/消息补拉/发送卡住自愈/闪照转照片/闪文转普通消息/自动选中最近照片/switch_auto_select_burn/switch_flash_thumb/闪照免广告/switch_deleted_mark/显示具体时间/switch_chat_watermark/关闭对话爱心/switch_watermark/switch_force_push_group/switch_push_takeover/switch_keep_alive/switch_keep_alive_relaunch/switch_past_entangle|约21(原版16)|全开|**大量英文key；混入界面/其他组(watermark/keep_alive/push等)**|
+|S04|隐私与特权|switch_blacklist_jump/去除截屏限制/悄悄查看/悄悄看全部/switch_spoof_lite/拉黑访问解锁/免交换直看/换照限制解锁/switch_exchange_peek/解锁隐私相册/switch_follow_unlock/风险设备登录/本地VIP/switch_rewrite_host/switch_capture_ssl/switch_anti_kick/跳过License(关)/switch_version_spoof/拦截设备指纹上传/越狱检测绕过/伪装设备指纹|约21(原版26)|除跳过License关余开|**混入风控行(拦截指纹/越狱/伪装指纹/风险登录)**|
+|S05|定位与追踪|地图缓存清理(开)/虚拟定位(关)/海拔模拟(开)/位置模拟(开)/位置追踪(关)/物理追踪(关)/switch_track_instant(关)/fold精确坐标(开)/switch_real_location_mask(开)/switch_auto_visit(开)|10(原版7)|混合|**混入 switch_auto_visit(应属自动化)**|
+|S06|自动化与筛选|switch_nearby_page_bg/身边列表显示个性签名/switch_msg_page_bg/switch_nearby_chat/身边列表显示隐私相册/身边页默认「距离」/switch_nearby_mark/卡片资料情报/nearby_mark_label_1~4/switch_nearby_sort/在线列表按距离排序/翻牌子/跳过名单/stalk_name_color/longpress_nearby|约18(原版5)|全开|**附近组整组塞入；混签名/隐私相册/卡片情报/标记/长按**|
+|S07|视奸与访问|抓特务(开)/视奸模式(开)/非会员也能删访问记录(开)/看过划线(开)|4(原版4)|全开|数量对；**抓特务应属自动化·访客分析，身份待核**|
+|S08|照片与相册|相册授权快捷菜单/switch_chat_album_strip/switch_image_save_menu/switch_private_photo/相册数量标记/switch_chat_album/switch_chat_gallery/聊天页照片墙球/自动导入Eric闪照/资料页头像长按/switch_avatar_long_press_area|11(原版5)|全开|**混入 album_strip/watermark系/私密照片/聊天相册/头像长按**|
+|S09|入口与手势|悬浮球入口/ball_icon/qq_home/switch_auto_pick_photo|4(原版3)|全开|**混入 qq_home/auto_pick_photo**|
+|S10|风控与设备|**空白（仅分组标题，0 行）**|0(原版7)|—|**实施缺陷**|
+
+## 2) 实机行 ↔ 冻结 02 身份对照（关键 + 错位）
+> 原则：先定身份再定归属；不按行数删改。完整逐行见下表，未定位标待证实。
+
+- **风控与设备空白根因（已证）**：048-AB `HushGroupMap` 写 `@"风险/检测"`（**typo**），而 inc 实际 group 名是 **`@"风险"`**（该组仅 1 行 switch_risk_user_block）；且风控 7 项实际分散在 `隐私/反检测`(6：device_fake/empty/block_device_upload/device_intercept/bypass_jailbreak/bugly_off)+`解锁`(1：risk_login_bypass)。→ 风控子面板按 group 过滤得 0 行 → 空白。**非原版无行，是映射错误**。
+- **跨组错位（已证，按 key 实际 group）**：
+  - 隐私与特权混入风控：block_device_upload / bypass_jailbreak / device_fake / device_empty / device_intercept（属风控·设备指纹/检测绕过）、risk_login_bypass（在校验组）→ 应在风控与设备。
+  - 自动化与筛选混入「附近」整组：nearby_page_bg / nearby_signature / msg_page_bg / nearby_chat / nearby_album / nearby_default_distance / nearby_mark / card_intel / nearby_mark_label_1~4 / nearby_sort / stalk_name_color / longpress_nearby → 应按语义分属 隐私·资料透视/视奸·视奸/入口与手势 等，**附近 18 行被整体塞进自动化**。
+  - 聊天增强混入「界面/其他」整组：switch_lite / chat_button_style / watermark / flash_thumb / deleted_mark / force_push_group / push_takeover / keep_alive* / past_entangle / msg_timestamp / chat_heart_off / quick_phrase → 部分属聊天增强、部分属其他(界面)。
+  - 照片与相册混入「相册」组里非照片项：chat_album_strip / image_save_menu / watermark / private_photo / chat_album / chat_gallery / avatar_long_press* → 部分属聊天增强/隐私。
+  - 定位混入 auto_visit → 属自动化。
+  - 视奸混入抓特务(spy_detect) → 属自动化·访客分析。
+  - 入口混入 qq_home / auto_pick_photo → 属其他。
+- **结论**：048-AB 采用 **group 级（10 组→9 组）近似映射**，而原版 9 组按功能划分、工程 10 组按 key 前缀划分，**group 不重排无法对齐** → 大面积错位。R2 必须改**项级(key 级/UI 行级)映射**，不得沿用 group 级。
+
+## 3) 主面板视觉差异（拆三项，原版证据为准，不臆造）
+| 项 | 原版(048-S/docs) | -52 实机 | 差异/结论 |
+|---|---|---|---|
+|副标题|每组有副标题(广告/界面/…)|无副标题|**缺**；原版副标题文案来自 docs 主面板表|
+|已开 x/y 计数|有「已开/总」计数|无计数|**缺**；计数语义/数据来源以原版证据为准(当前未证实算法，不臆造)|
+|chevron|原版入口有右箭头(推断)|无 chevron|**缺/未证实**；原版是否有箭头未确证→标待证实|
+- 修正：S01 实机为“分组标题+单行组名+方格图标”，与 048-AB 设计（组名+副标题+计数）不符；R2 需补副标题（docs 有）、计数（待原版证据）、chevron（待证实）。
+
+## 4) 搜索入口差异（代码 vs 实机，须区分）
+- 代码层：HushSettingsPanel 有 UISearchController + hushApplySearchQuery 过滤 + searching（048-AB 复用）。
+- 实机层：-52 截图 **未见搜索框/搜索入口**，搜索入口可用性**未证实**。
+- **记录为报告与实机冲突**：048-AB 报告称“复用搜索”，但实机无可见搜索入口 → 表D 必须反映**实际搜索入口缺失/未证实**，不得只写设计意图。搜索不能验收为已实现功能。
+
+## 5) 表 C 语义校正（列级，不重析全部 31 行）
+- **original_class**：应为“原版 UI 构造类型”——有 02/原版代码明确类名的填实际类；只明确 UI 语义无类名的填「未取得原版类名」并在 evidence/unresolved 记描述性分类；连语义不能定的标待证实；**禁止用当前工程类反推原版类**。原表 C 首版把“按钮/操作”等描述当 original_class → 修正为：original_class 填「未取得原版类名（UI 语义：按钮/操作/数值/信息）」，描述性分类归 evidence。
+- **assoc ∅ 语义**：∅ 仅表示「原版 UI 行无配置 key」；「关联关系尚未查明」用 unresolved 显式标注，二者不得混同。原表 C 中 UIL-EN-01(ball_icon 候选)/UIL-RK-02(debug_log 候选) 应标「关联未查明(候选)」而非纯 ∅。
+
+## 6) 「发送增强」第五项核对（最小范围，冻结 02）
+- 冻结 02「发送增强」段：5 开关（快捷短语/自动选中最近照片/自动勾选闪照/后悔药/后悔药·自动撤回）+ 2 数值（自动选图数量/已读后延迟秒数）。
+- 工程 key：quick_phrase(界面/其他) / auto_select_photo(防撤回) / auto_select_burn(防撤回) / regret_auto(防撤回) / regret_auto_read_delay(防撤回,数值)。
+- **第五开关对应**：原版 5 开关中，工程可确认 4 个配置 key（quick_phrase/auto_select_photo/auto_select_burn/regret_auto）；「后悔药·自动撤回」与 regret_auto 关系、以及「自动选图数量」无独立 key → **自动选图数量=无 key 的独立 SelectorRow**（表 C UIL-CH-03 已列）；**不为凑数臆造 key**。是否原版仅 4 个配置 key+1 UI 行：按冻结 02 可证 5 开关+2 数值，工程缺“自动选图数量”key → 该值为 UI 型数值行，**结论成立**；若后续发现额外 key 再补。
+
+## 7) 修订 A/B/C/D 建议（R2 输入，本轮不改表本体只给修订）
+- 表A：主面板 9 组入口正确（实机9组在），但需补副标题/计数/chevron（原版证据）；搜索入口须标“实机缺失/未证实”。
+- 表B：**必须从 group 级改为项级映射**（按 key 的语义归属，而非工程 group）；风控 7 项归风控与设备；附近 18 行按语义拆分；界面/相册等拆不要整体塞；英文 key 暴露的行需分别确认标题/key/显示值/原版文案，不机械翻译。
+- 表C：按上列 original_class/assoc 校正；∅ 与“未查明”分离。
+- 表D：**搜索结果映射补到可执行**——每条结果：匹配对象→所属子面板→点击进入面板→定位行→返回路径→缺失/重复/未定位处理（详见 D-3 硬化 + 本补充）。
+- **反对者检查采纳**：禁止按行数删改；先身份、再原版归属、再当前错误映射位置、最后决定移动/补/删重复/独立 UI 行。净化中心虽最接近也需逐项核对（S02 21 行为可见部分，非36）。
+
+## 8) 未证实清单（更新）
+- 风控 7 项原版身份已由冻结 02 证实（设备指纹4/检测绕过2/诊断1），但**当前工程显示值为 0 行=映射缺陷**（非原版无项）。
+- 主面板计数语义/数据来源、chevron 有无：未证实。
+- 搜索入口实机可用性：未证实（代码有、实机无）。
+- 状态差异只记录不改：跳过 License(P1=ON / -52=OFF)、虚拟定位(关)/海拔(开)/位置模拟(开)——原版默认值/当前保存值/当前显示值三者可能不同，均待证实，不修改。
+- 组内容项级归属需 R2 逐 key 核对（本补充已定位错位，但逐项完整归属仍以表B项级修订为准）。
+
+## 9) 复核
+- 本轮只读：未改代码/inc/控制器/hook、未增删 key、未编译、未产包、未推 builds；只读核对 + 报告修订建议；-47/-52 冻结；不启 049/051/C/E。
+- 结论：-52 实机证明 048-AB 的 group 级映射造成严重错位（风控空白/附近爆满/聊天增强混界面/隐私混风控等）；R2 须改项级映射并补副标题/计数/搜索/二级页；搜索结果导航须补可执行目标。
