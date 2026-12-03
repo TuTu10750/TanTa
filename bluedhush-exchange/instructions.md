@@ -125,6 +125,19 @@
 - 复核：AntiRecall 零变更、-47 冻结、-48 未产出；不推 builds，不启动 049；P0 已闭合，不重复备份。
 - 4B（待 4A 审查通过后再推，不在本轮执行）：仅填入证据充分的唯一匹配项；19 候选、30 未匹配保持原值；冲突项保持原值；保留工程原分组；AntiRecall 三文件零改动；完成 P1 变更 diff 审计；编译并验证 P1 专用试包，按既定规则生成 -48（试包仅用于 UI 标签验收，不代表 P2 完成）。P2 不在第四轮实现；若只读检查确认必须新增 hook，记为需单独授权的实现工作。即使 P1 试包验收通过，048 整体完成状态仍需按 P2 原始验收要求单独判定。
 
+## 048 第四轮 B 补充（2026-12-03 11:52，GPT 审查第四轮 A「阶段性通过」，会话 (7)；本轮只填 66 项唯一标题 + diff 审计 + 编 -48 试包）
+
+- 任务标识：task_id: 048；task_revision: 4B；task_scope: P1 title fill + diff audit + UI test package。执行器须在结果中明确记录 task_id=048、task_revision=4B；同一 revision 已完成不得重复执行；**不许把 .last_task 人为改成 047 来触发本轮**。
+- 执行方式（手动单次执行）：定时器判据“instructions 任务号 > .last_task”无法区分同一任务的不同补充轮次（4A 已证实：11:22 那轮含 4A 补充未自动执行）。本轮由 Arue 手动触发单次执行。执行前确认四项：1）当前唯一活跃定时 job 不会同时启动旧 prompt；2）执行器明确读取本 4B 最新任务内容；3）本次是单次执行，不由旧 job 自动重跑；4）执行结果明确记录 048 / 4B。
+- GPT 审查结论：**阶段性通过**。4A-1 至 4A-4、4A-6 均通过；4A-5 定时器需补做（旧 job 已清理，但任务版本识别仍有逻辑缺口）——本轮以手动单次执行 + task_revision 记录绕过该缺口，不扩大改动修定时器。P2 只读调查已关闭（可行性结论：当前授权范围内未确认无新增 hook 的滚动加速路径，实现需新增 hook + 真机调参；这不是实现批准，P2 仍未实现，后续另行授权）。
+- 4B-1 填充范围：**仅填 66 个唯一匹配标题**（4A-3 清单，逐项照抄，不得增减）：float_ball, switch_nearby_signature, switch_anti_recall, switch_msg_heal, switch_stuck_send_heal, switch_flash_photo, switch_flash_text, switch_auto_select_photo, switch_album_grant, switch_flash_ad_skip, switch_nearby_album, switch_nearby_default_distance, switch_card_intel, switch_online_distance_sort, switch_screenshot, switch_read_receipt, switch_secret_view_all, switch_msg_timestamp, switch_chat_heart_off, switch_risk_user_block, switch_map_avatar_clear, switch_blacklist_unlock, switch_fair_exchange, switch_exchange_unlock, switch_privacy_unlock, switch_risk_login_bypass, switch_album_count_badge_visible, switch_local_vip, switch_virtual_location, switch_altitude_sim, switch_location_sim, switch_track, switch_license_bypass, switch_quick_phrase, switch_regret_auto, regret_auto_read_delay, switch_physical_track, switch_fold_coord, switch_fanpai, switch_skip_list, switch_spy_detect, switch_chat_gallery_ball, switch_legacy_auto_import, switch_vanished, switch_stalk, switch_avatar_long_press, switch_visit_clear, switch_viewed_strike, switch_block_device_upload, switch_bypass_jailbreak, switch_device_fake, switch_device_empty, switch_device_intercept, switch_bugly_off, switch_visitor_unlock, purify_live_entry, purify_set_items, purify_mine_vip, purify_block_call, purify_block_voice, purify_ad_sdk_load, purify_passby_tip, switch_hide_discover_tab, switch_hide_live_tab, switch_block_live_request, switch_purify_mine_page。标题来源只引用 `results/p1-key-mapping.md`（唯一匹配列），不许按 key 直译、不许用旧表。
+- 4B-2 保持原值：19 候选、30 未匹配、2 个 spoof 冲突项（switch_spoof_lite、switch_version_spoof）**全部保持原值，不填**。66 项只是当前可填清单，不代表 spoof 冲突已解决。
+- 4B-3 分组：保留工程现有分组，不重排为原版 9 组。
+- 4B-4 diff 审计：完整 diff，确认仅修改允许的 title 字段（第三列），key 与逻辑零改动；AntiRecall 三文件（AntiRecall.m / Snapshot.m / Tweak.x）零改动；-47 冻结。
+- 4B-5 编包：编译 -48 试包，验证包结构、产物身份及 UI 标签。**通过验收后才推送 builds/ 中的 -48；失败则不推包。**
+- 4B-6 验收口径：UI 验收只验证标题显示与面板可用性，**不宣称 P2 快滚已完成**。即使 P1 试包验收通过，048 整体完成状态仍需按 P2 原始验收要求单独判定。
+- 结果文件：原位更新 `results/task-048-ui-wrap-up.md`，保留第一、二、三轮及 4A 历史；明确记录 task_id=048、task_revision=4B；不启动 049；P0 已闭合，不重复备份。
+
 ## 项目规则（逐条确认，见任务 020 及计划书铁规则 1–15）
 
 1. 写替换函数前先核 `objc_meta.txt` 的 types 行，禁止默认 `void(id,SEL,id)` 模板；读字段用 KVC 直取，禁止 performSelector。
