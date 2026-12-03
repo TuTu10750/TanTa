@@ -114,3 +114,26 @@
 - 累计闭合：第一批 3 项 + 第二批 8 项 + 第三批 7 项 = 18 项关联闭合；推翻 3 项（area / nearby_mark / past_entangle 的“无对应开关”判断、longpress_nearby 候选、mapping 表第 47 行）；九组项数普查完成 142 / 109 / 33。
 - R1 最终冻结暂不批准，R2 启动暂不批准。剩余阻塞：switch_chat_album、switch_image_save_menu、longpress_nearby 三键行归属 + 49 项 UI 归属。
 - 不需重跑 EVIDENCE-CLOSURE，不需再做静态扫描。本记录为增量追加，不改冻结基线。
+
+## 第四批运行时证据（2026-12-03 16:28–16:30，GPT 裁决 16:30）
+
+### 照片与相册两行
+- 面板：3 小分类 / 11 项；拨前 Arue 已清空日志。
+- switch_chat_gallery = 展览馆入口（mapping 候选→闭合；拨动 OFF→ON）。
+- switch_chat_gallery_ball = 聊天页照片墙球（mapping 唯一匹配→闭合；拨动 OFF→ON）。
+- 拨动顺序与行序一致（先展览馆入口，后照片墙球）。
+- [Vanished] 旁证（行为证据，口径已接受）：「别想玩消失」与「展览馆」开关状态变化时，展览馆入口即时刷新；入口可见性受两者共同影响。限制范围：仅支持入口刷新与两个开关状态有关；不据此推导额外的 key 归属、调用链或完整逻辑条件；不把 [Vanished] 日志替代 [Panel] 的直接开关关联证据。
+
+### chat_album 三候选均排除
+- switch_chat_album ≠ 展览馆入口（switch_chat_gallery）、≠ 聊天页照片墙球（switch_chat_gallery_ball）、≠ 聊天页相册 + 备注（switch_chat_album_strip）。本尊行仍未知。
+- 下一步：照片与相册中尚未确认的行（普通照片入库、自动导入 Eric 大佬插件的闪照、发布时核对已选张数），继续按“直接拨动记录 + Arue 行名确认”闭合，不仅凭名称相似性归属。
+
+### GPT 裁决（会话 (9)，2026-12-03 16:30）
+- 2 项关联闭合；[Vanished] 旁证口径可接受；R1 最终冻结仍 NO，R2 启动仍 NO。
+- 剩余阻塞：switch_chat_album、switch_image_save_menu、longpress_nearby 三键行归属 + 49 项 UI 归属。九组项数普查已完成，不再是阻塞项；本批不新增计数阻塞。
+- 执行边界：批准本批作为 R1 增量运行时证据记录，更新 mapping 中两项关联及 switch_chat_album 的候选排除；不得修改冻结的 A/B/C/D 基线，不重复静态扫描，不启动 R2。
+
+## 最终状态（第四批后）
+- 累计闭合：第一批 3 项 + 第二批 8 项 + 第三批 7 项 + 第四批 2 项 = 20 项关联闭合；推翻 3 项；chat_album 三候选均排除。
+- R1 最终冻结暂不批准，R2 启动暂不批准。剩余阻塞：switch_chat_album、switch_image_save_menu、longpress_nearby 三键行归属 + 49 项 UI 归属。
+- 不需重跑 EVIDENCE-CLOSURE，不需再做静态扫描。本记录为增量追加，不改冻结基线。
