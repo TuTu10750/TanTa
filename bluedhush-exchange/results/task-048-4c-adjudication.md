@@ -28,7 +28,7 @@
 |18|purify_sensitive_alert|敏感照片免提醒/敏感内容优化(两项)|否|仅配置键|**需新证据**(对应哪一项不明)| 
 |19|switch_hide_live_entry|隐藏直播内容/直播服务入口(与purify_live_entry重叠)|**是(与purify_live_entry)**|仅配置键|**需新证据**(重叠)| 
 
-- 结果：**升级为唯一匹配 0 项；继续保留英文 0 项（均非"证据充分保留"）；需新证据 18 项；spoof 冻结 1 项（spoof_lite）；另 switch_version_spoof 冲突冻结，不计入 19 项候选统计；争用待定并入需新证据（image_save_menu/watermark、chat_emoji/match_emoji_bar、hide_live_entry/purify_live_entry）。**（GPT 审查 2026-12-03 12:41 裁定补正：裁决表 19 行 = 18 项需新证据 + 1 项 spoof_lite 冻结；version_spoof 为独立冲突项，另计。）
+- 结果：**升级为唯一匹配 0 项；继续保留英文 0 项（均非"证据充分保留"）；需新证据 18 项；spoof_lite 冻结 1 项（19 项候选=18+1；switch_version_spoof 冲突另计、不入 19 候选统计）；争用待定并入需新证据（image_save_menu/watermark、chat_emoji/match_emoji_bar、hide_live_entry/purify_live_entry）。**
 - 统一缺证：①原版 key 与原版标签的直接对应表（Preferences 或宿主 key dump）；②工程各 key 对应实际功能的实现代码（当前多为配置键桩）。补齐二者前不升级、不按 key 直译。
 
 ## 4C-B：面板点击交互只读审计（已证实）
@@ -50,7 +50,7 @@
 ### 清单1 标签缺口（4C-A）
 - 可填（升级唯一）：**0**
 - 需新证据：17（上表，缺原版key↔标签对应 + 工程功能实现证据）
-- spoof 冻结：switch_spoof_lite、switch_version_spoof（2）
+- spoof 冻结：switch_spoof_lite（计入 19 候选的 1 项）；switch_version_spoof 冲突冻结另计（不入 19 候选统计）
 - 30 未匹配：保持原值（不列细目，见 p1-key-mapping.md）
 - 已填 66：不改动
 

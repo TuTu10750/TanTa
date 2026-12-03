@@ -16,9 +16,9 @@
 ### 背景
 4B 真机验收（Arue 12:13–12:14 视频）不通过：①约 50 行仍英文 key（与 4B TODO=50 一致）；②面板单层长列表，与原版 9 组入口+子面板结构差距大；③虚拟定位等功能点不开（行点击无子面板/选择器）。
 
-### 4C-A 19 项候选裁决（结论：升级唯一 0 项 / 需新证据 18 / spoof_lite 冻结 1 / 保留 0；switch_version_spoof 冲突冻结另计，不入 19 项候选统计）
+### 4C-A 19 项候选裁决（结论：升级唯一 0 项 / 需新证据 18 / spoof_lite 冻结 1（19候选=18+1；version_spoof 另计）/ 保留 0）
 - 事实（已证实）：19 候选 key 绝大多数仅为 HushKeys/HushConfig 配置键定义，**无功能实现代码**；docs 对应标签多为操作/数值行或与相邻 key 语义重叠，缺 key↔标签直接对应。
-- 故 18 项判「需新证据」，缺：①原版 key↔标签直接对应表；②工程各 key 功能实现代码。争用对（image_save_menu/watermark、chat_emoji/match_emoji_bar、hide_live_entry/purify_live_entry）一并需新证据。spoof_lite 冻结；switch_version_spoof 冲突冻结另计。逐项见 4c-adjudication.md 表。
+- 故 18 项判「需新证据」，缺：①原版 key↔标签直接对应表；②工程各 key 功能实现代码。争用对（image_save_menu/watermark、chat_emoji/match_emoji_bar、hide_live_entry/purify_live_entry）一并需新证据。spoof_lite/version_spoof 继续冻结。逐项见 4c-adjudication.md 表。
 
 ### 4C-B 交互审计（已证实）
 - `didSelectRowAtIndexPath` **为空**（仅 deselectRow）→ 点击任何行无动作。
@@ -27,7 +27,7 @@
 - 归属：虚拟定位等**主要是功能未实现（051 定位）**；"行点击无子面板/无长按选址"属 UI 入口缺失（048），但底层功能未实现时单做 UI 入口无实效。开关状态可存取但无消费者。
 
 ### 4C-C 三份清单
-1. 标签缺口：可填 0；需新证据 18；spoof_lite 冻结 1（switch_version_spoof 冲突冻结另计）；30 未匹配保持原值；66 已填不改。
+1. 标签缺口：可填 0；需新证据 18；spoof_lite 冻结 1（version_spoof 另计）；30 未匹配保持原值；66 已填不改。
 2. 交互故障：①didSelectRow 空（048 UI）；②全行当开关无操作/选择器（048 UI 接线）；③虚拟定位/海拔/位置功能未实现（051）；④无长按选址入口（048，依赖051）。
 3. 架构差异：原版 9 组入口+子面板 vs 工程单层平铺 10 组、无二级导航/返回路径 → 属独立「面板架构任务」，4C 不实施重构。
 
@@ -35,3 +35,30 @@
 - 本轮无代码修改、无 inc 变更、未编译、未产 -51/新包、未推 builds；AntiRecall 三文件零改动；-47 冻结；不启动 049；P0 已闭合。
 - `.last_task` 保持 task-048（4C 为同号新 revision，按 task_id+revision 识别，未改 .last_task 触发）。
 - 结论：4C 只读调查完成；4A 升级 0 项，交互问题主体归 051/架构任务；后续按 Muse/GPT 决定（补证据、或转 051/架构任务）。
+
+
+## 第四轮 S 节（task_id=048 / task_revision=048-S，只读设计，不改代码/不编译/不产包）
+> 完整设计见 `results/048S-panel-architecture/` 下 01–07 七个文件；本节为索引与摘要。
+
+### 第0步 4C 统计补正（已完成）
+- 已按 GPT 裁定补正：19 项候选 = 18 项需新证据 + 1 项 spoof_lite 冻结；switch_version_spoof 冲突冻结另计、不入 19 候选统计。已同步修正 task-048-4c-adjudication.md 与 ui-wrap-up 4C-A 节（原“17”改为“18”、spoof 说明修正）。
+
+### 交付物（results/048S-panel-architecture/）
+1. **01-main-panel.md**：主面板 9 组入口（组名/副标题/计数，docs 已证实）+ 搜索框；布局视觉参数标未确认；工程当前为单层平铺 10 组（差异表）。
+2. **02-subpanel-inventory.md**：9 组子面板逐项清单，**强制四列**（原版行类型/工程当前/目标/差距）；原版 SwitchRow≈109/ActionRow≈20/SelectorRow≈2+选址2/InfoRow2；**工程当前全部渲染为 SwitchRow（已证实）**。
+3. **03-navigation-map.md**：原版 主→9子面板→二级弹层/名单页 逻辑树（部分证实+推断）；工程当前单层无导航（didSelectRow 空）。
+4. **04-key-state-mapping.md**：UI项→key→读(HushConfig)→写(NSUserDefaults)→消费者(Module)；证据等级；**UI状态≠功能生效**（多数开关显示/持久化=是，消费者/行为=否，因 Module replacement=NULL）；spoof 等争用保留；虚拟定位依赖 051。
+5. **05-entry-compatibility.md**：底栏长按/悬浮球/宿主深链当前均开单一面板；改 9 组子面板后仍兼容开主面板；直达子面板需后续参数化；地图长按属 051。
+6. **06-unknowns-and-conflicts.md**：未证实（布局数值/交互/key↔标签直接对照/功能消费者全貌/默认值/深链）、冲突（spoof、watermark×image_save_menu、chat_emoji×match_emoji_bar、hide_live_entry×purify_live_entry）、缺证清单。
+7. **07-implementation-plan.md**：分层实施（A纯UI/B导航架构/C功能接线/D依赖051/E新hook）+ 依赖/风险/验收标准；建议拆独立任务、先补关键证据再动架构。
+
+### 核心结论
+- 原版 9 组入口+子面板+二级结构有 docs 证据（部分证实）；布局数值/交互细节/key↔标签直接对照/功能消费者全貌**未证实**。
+- 工程当前：单层长列表、全行当开关、点击无行为、功能多未实现 → 不能作为原版设计可靠模板（按 GPT 方法：原版行类型还原 + 工程差距分析，强制双列）。
+- 虚拟定位等可用性依赖 051；048 仅设计 UI 入口，不宣称功能可用。
+
+### 复核
+- 本轮只读设计：**未改 HushSettingsRows.inc、未改任何控制器/View/delegate/hook、未增删 key、未调分组、未改 AntiRecall、未实现功能、未编译/打包、未产 -48、未推 builds**。
+- AntiRecall 三文件零改动；-47 冻结；-51 不改；不启动 049；P0 已闭合。
+- `.last_task` 保持 task-048（048-S 为同号新 revision，按 task_id+revision 识别；定时器任务号比对漏检问题不在本轮修）。
+- 结果记录 task_id=048、task_revision=048-S。
