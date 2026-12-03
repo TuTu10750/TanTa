@@ -102,4 +102,10 @@
 - **E3**：原版 dylib 有 UISearchController/UISearchBar/UISearchResultsUpdating 引用（搜索实现基础√），但插件面板搜索入口/范围/点击/返回静态未定位 → 待原版真机证实；工程入口实机未见（未证实）。两维度区分（原版要求 vs 工程基础）。
 - **建议更新清单 8 项**（改判原版无对应→原版有key+02未转录；02 标部分转录；补 switch_log_level；float_ball 待证实；移动改写规则；B-1 口径；E1 四项待证实；E3 两维度）——供审查方裁决，见 results/task-048-ab-r1-evidence-gap.md。
 - **硬判定**：仍有影响 R2 的待证实项（E1 四项/候选19/未匹配30 现改判原版有key-02未转录/02不完整/搜索入口实机/范围）→ **R1 不冻结、R2 不启动**。
-- 复核：只读——未改代码/inc/控制器/hook、未增删 key、未编译/产包/推 builds；-47/-52 冻结；不启 049/051/C/E/R2。
+- 复核：只读——未改代码/inc/控制器/hook、未增删 key、未编译/产包/推 builds；-47/-52 冻结；不启 049/051/C/E/R2。## 048-AB-R1-EVIDENCE-CLOSURE 节（证据闭合轮；task_id=048 / task_revision=048-AB-R1-EVIDENCE-CLOSURE；只读；未改 A/B/C/D）
+- **第0步 双完整 SHA**：mapping 47,971B/`05fee3af55aaf2070b22279b227a4d033374db4128f25d1eff7b594073bca75e`；冻结 02 10,244B/`e033a5364ec76535f45b4b89172bb729cdfb41b6144ec0cd374a6978473ebb22`（完整 64 位补正；PRE-RUN 留存于 CLOSE/R1 记录，本轮实测一致）。
+- **P0**：136 项交叉表（Minis 独立 find 重算，**136/136 FOUND，NOT_FOUND=0**；133 单次+3 多次 ball_icon/stalk_name_color/longpress_nearby；**float_ball 1934793 与 Muse 完全一致**）；151→**采纳 150（149+float）**，解释：上轮 wide 正则含 **14 个前缀误匹配**（hush_/runtime_/bh_）；02 标注部分转录（109 项 ⊂ 原版配置集，差集表达）；19 候选∪30 未匹配=**49 互斥**，均原版存在（136/136）、02 未转录 UI 位置→待证实 UI 归属。
+- **P1 换路径**：路径C 发现 **136 key 聚集 fileoff 1934793–1938160（__objc_methname 区，NUL 连续串）** → key 集中表统一引用/运行时绑定，解释静态 xref=0；路径A/B 受动态派发限制未定位 → regret_auto/longpress_nearby/chat_album/去水印 **仍待运行时证据**（R2 禁绑/禁取舍/禁判归属/禁合并）。
+- **P2 搜索**：原版 dylib 有 UISearch 引用（基础√），面板搜索入口/范围/点击/返回静态未定位、沙盒无法真机 → **建议排除出 R2 验收范围**（排除对象/影响/恢复条件已列），终由审查方裁决，不自行删需求。
+- **硬判定**：仍有影响 R2 阻塞项（E1 四项运行时证据 + 49 项 UI 归属）→ **R1 不冻结、R2 不启动**。
+- 复核：只读——未改代码/inc/控制器/hook、未增删 key、未编译/产包/推 builds；未改 mapping；-47/-52 冻结；不启 049/051/C/E/R2。
