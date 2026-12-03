@@ -16,9 +16,9 @@
 ### 背景
 4B 真机验收（Arue 12:13–12:14 视频）不通过：①约 50 行仍英文 key（与 4B TODO=50 一致）；②面板单层长列表，与原版 9 组入口+子面板结构差距大；③虚拟定位等功能点不开（行点击无子面板/选择器）。
 
-### 4C-A 19 项候选裁决（结论：升级唯一 0 项 / 需新证据 17 / spoof 冻结 2 / 保留 0）
+### 4C-A 19 项候选裁决（结论：升级唯一 0 项 / 需新证据 18 / spoof_lite 冻结 1 / 保留 0；switch_version_spoof 冲突冻结另计，不入 19 项候选统计）
 - 事实（已证实）：19 候选 key 绝大多数仅为 HushKeys/HushConfig 配置键定义，**无功能实现代码**；docs 对应标签多为操作/数值行或与相邻 key 语义重叠，缺 key↔标签直接对应。
-- 故 17 项判「需新证据」，缺：①原版 key↔标签直接对应表；②工程各 key 功能实现代码。争用对（image_save_menu/watermark、chat_emoji/match_emoji_bar、hide_live_entry/purify_live_entry）一并需新证据。spoof_lite/version_spoof 继续冻结。逐项见 4c-adjudication.md 表。
+- 故 18 项判「需新证据」，缺：①原版 key↔标签直接对应表；②工程各 key 功能实现代码。争用对（image_save_menu/watermark、chat_emoji/match_emoji_bar、hide_live_entry/purify_live_entry）一并需新证据。spoof_lite 冻结；switch_version_spoof 冲突冻结另计。逐项见 4c-adjudication.md 表。
 
 ### 4C-B 交互审计（已证实）
 - `didSelectRowAtIndexPath` **为空**（仅 deselectRow）→ 点击任何行无动作。
@@ -27,7 +27,7 @@
 - 归属：虚拟定位等**主要是功能未实现（051 定位）**；"行点击无子面板/无长按选址"属 UI 入口缺失（048），但底层功能未实现时单做 UI 入口无实效。开关状态可存取但无消费者。
 
 ### 4C-C 三份清单
-1. 标签缺口：可填 0；需新证据 17；spoof 冻结 2；30 未匹配保持原值；66 已填不改。
+1. 标签缺口：可填 0；需新证据 18；spoof_lite 冻结 1（switch_version_spoof 冲突冻结另计）；30 未匹配保持原值；66 已填不改。
 2. 交互故障：①didSelectRow 空（048 UI）；②全行当开关无操作/选择器（048 UI 接线）；③虚拟定位/海拔/位置功能未实现（051）；④无长按选址入口（048，依赖051）。
 3. 架构差异：原版 9 组入口+子面板 vs 工程单层平铺 10 组、无二级导航/返回路径 → 属独立「面板架构任务」，4C 不实施重构。
 
