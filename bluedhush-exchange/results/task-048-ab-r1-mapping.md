@@ -254,4 +254,85 @@
 
 ## 9) 复核
 - 本轮只读：未改代码/inc/控制器/hook、未增删 key、未编译、未产包、未推 builds；只读核对 + 报告修订建议；-47/-52 冻结；不启 049/051/C/E。
-- 结论：-52 实机证明 048-AB 的 group 级映射造成严重错位（风控空白/附近爆满/聊天增强混界面/隐私混风控等）；R2 须改项级映射并补副标题/计数/搜索/二级页；搜索结果导航须补可执行目标。
+- 结论：-52 实机证明 048-AB 的 group 级映射造成严重错位（风控空白/附近爆满/聊天增强混界面/隐私混风控等）；R2 须改项级映射并补副标题/计数/搜索/二级页；搜索结果导航须补可执行目标。---
+
+# 048-AB-R1-CLOSE 闭合节（task_id=048 / task_revision=048-AB-R1-CLOSE；只读）
+> 基线核对：results/task-048-ab-r1-mapping.md = 37062 字节，SHA-256 `a83947f89316cea726a1bd9e0851c7063d42bdb7870a44f90dc1da2e46923fc2`（与冻结基线一致 √）。本轮只闭合四项，不重做已完成证据调查。
+
+## P0-1 B-2 第五项关联（regret_auto ↔「后悔药·自动撤回」）四行结论
+1. **自动选图数量** = 独立 SelectorRow，无配置 key（表 C UIL-CH-03 承接，已闭合）。
+2. **「后悔药·自动撤回」** = UI 行身份已记录（原版 UI 标题区实证：`…自动勾选闪照\0…\0后悔药\0…\0后悔药·自动撤回\0发相册照片后自动预约撤回（对方已读+N秒）\0已读后延迟秒数`，dylib 偏移 2221726/2221802）。
+3. **regret_auto 与该行的关联 = 待证实**：dylib 中 `switch_regret_auto` 在 key 常量区偏移 1936492，与 UI 标题区（2221802）**不同区**；仅有间接证据（UI 行顺序：后悔药·自动撤回→已读后延迟秒数；工程 key `switch_regret_auto`+`regret_auto_read_delay` 成对命名），**缺「事件处理/配置读取直接引用 switch_regret_auto」的反汇编证据**。名称相似/成对命名不作为关联证据。
+4. **是否允许 R2 直接绑定 regret_auto = 不允许**，等待直接引用证据。缺失证据：原版 UI 行构造代码对 switch_regret_auto 的引用 / 原版配置消费者与 UI 行关联；对 R2 影响：该行只能以“无 key UI 开关(装饰)”或“待证实”呈现，**禁止写入 switch_regret_auto**。
+
+## P0-2 表 B 项级映射（group 级 → 项级：按目标原版 9 组列“应收 key 清单” + 当前 group + 处理结论）
+> 依据：冻结 02（109 开关+操作/数值/信息）+ 工程 136 key→group（已导出）+ p1-key-mapping（唯一66/候选19/未匹配30/spoof2）。处理结论=保留/移动自X组/独立UI行(表C)/待证实。**R2 须按本表项级归属重组，不得按 group 级近似。**
+
+### 组1 净化中心（应收）
+- 保留（当前已在「净化」）：净化总开关/开屏广告…详情页关注卡片(20 已中文) + live_entry/set_items/mine_vip/block_call/block_voice/ad_sdk_load/passby_tip/hide_discover_tab/hide_live_tab/hide_live_entry/chat_emoji/match_emoji_bar/sensitive_alert = 33（全在净化组）。
+- **移动自「界面/其他」**：switch_block_live_request（拦截直播请求→净化·网络拦截）。
+- 待证实：purify_chat_emoji/purify_match_emoji_bar/purify_sensitive_alert（02 界面元素有“聊天大表情静止/移除大表情发送栏/敏感照片免提醒”，候选未定，见未证实）。
+
+### 组2 聊天增强（应收：消息/已读/发送/备份/界面相关）
+- 保留/移动：anti_recall/msg_heal/stuck_send_heal/flash_photo/flash_text/auto_select_photo/auto_select_burn/flash_ad_skip（防撤回组）；screenshot/read_receipt/secret_view_all（**移动自隐私/反检测**）；msg_timestamp/chat_heart_off/quick_phrase（**移动自界面/其他**）；regret_auto/read_delay（防撤回，regret_auto 关联待证实）；chat_album_strip（**移动自相册**）。
+- 独立 UI 行（表C）：历史闪照转照片/历史闪文转普通消息/自动选图数量/记录备份×3。
+- 待证实/原版无对应（02 无此原版项，UTF 英文 key）：switch_lite/chat_button_style/chat_watermark/watermark/force_push_group/push_takeover/keep_alive/keep_alive_relaunch/past_entangle/deleted_mark/flash_thumb/scheduled_recall → **原版 02 无对应项**，标待证实（是否原版有未转录项/工程自加），不臆造归属。
+
+### 组3 隐私与特权（应收：资料透视/我的隐私/限制解放/账号标记）
+- 保留/移动：version_spoof（隐私✓）；nearby_signature/nearby_album/nearby_default_distance/card_intel（**移动自附近**→资料透视）；album_grant/album_count_badge_visible/image_save_menu/watermark·去水印（**移动自相册/界面**，去水印存图与 watermark/image_save_menu 争用待证实）；blacklist_unlock/fair_exchange/exchange_unlock/privacy_unlock/local_vip/license_bypass/visitor_unlock/follow_unlock(移动自解锁) + risk_login_bypass（**移动自解锁→风控·检测绕过，不属隐私**）；vanished（移动自界面→账号标记）；risk_user_block（风险✓）。
+- 独立 UI 行：编辑默认评价词/已激活/查看风险名单/查看已注销名单/卡片样式一屏一人。
+- 待证实：spoof_lite↔version_spoof 冲突冻结；exchange_peek（与 fair_exchange 重叠）；blacklist_jump（与 blacklist_unlock 争用）；deleted_mark（注销用户标记? 候选）；image_save_menu/watermark 归属。
+
+### 组4 定位与追踪（应收）
+- 保留（定位/追踪组）：virtual_location/altitude_sim/location_sim/track/physical_track/track_instant/fold_coord/real_location_mask/map_avatar_clear（9）。
+- **移动自定位/追踪**：switch_auto_visit → 自动化·批量访问（不属定位）。
+- 独立 UI 行：地图缓存清理/已激活/选址面板容器(位置模拟/海拔模拟在容器内)。
+- 待证实：track_instant(候选)/real_location_mask(候选)。
+
+### 组5 自动化与筛选（应收：批量访问/列表筛选/访客分析）
+- 移动：fanpai/online_distance_sort/skip_list/**nearby_sort**（移动自附近→列表筛选）；spy_detect（**移动自偷看/访客**→访客分析）；auto_visit（移动自定位→批量访问）。
+- 独立 UI 行：寻找目标设置/跳过名单管理/跳过显示方式/筛选规则设置/可疑名单。
+- **原版无对应（02 无）**：nearby_page_bg/msg_page_bg/nearby_chat/nearby_mark/mark_label1-4（附近组内无原版项）→ 待证实，**不删**（反对者检查：勿按行数删）。
+
+### 组6 视奸与访问（应收）
+- 保留（偷看/访客）：stalk/visit_clear/viewed_strike；**移动自相册**：avatar_long_press（资料页头像长按→视奸）；**移动自附近**：stalk_name_color/longpress_nearby（视奸·昵称颜色/入口长按）。
+- 独立 UI 行：视奸列表/导出/导入视奸数据/昵称颜色(选择)。
+
+### 组7 照片与相册（应收）
+- 保留（相册）：chat_gallery/chat_gallery_ball/legacy_auto_import/private_photo/avatar_long_press_area；**移动自相册组内非照片项**：chat_album→聊天增强? / chat_album_strip 已移聊天增强。
+- 独立 UI 行：归并/导出/导入/管理相册备份/导入清理 Eric。
+- 待证实：chat_album/chat_gallery 归属（展览馆入口?）。
+
+### 组8 入口与手势（应收）
+- 保留（其他）：float_ball/ball_icon；**移动自附近**：longpress_nearby（已列视奸? 需裁决：长按底栏身边=入口与手势 or 视奸）；**qq_home/auto_pick_photo 原版无对应**→待证实。
+- 独立 UI 行：悬浮球样式/长按动作。
+- 冲突：longpress_nearby 在视奸/入口间需裁决→标待证实。
+
+### 组9 风控与设备（应收：设备指纹/检测绕过/诊断）
+- **移动自隐私/反检测**：block_device_upload/bypass_jailbreak/device_fake/device_empty/device_intercept/bugly_off（6）；**移动自解锁**：risk_login_bypass（1）。
+- 独立 UI 行：设备检测/日志等级(候选 debug_log)/查看运行日志。
+- 待证实：no_data_collect/rewrite_host/capture_ssl/anti_kick（02 无对应）→待证实。
+
+### 原版无对应 key 汇总（工程有、冻结 02 无明确原版项；待证实，勿臆造、勿删）
+switch_lite/chat_button_style/chat_watermark/watermark/force_push_group/push_takeover/keep_alive/keep_alive_relaunch/past_entangle/deleted_mark/flash_thumb/scheduled_recall/qq_home/auto_pick_photo/nearby_page_bg/msg_page_bg/nearby_chat/nearby_mark/mark_label1-4/rewrite_host/capture_ssl/anti_kick/no_data_collect/blacklist_jump/exchange_peek/private_photo? 等 → **均标待证实（原版是否有未转录项/工程自加）**。
+
+## P0-3 表 D 可执行导航（搜索设计 → 可执行）
+- **两事实并列（不得只写设计意图）**：代码层 HushSettingsPanel 有 UISearchController+hushApplySearchQuery 过滤（存在）；实机层 -52 未见搜索框、入口可用性**未证实** → 搜索**不能验收为已实现**。
+- 可执行路径（若入口启用）：
+  | 匹配项 | 来源 | 目标面板 | 目标行 | 点击 | 返回 |
+  |---|---|---|---|---|---|
+  |组名(9组)|主面板|对应子面板|该组入口|push 子面板|nav 返回主面板|
+  |子面板项标题(若支持)|子面板|该项所属子面板|该行|跳/高亮该行|返回子面板|
+- 异常：①同名重复（如“已激活”隐私&定位；“拦截设备指纹上传”等）→ **标注来源组，不合并，点击各自来源组**；②目标行不存在→**禁止导航**，标“未定位”；③目标未定位→不跳转；④搜索入口未显示→相关搜索验收项判**未通过/待证实**。
+- 搜索范围：**由原版证据决定**；原版搜索范围未证实→R2 只实现已证实范围（列表内过滤），**禁止擅自扩为跨面板全局搜索导航**；“实现了过滤”≠“实现了全局搜索导航”。
+- 未证实：原版搜索范围/是否跨面板/是否搜子面板项 → 标待证实，R2 只做已证实范围。
+
+## P1 表间一致性终审
+- 核对 A/B/C/D：身份/行类型/关联 key/搜索目标。
+- 一致项：组入口(A)→子面板(B)→独立UI行(C)→搜索目标(D组级)链条一致（9组）；风控根因在 A/B 两处一致（group 名 typo）。
+- **不一致/孤立（须修正或标待证实）**：①longpress_nearby 在“视奸/入口”双属→待裁决；②去水印存图 vs watermark vs image_save_menu 争用→待证实；③表C UIL-CH-03(自动选图数量)有定义但表B 归属=聊天增强发送增强（已对）；④表D 子面板项搜索目标依赖“子面板搜索”未实现→D-2 标待实现/待证实；⑤regret_auto 关联待证实（表B/C 已标）；⑥“原版无对应 key”未进任何原版组→孤立但不删，标待证实。
+- **终审结论（硬标准判定）**：**未达到“实施者只看冻结 A/B/C/D 表及证据引用即可逐项实施”的硬标准。** 原因：仍有影响 R2 的待证实项——①regret_auto↔后悔药·自动撤回关联（缺直接引用）；②19 候选归属；③30 未匹配+多组“原版无对应 key”身份；④去水印/超话 等争用；⑤搜索入口实机可用性/搜索范围；⑥longpress_nearby 双属裁决。→ **R1 不得最终冻结通过；R2 不得启动。** 上列待证实项须先补证据（原版 UI 行构造代码引用、原版 key dump、实机搜索入口验证等）。
+
+## 复核
+- 只读：未改代码/inc/控制器/hook、未增删 key、未编译、未产包、未推 builds；-47/-52 冻结；不启 049/051/C/E/R2。
+- 基线 SHA 核验一致；未重做已完成证据调查。
