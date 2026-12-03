@@ -69,4 +69,11 @@
 - **diff 审计**：仅 HushSettingsPanel.m 变（275→374）；inc/AntiRecall.m/Snapshot.m/Tweak.x 零 diff。
 - **试包 -52**（仅静态检查+真机候选，非验收版）：deb 105900B SHA `530e90c9…`；dylib 439792B SHA `a0b612f3…`；plist 305；已推 builds。编入验证：HushSubpanelController/__group__/9组名/中文标题均在。
 - **未完成**：行类型区分、二级页/弹层容器（名单/设备检测/选址/相册管理/备份等）、组内容逐项对齐、搜索导航、Arue 真机回归；048 结案五项未全达。
-- 约束遵守：inc 不变、无虚假业务、入口复用未变、UI 状态 static 非业务键、不改 AntiRecall/-47、不启 P2/051/049。
+- 约束遵守：inc 不变、无虚假业务、入口复用未变、UI 状态 static 非业务键、不改 AntiRecall/-47、不启 P2/051/049。## 048-AB-R1 节（只读设计核对；task_id=048 / task_revision=048-AB-R1）
+- **第0步 文件数更正**：原 048-AB 报告记备份解压 29 文件 → **实际 39**（核验：`tar tzf proj-48AB.tar.gz | grep -v '/$' | wc -l`=39；备份 SHA `e9afca34…` 已核验；已完成不重备）。原 29 记录保留为当时事实，此处更正，后续汇总不再引用 29。
+- **基准冻结**：048-S 02 = results/048S-panel-architecture/02-subpanel-inventory.md，10244B，SHA `e033a536…`（核对一致，R1 期间不变）。
+- **模型纠正采纳**：配置型行(key) 与 UI 型行(独立 UI 行定义) 分离；UI 行可无 key（∅ 语义=原版无配置key，非遗漏）；不为凑表臆造。
+- **四张表**（详见 `results/task-048-ab-r1-mapping.md`）：表A 主面板9组映射；表B 子面板内容逐项（基准冻结02，9组）；表C 独立 UI 行定义（19 字段，含 ∅ key 的 ActionRow/SelectorRow/InfoRow 共 ~30 条）；表D 导航与搜索映射（含重复/无效处理、搜索导航硬化）。
+- **未证实清单**：key↔原版标签直接对照缺、功能消费者全貌缺、布局/交互细节缺、部分行真实类型待证实、搜索范围未证实、组内容近似需 R2 复核——均标「待证实」，不臆造。
+- **R2 输入**：R2 可照表B/C/D 实施行类型/二级页容器/搜索导航，无需再猜；二级页均仅 UI 骨架、不执行业务；∅ key 不得臆造。
+- **复核**：本轮只读——未改代码/inc/控制器/hook、未增删 key、未编包、未推 builds；AntiRecall 三文件零改动；-47 冻结；-52 未动；不启 049/051/C/E。
