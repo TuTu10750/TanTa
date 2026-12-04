@@ -32720,7 +32720,7 @@
           }
         }
       }
-    }
+    },
     "lc.settings.ignoreJITOnLaunch" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -32873,7 +32873,7 @@
           }
         }
       }
-    },
+    }
   },
   "version" : "1.0"
 }
