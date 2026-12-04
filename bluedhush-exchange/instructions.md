@@ -1,74 +1,30 @@
-# 任务 048-IMG-E — switch_watermark 保存资格链只读链路观测（当前状态）
+# 任务 048-IMG-E — 已撤回
 
 task_id: 048
-task_revision: 048-IMG-E
-task_scope: 只读链路观测（read-only chain observation，当前状态）。本轮在当前未经人为修改的运行配置下，记录 switch_watermark 的实际读取值及其对保存资格 getter/setter 的执行结果，并追踪该次自然发生的保存操作是否进入宿主 p_savePhoto 与照片库 API。只读：不改配置、不改代码、不编译、不新增 hook、不触发保存、不拨动开关。若没有可比较的另一状态，不得作真/假因果结论；后续对照需单独授权。任务书获批不等于运行时授权；运行时观测的具体设备、观测方式、触发操作需用户另行明确授权，未授权不得开始运行时采集。注意：定时器按任务号比对可能漏检同号新 revision（.last_task 已为 task-048），本轮预计需 Arue 在 Minis 手动「执行」触发。
+task_revision: 048-IMG-E-WITHDRAWN
+task_scope: 撤回通知。本文件为撤回说明，无执行任务。
 
-## 背景
+## 撤回原因
 
-- GPT 裁决 048-IMG-D（2026-12-04，会话 11）：阶段性通过。已证实 switch_watermark 是保存资格链的配置键（ban_save getter/setter、is_open_pic_ban_save 均读它）；switch_image_save_menu 在相关保存闸门槽引用为 0，静态证据不支持其控制保存，倾向无关；仍保持 OPEN/UNRESOLVED，不标废弃/未实现。Minis 建议不再为 switch_image_save_menu 开新静态轮次。
-- GPT 裁决明确：静态证据显示 switch_watermark 参与照片保存资格相关 hook 的控制；但不能直接写成“已证明开关控制最终保存成功”。getter 返回 0、setter 写入 0、最终照片库保存成功是不同层级的证据。
-- GPT 审查 048-IMG-E REV1（2026-12-04，会话 11）：方案可执行。本轮决定性问题已按 GPT 要求收紧为当前状态下的只读链路观测；无两态对照则不作因果结论。
-- 本轮决定性问题：在当前未经人为修改的运行配置下，记录 switch_watermark 的实际读取值及其对保存资格 getter/setter 的执行结果，并追踪该次自然发生的保存操作是否进入宿主 p_savePhoto 与照片库 API。若没有可比较的另一状态，不得作真/假因果结论；后续对照需单独授权。
+048-IMG-E（switch_watermark 保存资格链只读链路观测）已撤回。
 
-## 运行时观测前置条件（执行前必须明确，缺一不可）
+原因：按 Arue 2026-12-02 定下的流程，运行时观测不是 Minis 的任务。流程是：Muse 与 GPT 推理辩论到只能真机测试才能继续执行时，推成品（.deb / .dylib / .plist）给 Arue 上真机测试；保存链的验证在真机测试中完成，不另立 Minis 运行时观测任务。
 
-1. 设备与构建身份：指定测试设备、App 版本、插件版本及二进制 SHA-256，确保结果可复现。
-2. 允许的观测方式：只允许读取现有日志、调试器只读断点/调用栈或已有诊断输出；不得注入新 hook、改内存、改配置、写文件或改变执行路径。
-3. 触发操作：只观察已有自然发生的保存操作；如要主动点击保存，必须由用户另行明确授权。
-4. 开关状态来源：不得为了对照而拨动 switch_watermark。若没有自然出现的另一状态，真/假对照结果记 UNKNOWN / NOT_OBSERVED。
-5. 工具副作用记录：“只读”不代表“无副作用”。调试器附加、日志采集和断点本身可能影响时序或运行状态；须记录观测工具与是否可能改变时序。
-6. 停止条件：一旦需要修改配置、主动保存、注入 hook 或改变运行状态才能继续，立即停止并申请单独授权。
+048-IMG-E 任务书（commit b1d4035b）把运行时观测写成 Minis 任务，违反上述流程，故撤回。
 
-## 任务
+## 当前状态
 
-### E1. 配置读取值与来源
+- switch_watermark 为保存闸门的静态结论已成立（048-IMG-D，GPT 阶段性通过）。
+- switch_image_save_menu 仍 OPEN/UNRESOLVED，不标废弃/未实现；不再为该 key 开新静态轮次。
+- 保存链的运行时验证，待成品推给 Arue 真机测试时一并验证。
+- 无新任务待执行。Minis 等待下一任务书。
 
-- 记录 switch_watermark 的实际读取值、读取点、配置来源；若来源无法追溯，记 UNKNOWN。
+## 正式记录（不变）
 
-### E2. ban_save getter/setter 返回值
-
-- 记录真实调用、返回值、setter 输入与最终写入值；没有调用不能推断行为。
-
-### E3. 保存菜单项出现与可执行性
-
-- 分开记录菜单项存在、可见、可执行，三者不可混为一项。
-
-### E4. 点击后是否进入 p_savePhoto
-
-- 记录是否进入、入口调用者及对应操作标识。
-
-### E5. 是否调用 UIImageWriteToSavedPhotosAlbum
-
-- 记录是否调用 UIImageWriteToSavedPhotosAlbum，不等同保存成功。
-
-### E6. 系统照片库最终结果
-
-- 记录系统照片库最终是否保存成功；若不可观察记 UNKNOWN；不得以沙盒文件变化替代。
-
-## 停止规则（本轮必须遵守）
-
-1. 只读观测，不改配置、不触发保存、不拨动开关。
-2. 若任一层级无法观测，记 UNKNOWN，不推断、不跳级。
-3. 若观测到与静态结论矛盾的行为，记录后停止，不扩大观测范围。
-4. 若运行时出现不同调用路径，只记录并停止，不临时扩展任务范围。
-
-## 结论等级（每项结论必须标注，不得混用）
-
-- DIRECT：直接观测。
-- CORROBORATED：旁证支持。
-- UNKNOWN：无法确认。
-- NOT_OBSERVED：在明确检查范围内未观测到。
-- 不得把 NOT_OBSERVED 写成不存在；不得把配置共存写成因果关系；不得把保存成功写成所有照片均可保存；不得把「没有找到」直接等同于「不存在」。
-
-## 执行边界
-
-只读链路观测。禁止修改配置、代码、编译、新增 hook、触发保存或改变运行状态。本任务书获批不等于运行时授权；若用户未明确授权具体设备、观测方式和触发操作，E 任务不得开始运行时采集。不得将 switch_watermark 写成“已证明控制最终保存成功”；不得将 switch_image_save_menu 标记为废弃、未实现或 OFF。本轮通过方案审查，但这不等于 048 R1 最终冻结批准，也不授予 R2 实施授权。
-
-## 交付
-
-新建 results/task-048-img-e.md：按 E1–E6 逐层写观测到什么、没观测到什么、什么仍不能证实；列出实际观测方法、调用链、返回值、证据索引、未观测范围、阴性结果及其限制；每项结论按上节标注等级；末尾给出 switch_watermark 与 switch_image_save_menu 的正式记录更新与下一步建议。结果明确记录 task_id=048、task_revision=048-IMG-E。
-
-## 补充说明（2026-12-03 18:26，Arue 纠正，仍适用）
-
-- 聊天窗内的照片没有水印（原版与插件均无）。只有主页相册照片原版保存有水印、插件保存没有水印；本轮只为找寻保存照片的那个 key。本轮两次保存均为聊天照片，不涉及水印差异，不得据此得出水印相关结论；水印效应应在主页相册保存中观察，不属本轮范围。
+- binary_default_registration: PRESENT_FALSE
+- binary_consumer: NONE_FOUND（D1–D3 范围）
+- save_gate_key: switch_watermark
+- image_save_menu_in_save_gate: 0 refs
+- functional_relation: UNKNOWN（静态证据倾向否证）
+- disposition: OPEN/UNRESOLVED
+- R1 最终冻结未批准，R2 继续 LOCKED。
