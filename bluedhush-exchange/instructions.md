@@ -1,30 +1,82 @@
-# 任务 048-IMG-E — 已撤回
+# 任务 048-AB-R1-FREEZE — R1 最终冻结审查（只读）
 
 task_id: 048
-task_revision: 048-IMG-E-WITHDRAWN
-task_scope: 撤回通知。本文件为撤回说明，无执行任务。
+task_revision: 048-AB-R1-FREEZE
+task_scope: 只读。编译 R1 最终冻结审查包，不改代码、不编译、不产包、不改映射基线。
 
-## 撤回原因
+## 背景
 
-048-IMG-E（switch_watermark 保存资格链只读链路观测）已撤回。
+R1（048 UI 映射与证据）历经多轮只读调查与 GPT 审查，当前状态：
+- 048-S 面板架构设计已通过并封存。
+- 108 项开关已绑定运行时证据 + 1 项冻结（switch_version_spoof）。
+- 49 项 UI 归属已四分类（已证实 27 + 候选 2 + 未归属 14 + 非开关行 6）。
+- longpress_nearby 枚举已闭合（{menu, sheet, stalk}，终值 stalk）。
+- 048-IMG-D 已闭合：保存资格 hook 读 switch_watermark（0x2390c8，12 处引用），不是 switch_image_save_menu（0x2390b0，0 处引用）。
+- 唯一未闭合 key：switch_image_save_menu，仍 OPEN/UNRESOLVED，不标 OFF/废弃/未实现，不再开新静态轮次，保存闸门是 switch_watermark；运行时验证待成品真机测试时一并验证。
 
-原因：按 Arue 2026-12-02 定下的流程，运行时观测不是 Minis 的任务。流程是：Muse 与 GPT 推理辩论到只能真机测试才能继续执行时，推成品（.deb / .dylib / .plist）给 Arue 上真机测试；保存链的验证在真机测试中完成，不另立 Minis 运行时观测任务。
+GPT CLOSURE 裁决（2026-12-03）指出 R1 最终冻结不批准，剩余阻塞：E1 关联、19/30 重算、02 完整 SHA 证据、搜索实机证据或明确排除出 R2 范围。其中 P2 搜索导航已批准排除出 R2 验收范围。
 
-048-IMG-E 任务书（commit b1d4035b）把运行时观测写成 Minis 任务，违反上述流程，故撤回。
+本轮目标：编译 R1 最终冻结审查包，逐项核对上述阻塞是否已解除或可排除，交 GPT 作最终冻结裁决。
 
-## 当前状态
+## 任务
 
-- switch_watermark 为保存闸门的静态结论已成立（048-IMG-D，GPT 阶段性通过）。
-- switch_image_save_menu 仍 OPEN/UNRESOLVED，不标废弃/未实现；不再为该 key 开新静态轮次。
-- 保存链的运行时验证，待成品推给 Arue 真机测试时一并验证。
-- 无新任务待执行。Minis 等待下一任务书。
+### F1 — E1 关联核对
+核对 results/task-048-ab-r1-mapping.md 与 results/task-048-ab-r1-runtime-evidence.md 中 E1（UI 行↔key 关联）的当前状态。逐项列出：
+- 已闭合的 E1 关联（有运行时证据或静态证据的）。
+- 仍未闭合的 E1 关联（如有），说明缺什么证据。
+- 不得新造关联，不得把候选升级为已证实。
 
-## 正式记录（不变）
+### F2 — 19/30 重算
+重算 mapping 表中的 19 项候选与 30 项未匹配：
+- 逐项确认当前分类（唯一/候选/未匹配）与 mapping 表一致。
+- 19 项候选中有无因 048-IMG-D 或运行时证据新闭合的（switch_watermark 相关除外，watermark 已闭合）。
+- 30 项未匹配是否仍为未匹配（不得按 key 猜译）。
+- 输出重算后的三数（唯一/候选/未匹配），与基线 73/16/27（2026-12-03 17:55 修订后）或后续修订对比，说明变化。
+- **统计口径（GPT 审查要求，执行时严守）**：19 项候选、30 项未匹配、基线 73/16/27、49 项 UI 归属四分类（27 已证实、2 候选、14 未归属、6 非开关行）可能来自不同阶段或不同分类维度，不能未经核对直接相加、互相替代或视为同一统计集合。执行时必须：(1) 明确 19 项候选与 30 项未匹配分别属于哪个基线表、哪个分类字段；(2) 逐项核对是否互斥、是否存在重复或跨分类；(3) 将 048-IMG-D 或已有运行时证据导致的变化逐项列出，没有新闭合则明确写“本轮无变化”；(4) 输出重算后的分类数量，并解释与 73/16/27 的差异，不得为了对齐基线而调整分类。若实际文件无法支持统计口径，按停止规则记录不一致，不得自行修正 mapping。
 
-- binary_default_registration: PRESENT_FALSE
-- binary_consumer: NONE_FOUND（D1–D3 范围）
-- save_gate_key: switch_watermark
-- image_save_menu_in_save_gate: 0 refs
-- functional_relation: UNKNOWN（静态证据倾向否证）
-- disposition: OPEN/UNRESOLVED
-- R1 最终冻结未批准，R2 继续 LOCKED。
+### F3 — 02 完整 SHA 证据
+核对冻结 02 文件（results/048S-panel-architecture/02-*.md，10,244 字节）的完整 SHA-256 证据：
+- 给出 02 文件当前完整 SHA-256（64 字符）。
+- 确认与 HANDOFF 记录的 e033a5364ec76535f45b4b89172bb729cdfb41b6144ec0cd374a6978473ebb22 一致。
+- 如不一致，说明原因（文件是否被改动）。
+
+### F4 — 搜索排除确认
+确认 P2 搜索导航排除出 R2 验收范围的裁决已记录：
+- GPT CLOSURE 裁决已批准排除（不是“原版没有搜索功能”，是当前证据不足以作确定性验收要求）。
+- 在审查包中明确写明：搜索功能不列入 R2 验收范围，R2 实施不以搜索为准。
+- 不得把排除写成“原版无搜索”。
+
+### F5 — switch_image_save_menu 冻结状态
+在审查包中明确写明 switch_image_save_menu 的冻结状态：
+- disposition: OPEN/UNRESOLVED。
+- binary_default_registration: PRESENT_FALSE。
+- binary_consumer: NONE_FOUND（D1–D3 范围）。
+- save_gate_key: switch_watermark。
+- 不标 OFF/废弃/未实现/未实现。
+- 运行时验证待成品真机测试时一并验证，不另立 Minis 任务。
+- R1 冻结裁决时，该 key 以 OPEN 状态冻结（即承认其未闭合，但不阻塞 R1 其余部分冻结）。
+- **冻结语义（GPT 审查要求）**：switch_image_save_menu 在 R1 冻结时以 OPEN/UNRESOLVED 状态纳入冻结记录。该冻结仅固定当前证据与未闭合状态，不代表该 key 的功能已闭合、已证实无效或已废弃。其运行时验证保留至成品真机测试阶段。不能将其写为 OFF、DEPRECATED、UNIMPLEMENTED 或 INERT。
+
+### F6 — 审查包交付
+新建 results/task-048-ab-r1-freeze-review.md，包含：
+- F1–F5 逐项结论（已闭合/未闭合/可排除）。
+- R1 冻结建议：冻结 / 不冻结，并列出理由。
+- 如建议冻结，列出冻结范围（哪些已闭合、哪些以 OPEN 状态冻结、哪些排除出 R2）。
+- 如建议不冻结，列出仍需补的证据（不得提议新开静态 EVIDENCE-GAP 轮次；需真机证据的，写明待真机测试时验证）。
+- **冻结建议口径（GPT 审查要求）**：F6 的冻结建议应基于 F1–F5 的实际结果，而不是预设“必须冻结”。若所有核对通过，且未闭合项已明确纳入冻结范围并保留后续真机验证责任，则可以建议冻结 R1 的当前证据基线与已完成范围。
+- **本任务书获批仅授权审查包编制，不等于 R1 最终冻结已批准；最终冻结仍需根据 F1–F6 实际交付结果另行裁决。**
+
+## 边界
+
+- 只读。不改代码、不编译、不产包、不改 mapping 基线文件、不改 02 文件。
+- 不新开静态扫描。不重复 048-IMG 已做的工作。
+- 不得把候选升级为已证实，不得按 key 猜译标题。
+- 不得把 switch_image_save_menu 标 OFF/废弃/未实现。
+- 运行时观测不是本任务范围；需真机证据的，写明待真机测试时验证。
+- 交付物只新建 results/task-048-ab-r1-freeze-review.md，不原位改写 mapping 文件或 02 文件。
+
+## 停止规则
+
+- 任何一项核对发现 mapping 基线与实际文件不一致，记录不一致并停在该项，不擅自修正基线。
+- 如发现需要新开静态扫描才能回答的问题，记录问题并停止，不扩大范围。
+- 如发现 switch_image_save_menu 有新证据（静态或运行时），记录证据并停止，不擅自改 disposition。
