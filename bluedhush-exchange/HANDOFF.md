@@ -4,7 +4,8 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-05 23:41，055-HOST-CORRECTION-3-CLOSURE-3 已推送：GPT 会话 20 任务书审查 23:41「方案可执行」；TYPES-RECOVERY REV1 同批「方案可执行」，待 CLOSURE-3 结果回后推；会话 20 在用）
+## 1. 当前状态（最后更新：2026-12-05 23:46，055-HOST-CORRECTION-3-CLOSURE-3 执行结果已回：第 6 行前缀删除、diff 仅 1 行 10 B；会话 20 在用）
+- **055-HOST-CORRECTION-3-CLOSURE-3 执行结果已回**（2026-12-05，Minis；结果文件 `results/task-048-055-host-correction-3-closure-3.md`，3,808 B，内容 SHA-256 `754028b9ba0810ba29a7b4084592204b6f3d8195a3fa18aa99c7b783449dd015`，commit `b5b1e120` 15:46:38Z = 23:46:38 +08；执行时仓库 commit `3fb9de61`（任务书推送 15:43:05Z）；结束时间未核实）：canonical（完整 LC_UUID）/分析文件/CLOSURE-2 底本（`fdfc493b…`）/CLOSURE（`3c060048…`）/CORRECTION-3（`0ad5ae7a…`）五项核验通过。**以 CLOSURE-2 为唯一底本，仅删除 §1 第 6 行命中段单元格的前缀四字符**（三汉字连写 + 空格），该单元格现**仅为 `37002e00350030002e003000`**；统一 diff **仅 1 行**、字节差 **10 B**（5,227→5,217），其余 6 行窗口/路径/大小/SHA/偏移/章节与结论逐字节未变；新副本中目标二字出现 **0 次**，新副本完整 SHA `2868415e6a00bb0034ceb27abbdf6bb73b9433c10409b58a1ef62cd183467463`（5,217 B，临时 `/tmp/closure2_fixed.md`）。**第 8 条 `HushSettingsPanel.m.o` 保持 UNKNOWN**（源缺失，未替换未重搜）；未重扫候选、未重搜命中、未重读源文件、未改已有结论；055 接线轮继续冻结。
 - **055-HOST-CORRECTION-3-CLOSURE-3 任务书已推送**（见本节当前任务书条；GPT 会话 20 任务书审查 23:41「方案可执行」（补做范围准确、无范围扩张、身份核验通过、修改底本与新文件策略通过、验收口径通过、第 8 条继续 UNKNOWN、接线轮继续冻结；执行口径提示：差异核验严格限于删除「同上段 」这几个字符，不得顺手调整其他内容）。结果文件 `results/task-048-055-host-correction-3-closure-3.md`；本轮只读，不接线、不编包、不产包。等 Minis 执行。
 - **055-HOST-CORRECTION-3-CLOSURE-2 事后审查「需补做」**（2026-12-05 23:33，GPT 会话 20）：§0、七行补录范围、七行前后窗口、第 8 条 UNKNOWN、范围控制与冻结状态全部通过；唯一未闭合项是 §1 第 6 行命中段单元格仍含「同上段」字样（完整 12 B hex 数值本身已逐行写出、不是缺失或引用，但任务书要求删除「同上」引用、结果自述验收为「无同上」，按字面验收标准不能认定为完全符合）。补做方法：仅修改新结果文件中的第 6 行命中段单元格，删除前缀「同上段 」，保留完整数值；不重扫候选、不重搜命中、不改其他窗口或结论；生成新的结果文件。当前结果尚不能判为「阶段性通过」，CORRECTION-3 链尚未就此阶段性闭合。**055 接线轮继续冻结**。
 - **055-HOST-TYPES-RECOVERY REV1 任务书已批准待推**（GPT 会话 20 窄审复核 23:41「方案可执行」：两项修改均落实——055-P0-CORRECTION 完整 64 位 SHA-256 `43366a7239959e727eaa54954f2795307f3b6a7cd76a2f0cedb7bef309c3793e`（5,158 B）及 UNKNOWN 分类措辞改写；无范围扩张、不预先批准接线；无新的执行口径缺陷。仅授权只读 types 恢复，不授权接线、编译或产包。待 CLOSURE-3 结果回后再推。）
@@ -119,10 +120,10 @@
 
 - 2026-12-04 17:40（048-IMG-C 只读，Arue 手动「执行」）：完成宿主照片菜单与保存链路静态调查（只读，全二进制）。核心证据：①**BDCustomMenuView**（Swift `_TtC5Blued16BDCustomMenuView`）用于**聊天消息长按菜单**：`BDMessageViewController longPressed:` / `exchangePhotolongPressed:message:position:` → `BDLongPressMenuView showMenuAtRect:inView:tableView:withMessage:menuItems:parentViewController:completionHandle:` → `BDCustomMenuView showMenuFrom:in:tableView:isText:`；插件对 reloadData/layout/hideMenu 的 hook 有运行时日志（CORROBORATED，追加后悔药项）。②**照片保存菜单是另一条路径**：`BDPhotoBrowserBasicCell handleLongpress:` → `gjw_actionSheet:clickedButtonIndex:` → `p_savePhoto` → `UIImageWriteToSavedPhotosAlbum`（桩 0x10641a47c；全 __text 15 处调用点已按类归属，DIRECT 静态）。③**插件介入点在保存权限闸门**：原版 508 条 hook 表含 `BDPhotoBrowserBasicCell album_ban_save/feed_pic_ban_save` 及 setter、`BDPhotoBrowserController isChatProtection/isSecurity/privatePhoto(On)/waterMarkText`（DIRECT 静态存在；替换体返回值行为 UNKNOWN）；插件字符串无 `p_savePhoto`（未替换保存本体）。④**switch_image_save_menu**：原版 v5.19.4 字符串仅 1 处（0x1d8ac7）+ 导出全局 `_HushKeyImageSaveMenu`（0x2390b0）+ 唯一 CFString 对象（0x243fd8）；全 __text 代码引用：cstring 0 处、CFString 1 处（0x18ddc）、全局槽 0 处；该唯一引用点是默认值表 `numberWithBool:0`（**默认 false**）；508 条 hook 表无该 key → **无功能消费者**（DIRECT 限静态范围）。plist 两时点 NOT_PRESENT 与注册域默认 false 不矛盾（CORROBORATED 推断）。⑤结论：Arue 原猜测（该 key 控制保存菜单）降级为待证实、静态证据倾向否证；按禁令不标 OFF/废弃/未实现。交付 `results/task-048-img-c.md`（14,385B）。未改代码/配置、未编译、未产包；108+1、R1/R2、-47/-52 冻结不变，049 不启动。
 ### 档案更新记录（最近 3 次）
+- 2026-12-05（CLOSURE-3）：第 6 行前缀删除，diff 仅 1 行/10 B；新副本 `2868415e…`；第 8 条 UNKNOWN 维持；结果 `754028b9…`、commit `b5b1e120`。
 - 2026-12-05（CLOSURE-2）：七行窗口逐行补录（无「同上」，逐行完整 SHA 核对）；第 8 条 UNKNOWN 维持；结果 `fdfc493b…`、commit `3f8fe1dc`。
 - 2026-12-05（UPLOAD-VERIFY-CORRECTION-2）：4097 清单逐项 = namelist（编号连续、重复 0、摘要 `c6ad508a…` 两侧同）；/proc 覆盖未核实；结果 `0cf4196b…`、commit `74ed97a9`。
 - 2026-12-05（055-HOST-CORRECTION-3-CLOSURE）：六个 .a 元数据 UNKNOWN（字符串层 0/0）；汇总 37 已证实 + 6 UNKNOWN；14 次命中窗口 13 条已补/1 条缺文件；命令记录补齐；结果 `3c060048…`、commit `aa7809ba`。
-- 2026-12-05（055-HOST-UPLOAD-VERIFY-CORRECTION）：写入进程 `/proc` 扫描无句柄（21:43:42）；4097 条清单逐条；六项版本串全 0；结论(a)维持；结果 `0f25c9a9…`（303,492 B）、commit `1bd1ea64`。
 
 
 
