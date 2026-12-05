@@ -1,7 +1,7 @@
 # 任务 048-056-P0-B3-CORRECTION-2 — 第 46 条 orig 槽定点核验（只读）
 
 - task_id: 048 · task_revision: 056-P0-B3-CORRECTION-2 · 类型：只读定点核验（未改代码、未编译、未产包、未新增 hook、未接线、未改写已有结果文件）
-- 执行锚点：执行时仓库 commit `__CMT__`（任务书 REV1 推送）；结果引入 commit 见提交报告；**结束时间未核实**
+- 执行锚点：执行时仓库 commit `db36f15f19`（任务书 REV1 推送）；结果引入 commit 见提交报告；**结束时间未核实**
 - 未改写 `task-048-056-p0-b3-correction.md` / `task-048-056-p0-b3.md` / `task-048-056-p0.md` / `task-048-056-p0-correction.md`。
 
 ## 0. 基线
