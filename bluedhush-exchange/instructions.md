@@ -1,58 +1,75 @@
-# 任务 048-056-P0-B3-CORRECTION-2 — 第 46 条 orig 槽定点核验（只读）
+# 任务 048-055-P0 — Unlock 本地 VIP 15 条 hook 原版核验（只读）
 
-- task_id: 048 · task_revision: 056-P0-B3-CORRECTION-2 · 类型：只读定点核验（不改代码、不编译、不产包、不新增 hook、不接线、不重写已有结果文件）
-- 结果文件：`results/task-048-056-p0-b3-correction-2.md`（新增核验记录，执行完立即推 GitHub 并报内容 SHA-256；不得改写 `results/task-048-056-p0-b3-correction.md`、`results/task-048-056-p0-b3.md`、`results/task-048-056-p0.md` 与 `results/task-048-056-p0-correction.md`）
-- 本轮不产包（只读核验，无成品包）
-- 依据：056-P0-B3-CORRECTION 结果（11,052 B，内容 SHA-256 `7f81af8a0954aed81599017a29519f3f962bc3a21b091dfd5a442d12c738a10a`）+ GPT 会话 18 事后审查裁决（2026-12-05 18:40，「需补做」，会话 https://chatgpt.com/c/6b13e9b1-8880-83ec-a170-4b9eeffce646）
-- 接手确认（HANDOFF §8，执行前复述）：(1) 当前任务 048-056-P0-B3-CORRECTION-2，第 46 条 orig 槽定点核验；(2) 结果文件 `results/task-048-056-p0-b3-correction-2.md`，边界为只读核验；(3) 三条铁规则——先核 types 再写替换；入口日志为 0 只查安装；原版 dylib 绝不推公开仓库。
+- task_id: 048 · task_revision: 055-P0 · 类型：只读分析（未改代码、未编译、未产包、未新增 hook、未接线、未改写已有结果文件）
+- 结果文件：`results/task-048-055-p0.md`（执行完立即推 GitHub 并报内容 SHA-256；不得改写 048-C / 056-P0 / 054 各轮 / 050 结果文件）
+- 本轮只读，不接线、不编包、不产包；-47 零改动；R1 冻结未动。
 
-## 0. 背景与核验范围（只核一处决定性异常，不重跑已闭合项）
+## 0. 身份核验与漂移处理（先做，不通过则 §1 对照列记 UNKNOWN）
 
-GPT 会话 18 对 056-P0-B3-CORRECTION 结果的事后审查裁决为「需补做」（2026-12-05 18:40）：补证整体质量较高，三项补证的结构、证据分层及停止边界基本符合 REV1 任务书，但不能认定三项全部闭合。**已闭合两项不重做**：② 26 key 存在性/唯一性统计（CFString 26/26 存在、26/26 唯一；全局槽 26/26 存在、26/26 唯一；重复/缺失/异常均为 0；计数口径已说明）阶段性闭合；③ B4 措辞降级闭合（分层表述已落实，未扩大比对、未改写 B3 结果文件）。**唯一决定性阻断项**：第 46 条 hook 的 orig 槽地址异常，须定点核验。
+- canonical：`/root/bluedhush/BluedHush_5.19.4_1031-0011.dylib`，须为 2,826,832 B / SHA-256 `57c990affc2f940e6bd93254fcebf3bd744be8e8628f7449cf00f67ef3020063` / LC_UUID `4C4C4458-5555-3144-A1F0-8DB24AFF3DFD` / arm64，四项全过方可继续。
+- 分析文件：`/tmp/imgc048/OriginalHush.dylib`，须与 B3 基线一致：2,992,960 B / SHA-256 `faba6aec494070fad3bd402de159842b93472da6e7f52fc6f4d9c443ca7d717c`。缺失或漂移时 §1 对照列记 UNKNOWN、§2/§3/§4 继续执行，不得用其他文件替代。
+- 宿主二进制：`/tmp/imgc048/Blued`（Blued 7.50.3 脱壳版，§3 查 types 用）。身份核验：预期大小 **247,569,909 B**（既定基线）；本轮须记录实际文件的大小与 SHA-256，并确认版本标记（CFBundleShortVersionString 7.50.3 / build 号）确为预期文件。**大小不符或版本无法确认时，§3 的 types 全记 UNKNOWN**，不得把该文件查出的 types 当作已确认的宿主签名。宿主缺失则 §3 全记 UNKNOWN，不得编造。
+- 工具链：`llvm-objdump` + capstone；未用 Theos。
+- **关键事实（不得搞错）**：下表 15 行的 `repl` 地址取自深挖报告 §6 / 工程 `Modules/HushUnlock.m`，是**原版 replacement 函数地址，不是 orig IMP**（054-SVGA 轮已证实：设计表的 origImp 列 = replacement 地址）。本轮任务之一就是用安装点扫描（`bl 0x1d6ee8` 全 `__text` + 回溯 `adr x2` / `add x3`）找出每条真正的 orig 槽地址；找不到则该行 orig 槽记 UNKNOWN，不得把 replacement 地址当 orig IMP 写。
 
-第 46 条记录（B3-CORRECTION 结果 §1）：SmAntiFraud `startDetector:`，repl 0x159428；canonical 安装点 0x155ad0；**canonical orig 槽 0x155ad0**；分析文件安装点 0x155ad0；**分析文件 orig 槽 0x155ad0**。安装点是调用 MSHookMessageEx 的代码位置，orig 槽是供原始 IMP 保存使用的存储位置，两者是不同概念；本行 orig 槽与安装点地址完全相同，且 0x155ad0 位于代码区，而其余 23 条的 orig 槽全部位于 0x298xxx–0x299xxx 存储区——属于需要解释的异常。**不能仅凭两文件地址相同就认定两者都正确**：同一个扫描器可能在两个文件上产生相同的识别错误。本轮只做以下定点工作，不重跑已完成的全量调查，不重审已闭合项。
+## 0.5 清单完整性核验（先于 §1 逐条核验；不闭合则 §1 不得静默沿用 15 行）
 
-canonical 原版（`/root/bluedhush/BluedHush_5.19.4_1031-0011.dylib`，2,826,832 B / SHA-256 `57c990affc2f940e6bd93254fcebf3bd744be8e8628f7449cf00f67ef3020063` / LC_UUID `4C4C4458-5555-3144-A1F0-8DB24AFF3DFD` / arm64）与分析文件（`/tmp/imgc048/OriginalHush.dylib`，2,992,960 B / SHA-256 `faba6aec494070fad3bd402de159842b93472da6e7f52fc6f4d9c443ca7d717c`）均已在沙盒内。执行者仍须先重验 canonical 四项与分析文件大小/SHA（与 B3 基线一致）方可使用；任一项不符 → 停下并报告，不得用其他文件顶替；分析文件缺失或漂移时 §1 对照列记 UNKNOWN、§2/§3 可独立完成的部分继续执行（沿用 B3-CORRECTION 任务书 REV1 的身份核验与漂移处理规则）。
+- 来源 A（048-C 设计）：`results/task-048-c-design.md`，30,876 B，内容 SHA-256 `eec548d6f01b0a481c775d910250e967ac4e652944467bb6f8d613d83ca24949`；模块登记表第 15 行（Unlock 15 条）、Unlock 小结第 259 行（「15 全 NULL；归属 UNKNOWN」）。记录核对时的实际 SHA 与行号。
+- 来源 B（工程）：`Modules/HushUnlock.m`，2,355 B，内容 SHA-256 `cd05e3410e2de4802ab187fad22859fc867675f8056dc2e1c06797ff105182d8`；`kHushUnlockHooks` 数组第 13–29 行、15 条记录第 14–28 行。记录核对时的实际 SHA 与行号。
+- 对两份来源分别核对：应有 hook 总数（048-C：15；HushUnlock.m：15）、实际匹配数、缺失项、额外项、方法名或 replacement 地址不一致项。**只有两份来源都能闭合到 15/15，才能认定清单完整**；否则差异项记 UNKNOWN，不得静默沿用现有 15 行继续 §1。
+- 上述 SHA 取自父侧本地副本；执行时须对沙盒侧副本重验 SHA，不一致时以沙盒侧实测为准并记录差异。
 
-## 1. 核验 1：第 46 条 orig 槽指令级核验（canonical 与分析文件分别验证）
+## 1. 15 条 Unlock hook 逐条核验（canonical 与分析文件）
 
-定位第 46 条 canonical 安装点 0x155ad0 附近的**完整指令序列**，确认 `bl 0x1d6ee8`（MSHookMessageEx 桩）、前序 `adr x2`（replacement）与 `add x3`（orig 槽）的实际寄存器与数据流。必须证明 x3 最终指向的确实是 orig 存储槽，而不是代码地址、临时计算地址或错误回溯到的指令地址。对分析文件执行相同的指令级验证。
+逐行核验下表 15 行。对每行记录：① replacement 地址在两文件是否存在、函数长；② replacement 反汇编行为（返回什么常量/读哪个 key/调不调 orig，贴关键分支指令）；③ 安装点地址（`bl` 地址）与 orig 槽地址（两文件分别给，逐项列出）；④ 该行是否一对一（安装点数/槽数，重复/多对一逐地址列出）。
 
-要求：
-- 逐条贴出 0x155ad0 附近的完整指令序列（canonical 与分析文件各一份，至少覆盖 `bl 0x1d6ee8` 前序 7 条指令及后序 2 条指令，含地址、字节、助记符、操作数；若实际参数传递跨越更长指令窗口，扩大到能完整呈现数据流为止，并说明窗口）。
-- 明确给出第 46 条**正确的 orig 槽地址**（canonical 与分析文件各一）；若核验后仍为 0x155ad0，必须提供足以证明其有效的结构和引用证据（例如该地址处确为可写存储槽、且存在其他引用指向同一槽）；若无法证明，记 **UNKNOWN**，不得计入 24/24 一致。
-- 若第 46 条地址错误：必须修正该行，并重新核验其对应 key（switch_device_intercept 0x239298）、安装点及 orig 槽结论；同时说明扫描器误识别的原因（回溯窗口、寄存器、指令形态），并判断该误识别是否可能影响其余 23 条（逐条说明影响/不影响的依据，不得只写总体结论）。
-- 若定点验证发现扫描逻辑存在系统性错误：记录错误范围与影响行，并按停止规则 (4) 处理，不得隐瞒、不得扩大到重扫全部 619 个安装点（除非 GPT 另行裁决）。
+| # | 类 / 方法 | repl（原版 replacement 地址） |
+|---|---|---|
+| 1 | BDPrivilegeService `canGotoSecondLevelViewWithPid:` | 0x11c4a0 |
+| 2 | BDPrivilegeService `isHavingSomePrivilege` | 0xd7d78 |
+| 3 | BDPrivilegeService `isHavingThePrivilege:` | 0xd7cf4 |
+| 4 | BDPrivilegeService `needToBuyPrivilege:sender:` | 0xd7dfc |
+| 5 | BDShadowPrivilegeController `distanceFromLocation` | 0xbac08 |
+| 6 | BDShadowPrivilegeController `inserShadowSetRecordWithKeyword:` | 0xba6c0 |
+| 7 | BDShadowPrivilegeController `p_confirmAction` | 0xba5b8 |
+| 8 | BDShadowPrivilegeController `selectApplePlacemark:` | 0xba2e0 |
+| 9 | BDShadowPrivilegeController `selectGaodePOI:` | 0xba0e4 |
+| 10 | BDVIPPrivilegeConfigModel `is_filter_ads` | 0x11885c |
+| 11 | BDVIPPrivilegeConfigModel `is_global_view_secretly` | 0x117398 |
+| 12 | BDVIPPrivilegeConfigModel `is_improve_backlist` | 0x1187c8 |
+| 13 | BDVIPPrivilegeConfigModel `is_view_secretly` | 0x118724 |
+| 14 | BDVIPPrivilegeConfigModel `is_vip_annual_mark` | 0x118974 |
+| 15 | BDVIPPrivilegeConfigModel `is_vip_mark` | 0x1188f0 |
 
-## 2. 核验 2：24 个 repl 的匹配计数表
+- replacement 行为只写反汇编证实的（DIRECT），推测记为推测；未反汇编的记「未分析（仅登记）」，不得写成已证实。
+- 15 条在 048-C 中全为 NULL 骨架、归属 UNKNOWN（E-C04）；本轮不接线，只给每条的行为证据与归属判断（见 §4）。
 
-补充 24 个 repl 各自的匹配计数：每个 repl 对应的安装点数量、orig 槽数量，以及是否存在重复或多对一情况。逐项列出（24 行），至少包含：hook 编号 | 类/方法 | repl | 安装点数量（canonical / 分析文件） | orig 槽数量（canonical / 分析文件） | 安装点地址列表 | orig 槽地址列表 | 是否存在重复/多对一 | 结论。
+## 2. 门控 key 定位（每条 replacement 读哪个开关）
 
-规则：若某 repl 对应多个安装点或多个 orig 槽，逐个列出地址，不得只给计数；若存在重复或多对一，逐项说明并记为「待处理差异」，不得强行凑平；若全部为一对一，明确写出「24/24 一对一，无重复、无多对一」。第 46 条按 §1 核验后的正确地址（或 UNKNOWN）填入本表。
+- 对 §1 的每条 replacement，用 xref / LC_FUNCTION_STARTS 方法列出它读到的 `switch_*` key（槽地址 + key 名），无读 key 的记「无 key」。
+- 重点核对 5 个 unlock 类 key 是否被这 15 条中的某条读取：`switch_privacy_unlock`、`switch_follow_unlock`、`switch_blacklist_unlock`、`switch_exchange_unlock`、`switch_visitor_unlock`（048-C §2.3：归属 UNKNOWN，跨 Privacy/Unlock/Stalk 冲突，无 xref 证据）。读到哪个就记哪个；没读到就记「本轮 15 条均未读该 key」，不得把 key 硬分给某条。
+- 另核对本地 VIP 总开关：**在原版配置 key 清单（`__cstring` 区配置 key 表，约 136–138 个 key）中按 vip / privilege / local_vip / svip / annual / mark 等子串搜索本地 VIP 相关候选 key**，而非只搜索预设名称。对每个候选 key 记录原版字符串、槽地址、xref/读取位置及对应 replacement；若未发现，结论只写「**在本轮已核验的原版配置 key 范围内未发现本地 VIP 总开关**」，不得扩大为原版绝对不存在。
+- key 的工程默认值与原版默认值：工程侧可引 HushConfig；原版默认值记 UNKNOWN，除非有直接证据（不得用工程默认值冒充原版默认值）。
 
-## 3. 核验 3：扫描器可审计信息
+## 3. Types（宿主 class_ro，逐条给，不得猜）
 
-B3-CORRECTION 结果只记录了脚本名 `b3_tbl.py` 与核心扫描方法，未提供脚本本体或其 SHA-256、实际执行命令与参数。本轮补齐（不重扫全部 619 个安装点，除非 §1 发现系统性错误）：
-- `b3_tbl.py` 的沙盒路径与 SHA-256（若脚本已不在沙盒或被修改，记录实际状态；若为本次核验重写/修正的脚本，记录新脚本路径与 SHA-256，并说明与原脚本的差异）。
-- 实际执行命令与参数（完整命令行，含输入文件路径、输出方式、关键参数）。
-- 扫描方法的关键参数或方法标识（`bl 0x1d6ee8` 桩地址、回溯窗口 7 条指令、adr x2 / add x3 识别规则），与 B3-CORRECTION 结果 §0/§1 的记录一致；若实际执行与记录不符，逐项说明差异。
+- 对 §1 的 15 个（类，方法）逐条查宿主 `/tmp/imgc048/Blued` 的 class_ro，给出完整 types 编码（如 `c16@0:8` 形态）与实例/类方法区分；查不到的记 UNKNOWN。
+- 写 replacement 前必须先核 types（2026-12-01 签名根因教训）；本轮只记录，不写 replacement。
+- 注意：Enhancer 抽取中 485 条 types 全 UNKNOWN——那是 Enhancer 侧的缺口，不是本轮的；本轮 types 以宿主 class_ro 为准。
 
-## 4. HANDOFF §1 措辞修正（本轮结果文件与 HANDOFF 更新均须采用）
+## 4. 交叉证据与归属判定（只作对照，原版为准）
 
-GPT 18:40 裁决：B3-CORRECTION 结果 §6 的「三项补证完成」在第 46 条 orig 槽尚未核实的情况下过于确定。**本轮结果文件与后续 HANDOFF 更新一律采用以下准确措辞，不得再写「三项补证完成」**（直到 §1 核验闭合且 GPT 窄审通过）：
+- fkj 第 9 组（本地 VIP，BluedHook-main.zip Tweak.xm）：`LoginData vip_grade` = 2 等强制、BDPrivilegeService `isHavingThePrivilege:` → YES。只作行为参考：核对原版 §1 第 3 行 replacement 是否同样返回 YES（或读 key 后条件返回）；不一致处如实记录，不得把 fkj 行为写成原版行为。
+- Enhancer HeIsLocalVIPEnabled（enhancer-key-materials.md §3.4，DIRECT）：BDPrivilegeService `isHavingThePrivilege:`（类方法，Enhancer repl 0x85878，orig 槽 0x173ea0）——HeIsLocalVIPEnabled 或 HeIsMapAvatarClearEnabled 开时返回 YES，否则走 orig；BDProfile `vip_grade`（实例方法，Enhancer repl 0x85490，orig 槽 0x173e68）——返回 2。只作对照；Enhancer 的地址/槽位与 BluedHush 原版无关，不得混用。
+- **BDShadowPrivilegeController 5 行归属判定**：048-C 称其为「选址面板」，可能属于定位/身边而非 Unlock。对每行给出归属判断：Unlock / Location-Nearby / UNKNOWN，并附一句证据（方法名语义、读 key、调用关系均可作据；无据则记 UNKNOWN，不得强行归属）。
+- **边界（铁律）**：本轮只做本地 VIP 的静态核验；**不碰 HushLicense 授权门禁**（049 范围：爸爸用老师给的授权码在手机上正常激活；不分析、不实现授权绕过）。BDPrivilegeService 的 4 行若涉及授权判定，只记录行为，不给出绕过方案。
 
-> 三项补证中，26 key 存在性/唯一性统计已闭合，B4 措辞降级已闭合；24 条非零 hook 地址对表已完成，但第 46 条 orig 槽地址存在安装点与槽地址重合异常，需定点核实后方可认定该项闭合。056-P0 当前维持此前阶段性通过状态，不得记完整通过。
+## 5. 交付物与停止规则
 
-本轮结果文件 §6（HANDOFF §1 记录）按此措辞填写实际结果；若 §1 核验仍未闭合，按实际逐项记录（第 46 条状态、24 行匹配计数、扫描器审计信息），不得预写「三项补证完成」或「第 46 条已闭合」。
-
-## 5. 交付物与验收
-
-结果文件 `results/task-048-056-p0-b3-correction-2.md` 必须包含：§0 基线复核（执行时仓库 commit、canonical 原版 SHA 核验结果、分析文件身份核验结果；结束时间未核实维持原样，不得推算或补造）与漂移记录。§1 第 46 条指令级核验（两文件完整指令序列 + 正确 orig 槽地址或 UNKNOWN + 误识别原因 + 对其余 23 条的影响判断）。§2 24 行匹配计数表（安装点数/orig 槽数/地址列表/重复或多对一逐项说明）。§3 扫描器可审计信息（脚本路径与 SHA-256、实际命令与参数、方法标识；与记录不符处逐项说明）。§4 证据状态更新（§1–§3 核验后的最新状态；已闭合的 26 key 与 B4 措辞结论维持不变，不重列）。§5 未闭合项（E-C11/E-C17/E-C14 维持未闭合；若第 46 条仍 UNKNOWN 则列为未闭合项；其余 056 表项保持原分级；全部条目「静态判定，未运行时核验」）。§6 HANDOFF §1 记录（按 §4 修正措辞填写实际结果，不得预写完成结论；实际 SHA/commit 由 Minis 或父侧补记）。不得改写 B3-CORRECTION、B3、056-P0、056-P0-CORRECTION 结果文件，不得改写 054-P0 / 054 / 050 / 048-C / C-REV2 结果文件，不得新建其他结果文件。
-
-停止规则：(1) 只做本任务书范围；超出范围先停，写入结果文件「未做」并说明原因。(2) canonical 原版定位不到，或 SHA/大小/LC_UUID 任一项不符 → 停下并报告，不得用其他文件顶替做核验。(3) 分析文件缺失或漂移 → 按 §0 身份核验与漂移处理规则记录；§1 对照列记 UNKNOWN；§2/§3 可独立完成的部分继续执行。(4) §1 发现扫描逻辑存在系统性错误 → 记录错误范围与影响行，停下并报告，不得自行重扫全部 619 个安装点、不得隐瞒。(5) 第 46 条 orig 槽无法证明 → 记 UNKNOWN，不得计入 24/24 一致，不得强行凑平。(6) 需要裁定 E-C11 划界或 E-C17 解除条件 → 停下并报告（本轮只产出证据，不裁定）。(7) 需要改动 R1 冻结基线（含解除 switch_version_spoof 冻结）→ 停下并报告，不得擅自改动。(8) 需要为核验新增 hook 或改动冻结模块 → 停下并报告，不得擅自做。(9) 需要碰 HushLicense 或分析授权绕过 → 停下并报告（049 范围）。
-
-决定性验证问题（本轮验收只认这三问，缺一不可）：(1) 第 46 条 orig 槽是否已指令级核验（两文件完整指令序列是否贴出；x3 数据流是否证明指向真实 orig 存储槽；正确槽地址是否明确给出或记 UNKNOWN；误识别原因与对其余 23 条的影响判断是否逐条说明）？(2) 24 个 repl 的匹配计数表是否逐项列出（安装点数/orig 槽数/地址列表/重复或多对一逐项说明；第 46 条是否按核验后地址或 UNKNOWN 填入）？(3) 扫描器可审计信息是否补齐（脚本路径与 SHA-256、实际命令与参数、方法标识；与记录不符处是否逐项说明），且 HANDOFF 措辞是否已按 §4 修正（不得再写「三项补证完成」）、未改写已有结果文件？
+- 交付物：只新增 `results/task-048-055-p0.md`（§1 逐行表 + §2 key 表 + §3 types 表 + §4 归属表 + 未闭合项清单）。不得改写任何已有结果文件，不得新增其他文件。
+- 停止规则：(1) canonical/分析文件身份核验不通过 → §1 对照列记 UNKNOWN 后继续，不得停整个任务；(2) 某行 replacement 地址在两文件均不存在 → 该行记「地址不存在」，继续其余行；(3) 发现扫描器系统性错误（如多行安装点/槽地址成批异常）→ 记录影响范围并停止该节，不自行重扫全部 619 处；(4) 只读：任何情况下不改代码、不编译、不接线、不产包；(5) 结束时间未核实则保持未核实，不得推算或补造；实际 SHA 与 commit 由执行后补记，不预造结果。
+- 三项决定性验证问题（GPT 窄审用）：Q1 §0.5 的清单是否两份来源均闭合 15/15、§1 的 15 行是否逐行有 replacement 存在性、行为、安装点与 orig 槽地址（找不到的是否记 UNKNOWN 而非编造）；Q2 §2 的 key 归属是否有直接证据（5 个 unlock key 与本地 VIP 候选 key 搜索范围及证据是否如实记录）；Q3 宿主二进制身份是否核验通过、§3 types 是否逐条来自已确认的宿主 class_ro、§4 归属判定是否有据、授权门禁是否未碰。
 
 ## 6. GPT 审查裁决填空区（由父侧填入，不由执行者填写）
 
-GPT 会话 18 任务书审查裁决（2026-12-05 18:50，会话 https://chatgpt.com/c/6b13e9b1-8880-83ec-a170-4b9eeffce646）：**「方案可执行」，未发现必须修改的内容**。四项逐项核对全通过：第 46 条 orig 槽指令级核验（§1 两文件分别贴完整指令序列、验证 x3 数据流，给出正确地址或 UNKNOWN）通过；24 个 repl 匹配计数表（§2 24 行逐项列安装点数、orig 槽数、地址列表及重复/多对一情况）通过；扫描器可审计信息（§3 脚本路径、SHA-256、完整命令、参数和方法标识）通过；HANDOFF 措辞修正（§4 明确禁止预写「三项补证完成」，并提供准确模板）通过。范围符合上轮裁决：不重跑 619 个安装点，不重做已闭合的 26 key 与 B4 项，不改写已有结果文件；只有发现系统性扫描错误时才停止并报告，不擅自扩大调查。执行后只按任务书三项决定性验证问题验收；本轮执行结果若全部闭合，可再授予本次补证通过，并据此确认 056-P0 的「阶段性通过」状态；不得因此升为「完整通过」。
+GPT 会话 18 任务书审查初审（2026-12-05 19:18）：「需修改」，3 项——① §1 增加清单完整性核验（048-C 与 HushUnlock.m 两份来源 15/15 闭合）；② §0/§3 增加宿主二进制身份核验（大小/SHA/版本标记，未确认则 §3 全 UNKNOWN）；③ §2 本地 VIP 总开关改为在原版配置 key 清单中按子串搜索候选 key、未发现只作范围限定结论。REV1 已按此修好（§0.5 新增、§0 宿主身份核验、§2 搜索范围、Q1/Q2/Q3 同步）。GPT 会话 18 REV1 窄审复核（2026-12-05 19:20）：**「方案可执行」，可直接推 Minis**；三项修改逐项落实，无剩余必须补正项；本裁决只批准 055-P0 只读分析轮，不预先认可执行结果，也不授权接线、编译或产包。
