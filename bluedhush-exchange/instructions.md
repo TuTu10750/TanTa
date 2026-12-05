@@ -1,247 +1,213 @@
-# 任务 050 — Gallery 照片与相册实施（接线 + 编包）
+# 任务 054-P0 — Purify 证据优先筛选（只读）
 
-- task_id: 048 · task_revision: 050 · 类型：实施（接线 + 编包）
-- 前置：048-C1 已阶段性闭合（2026-12-05 00:49，GPT 会话 13「阶段性通过」）；054 已阶段性闭合（2026-12-05 08:43，GPT 会话 14「阶段性通过（只读设计阶段）」，054-REV1 结果 commit 8d8e521e，6,642 B，内容 SHA-256 dce79a59…，blob c0fa3beb…；E-C05 未闭合/P3，master 关系 UNKNOWN）。本轮为终极方案 §4 第 1 行（050 Gallery）的实施轮，P2 顺序第 1 位。
+- task_id: 048 · task_revision: 054-P0 · 类型：只读证据筛选（不改代码、不编译、不产包、不新增 hook）
+- 前置：054 已阶段性闭合（2026-12-05 08:43，GPT 会话 14「阶段性通过（只读设计阶段）」，054-REV1 结果 commit 8d8e521e，6,642 B，内容 SHA-256 dce79a59…，blob c0fa3beb…；E-C05 未闭合/P3，master 关系 UNKNOWN）；050 已阶段性通过（2026-12-05 09:35，GPT 会话 14「阶段性通过」，证据处置阶段；功能接线与真机实施尚未开始）。本轮为终极方案 §4 第 2 行（054 Purify）的证据优先阶段，按 GPT 09:35 路线，不直接进入 hook 接线实施。
 - 本任务书须经 GPT 会话 14 审查至「方案可执行」后方可推送执行；执行结果文件由 Minis 完成后立即推送 GitHub，不得等待 GPT 对结果的审查。GPT 对执行结果进行事后审查，审查结论及必要补正记录另行提交。
-- 修订：本稿为 REV1（GPT 会话 14 2026-12-05 09:08 裁决「需修改」后修订：§4 保存闸门改只核验不接线；§10 验收分母改批准接线开关；新增 §13 GPT 审查边界；其余按裁决接受）。GPT 复审通过后以本稿推送。
+- 修订：本稿为 REV1（GPT 会话 14 2026-12-05 09:51 裁决「方案可执行」后修订：§6 deleteFlashListFromFile 核查由 5 项改为 6 项（types 单列第 3 项，GPT 第 4 问非阻断建议）；§10 验收第 5 项同步为 6 项；§13 填入 GPT 审查边界；其余按裁决接受）。GPT 裁决基于任务书要点及父侧核验说明，未逐字审查全文。GPT 复审通过后以本稿推送。
 
 ## 0. 前置与基线
 
-1. **只交两个新文件**：结果文件 `results/task-048-050.md`（本轮全部证据、接线记录与验收结论）+ 成品包 `builds/BluedHush.deb` / `BluedHush.dylib` / `BluedHush.plist`（仅覆盖式命名，不得带版本号；试包编号顺延为 -55，若构建计数顺延不一致，以实际构建计数为准并记录）。**推送时序不同**：结果文件执行完**立即推 GitHub**并报内容 SHA-256（新立规，不得等 GPT 审查）；成品包须等 GPT 对结果文件的事后审查通过后再推（见 §8）。
-2. **命名核对**：结果文件 `results/task-048-050.md` 已按 HANDOFF §4 与既往轮次核对——HANDOFF 格式为 `results/task-XXX-<英文短名>.md`；054 用 `task-048-054-design.md`、054-REV1 用 `task-048-054-rev1.md`、R2 实施用 `task-048-r2-implementation.md`。本轮取 `task-048-050.md`（task-048-<revision> 词干，与 054-REV1 结构一致，省略短名）；若 GPT 要求加短名，改为 `task-048-050-implementation.md`，改动须记录。
+1. **只交一个新文件**：结果文件 `results/task-048-054-p0.md`（本轮全部证据、筛选记录与候选清单）。**推送时序**：结果文件执行完**立即推 GitHub**并报内容 SHA-256（新立规，不得等 GPT 审查）；GPT 对执行结果进行事后审查，审查结论及必要补正记录另行提交。本轮不产包（只读筛选，无成品包）。
+2. **命名核对**：结果文件 `results/task-048-054-p0.md` 已按 HANDOFF §4 与既往轮次核对——HANDOFF §4 格式为 `results/task-XXX-<英文短名>.md`；054 用 `task-048-054-design.md`、054-REV1 用 `task-048-054-rev1.md`、050 用 `task-048-050.md`、R2 实施用 `task-048-r2-implementation.md`。本轮取 `task-048-054-p0.md`（task-048-<revision> 词干，与 054-REV1 结构一致）；若 GPT 要求加短名，改为 `task-048-054-p0-screening.md`，改动须记录。
 3. **审计基线**：源码快照 `project-sync/proj-R2-FIX1.tar.gz`，SHA-256 `b41d97513ce0c0709515bd6c41ffbd0cab537411e06e10d5e9e1579180240988`；`HushSettingsRows.inc` SHA-256 `57b0edc444d76fe24392d65e82c8b3e711d62713b85179571b6b854caa36d839`；父侧行表 SHA-256 不可直接读取 → UNKNOWN。调查路径：工程源码 `/tmp/r2work/BluedHush`；宿主 7.50.3 脱壳二进制 `/tmp/imgc048/Blued`（C1-REV1 同款路径；若路径有变，记录实际路径）；原版 dylib `/root/bluedhush/`。记录执行时仓库 commit、结果推送 commit 与源码基线 commit（结果推送 commit 与源码基线不同源，须分别记录）。
-4. **基线复核（DIRECT，与 C1/C1-REV1 一致，无新漂移方可继续）**：109 SwitchRow / 108 唯一 key（`switch_regret_auto` 重复 2 行）；四类 7/49/47/6=109；Defaults∩面板 108/108、Defaults−面板 28；mapping∩面板 88、mapping−面板 28。漂移先记录、不强行凑平、不改冻结基线。
-5. **048-C1 结论逐项（本轮的全部出发点，以 C1 为准；048-C §2.7 曾标 5 开关全 CANDIDATE，C1 已修正，修正处见下）**：
-   - Gallery 20 条 hook 登记：origImp 全部非 0（无 BLOCKED_ORIG_UNKNOWN）；replacement 全部 NULL 骨架；与 5 key 的功能对应全部「无」（C1 §1.2）。
-   - 5 开关：3 CANDIDATE（switch_chat_gallery、switch_chat_gallery_ball、switch_legacy_auto_import）+ 2 UNKNOWN（switch_chat_album 归属冲突、switch_auto_pick_photo 无槽 xref）（C1 §1.1）；5 开关在重建工程内 0 处读取（消费者读取全 0）。
-   - 20 条 types：15 条 B 档（宿主 7.50.3 脱壳二进制 class_ro 方法表，DIRECT）+ 5 条 UNKNOWN（C1-REV1 §1）；A 档 `objc_meta.txt` 沙盒内不存在；C 档无显式 types 常量。
-   - 安装器：`HushInstallGallery`（`Modules/HushGallery.m`）只做计数循环 `(void)cls; (void)sel; pending++`，**未调用 `HushPatch hookClass`**，即使恢复也不会实际安装（C1 §1.2/§2 DIRECT）；`Tweak.x:40` 注释「临时禁用，二分定位」，禁用起点早于 project-38 快照，原因 UNKNOWN；entry 日志就绪 0/20（C1 §2）。
-   - switch_watermark 归属 UNKNOWN（C1 §3.3）：原版消费者在 BDPhotoBrowserBasicCell，不在 Gallery；Gallery 20 条无该宿主类；**不列 CANDIDATE**。048-C §7「闸门归属 E-C06 定为 Gallery 050」的表述是范围建议，不是已证实归属结论；本轮以 C1 §3.3 为准，**不预设闸门归 Gallery**（见 §4）。
-   - C1-REV1 追溯信息（父侧已核对，GPT 00:49 复审「阶段性通过」）：结果文件 5,619 B，SHA-256 `1fd4c000…`，blob `40c754a5…`；首次推入 commit `38a35d86cc`，其后记录行清理 commit `456404a049`；38a35d86cc 提交信息写「B档16条」与正文 15 条差 1，**正文为准，Minis 笔误**，不构成新补做项。C1-REV1 的 5 UNKNOWN 措辞已按 GPT 00:44 收紧：不写「方法继承自 UIKit（UIView）」为已证实，改为「目标类 class_ro 未发现该方法；UIKit 元数据及完整 superclass/declaring-class 链尚未确认」。
-   - **C1 闭合不等于批准接线**：GPT 00:49 裁决明确——048-C1 阶段性闭合「不等于批准 Gallery 接线、恢复安装器、编译或产包」。本轮接线内容仍须经本任务书的 GPT 审查，逐条按 §1–§5 的证据规则执行。
-6. **终极方案 §4 第 1 行（本轮范围）**：20 条 hook 接线（5 UNKNOWN types 为 ABI 前置条件，未确认不 hook）+ 5 开关接线（3 CANDIDATE + 2 UNKNOWN）+ 恢复 HushInstallGallery（现只计数不安装）；验收：本轮批准接线的开关逐项运行时验证（2 个 UNKNOWN 不计入分母），保存原图无水印在主页相册验证。证据来源：048-C1/C1-REV1；fkj 保存闸门；Enhancer 闪照转视频（VIDEO_URL）与 setter 对照。
-7. **裁决点 5 的 3 条硬约束（终极方案 §5，GPT 02:39 同意，本轮逐条遵守）**：①本轮开始前先列出本轮 hook 清单及其证据状态（即 §2 表）；②只分析本轮功能依赖的 hook，不因同类或同 key 自动扩大范围；③本轮结束后更新证据台账，未分析项保持 UNKNOWN，不影响已闭合部分的验收。
+4. **基线复核（DIRECT，与 054/050 一致，无新漂移方可继续）**：109 SwitchRow / 108 唯一 key（`switch_regret_auto` 重复 2 行）；四类 7/49/47/6=109；Defaults∩面板 108/108、Defaults−面板 28；mapping∩面板 88、mapping−面板 28；61 条 origImp=0（AntiRecall 17 / Privacy 26 / Purify 11 / Nearby 7）。漂移先记录、不强行凑平、不改冻结基线。
+5. **054 / 054-REV1 / 050 结论逐项（本轮的全部出发点，以原文为准）**：
+   - 054 设计（`results/task-048-054-design.md`，44,806 B，内容 SHA-256 `1990b6c9…`，blob `878a3e43…`，commit `fa8c73f1`）：§1 36 项全 CANDIDATE（行 26–61，注册默认值全 0 DIRECT，-54 实际全 UNKNOWN，消费者读取全工程 0 处限搜索范围，hook 对应无 key 级）；§2 260 条（205 B + 55 UNKNOWN types，replacement 全 NULL，对应 key 全「—」，契约除签名外全 UNKNOWN）；§3 11 条全 BLOCKED_ORIG_UNKNOWN；§4 23 vs 24 差 1 未定位、三选一 UNKNOWN、A/B 并列不选方案；§5 `HushInstallPurify` 为计数循环（`Modules/HushPurify.m:276–288`，未调 `HushPatch hookClass`），entry 日志 0/260，`Tweak.x:45` 注释「临时禁用，二分定位」原因 UNKNOWN；§0 设计内矛盾已裁决（048-C §3.2「orig IMP：完整」记漂移，以 11 条实测为准）。
+   - 054-REV1（`results/task-048-054-rev1.md`，6,642 B，内容 SHA-256 `dce79a59…`，blob `c0fa3beb…`，commit `8d8e521e`）：四来源逐项核查均无 23 项显式名称清单（`docs/p1-panel-labels.md` 全文、`results/048S-panel-architecture/` 7 文件、`results/p1-key-mapping.md` 全文、其余 P1 材料，措辞限在所列文件/章节范围）；副标题原文「只开关本大类的净化细项（23 项；独立项不受控）」；结构规则推导 24 项 vs 所述 23 项，差 1 未定位不猜补；E-C05 未闭合/P3，master 关系 UNKNOWN，三选一 UNKNOWN，不选 gating 方案。GPT 08:43「阶段性通过（只读设计阶段）」，054 阶段性闭合。
+   - 050 执行结果（`results/task-048-050.md`，10,748 B，内容 SHA-256 `a1d32248…`，blob `5194c1d5…`）：0/20 hook、0/5 开关接线，未改代码、未恢复安装器、未编译、未产 -55 包（按「无证据不接线」纪律的诚实负结果）；5 条 UIKit 方法的目标 ABI 降级（见 §1）；superclass 链 1 级终止（见 §2）；保存闸门 getter 类型 `i16@0:8`（B 档 DIRECT），orig IMP BLOCKED_ORIG_UNKNOWN，调用点为 AntiRecall `HushAntiRecall.m:525–539` 两个透传桩；`deleteFlashListFromFile` 登记在 `Modules/HushPurify.m:178`（见 §6）；安装器未恢复。GPT 09:35「阶段性通过」（证据处置阶段；功能接线与真机实施尚未开始）。
+   - **GPT 09:35 路线（本任务书的直接依据，会话 14）**：不直接进入 054 的 hook 接线实施；先做 054 范围内的只读 P0 证据筛选，针对 36 个开关及 260 条 hook，找出有明确 Purify 功能依赖、消费者证据和可描述 ON 行为的候选项；对有证据的候选项，才进入后续实施审查；对没有证据的 hook，继续 UNKNOWN / 不接线，不要求全量 260 条都补齐后才能推进；如果 P0 仍没有任何 hook 达到接线条件，054 可以提交阶段性证据处置结果，但不得把 0 接线包装成 Purify 功能实施完成；不需要建立覆盖 Gallery 全部 20 条和 Purify 全部 260 条的全局只读大任务；Gallery 本轮处置完成、暂时封存，只把 superclass=0 作为一项定点元数据复核（见 §2），不重开全模块。
+6. **终极方案 §4 第 2 行（本轮范围）**：054 Purify 证据优先筛选（36 开关 + 260 条 hook）；不接线、不恢复安装器、不编译、不产包。证据来源：054 设计；054-REV1；050；fkj 起步源码与姐妹工程；Enhancer 抽取报告；原版 dylib（048-IMG-C 所称 508 条 hook 表）；048-IMG-C/D。
+7. **裁决点 5 的 3 条硬约束（终极方案 §5，GPT 02:39 同意，本轮逐条遵守）**：①本轮开始前先列出本轮 hook 清单及其证据状态（即 §5 表，以 054 设计 §2 表为准）；②只分析本轮功能依赖的 hook，不因同类或同 key 自动扩大范围；③本轮结束后更新证据台账，未分析项保持 UNKNOWN，不影响已闭合部分的验收。
 
-## 1. 第 0 步：ABI 前置条件——5 UNKNOWN types 确认（先做，不通过不接线）
+## 1. 证据台账纠正（GPT 2026-12-05 09:35 裁决第 2 问，本轮先行纠正）
 
-C1-REV1 §2 的 5 条 UNKNOWN（均为 `BDPersonPrivacyAlbumCollectView`，目标类 class_ro 无此方法；A 档缺失；C 档无记录）：
+050 结果 §1.2 把 5 条 UIKit 方法的 types 记为 CORROBORATED（SDK 头文件推导），GPT 09:35 裁决：该等级不能按现有证据完整成立，目标方法 ABI 应降级为 UNKNOWN，SDK 签名本身保留为 CORROBORATED 参考证据。本轮按两层台账纠正如下（纠正记入本轮结果文件 §1，不重跑 050、不改 050 结果文件）：
 
-| # | 方法 | C1-REV1 origImp | 证据缺口（C1-REV1 §2 原文） |
-|---|---|---|---|
-| 12 | didMoveToSuperview | 0x118f9c | 宿主类 class_ro 方法表无此方法；`objc_meta.txt` 沙盒不存在；源码无显式 types 常量 |
-| 13 | layoutSubviews | 0x119284 | 同上 |
-| 16 | setAlpha: | 0x118ee4 | 同上 |
-| 17 | setFrame: | 0x119078 | 同上 |
-| 18 | setHidden: | 0x118e2c | 同上 |
+| 证据对象 | 状态 | 依据 |
+|---|---|---|
+| `UIView.h` 中对应 UIKit 方法签名（didMoveToSuperview:240、layoutSubviews:251、setAlpha::304、setFrame::185、setHidden::307） | CORROBORATED | 050 §1.2 SDK 头文件推导：didMoveToSuperview / layoutSubviews `v16@0:8`；setAlpha: `v24@0:8d16`；setFrame: `v48@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16`；setHidden: `v20@0:8B16`（头文件是声明推导，不是运行时元数据） |
+| 目标类 `BDPersonPrivacyAlbumCollectView` 的真实 superclass 链 | UNKNOWN | 050 §1.1：class_t.superclass=0，1 级终止，未能继续核查（复核见 §2） |
+| 5 条 hook 在目标类上的方法归属 | UNKNOWN | 目标类 class_ro 无此方法（C1-REV1 / 050 一致）；未证明由该类或其继承链实现/继承 |
+| 5 条目标 hook 的完整接线 ABI | UNKNOWN / 不接线 | 链未确认前不得把 SDK 同名方法的签名直接认定为目标 hook 的完整 ABI |
 
-执行顺序（缺一不可，顺序不可颠倒）：
+**措辞纪律**：结果文件中不得写「5 条 types 已确认（CORROBORATED）」为目标 ABI 结论；只能写已核查的事实——「SDK 签名 CORROBORATED，目标 ABI UNKNOWN」。050 结果 §1.2 的表述按此纠正。
 
-1. **重核 B 档（不得跳过）**：按 C1-REV1 同款办法，从宿主 7.50.3 脱壳二进制的 `BDPersonPrivacyAlbumCollectView` class_ro 方法表逐条复核 5 条是否仍无记录；同时沿 superclass 链向上逐级查 class_ro（须记录查到的每一级类名与结果，查到哪一级、停在哪一级）。**只重复 C1-REV1 已做过的方法而得出同一结论，不算新的确认**——本步的新增量必须是 superclass 链核查。
-2. **SDK 头文件签名推导（仅当第 1 步仍无记录时）**：在沙盒 iPhoneOS SDK 的 UIKit 头文件中找到 5 条方法的声明（记录头文件名 + 行号 + 声明原文），据声明推导 types 编码。证据等级记 **CORROBORATED（SDK 头文件推导），不是 DIRECT**；推导过程逐条写清（参数类型→编码字符的对应关系），不得只贴结论。
-3. **判定**：5 条中确认了 types 的，方可进入 §2 接线；**未确认的 hook 不接线、不猜填、不纳入**；若确认不了，保持不 hook 并记 UNKNOWN，写入结果文件（§2 表中该行 types 列保持 UNKNOWN，处置列写「未接线」）。
-4. **功能依赖前置（裁决点 5 第 2 条）**：即使 types 确认，仍须先在 §2 表中写明该 hook 被 Gallery 哪个功能依赖（依赖关系须有证据：原版调用链、宿主方法语义或已证实的开关对应）；**无功能依赖的 hook 不接线**，即使 types 已确认。这 5 条是 UIView 生命周期方法（didMoveToSuperview / layoutSubviews / setAlpha: / setFrame: / setHidden:），hook 后会影响每一次布局与可见性变化，**不得以「登记表里有」为由默认接线**。
-5. **措辞纪律**：结果文件中不得写「方法继承自 UIKit（UIView）」为已证实结论（GPT 00:44 收紧）；只能写已核查的事实——「目标类 class_ro 未发现该方法；superclass 链核查到 X 级（结果）；SDK 头文件声明见 Y」。
+**路径笔误修订记录（GPT 09:35 第 5 问）**：050 结果 §1.2 标题写 SDK 路径为 `/root/theos/iPhoneOS16.5.sdk/...`，正确路径为 `/root/theos/sdks/iPhoneOS16.5.sdk/...`（050 §1.2 正文实际路径）；属于文档路径笔误，仅记入修订记录，无须补做，不影响 SDK 签名内容及 050 不接线结论。
 
-## 2. 20 条 hook 接线清单
+## 2. superclass=0 定点元数据复核（050 遗留，GPT 09:35 最小复核要求 4 项）
 
-**接线总规则（048-C §4 接线契约，逐条遵守）**：①读值点：replacement 内每次调用时 `[[HushConfig shared] isEnabled:@"<key>"]`，不得安装时缓存；不得绕过 `hush_explicit_` 语义直接读 NSUserDefaults；读的 key 必须与面板行 key 一致。②OFF 透传：参数原样传、返回值原样回，不得改写；ON 行为须逐 hook 写清（是否调 orig、调用次数、副作用）。③master 不默认 gating（与本轮无关，purify_master 不在本轮）。④origImp 缺失不得接线（本轮 20 条 origImp 全完整，此条仅作复核）。⑤行类型规则与本轮无关。⑥安装器一次只恢复一个模块（见 §6）。⑦写 replacement 前逐条核 types（§1；禁用默认 `void(id,SEL,id)` 模板）。
+**背景**：050 §1.1：目标类 `BDPersonPrivacyAlbumCollectView` 的 class_t.superclass 原始值 = **0x0**（DIRECT：`Blued` 二进制 class_t +0x8 读取），核查级数 1 级，停在父类指针为 0。GPT 09:35：读数可疑，值得下一轮定点复核，但不应直接判定 Minis 读错；仅凭静态文件中 +0x8 读到 0，不能证明运行时真实 superclass 也是 NULL。可能原因（GPT 列举，不预设哪一项）：未完成的 dyld rebase / chained fixups、读取的 class_t 地址不正确、class_t 与 class_ro 混淆、目标类元数据本身存在特殊情况。
 
-**逐条表（class / selector / types / 来源档 / origImp / replacement 现状 / gating key / ON 行为契约来源）**：
+**复核 4 项（缺一不可，顺序执行）**：
 
-| # | 宿主类 | 方法 | types | 来源 | origImp | replacement | gating key | ON 行为契约来源 |
-|---|---|---|---|---|---|---|---|---|
-| 1 | BDHomeAlbumCell | configureAllAlbum:lockStatus:isMultiple:indexPath: | `v40@0:8@16i24B28@32` | B | 0x11ada4 | NULL→待写 | 待定（见下） | UNKNOWN（无原版行为证据） |
-| 2 | BDHomeAlbumCell | p_configureTempAlbum:lockStatus: | `v28@0:8@16i24` | B | 0x11b044 | NULL→待写 | 待定 | UNKNOWN |
-| 3 | BDHomeAlbumCell | p_hideEffectView: | `v20@0:8B16` | B | 0x11b180 | NULL→待写 | 待定 | UNKNOWN |
-| 4 | BDHomePrivacyAlbumModel | access_private_photos | `i16@0:8` | B | 0x11a568 | NULL→待写 | 待定 | UNKNOWN |
-| 5 | BDHomePrivacyAlbumModel | privacy_photos_has_locked | `i16@0:8` | B | 0x11a444 | NULL→待写 | 待定 | UNKNOWN |
-| 6 | BDHomePrivacyAlbumModel | setAccess_private_photos: | `v20@0:8i16` | B | 0x11a5fc | NULL→待写 | 待定 | UNKNOWN |
-| 7 | BDHomePrivacyAlbumModel | setPrivacy_photos_has_locked: | `v20@0:8i16` | B | 0x11a4d8 | NULL→待写 | 待定 | UNKNOWN |
-| 8 | BDHomePrivacyAlbumModel | setStatus: | `v20@0:8i16` | B | 0x11a3b4 | NULL→待写 | 待定 | UNKNOWN |
-| 9 | BDHomePrivacyAlbumModel | status | `i16@0:8` | B | 0x11a320 | NULL→待写 | 待定 | UNKNOWN |
-| 10 | BDPersonPrivacyAlbumCollectView | access_private_photos | `i16@0:8` | B | 0x1195f0 | NULL→待写 | 待定 | UNKNOWN |
-| 11 | BDPersonPrivacyAlbumCollectView | convertToSwiftStatus:obj: | `@28@0:8i16@20` | B | 0x118d68 | NULL→待写 | 待定 | UNKNOWN |
-| 12 | BDPersonPrivacyAlbumCollectView | didMoveToSuperview | UNKNOWN（§1） | — | 0x118f9c | NULL→§1 通过后待写 | 待定 | UNKNOWN |
-| 13 | BDPersonPrivacyAlbumCollectView | layoutSubviews | UNKNOWN（§1） | — | 0x119284 | NULL→§1 通过后待写 | 待定 | UNKNOWN |
-| 14 | BDPersonPrivacyAlbumCollectView | privacy_photos_has_locked | `i16@0:8` | B | 0x1194cc | NULL→待写 | 待定 | UNKNOWN |
-| 15 | BDPersonPrivacyAlbumCollectView | setAccess_private_photos: | `v20@0:8i16` | B | 0x119684 | NULL→待写 | 待定 | UNKNOWN |
-| 16 | BDPersonPrivacyAlbumCollectView | setAlpha: | UNKNOWN（§1） | — | 0x118ee4 | NULL→§1 通过后待写 | 待定 | UNKNOWN |
-| 17 | BDPersonPrivacyAlbumCollectView | setFrame: | UNKNOWN（§1） | — | 0x119078 | NULL→§1 通过后待写 | 待定 | UNKNOWN |
-| 18 | BDPersonPrivacyAlbumCollectView | setHidden: | UNKNOWN（§1） | — | 0x118e2c | NULL→§1 通过后待写 | 待定 | UNKNOWN |
-| 19 | BDPersonPrivacyAlbumCollectView | setPrivacy_photos_has_locked: | `v20@0:8i16` | B | 0x119560 | NULL→待写 | 待定 | UNKNOWN |
-| 20 | BDPersonPrivacyAlbumCollectView | updatePrivateAlbumWithUid:photos:hasMore:islock:isAccessOpen:picNums: | `v48@0:8@16@24B32i36i40i44` | B | 0x118a80 | NULL→待写 | 待定 | UNKNOWN |
+1. **核对目标 class_t 地址及其来源，确认不是 class_ro 地址**：记录 class_t 地址的来源（`__objc_classlist` / `__objc_data` / 其他段）、地址计算过程与核对方法；若地址来源有误，记错误并重新定位。
+2. **核对 class_t 布局和 superclass 字段偏移**：记录所用的 class_t 结构定义来源（运行时头文件或文档）、各字段偏移、superclass 字段确为 +0x8 的依据；若布局理解有误，记错误并纠正。
+3. **若来自静态 Mach-O，检查相关 fixup / rebase 信息，区分文件原始值与运行时值**：记录检查的 fixup 段/条目、该地址是否在 rebase / chained-fixup 范围内、文件值 0 是否可能是未重定位的占位。
+4. **若可获得只读运行时元数据，优先核对真实 superclass**：只读观察（不得为核验新增 hook 或改动冻结模块，见 §9）；记录运行时 superclass 的类名与核对方法；若无法获得，记 NOT_OBSERVED，不得用静态读数反推运行时值。
 
-**逐条接线前的必填项（缺任一不得写 replacement）**：
+**判定**：4 项闭合且真实 superclass 确认 → 更新 §1 台账（链状态 + 方法归属）；任一项无法确认 → 链与归属继续 UNKNOWN，5 条方法继续不接线。复核结果不影响 050「阶段性通过」结论（已裁决），只影响台账。**本节只复核这一项元数据，不重开 Gallery 全模块**（GPT 09:35 路线）。
 
-1. **gating key 判定**：C1 §1.2 已证实 20 条与 5 key 的功能对应全部「无」——即没有任何一条 hook 有已证实的 gating key。写 replacement 前，须逐条从原版 dylib 证据定位 gating key（原版 key 全局槽 xref + 宿主调用链，048-IMG-D 方法；或原版运行时读点）。定位到的 key 写进上表「gating key」列并附证据；**定位不到的，gating key 记 UNKNOWN，该 hook 不接线**（replacement 保持 NULL，处置列写「未接线：gating key 未定位」）。**不得按方法名猜测 gating key，不得把 5 开关默认分摊到 20 条 hook 上。**
-2. **ON 行为契约**：E-C14 未闭合——486 条 NULL replacement 的行为契约均未定，本轮 20 条的 ON 行为同样 UNKNOWN。逐条写清：ON 时是否调 orig、调用次数、参数/返回值改写、副作用、线程与对象生命周期；缺任一字段记该字段 UNKNOWN。**无原版证据的 ON 行为一律 UNKNOWN，不得编行为**（054 任务书 §2 同款规则）。只有 gating key 与 ON 行为均有证据的 hook 才能接线。
-3. **OFF 行为**：一律透传 orig（参数原样、返回值原样），须逐条验证并记录。
-4. **验收口径**：「20/20 全接线」**不是**本轮硬验收指标。验收改为：20 条逐条有处置结论（已接线 + 证据 / 未接线 + 缺口），已接线项逐条有入口日志与真机行为验证（见 §8）；未接线项保持 NULL 不得强行接线。结果文件须交完整 20 行接线表（不是只报数字）。
+## 3. 筛选方法（三要素 + 漏斗）
 
-## 3. 5 开关接线条件
+**候选三要素（缺一不可，缺任一不列候选）**：
 
-| 行 | key | 行标题 | 证据等级（C1 §1.1） | 原版槽 xref（048-IMG-D 方法，DIRECT 限静态范围） | 接线条件 |
-|---|---|---|---|---|---|
-| 119 | switch_chat_album | 普通照片入库 | UNKNOWN（冲突） | `ChatAlbum` 槽 0x239250 → 2 处，落在 HushRecallTapTarget 区（`.onTap:`），非 HushGal 区（C1 §1.1 原文缩写） | **本轮不接线**。归属冲突未解决；若 Minis 发现新证据，另立补证，不得在本轮内自行升 CANDIDATE 或接线 |
-| 120 | switch_chat_gallery | 展览馆入口 | CANDIDATE | `_HushKeyChatGallery` 槽 0x2391e8 → 1 处，HushGalController 区 | 接线前须先定位重建工程内的消费者点（对应 HushGalController 区的读点/调用链）；定位到→按 §2 规则接线；定位不到→不接线，记 UNKNOWN |
-| 121 | switch_chat_gallery_ball | 聊天页照片墙球 | CANDIDATE | `ChatGalleryBall` 槽 0x2391f0 → 1 处，HushGalController 区（C1 §1.1 原文缩写） | 同上 |
-| 126 | switch_legacy_auto_import | 自动导入 Eric 大佬插件的闪照 | CANDIDATE | `LegacyAutoImport` 槽 0x2391f8 → 2 处，HushGalSection 区（C1 §1.1 原文缩写） | 同上；另注意：原版功能证据仅有 HushGalSection 区 xref（旁证），无运行时时序证据 → 功能证据 UNKNOWN，ON 行为不得编 |
-| 129 | switch_auto_pick_photo | 发布时核对已选张数 | UNKNOWN | `AutoPickPhoto` 槽 0x239240 → 0 处槽 xref；仅 CFString 默认表 1 处（C1 §1.1 原文缩写） | **本轮不接线**。无消费者证据；不得凭行标题猜功能接线 |
+1. **功能依赖**：该 hook 的宿主方法服务于某个 Purify 面板功能（广告位 / 界面元素 / 入口与 Tab / 网络拦截四类，结构规则见 `docs/p1-panel-labels.md:159–160`）。可接受证据（至少一项，逐项注明等级）：
+   - (a) 原版 dylib 同类/同选择子 hook 的 replacement 反汇编行为（DIRECT）；
+   - (b) fkj 起步源码 / 姐妹工程同类/同选择子 hook 的原始实现（CORROBORATED，交叉证据）；
+   - (c) Enhancer 抽取报告同类/同选择子 hook 的已反汇编行为（CORROBORATED，交叉证据；仅报告 §3 已反汇编的约 25 条，登记未分析项不算行为证据）；
+   - (d) 宿主方法语义 + 宿主调用链（调用方与调用时机，DIRECT 限静态范围）。
+   仅方法名含 ad / banner / splash 等语义相似不算充分证据，至多记为线索（CANDIDATE 以下），须另有 (a)–(d) 之一才升候选。
+2. **消费者证据**：原版 dylib 内某 Purify 开关 key 的全局槽 xref 落在该 hook 宿主类/调用链区域（048-IMG-D 方法），或原版 dylib 的 hook 表 / replacement 内读该 key（DIRECT 限静态范围）。重建工程内 0 读取是已知基线（054 §1），不得把重建工程的 0 读取当作消费者证据缺失的唯一依据；原版槽 xref 是旁证，重建工程内已定位的消费者点才是未来接线依据（050 §3 同款规则）。找不到消费者证据 → 该 hook 不列候选。
+3. **ON 行为可描述**：ON 时是否调 orig、调用次数、参数/返回值改写、副作用、线程与对象生命周期；逐字段写清，缺字段记 UNKNOWN。无原版证据的 ON 行为一律 UNKNOWN，不得编行为（054 任务书 §2 同款规则）。
 
-补充：
+**types 状态（单列记录，不属三要素）**：每条候选 hook 记录 types 现状（B / CORROBORATED / UNKNOWN，来源为 054 设计 §2 表）；UNKNOWN 的候选实施前须先按 C1-REV1 办法从宿主 class_ro 确认（050 §1 同款 ABI 前置）；链未确认时按 GPT 09:08 条件处理（SDK 推导 CORROBORATED，目标 ABI UNKNOWN 则不接线）。
 
-1. 5 开关在重建工程内 0 处读取（C1 §1.1 DIRECT）——「接线」的前提是先有消费者点。**不得为接线而编造消费者点**；消费者点的定位方法与证据等级逐项记录（原版槽 xref 区 ≠ 重建工程内已定位的消费者点，前者是旁证，后者才是接线依据）。
-2. 展览馆入口 / 照片墙球的 R1 真机录屏证据不在沙盒 → 对应 UI 行为核对 UNKNOWN（C1 §1.1）；真机验收时以 -55 实测为准（见 §8）。
-3. 归属规则（048-C §1.3）：仅凭面板组名「照片与相册」对应 → CANDIDATE，不得升 CORROBORATED；多模块候选或证据冲突 → UNKNOWN。
+**漏斗（顺序不可颠倒）**：
 
-## 4. 保存闸门（switch_watermark，getter 版为准）
+- **Pass 0 清单核对**：36 开关（054 设计 §1 行 26–61）+ 260 条 hook（054 设计 §2 #1–260）逐行核对，确认无漂移；漂移先记录、不强行凑平。
+- **Pass 1 全量初筛（260 条，低成本，不反汇编）**：宿主方法语义 + fkj / Enhancer 交叉引用 + 原版 dylib hook 表（048-IMG-C 所称 508 条）有无同类/同选择子登记及 replacement 状态 → 每条记 PLAUSIBLE（有功能依赖线索，附线索来源）/ NOT_PLAUSIBLE（无线索，记原因）/ BLOCKED（11 条 origImp=0，见 §5；只确认状态，不进入候选）。
+- **Pass 2 定点深查（仅 PLAUSIBLE）**：原版 key 槽 xref 分区 + 定点反汇编原版 replacement（只读，只反汇编该 hook 在原版内的 replacement 函数体，不扩大范围）→ 判定三要素 → CANDIDATE / UNKNOWN（记缺口）。
+- **Pass 3 开关汇总（36 项）**：每开关列候选 hook 清单或无候选 + 缺口（缺口按三要素分项记录）；purify_master 交互 UNKNOWN（见 §11）。
 
-**契约（048-IMG-D DIRECT，原版 dylib 静态反编译）**：
+**禁止事项**：不得按方法名猜 gating key；不得把 36 开关默认分摊到 260 条 hook 上；不得把 fkj / Enhancer 的行为直接当作 BluedHush 原版行为（交叉证据须标注来源与等级）；不得因发现登记就自动接线（登记 ≠ 功能证据）；不得新增 hook；不得为凑候选数量降低三要素标准。
 
-- `BDPhotoBrowserBasicCell album_ban_save` getter（原版地址 0x11bb08，orig 槽 0x2989a8）与 `feed_pic_ban_save` getter（0x11bb9c，orig 槽 0x2989b0）：读 `isEnabled:*(0x2390c8)`（= `switch_watermark`）；为真 → `return 0`（保存禁令=NO，放行）；为假 → 尾调 orig（`br x3`）。
-- `setAlbum_ban_save:` / `setFeed_pic_ban_save:`（0x11bc30 / 0x11bcc0）：同样读 `switch_watermark`；为真 → 强制写入 0；为假 → 尾调 orig。
-- `BDPhotoBrowserController isSecurity` / `isChatProtection`（0x11b580 / 0x11b750）及 setter：同时读 0x2390b8（`switch_private_photo`）与 0x2390c8（`switch_watermark`）做组合判断。
-- `BDGlobalConfig is_open_pic_ban_save`（0x11bd50，`HushPurify.m:49` 登记，origImp 0x11bd50）：读 `switch_watermark`，为真时调用 `FUNC_38744`。与 watermark 闸门是否同一入口**无直接证据 → UNKNOWN，不合并**（C1 §3.2）；本轮不碰 Purify 模块，不动该登记。
-- 判定键是 **`switch_watermark`**（0x2390c8，12 处引用；辅以 `switch_private_photo`），**不是 `switch_image_save_menu`**（048-IMG-D §3；`switch_image_save_menu` 保持 OPEN/UNRESOLVED，不标 OFF/废弃/未实现）。
+## 4. 36 开关筛选
 
-**本轮定位（GPT 2026-12-05 09:08 裁决「需修改」第 3 问，REV1 修订）**：050 **只核验 getter 契约，不实施闸门接线**。不解冻、不修改 -47 AntiRecall 三文件；不为绕过冻结而将 getter 移到其他模块重复登记；不预设保存闸门归属 Gallery。本轮只完成 getter 的类型、返回语义、调用点及原始 IMP 状态核验（见下）；若后续确认该 getter 必须依赖冻结文件中的代码或登记，记录阻塞，另行提交解冻/归属裁决，不在 050 内自行处理。
+- **清单**：054 设计 §1 表（行 26–61），36 项全 CANDIDATE（仅凭组名），注册默认值全 0（DIRECT），-54 实际全 UNKNOWN，消费者读取全工程 0 处（限搜索范围），hook 对应无 key 级。逐项核对行号 / key / 标题与 054 设计 §1 一致（漂移先记录）。36 项 key：行 26 purify_master（净化总开关）、27 purify_splash_ad、28 purify_feed_ad、29 purify_nearby_ad、30 purify_visitor_ad、31 purify_banner、32 purify_float_layer、33 purify_map_guide、34 purify_mine_ad、35 purify_svg_ad、36 purify_safe_tip、37 purify_new_nav_tag、38 purify_blur_label、39 purify_call_header、40 purify_session_card、41 purify_sensitive、42 switch_hide_calling_ui、43 switch_hide_purple_card、44 purify_welcome_pop、45 purify_follow_card、46 purify_chat_emoji、47 purify_match_emoji_bar、48 purify_sensitive_alert、49 purify_passby_tip、50 purify_live_entry、51 switch_hide_discover_tab、52 switch_hide_live_tab、53 switch_hide_live_entry、54 switch_purify_mine_page、55 purify_mine_vip、56 purify_set_items、57 purify_block_voice、58 switch_block_live_request、59 purify_block_call、60 switch_no_data_collect、61 purify_ad_sdk_load（拦截广告 SDK 加载；P1 摘要仅本项 OFF，其余 35 项 ON；P1 摘要为父侧既有摘要，非本轮 DIRECT）。
+- **每开关的筛选记录**：原版 key 全局槽 xref 情况（048-IMG-D 方法：槽地址、引用数、落区）；Pass 2 产生的候选 hook 清单；若无候选，记缺口（消费者证据缺失 / 功能依赖缺失 / ON 行为缺失，三选一或多选）。
+- **purify_master（行 26）**：只筛消费者证据与候选 hook；master 与子项的运行时关系（E-C05/P3、三选一）不在本轮裁定（见 §11）；23 项清单差 1 未定位，不在本轮重议。
+- **归属规则（048-C §1.3 沿用）**：仅凭面板组名「净化中心」对应 → CANDIDATE，不得升 CORROBORATED；多模块候选或证据冲突 → UNKNOWN。
+- **注意**：054 §1 的「消费者 0 处」只限重建工程搜索范围（GPT 01:27 裁决），不得扩大为全工程/原版绝对不存在；P0 的消费者证据须在原版 dylib 内另行核查。
 
-**实施前须闭合（终极方案 §5 裁决点 2，GPT 02:39 限定）**：getter 的完整类型、返回语义、调用点、原始 IMP 状态。逐项要求：
+## 5. 260 条 hook 筛选
 
-1. **类型**：`album_ban_save` / `feed_pic_ban_save` getter 的 types 须按 C1-REV1 办法从宿主 7.50.3 脱壳二进制 class_ro 确认（`BDPhotoBrowserBasicCell` 方法表）；未确认前不得写 replacement。fkj 源码中两 getter 声明为 `- (unsigned int)`（`Tweak.xm:498–499`），只作参考，不作 types 证据。
-2. **返回语义**：0 = 放行保存（禁令=NO），非 0 = 禁止；OFF 时尾调 orig 的返回值原样回，不得改写。
-3. **调用点**：`handleLongpress:` → `gjw_actionSheet:clickedButtonIndex:` → `p_savePhoto` 链路中 getter 的实际调用位置（048-IMG-C 已证实链路）；记录调用方与调用时机，不得只写「某处调用」。
-4. **原始 IMP 状态**：orig 槽 0x2989a8 / 0x2989b0 的可调用性按 054 任务书 §3 的解阻标准核验（静态对应 + 目标运行环境中可核验的实际 IMP + class/selector + 准确 types + 调用约定与生命周期）；未满足前 BLOCKED_ORIG_UNKNOWN，不得接线。
+- **清单**：以 054 设计 §2 表（#1–260，`results/task-048-054-design.md`，commit `fa8c73f1`，内容 SHA-256 `1990b6c9…`）为准；逐条处置结论：CANDIDATE / UNKNOWN（记缺口）/ NOT_PLAUSIBLE（Pass 1 无功能依赖线索）/ BLOCKED_ORIG_UNKNOWN（11 条，见下）。结果文件须交完整 260 行处置表（不是只报数字），每行含：宿主类、方法、types（档）、origImp、Pass 1 线索、Pass 2 三要素判定、处置。
+- **11 条 origImp=0（054 设计 §3，全 BLOCKED_ORIG_UNKNOWN）**：`BDMsgSessionDeletedTipView showIfNeed`；`BDProgressHUD showWithStatus:`；`BDTabBarItem layoutSubviews`；`GJPHPickerController p_updateAlbumSelected:`；`SVProgressHUD showWithStatus:`；`UICollectionViewCell layoutSubviews`；`UITableView setDataSource:`；`UITableView setDelegate:`；`UITableViewCell layoutSubviews`；`UIViewController viewDidAppear:`；`UIWindow makeKeyAndVisible`。本轮只确认其 BLOCKED 状态未变（静态对应仍 UNKNOWN、未进行运行时核验），不解阻、不列候选；运行时 IMP 核验不在本轮范围（054 §3 同款标准：静态对应关系不得单独解阻）。
+- **预识别的筛查锚点（须逐条按 §3 三要素验证，不得预设为候选）**：
+  - SVGA 三条 #119–121 + #97：见 §7。
+  - `deleteFlashListFromFile` #165：见 §6。
+  - `BDGlobalConfig is_open_pic_ban_save` #36（types `q16@0:8`，origImp 0x11bd50，`HushPurify.m:49` 登记）：与 watermark 闸门是否同一入口 UNKNOWN（C1 §3.2 沿用，050 §4 沿用），不合并；本轮只筛查，不裁定归属。
+  - fkj 交叉证据组（`BluedHook-main/Tweak.xm`，12 组 hook 原始实现）：开屏广告（`AppDelegateModel showSplashAd:`）、身边广告（`setAdmsArray:` / `setOriginUserAdsArray:` / `insertBigMapAndOperation…`）、相亲横幅（`BDDatingListHeaderView`）、广告轮播（`BDAdPicturesCarouselView setAdDataArray:`）、身边列表广告过滤（`BDNearbyInsertFloor`、`SearchUsersData is_ads`）、底栏净化（移除 Live / Discover Tab）。逐条核对 260 表中有无同类/同选择子登记，记交叉引用，不自动升候选。
+  - Enhancer 交叉证据（`enhancer-key-materials.md` §3.6）：SVGA 三条条件拦截（已反汇编 DIRECT）；开屏 `isNeedShowSplashAd → NO` 是最简契约（见该报告 §3.6）；`BDMineSVGAFloatView` 不在 Enhancer hook 表内（485 条中无此条，DIRECT）。
+- **55 条 UNKNOWN types（054 设计 §2）**：本轮只为 Pass 2 产生的候选 hook 确认 types（C1-REV1 办法：宿主 class_ro；不在目标类 class_ro 时按 GPT 09:08 条件走 superclass 链 + SDK 推导，CORROBORATED）；非候选 hook 的 types 保持 UNKNOWN，不全量补。
 
-**禁止事项（GPT 02:39 限定，原样执行）**：
+## 6. deleteFlashListFromFile 只读核查（GPT 09:35 第 4 问，054 待办）
 
-- **不得把 Enhancer setter 的强制关闭逻辑移植进 getter**。Enhancer hook 的是 setter（`setAlbum_ban_save:` replacement 0x6a62c，orig 槽 0x173200；`setFeed_pic_ban_save:` 0x6a688，orig 槽 0x173208；`HeIsUnblockAlbumSaveEnabled` 开时强制参数为 0 再走 orig——enhancer-key-materials.md §3.5 DIRECT）。BluedHush hook 的是 getter，两条路都能放行保存，但接线点不同；**以 BluedHush 原有设计为准，Enhancer setter 写法只作对照**。
-- **不得把 fkj 的无条件 return 照搬进 getter**。fkj（`BluedHook-main/BluedHook-main/Tweak.xm:486–522`）：`is_open_pic_ban_save → NO`（无条件）、`album_ban_save → 0`、`feed_pic_ban_save → 0`（均无条件）。BluedHush 原版是**条件** getter（watermark ON → 0，OFF → orig）；fkj 的无条件版只作行为参考，**不得**写成无条件 return 0。
-- **不得据此推断所有保存路径都由该 getter 控制**。048-IMG-C 已证实保存本体是 `p_savePhoto`（插件字符串中无 `p_savePhoto`，未替换保存本体）；闸门只介入保存资格判定。
+- **对象**：`BluedFileCache deleteFlashListFromFile`（类方法），054 设计表 #165（types UNKNOWN，origImp 0x5a134，replacement NULL，对应 key「—」）；重建工程登记 `Modules/HushPurify.m:178`（050 §5 DIRECT）；Enhancer 对照：replacement 0x82530，orig slot 0x173d28，`HeIsSnapImgToNormalEnabled` 或 `HeIsSnapVideoToNormalEnabled` 任一开 → 直接 return 不删文件（`enhancer-key-materials.md` §3.5 DIRECT，hook 表行 428）。
+- **核查 6 项（逐项记录，缺项记 UNKNOWN；GPT 09:51 建议：types 由原第 2 项拆出单列第 3 项）**：
+  1. **真实功能归属**：该登记属于 Purify 模块（`HushPurify.m:178`）还是另有归属；与 5 个 Gallery 开关、36 个 Purify 开关的关系。
+  2. **当前 origImp 状态及 replacement 状态**：origImp 0x5a134 的可调用性按 054 §3 解阻标准核验（未满足前 BLOCKED_ORIG_UNKNOWN）；replacement NULL 现状。
+  3. **types 与 ABI 证据（GPT 09:51 建议单列，原第 2 项内含 types 现状，REV1 拆出）**：types 现状（054 设计表记 UNKNOWN，P0 按 C1-REV1 办法核查宿主 class_ro 有无该类方法）；若不在目标类 class_ro，按 GPT 09:08 条件走 superclass 链 + SDK 推导（CORROBORATED，目标 ABI UNKNOWN 则不接线）。
+  4. **是否与闪照转正常相关**：原版 dylib 内该方法的 hook 登记与 replacement 行为（只读反汇编）、fkj / Enhancer 对照、宿主调用链。
+  5. **是否存在已登记但未接线的状态**：重建工程登记现状（已登记、replacement NULL）与原版登记现状的对照。
+  6. **是否有证据证明它受某个 Purify 开关控制**：原版 key 槽 xref / 原版 replacement 内读 key 情况；无证据 → UNKNOWN，不得默认为某开关的门禁 key（050 §5 同款规则：`switch_legacy_auto_import` 是导入闪照，不是闪照转正常）。
+- **禁止**：不得因发现登记就自动接线；不得新增重复 hook；`BLUEDHOOK_VIDEO_URL` 标记只在确认对应功能及调用点后补，不得先加标记再找功能（050 §5 同款规则）。
 
-**归属与登记位置（本轮必须先定位，后接线）**：
+## 7. SVGA 三条定点核查（#119–121 + #97，§3 三要素验证，不选契约）
 
-1. C1 §3.3 已裁决 watermark 归属 UNKNOWN（原版消费者在照片浏览器，不在 Gallery；Gallery 20 条无 `BDPhotoBrowserBasicCell`）。**050 不预设闸门归 Gallery**；接线位置以重建工程中实际登记该 hook 的模块为准。
-2. C-REV2 已记录：重建工程 AntiRecall 内 `album_ban_save` / `feed_pic_ban_save` 是透传桩（只日志 + 调 orig，不读 key）。Minis 须先核查：该透传桩位于哪个文件、哪几行；getter hook 的登记表在哪个模块文件。
-3. **冻结冲突处理（GPT 09:08 已裁决）**：不解冻、不转移模块归属、不重复登记。050 只核验 getter 契约；若核查确认 getter 的登记或实现必须依赖冻结文件内的代码，记录阻塞并报告，由 GPT/父侧另行裁决解冻或归属路径，不得在 050 内自行处理（见 §9 停止规则第 6 条）。
-
-## 5. 闪照转正常（Enhancer 对照，不预设功能）
-
-Enhancer 证据（enhancer-key-materials.md §3.1，DIRECT，replacement 地址与 orig slot 均为 Enhancer dylib 内 file offset）：
-
-- `BluedFileCache deleteFlashListFromFile`（类方法，replacement 0x82530，orig slot 0x173d28）：`HeIsSnapImgToNormalEnabled`（0x156e40）或 `HeIsSnapVideoToNormalEnabled`（0x156e60）任一为真 → 直接 return，不调 orig，闪照列表文件不删除 → 闪照/闪视频留存；两者都为假 → 尾调 orig，正常删除。底层是**阻止宿主删除闪照文件**，不是改闪照属性。
-- `GJIMSessionService p_handlePushPackage:`（replacement 0x812ac，orig slot 0x173c88）：改写 msgExtra，写入标记 `BLUEDHOOK_IS_FLASHTXT` 与 `BLUEDHOOK_VIDEO_URL`；在 0x8175c、0x81814 两处调用 orig（改写后交给 orig 处理，不是丢弃）。
-- `BLUEDHOOK_VIDEO_URL` 是 BluedHush 缺失的标记；`HeIsNativeConvertedSnapVideo` 为已转码闪视频标记。
-
-本轮要求：
-
-1. **先核查登记有无**：重建工程 11 模块登记表中是否有 `BluedFileCache deleteFlashListFromFile` hook（C1/C1-REV1 未核查此项）；有则记录模块与 origImp/replacement 状态，无则记「重建工程无此登记」。
-2. **开关映射缺口**：5 Gallery 开关中没有「闪照转正常」开关；最接近的是 `switch_legacy_auto_import`（「自动导入 Eric 大佬插件的闪照」，CANDIDATE），但那是**导入**闪照，不是闪照转正常。**不得把 `switch_legacy_auto_import` 默认为闪照转正常的门禁 key**。
-3. **VIDEO_URL 标记**：只在确认 BluedHush 有对应闪照转视频功能后才补；**不得先加标记再找功能**。若本轮确认不了，记 UNKNOWN，留待后续轮次（不得为补标记而编功能）。
-4. Enhancer 的改写式路径（msgExtra 标记写法）只作对照；BluedHush 047 防撤回已有自有实现，本轮不碰 AntiRecall。
-
-## 6. 安装器恢复（HushInstallGallery）
-
-恢复前置条件（C1 §2.4，逐条执行，缺一不可）：
-
-1. 一次只启用一个模块安装器（本轮只恢复 Gallery，不得顺带恢复其他 9 个被注释的安装器）。
-2. 该模块内 replacement + entry 日志先补齐（§2 的已接线 hook 全部有 replacement 且首行有入口日志；未接线 hook 不计入）。
-3. 恢复后首要验收 = entry 日志出现（测日志，不测功能）；入口日志 0/20 的判定规则：**入口日志为 0 只查安装、不准改函数体**（铁规则；见 §7）。须逐条记录：安装器是否被调用、hookClass 是否被调用、每条 hook 的安装返回值。
-4. 记录入口日志、初始化与回归，确认无回归再启用下一个（本轮只有一个模块，回归指 -54 基线：主面板 9 组、102/109 ON、备份 3 行 ActionRow 均不受影响）。
-5. 一次全开不准；失败只停该模块（停 Gallery，不得扩大停其他模块）。
-6. 恢复方式：`HushInstallGallery` 须补上 `HushPatch hookClass` 调用（现只有计数循环）；补实现前须先有 §2 的 replacement 与 §7 的入口日志。**只恢复安装器不等于接线完成**——安装器恢复后 20 条是否实际安装，以入口日志为准。
-7. `Tweak.x:40` 的注释「临时禁用，二分定位」：恢复时须记录该行注释的处理（解除注释 / 保留注释另行启用，二者选一并写理由）；禁用原因仍 UNKNOWN，不得在结果文件中写「原因已查明」。
-8. 本轮不恢复其他模块安装器；不改 `Tweak.x` 除 Gallery 安装器外的任何行。
-
-## 7. Hook 纪律（照抄执行）
-
-1. 新钩子首行先记入口日志。
-2. 入口日志为 0 只查安装、不准改函数体。
-3. 同一方法只装一套钩子。
-4. 同一修法最多两轮。
-5. 写 replacement 前先核 `objc_meta.txt` 的 types 行（禁用默认 `void(id,SEL,id)` 模板）；沙盒无该文件时按 C1-REV1 办法从宿主二进制 class_ro 取 types（B 档），仍无则按 §1 第 2 步处理，不得猜填。
-6. 编译 -j1，release 加 DEBUG=0。
-7. 读值点规则（048-C §4 第 1 条）：replacement 内每次调用时 `[[HushConfig shared] isEnabled:@"<key>"]`；不得安装时缓存；不得绕过 `hush_explicit_` 语义直接读 NSUserDefaults；读的 key 必须与面板行 key 一致。
+- **对象**：#119 `playWithResource:bundle:completion:`（origImp 0x14d594，types `v40@0:8@16@24@?32`）；#120 `playWithURLString:completion:`（origImp 0x14d684，types `v32@0:8@16@?24`）；#121 `startAnimation`（origImp 0x14d4b0，types `v16@0:8`），宿主类均为 `BDSVGAAnimationView`；#97 `BDMineSVGAFloatView initWithFrame:`（origImp 0x13c6a4，types `@48@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16`）。（以上均引自 054 设计 §2 表。）
+- **交叉证据（两份，均须记录，不得只取一份）**：
+  - fkj 姐妹工程（`Blued-main/Tweak.xm`，985 B）：三条方法拦截即直接 return 不播放（无条件）；过滤 Blued 与极速版双包名。
+  - Enhancer（`enhancer-key-materials.md` §3.6，DIRECT；hook 表行 377–379：replacement 0x6b884 / 0x6b960 / 0x6b80c，orig slot 0x173320 / 0x173328 / 0x173318）：三条条件拦截——`HeIsNoChatBigEmojiEnabled` 开 **且** 响应链含 `BDMessageViewController` / `PrivateChatViewController` 时才不播放（「关闭聊天大表情动画」）；`playWithResource:` / `playWithURLString:` 释放参数直接 return；`startAnimation` 尾调 `stopAnimation`。Enhancer hook 表（485 条）中无 #97 `BDMineSVGAFloatView`。
+  - 终极方案 §5 裁决点 1（GPT 02:39）：Enhancer 条件版是当前选择的参考行为，不等于已证实为 BluedHush 原版行为；两边原版 replacement 均为 NULL 骨架，不能把 NULL 当作原始逻辑；「聊天外动画广告仍在」只作后续调查线索，须先确认该动画确实属于这三条 hook 的职责范围，避免扩大拦截范围。
+- **核查要求**：三条 + #97 逐条按 §3 三要素验证（功能依赖：`purify_svg_ad` 行 35「动画广告位」与聊天大表情动画的归属；消费者证据：原版槽 xref；ON 行为：两份交叉契约分别记录，不得合并为一条）；#97 无 Enhancer 对照，记「Enhancer 无此条」。
+- **本轮不选契约**：条件版与无条件版并列记录，实施轮另行取得 GPT 裁决（054 设计 §4.3 同款规则）；裁决前 SVGA 契约保持未选。
 
 ## 8. 交付
 
-只交 §0 第 1 项指定的两个新文件（结果文件 + 成品包三件套）；不得改写 C1/C1-REV1/048-C/054 结果文件，不得新建其他结果文件。
-
-结果文件 `results/task-048-050.md` 内容：§0 基线复核与漂移；§1 五条 UNKNOWN types 逐条确认记录（含 superclass 链核查级数、SDK 头文件引用）；§2 完整 20 行接线表（每行含 gating key 判定证据与 ON 行为契约字段，缺项记 UNKNOWN）；§3 5 开关逐项接线记录（消费者点定位证据或未接线缺口）；§4 保存闸门闭合记录（类型/返回语义/调用点/orig IMP 状态四项逐项结论）；§5 闪照转正常核查记录；§6 安装器恢复记录（hookClass 调用、入口日志逐条统计、回归记录）；§7 证据台账更新（裁决点 5 第 3 条：本轮结束后更新，未分析项保持 UNKNOWN）；§8 边界与冻结确认；§9 未闭合项清单。执行完立即推 GitHub，并报告文件内容 SHA-256（**内容 SHA-256，不是 git blob SHA**；核对以内容 SHA 为准）。
-
-成品包推送时序：结果文件先行立即推；成品包（`builds/BluedHush.deb` / `.dylib` / `.plist`，覆盖式命名）**等 GPT 对结果文件的事后审查通过后再推**；GPT 审查结论及必要补正记录另行提交（补正不等待，先推结果文件）。
-
-HANDOFF 更新：本轮推送须随同一推送更新 `bluedhush-exchange/HANDOFF.md` 第 1 节（当前任务改为 050，记录执行结果与 GPT 裁决）；HANDOFF 是唯一接手档案，每做完一次任务就更新。
+- **只交一个新文件**：结果文件 `results/task-048-054-p0.md`。内容：§0 基线复核与漂移；§1 证据台账纠正记录（含两层台账表 + 路径笔误修订记录）；§2 superclass=0 复核记录（4 项逐项结论）；§3 筛选方法执行记录（漏斗各 Pass 统计）；§4 36 开关逐项筛选表；§5 完整 260 行处置表（每行含三要素判定证据，缺项记 UNKNOWN）；§6 `deleteFlashListFromFile` 核查记录（5 项逐项结论）；§7 SVGA 定点核查记录；§8 候选清单（满足三要素的 hook，每条附 gating key、消费者点、ON 行为、types 状态；0 候选时明写「本轮 0 候选」并列阻塞原因）；§9 证据台账更新（裁决点 5 第 3 条：本轮结束后更新，未分析项保持 UNKNOWN）；§10 边界与冻结确认；§11 未闭合项清单。执行完立即推 GitHub，并报告文件内容 SHA-256（**内容 SHA-256，不是 git blob SHA**；核对以内容 SHA 为准）。
+- 不得改写 054 / 054-REV1 / 050 / C1 / C1-REV1 结果文件，不得新建其他结果文件。
+- HANDOFF 更新：本轮推送须随同一推送更新 `bluedhush-exchange/HANDOFF.md` 第 1 节（当前任务改为 054-P0，记录执行结果与 GPT 裁决；同时补记 050 执行结果与 GPT 09:35 裁决——本地 HANDOFF 副本最后更新为 09:15，尚未记录 050 结果）；HANDOFF 是唯一接手档案，每做完一次任务就更新。
 
 ## 9. 红线
 
-- 不绕授权门禁；不碰 HushLicense（不分析、不改动授权校验语义；049 的 6 门禁开关与本轮无关，Gallery 5 开关均非门禁）。
+- 只读证据筛选：不写 replacement、不恢复安装器、不改 `Tweak.x`、不改代码、不编译、不产包。
+- 不绕授权门禁；不碰 HushLicense（049 的 6 门禁开关与本轮无关，Purify 36 开关均非门禁）。
 - 不改 R1 冻结基线（mapping、108 闭合、switch_image_save_menu OPEN）；不为未归属 key 新建开关行；不改产品面板代码。
-- 不碰 054/056/055/052/053/057/058 及 051（一次一个任务；`BDGlobalConfig is_open_pic_ban_save` 在 `HushPurify.m:49`，属 Purify，本轮不动）。
-- AntiRecall 三文件零改动（-47 冻结）；保存闸门登记若在冻结文件内，按 §4 停止规则处理，不得擅自改。
-- 原版 dylib 与老师材料（fkj/Enhancer/FakeGPS/FakeTools/eric deb/注入包/Surge 脚本）绝不推公开仓库；只读核查，不安装、不运行、不改动。
-- 不新增 hook（超出 048-C 605 清单的 hook 须单独授权；`BluedFileCache deleteFlashListFromFile` 若重建工程无登记，是否新增由 GPT 裁决，本轮不自行新增）。
-- 结果文件执行完立即推 GitHub 并报内容 SHA-256（不得等 GPT 审查）；成品包等 GPT 审查通过后再推。
+- 不碰 050 / 056 / 055 / 052 / 053 / 057 / 058 及 051（一次一个任务；保存闸门登记在 AntiRecall 内，属 -47 冻结，本轮不碰；`is_open_pic_ban_save` 只筛查不接线）。
+- AntiRecall 三文件零改动（-47 冻结）；不为核验新增 hook 或改动冻结模块（§2 第 4 项同款限制）。
+- 原版 dylib 与老师材料（fkj / Enhancer / FakeGPS / FakeTools / eric deb / 注入包 / Surge 脚本）绝不推公开仓库；只读核查，不安装、不运行、不改动。
+- 不新增 hook（超出 048-C 605 清单的 hook 须单独授权；`deleteFlashListFromFile` 已在 605 清单内（054 设计表 #165），核查不新增）。
+- 不把 0 候选包装成 Purify 功能实施完成；候选清单是实施轮的输入，不是实施结论。
+- 结果文件执行完立即推 GitHub 并报内容 SHA-256（不得等 GPT 审查）。
 
 ## 10. 停止规则与验收
 
 **停止规则**：
 
 1. 只做本任务书范围；超出范围先停，写入结果文件「未做」并说明原因。
-2. §1 的 ABI 前置条件未闭合仍强行接线 → 停下并报告（5 UNKNOWN types 未确认的 hook 不得接线）。
-3. 某 hook 的 gating key 三源无法确认 → 该 hook 记 UNKNOWN 不接线，不得猜归属、不得凭空编实现（其余已闭合 hook 继续）。
-4. 入口日志全 0 且安装查不出原因 → 停下并报告（只查安装：安装器是否被调用、hookClass 是否被调用、安装返回值；不得改函数体碰运气）。
-5. 接线需要改动 R1 冻结基线 → 停下并报告，不得擅自改动。
-6. 保存闸门核验发现登记或实现必须依赖 -47 冻结的 AntiRecall 三文件 → 记录阻塞并报告（见 §4），由 GPT/父侧另行裁决解冻或归属路径，不得在 050 内自行处理。
-7. 接线需要绕过授权门禁或改 License 语义 → 停下并报告（049 范围）。
-8. 需要新增 hook（超出 605 清单）→ 停下并报告，新增须单独授权。
-9. 编译失败同一修法两轮未过 → 停下并报告，换思路（铁规则：两轮无进展换思路，从第一性原理找最本质原因）。
+2. 某 hook 的 gating key / 消费者证据 / ON 行为三源无法确认 → 该 hook 记 UNKNOWN 不列候选，不得猜归属、不得凭空编实现（其余 hook 继续筛选）。
+3. 某 hook 的 origImp=0 → 保持 BLOCKED_ORIG_UNKNOWN，不解阻、不列候选（运行时核验不在本轮范围）。
+4. 筛选需要改动 R1 冻结基线 → 停下并报告，不得擅自改动。
+5. 筛选需要绕过授权门禁或改 License 语义 → 停下并报告（049 范围）。
+6. 需要新增 hook（超出 605 清单）→ 停下并报告，新增须单独授权。
+7. 需要为核验新增 hook 或改动冻结模块（§2 第 4 项）→ 停下并报告，不得擅自做。
+8. master gating 方案需要本轮裁定 → 停下并报告（E-C05/P3 不在本轮裁定，见 §11）。
 
-**验收（GPT 审查标准 + 真机验收标准）**：
+**验收（GPT 审查标准）**：
 
-1. §1 五条 UNKNOWN types 逐条有确认记录（确认 / 仍 UNKNOWN + 缺口），未确认项未被纳入接线。
-2. §2 完整 20 行接线表已交付：每行含 gating key 判定证据、ON 行为契约字段（缺项记 UNKNOWN，不得编行为）；已接线项逐条有入口日志证据；未接线项有明确缺口记录。
-3. §3 5 开关逐项有结论：CANDIDATE 3 项有消费者点定位证据或未接线缺口；UNKNOWN 2 项未被接线、未被擅自升级。
-4. §4 保存闸门四项（类型/返回语义/调用点/orig IMP 状态）逐项有核验结论；**本轮不接线**（只核验 getter 契约，不解冻 -47，不转移模块归属，不重复登记）；未移植 setter 逻辑、未照搬 fkj 无条件版。
-5. §6 安装器恢复记录完整：`HushPatch hookClass` 已调用、入口日志逐条统计、-54 基线无回归。
-6. **真机验收**（成品推给 Arue 前须先过静态验收；真机标准）：**本轮验收分母为经证据审查批准接线的 Gallery 开关**（2 个 UNKNOWN 开关不计入本轮分母，仍记录为 UNKNOWN / 未接线）；每个批准接线的开关必须具备运行时消费证据、预期行为和真机验证结果；面板显示 ON、Defaults 写入、日志打印 ON 均**不算**生效证据（终极方案 §6 GPT 修订；-54 已显示照片 5/5 ON，显示≠生效）；**保存原图无水印**须在**主页相册保存**中验证（2026-12-03 18:26 Arue 纠正：聊天照片原版与插件均无水印，水印差异只在主页相册保存中观察；聊天照片保存不作水印验收依据），并分别核验开关 ON / OFF 的预期行为；保存原图（未压缩）与无水印两项分别验证、分别记录；**若本轮没有任何开关满足接线条件，不得为凑验收而强行接线**，报告阻塞原因与逐条处置结果。
-7. 本轮结束后证据台账已更新（裁决点 5 第 3 条）；未分析项保持 UNKNOWN。
+1. §1 两层台账纠正已落实（目标 ABI UNKNOWN，SDK 签名 CORROBORATED，链与归属 UNKNOWN）；路径笔误已记入修订记录。
+2. §2 superclass=0 复核 4 项逐项有结论（确认 / 仍 UNKNOWN + 缺口 + 复核方法记录）。
+3. §4 36 开关逐项有筛选记录（候选 hook 清单或缺口三要素）。
+4. §5 完整 260 行处置表已交付（CANDIDATE / UNKNOWN / NOT_PLAUSIBLE / BLOCKED_ORIG_UNKNOWN 四类齐全，每行有判定依据；未按方法名猜 key，未分摊开关）。
+5. §6 `deleteFlashListFromFile` 6 项逐项有结论。
+6. §7 SVGA 三条 + #97 逐条有三要素验证记录，两份交叉契约分别记录，未选契约。
+7. §8 候选清单完整（三要素证据 + types 状态）；0 候选时明写「本轮 0 候选」并列阻塞原因，不得包装成实施完成。
+8. 本轮结束后证据台账已更新（裁决点 5 第 3 条）；未分析项保持 UNKNOWN。
 
 ## 11. 本轮不裁定事项
 
-- 054 的 E-C05/P3、purify_master 三选一、master 与子项运行时关系：054 已阶段性闭合（E-C05 未闭合/P3，master 关系 UNKNOWN），本轮不碰、不重议、不选 gating 方案。
-- SVGA 契约（054 #119–121，终极方案 §5 裁决点 1）：属 054 Purify 实施轮，本轮不碰。
+- E-C05/P3 与 purify_master 三选一（改子项 / 仅 UI / 仅 gate）：054-REV1 已定为未闭合/P3，本轮不重议、不选 gating 方案；23 项清单差 1 未定位，不重议。
+- SVGA 契约选择（条件版 vs 无条件版）：属 054 实施轮，本轮只核查不选方案。
+- 605 总账勾稽（终极方案 §6 第 2 项）：须先做只读总账勾稽才可作最终验收指标，本轮不做总账勾稽；本轮验收分母为 §5 的 260 条 + §4 的 36 开关，不以 605 为分母。
 - 三边定位（052）：属 052 轮，本轮不碰；`social.irisgw.cn` 与 `BDBCSignRequestSigner` 不在本轮范围。
 - FakeTools 抽取：单独立任务，058 轮之前，本轮不做。
-- 605 总账勾稽（终极方案 §6 第 2 项）：须先做只读总账勾稽才可作最终验收指标，本轮不做总账勾稽；本轮验收分母为 §2 的 20 条 + §3 的 5 开关 + §4 闸门，不以 605 为分母。
+- Gallery E-C14（20 条 gating key 与 ON 契约）：050 已封存，本轮不补；仅 §2 superclass=0 定点复核例外。
+- 11 条 origImp=0 的运行时 IMP 核验：不在本轮范围，须另立运行时核验（054 §3 同款标准）。
 
-## 12. 待 GPT 裁决的问题清单（本稿送审时一并提交；获批的执行边界按 054-REV1 §6 写法补入本任务书并以 REV1 推送）
+## 12. 待 GPT 裁决的问题清单（本稿送审时一并提交；获批的执行边界按 054-REV1 §6 / 050 REV1 §13 写法补入本任务书并以 REV1 推送）
 
-1. §2 的接线前提是否成立：20 条 hook 无已证实 gating key、无 ON 行为契约（E-C14 未闭合）——本任务书要求「无证据不接线、20/20 全接线不是硬指标」是否可接受？还是 GPT 要求先立只读轮补齐 20 条的 gating key 与 ON 行为契约再进入实施？
-2. §1 第 2 步的 SDK 头文件签名推导（CORROBORATED 非 DIRECT）是否可作为 5 条 UIKit 方法 types 的接线依据？还是必须另寻 DIRECT 来源（如 UIKit 二进制元数据）？
-3. §4 的冻结冲突：保存闸门登记若在 -47 冻结的 AntiRecall 三文件内，是解冻后改桩、还是改由其他模块登记、还是 050 不接闸门只验 getter 契约？请 GPT 裁决处理路径。
-4. §5 的闪照转正常：重建工程若无 `BluedFileCache deleteFlashListFromFile` 登记，050 是否新增该 hook（超出 605 清单），还是留待后续轮次？`BLUEDHOOK_VIDEO_URL` 标记的补加条件是否如 §5 第 3 条所写？
-5. §3 的 `switch_chat_album`（UNKNOWN 冲突）与 `switch_auto_pick_photo`（UNKNOWN 无 xref）本轮不接线，是否同意？还是 GPT 要求先做定点补证再决定？
-6. 真机验收口径（§10 第 6 条）：「相册 5/5 = 逐项运行时生效」与「保存原图无水印只在主页相册验证」是否可接受为本轮验收标准？
+1. §3 的漏斗（Pass 0 清单核对 → Pass 1 全量初筛 → Pass 2 仅 PLAUSIBLE 定点深查 → Pass 3 开关汇总）与三要素标准（功能依赖 + 消费者证据 + ON 行为可描述，缺一不可）是否可接受为 P0 筛选方法？还是 GPT 要求调整初筛范围或要素门槛？
+2. §3 的三要素中，消费者证据限定为原版 dylib 内 key 槽 xref / 原版 hook 表内读 key（重建工程 0 读取只作基线）是否充分？还是 GPT 要求另加宿主调用链等证据类型？
+3. §2 的 superclass=0 复核 4 项（地址来源、布局偏移、fixup/rebase 区分、只读运行时核对）是否足够？还是 GPT 要求补充其他核查项？
+4. §6 的 `deleteFlashListFromFile` 核查 5 项是否足够？types 现状是否应作为第 6 项单列，还是如草稿所写并入第 2 项？
+5. §8 的 0 候选处理（明写「本轮 0 候选」并列阻塞原因，不包装成实施完成）是否可接受为本轮阶段性结果？还是 GPT 要求 0 候选时必须先补做其他证据工作？
+6. §7 的 SVGA 核查（两份交叉契约分别记录，本轮不选方案）是否可接受？还是 GPT 要求 P0 直接选定一版契约供实施轮使用？
 
-## 13. GPT 审查边界（2026-12-05 09:08，会话 14「需修改」，REV1 已落实）
+## 13. GPT 审查边界（2026-12-05 09:51，会话 14「方案可执行」，REV1 已落实）
 
-1. 20 条 hook 无 gating key / ON 行为契约：同意「无证据不接线，20/20 全接线不是硬指标」，不要求先全量只读补证；每条 hook 须有独立处置结论（接线 / 不接线 / 证据不足阻塞 / 与本轮功能无关）；不得仅凭 15 条 B 档认定功能契约已闭合；每条接线项须写明对应 Gallery 功能、开关或明确行为依赖；已接线项才进入真机行为验收，未接线项保留 UNKNOWN 或 BLOCKED。
-2. SDK 头文件推导：同意作 5 条 UIKit 方法 types 的接线依据，须标 CORROBORATED；须先确认 BDPersonPrivacyAlbumCollectView 真实 superclass 链、方法归属该链而非同名自定义方法、头文件声明与目标 iOS SDK / arm64 构建环境一致、完整类型来源与继承链记入结果；不得伪装成宿主 class_ro 的 DIRECT 证据；链或归属无法确认则该 hook 继续 UNKNOWN 不接线。
-3. 保存闸门：050 只核验 getter 契约，不接线；不解冻 -47，不转移模块归属，不重复登记；C1 §3.3（归属 UNKNOWN）为准，不预设 Gallery 归属。
-4. 闪照转正常：重建工程无登记则 050 不新增 hook，不扩大 605 清单，功能记未闭合留待后续；VIDEO_URL 仅在确认对应功能及调用点后补。
-5. switch_chat_album 与 switch_auto_pick_photo 本轮不接线，无须为本轮强制另立只读补证。
-6. 真机验收：分母为本轮批准接线的开关；2 个 UNKNOWN 不计入分母；保存原图无水印只在主页相册验证；无开关满足接线条件时不得强行接线，报告阻塞原因与逐条处置结果。
+本次裁决基于父侧提交的任务书要点及核验说明，GPT 未逐字审查 35,967 B / 203 行全文（GPT 原话）；批准的是任务书的范围、方法与边界，不预授权 hook 接线实施。
+
+1. 三要素与漏斗：可接受，不扩大初筛范围；三要素缺一不可，方法名相似只能作检索线索；任务书不必全文复现 260 行表，但须明确引用 054 设计 §2 的准确表格及基线版本，执行时以该表完整 260 条为唯一初筛清单，结果文件交付完整 260 行逐项处置表，不得漏项、不得用汇总数字代替逐项结果。
+2. 消费者证据：限定为原版 dylib 内 key 槽 xref / 原版 hook 表内读 key，充分，不强制增加宿主调用链；结果须记录消费者的具体位置与证据类型，不能只写「有 xref」或「hook 读取」；xref 只能证明地址引用、不能证明实际读取或控制行为时，降级为线索，不满足消费者证据闭合；重建工程 0 读取是基线事实，不能反向证明原版没有消费者；宿主调用链不是本轮强制项，候选成立仍缺宿主层语义时留待后续实施前核验。
+3. superclass=0 复核：4 项基本充分，不扩大成 Gallery 全面复查；复核结果须分别记录静态原始值、fixup 处理情况和运行时值，不能把某一层的「0」直接解释为「无父类」或「Minis 读取错误」；运行时读取不可行时，允许明确记录 UNKNOWN 并说明阻塞原因，不得因此扩展到其他 Gallery 方法、增加 hook 或重开 E-C14。
+4. deleteFlashListFromFile：5 项核查内容足够；GPT 建议将 types 从第 2 项拆成独立第 6 项便于审计（REV1 已落实，§6 现为 6 项：1 归属、2 origImp/replacement 现状、3 types 与 ABI 证据、4 是否与闪照转正常相关、5 已登记但未接线状态、6 是否受某 Purify 开关控制）；登记不等于已接线，origImp 非零不等于功能已启用，不得自动新增 hook 或重复注册。
+5. 0 候选：可接受，不要求自动追加其他证据工作；结果须明确写「本轮 0 候选；未进入 hook 接线或功能实施阶段」，并逐项列出未通过或阻塞的原因；不得把「0 候选」包装成 Purify 已实施、已恢复或已完成，不得为凑候选降低三要素门槛；后续是否补证由结果中的具体阻塞证据决定，不在 P0 任务书中预设必须继续扩大调查。
+6. SVGA：两份交叉契约分别记录，本轮不选方案，可接受；P0 不应直接选定实施契约；不能仅凭 Enhancer 条件式实现推断 BluedHush 原版必须采用同一条件，也不能因 fkj 存在无条件版本就直接认定其为正确契约；SVGA 契约选择留到实施前，结合原版证据、宿主行为及明确的验收预期另行裁决。
+
+执行边界（须保持原样）：只读，不改代码、安装器或 Tweak.x；不编译、不产包；不触碰 R1 与 -47 冻结范围；不碰 License，不扩展其他模块；不新增 hook，不解阻 11 条 origImp=0；55 条 UNKNOWN types 仅在候选筛选通过后定点确认，不进行全量 ABI 追查；36 个开关逐项筛选，purify_master 只筛选，不裁定三选一；deleteFlashListFromFile 作为 054 范围内独立核查对象，不自动认定 Gallery 或 Purify 功能归属；执行后只交付规定结果文件，立即推送并报告内容 SHA-256；HANDOFF 同次更新。
 
 ## 附录：材料位置
 
-- 终极方案：`~/workspace/goals/bluedhush/files/BluedHush-终极方案-2026-12-05.md`（§4 第 1 行 = 050 范围；§5 裁决点 1/2/5；§6 终极验收 GPT 修订）。
-- 048-C 设计：`results/task-048-c-design.md`（§2.7 Gallery 表、§4 接线契约、§5 P2 排序、§6 E-C06/E-C14/E-C15、§7 下一轮范围建议）。
-- C1：`results/task-048-c1.md`（§1.1 五开关、§1.2 二十条、§2 安装器、§3 watermark；本地存档 `~/workspace/goals/bluedhush/hidden_files/exchange-results-task-048-c1.md`）。
-- C1-REV1：`results/task-048-c1-rev1.md`（§1 二十条 types 表、§2 五条 UNKNOWN 缺口；本地存档 `~/workspace/goals/bluedhush/hidden_files/exchange-results/task-048-c1-rev1.md`）。
-- 048-IMG-C/D：`results/task-048-img-c.md`、`results/task-048-img-d.md`（保存链路 `handleLongpress:` → `gjw_actionSheet:clickedButtonIndex:` → `p_savePhoto`；闸门 getter 契约 DIRECT；本地存档 `~/workspace/goals/bluedhush/hidden_files/exchange-results/task-048-img-d.md`）。
-- Enhancer 抽取：`~/workspace/goals/bluedhush/hidden_files/enhancer-key-materials.md`（§3.1 闪照转视频/VIDEO_URL、§3.5 保存 setter 对照；只作交叉证据，不移植）。
-- fkj 起步源码：`~/workspace/bluedhush-work/bluedhook-candidates/BluedHook-main/BluedHook-main/Tweak.xm`（Hook 12 保存闸门，行 486–522；只作行为参考）。
+- 终极方案：`~/workspace/goals/bluedhush/files/BluedHush-终极方案-2026-12-05.md`（§4 第 2 行 = 054 Purify；§5 裁决点 1/4/5；§6 终极验收 GPT 修订）。
+- 054 设计：`results/task-048-054-design.md`（commit fa8c73f1，44,806 B，内容 SHA-256 1990b6c9…，blob 878a3e43…；§1 36 开关表、§2 260 条表、§3 11 条 BLOCKED、§4 master、§5 安装器）。
+- 054-REV1：`results/task-048-054-rev1.md`（commit 8d8e521e，6,642 B，内容 SHA-256 dce79a59…，blob c0fa3beb…；E-C05 未闭合/P3）。
+- 050 执行结果：`results/task-048-050.md`（10,748 B，内容 SHA-256 a1d32248…，blob 5194c1d5…；§1 superclass=0、§5 `deleteFlashListFromFile` 在 `HushPurify.m:178`）。
+- 050 任务书 REV1：`~/workspace/goals/bluedhush/hidden_files/task-048-050-draft-rev1.md`（§13 GPT 审查边界写法范本；§0 命名核对写法范本）。
+- 048-C 设计：`results/task-048-c-design.md`（§4 接线契约、§6 E-C02/E-C05/E-C14/E-C15）。
+- 048-IMG-C/D：`results/task-048-img-c.md`、`results/task-048-img-d.md`（原版 508 条 hook 表；保存链路；闸门 getter 契约；key 槽 xref 方法）。
+- Enhancer 抽取：`~/workspace/goals/bluedhush/hidden_files/enhancer-key-materials.md`（110,928 B；§3.5 `deleteFlashListFromFile`、§3.6 SVGA 条件拦截；hook 表 485 条，行 377–379 SVGA、行 428 `deleteFlashListFromFile`）。
+- fkj 起步源码：`~/workspace/bluedhush-work/bluedhook-candidates/BluedHook-main/BluedHook-main/Tweak.xm`（12 组 hook 原始实现）；姐妹工程 `~/workspace/bluedhush-work/bluedhook-candidates/batch2/Blued-main/Blued-main/Tweak.xm`（985 B，SVGA 无条件拦截）。
 - 054 任务书（格式范本）：`~/workspace/goals/bluedhush/hidden_files/task-048-054-draft-rev1.md`；054-REV1 任务书（§6 GPT 边界写法）：`~/workspace/goals/bluedhush/hidden_files/task-048-054-rev1-draft.md`。
-- 054 执行结果与 REV1 结果：`results/task-048-054-design.md`（commit fa8c73f1）、`results/task-048-054-rev1.md`（commit 8d8e521e，GPT 08:43「阶段性通过（只读设计阶段）」）。
-- 源码基线：`project-sync/proj-R2-FIX1.tar.gz`（SHA-256 `b41d97513ce0c0709515bd6c41ffbd0cab537411e06e10d5e9e1579180240988`）；调查路径 `/tmp/r2work/BluedHush`；原版 dylib `/root/bluedhush/`；宿主脱壳版 `/root/blued/`（C1-REV1 调查路径 `/tmp/imgc048/Blued`）。
+- 源码基线：`project-sync/proj-R2-FIX1.tar.gz`（SHA-256 `b41d97513ce0c0709515bd6c41ffbd0cab537411e06e10d5e9e1579180240988`）；调查路径 `/tmp/r2work/BluedHush`；原版 dylib `/root/bluedhush/`；宿主脱壳版 `/root/blued/`（054 设计调查路径 `/tmp/imgc048/Blued`）。
+
+## 核对记录（本稿机械核对，子代理执行）
+
+- 054 设计文件：44,806 B（实测），§2 表行计数 307 = §1 36 行 + §2 260 行 + §3 11 行，与「36 / 260 / 11」一致；SVGA #119–121 origImp 0x14d594 / 0x14d684 / 0x14d4b0、#97 origImp 0x13c6a4、`deleteFlashListFromFile` #165 origImp 0x5a134（types UNKNOWN）、`is_open_pic_ban_save` #36（types `q16@0:8`，origImp 0x11bd50）均与 054 设计 §2 表逐行一致；11 条 BLOCKED 名单与 §3 表逐行一致；`HushInstallPurify` 位置 `Modules/HushPurify.m:276–288`、`Tweak.x:45` 与 §5 一致；36 开关行 26–61 与 §1 表逐行一致（key 与标题全对，`purify_ad_sdk_load` 为唯一 P1 摘要 OFF 项）。
+- 054-REV1 文件：6,642 B（实测）；050 执行结果文件：10,748 B（实测）。
+- Enhancer 报告：110,928 B（实测）；§3.5（行 751）、§3.6（行 778）节号一致；hook 表行 377–379 SVGA（replacement 0x6b884 / 0x6b960 / 0x6b80c，orig slot 0x173320 / 0x173328 / 0x173318）、行 428 `deleteFlashListFromFile`（replacement 0x82530，orig slot 0x173d28）与本稿 §6/§7 引用一致；报告行 789 称「054 设计表 #119–121 就是这三条，#97 不在 Enhancer hook 表里」与本稿 §7 一致。
+- fkj 姐妹工程 `Tweak.xm`：985 B（实测，路径 `batch2/Blued-main/Blued-main/Tweak.xm`）；起步源码 `BluedHook-main/Tweak.xm` 路径存在。
+- HANDOFF §4：命名规则 `results/task-XXX-<英文短名>.md` 确在 §4「工作流程」内；结果文件 `results/task-048-054-p0.md` 符合该格式与既往词干（054 `task-048-054-design.md`、054-REV1 `task-048-054-rev1.md`、050 `task-048-050.md`）。
+- 发现的出入（1 项，均已在本稿内处理）：
+  1. 054 设计 §4.3 行 357 写 `is_open_pic_ban_save`「:49」——经核对，该「:49」指 `HushPurify.m:49` 登记行，不是 054 设计 §2 表的行号（表内为 #36）。本稿 §5 一律写「#36（`HushPurify.m:49` 登记）」，避免行号混淆。
+- 提醒父侧（HANDOFF 滞后）：本地 HANDOFF 副本（`~/workspace/tanta-clone/bluedhush-exchange/HANDOFF.md`）最后更新为 2026-12-05 09:15，§1 仍记 050 为「已推待执行」，尚未记录 050 执行结果（10,748 B，SHA a1d32248…）与 GPT 09:35「阶段性通过」裁决；054-P0 推送时须随同一推送补记 050 结果与裁决（本稿 §8 已写明）。
