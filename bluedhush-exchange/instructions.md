@@ -1,213 +1,181 @@
-# 任务 054-P3-CORRECTION — Purify 窄范围补正（只读）
+# 任务 048-054-IMPL1 — Purify 实施轮第 1 轮：7 条 CLOSED splash hook 接线 + 编包 -55
 
-- task_id: 048 · task_revision: 054-P3-CORRECTION · 类型：只读窄范围补正（不改代码、不编译、不产包、不新增 hook、不恢复安装器代码、不重扫、不重做映射、不重新验证已闭合候选、不重做 P3）
-- 前置：054-P3 执行结果已回，GPT 事后审查（2026-12-05 13:21）裁决「需修改，暂不授予 054-P3「阶段性通过」」——唯一阻塞：#4 ABI 参数寄存器说明与 types 矛盾 + #1 的 P2 分支 0x136408 角色未写清；6 条 UNKNOWN 收敛方式、其余 14 条 PARTIAL 分级、其余候选 #5/#6/#7/#11/#13 + #2、orig 槽静态判定证据、边界/台账/时间记录均获认可，不重做。本轮为窄范围补正任务，只补两项缺项（#4 ABI 参数映射 + #1 0x136408 分支角色），补正完成后再提交 P3 阶段性通过复审。
-- 本任务书须经 GPT 审查至「方案可执行」后方可推送执行；执行结果文件由 Minis 完成后立即推送 GitHub，不得等待 GPT 对结果的审查。GPT 对执行结果进行事后审查，审查结论及必要补正记录另行提交。（送 GPT 审查；不指定会话。）
-- 修订：REV1（GPT 2026-12-05 13:32 会话 16 审查「方案可执行」，六问逐项全过，首轮通过；§7 已填入六项边界）。GPT 裁决基于任务书要点及父侧核验说明，未逐字审查全文。
+- task_id: 048 · task_revision: 054-IMPL1 · 类型：实施（接线 + 编译 + 产包；不做真机测试、不写运行时观测任务、不碰授权门禁）
+- 执行锚点：执行时仓库 commit 以结果文件 §0 记录为准；**结束时间未核实**（无独立执行记录时不写自记结束时间；自记时间须标注「执行者自记，未独立核验」）
+- 结果文件：`results/task-048-054-impl1.md`（执行完立即推 GitHub 并报内容 SHA-256）
+- 成品包：`BluedHush.deb` / `BluedHush.dylib` / `BluedHush.plist`（覆盖式命名，不带版本号；**等 GPT 事后审查通过后再推 `builds/`**，本轮先留沙盒工作目录并在结果文件中报 SHA-256 与大小）
+- 依据：054-P3 结果（`b75c07c1…`）+ P3-CORRECTION 结果（`362c4776…`）+ P2 §3（#2 候选链）+ P2-CORRECTION §1（9 条日志闸门更正）+ 终极方案 §4 路线第 2 步 + hook 纪律技能
+- 接手确认（HANDOFF §8，执行前复述）：(1) 当前任务 048-054-IMPL1，Purify 实施轮第 1 轮；(2) 结果文件 `results/task-048-054-impl1.md`，边界为实施（接线 + 编包），不做真机测试；(3) 三条铁规则——先核 types 再写替换；入口日志为 0 只查安装；原版 dylib 绝不推公开仓库。
 
-## 0. 前置与基线
+---
 
-1. **只交一个新文件**：结果文件 `results/task-048-054-p3-correction.md`（本轮全部补正记录）。**推送时序**：结果文件执行完**立即推 GitHub**并报内容 SHA-256（新立规，不得等 GPT 审查）；GPT 对执行结果进行事后审查，审查结论及必要补正记录另行提交。本轮不产包（只读补正，无成品包）。
-2. **命名核对**：结果文件 `results/task-048-054-p3-correction.md` 已按 HANDOFF §4 与既往轮次核对——HANDOFF §4 格式为 `results/task-XXX-<英文短名>.md`；054 用 `task-048-054-design.md`、054-P0 用 `task-048-054-p0.md`、054-P1 用 `task-048-054-p1.md`、054-P1-CORRECTION 用 `task-048-054-p1-correction.md`、054-P2 用 `task-048-054-p2.md`、054-P2-CORRECTION 用 `task-048-054-p2-correction.md`、054-P3 用 `task-048-054-p3.md`。本轮取 `task-048-054-p3-correction.md`（task-048-<revision> 词干，与 054-P2-CORRECTION 结构一致）；若 GPT 要求加短名或改名，改为指定名，改动须记录。
-3. **审计基线**：源码快照 `project-sync/proj-R2-FIX1.tar.gz`，SHA-256 `b41d97513ce0c0709515bd6c41ffbd0cab537411e06e10d5e9e1579180240988`；`HushSettingsRows.inc` SHA-256 `57b0edc444d76fe24392d65e82c8b3e711d62713b85179571b6b854caa36d839`；父侧行表 SHA-256 不可直接读取 → UNKNOWN。调查路径：工程源码 `/tmp/r2work/BluedHush`；宿主 7.50.3 脱壳二进制 `/tmp/imgc048/Blued`（161,699,808 B，P0/P1/P2/P2-CORRECTION/P3 实际路径；若路径有变，记录实际路径）；原版 dylib `/root/bluedhush/`（P0/P1/P2/P2-CORRECTION/P3 实际路径为 `/tmp/imgc048/OriginalHush.dylib`，2,993,960 B；若路径有变，记录实际路径）。记录执行时仓库 commit、结果推送 commit 与源码基线 commit（结果推送 commit 与源码基线不同源，须分别记录）。
-4. **基线复核（DIRECT，与 054/050/P0/P1/P2/P2-CORRECTION/P3 一致，无新漂移方可继续）**：109 SwitchRow / 108 唯一 key（`switch_regret_auto` 重复 2 行）；四类 7/49/47/6=109；Defaults∩面板 108/108、Defaults−面板 28；mapping∩面板 88、mapping−面板 28；61 条 origImp=0（AntiRecall 17 / Privacy 26 / Purify 11 / Nearby 7）；P0 处置勾稽 BLOCKED 11、PLAUSIBLE→UNKNOWN 181、NOT_PLAUSIBLE 68，合计 260；P1 勾稽 133+48=181、22+111=133，候选 0；P2 统计 CLOSED 1 / PARTIAL 15 / UNKNOWN 6，合计 22，候选 1（#2）；P2-CORRECTION 9 条分支栏全部更正；P3 统计 CLOSED 7 / PARTIAL 9 / UNKNOWN 6，合计 22，候选 1+6（#2 + #4/#5/#6/#7/#11/#13）。漂移先记录、不强行凑平、不改冻结基线。
-5. **054-P3 结论逐项（本轮的全部出发点，以原文为准）**：
-   - 054-P3 执行结果（`results/task-048-054-p3.md`，24,678 B，159 行，内容 SHA-256 `b75c07c1cc538ac9bddc8bd2d3b4afc980f8ab7649ba49dd989ffc8b7c230f83`，blob `7f6fcdc8…`，结果引入 commit `a34e474ad508a14231f14703e937f787986d4e22` 服务器时间 2026-12-05T05:03:32Z = 13:03:32 +08:00；执行时仓库 commit `157109d1`（P3 任务书 REV1 推送 2026-12-05T04:48:05Z = 12:48:05 +08:00）；本轮为手动执行，无定时 watch 窗口；结束时间未核实）：§0 基线无新漂移，新增 Purify 安装器登记表（22 条 repl→slot→inst）与全 `__text` 扫描结论「每个 orig 槽恰好 2 处引用（安装器 1 处 + 对应 replacement 1 处）」；§1 6 条 UNKNOWN（#3/#8/#9/#10/#12/#14）重新定位——6 条自身函数体内 0 处 key 槽 0x2392c8 读取、无 key 依赖分支，函数内全部 `bl` 只到 objc 桩（retain/msgSend/release），退出路径全为「写日志 + 经安装器登记的 orig 槽尾调宿主原实现」，定性「无关（P1 窗口误读命中函数与本条无消费关系）」，未建立直接消费者或间接门控，6 条保持 UNKNOWN，未写「全局不存在消费者」；§2 15 条 PARTIAL 闭合——逐条补齐数据流全链（key→x2/x?→`-isEnabled:`→返回寄存器→条件跳转）、ON/OFF 走向、orig 槽与安装器登记点、types（宿主 class_ro 逐条核对）；统计 CLOSED 7（#2、#4、#5、#6、#7、#11、#13）/ PARTIAL 9（#1、#15、#16、#17、#18、#19、#20、#21、#22）/ UNKNOWN 6（#3/#8/#9/#10/#12/#14），7+9+6=22；§3 候选——#2 仍为既有候选，本轮新提出 6 条候选（#4/#5/#6/#7/#11/#13，逐条列三要素 + types，静态、未运行时核验）供复审/实施轮裁决；§4 证据台账更新；§5 边界与冻结确认（只读，未重扫 619、未重做 133+48、未重验 #2、未做 E-C14 全局闭合、未选 SVGA、未解阻 11 条 origImp=0、未碰 License/R1/-47、未编译未产包）；§6 未闭合 7 项。**本轮承接其中 §2 的 #4 项与 #1 项（见 §1）；其余结论不在本轮范围。**
-   - **GPT 13:21 事后审查裁决（054-P3「需修改，暂不授予阶段性通过」；本任务书的直接依据）**：本轮证据闭合的整体方向和大部分分级符合 P3 任务书 REV1 与 12:45 裁决；6 条 UNKNOWN 的收敛方式、15 条 PARTIAL 的分级、候选标准、边界和时间记录均基本合格。**通过的部分（本轮不重做）**：① 6 条 UNKNOWN（#3/#8/#9/#10/#12/#14）收敛方式通过——LC_FUNCTION_STARTS 边界复核、本函数体内未读 key、无 key 依赖分支、`bl` 限定为日志/内存管理 objc 桩、未建立直接消费者或间接门控、动态派发与 orig 槽运行时内容等未闭合路径已逐项列明、「在本轮已检查范围内未找到真实消费者」措辞合格，6 条保持 UNKNOWN 合理；「无关」仅为本轮已检查范围内的关系定性，不解释为全局排除。② 15 条 PARTIAL 分级总体通过——#15–#21 的 `finished:` YES 语义仍标「静态推断，未运行时核验」并保持 PARTIAL、#22 types UNKNOWN 保持 PARTIAL、#1 ON 路径未展开保持 PARTIAL，均处理正确。③ 其余候选与 orig 槽证据通过——#5/#6/#7/#11/#13 的 ON/OFF 行为、void 返回、orig 尾调/调用形态及 types 已逐条列出，符合候选标准，资格通过；#2 不重分析，保持既有候选；安装器一对一登记加全 `__text` 每槽两处引用，可以支持 orig 槽身份的静态判定，报告正确标注「静态判定，未运行时核验」，在不声称运行时已验证槽内容的前提下，该证据可用于静态 CLOSED 分级。④ 边界、台账与时间通过——未重扫 619、未重做 133+48、未重验 #2；未做实施轮、未新增 hook、未编译、未产包；未解阻 11 条 origImp=0；未碰 License、R1、-47；结束时间明确写「结束时间未核实」；本轮没有自行宣告阶段性通过；HANDOFF §1 已记录 P3 执行结果及待复审状态，交付方式正确。**仅两处窄范围补正（即本轮 §1 的两项），不需要重做 P3。**
-   - **GPT 13:21 最小补正要求（逐字转述，本轮的执行边界）**：不重做 P3，不修改原始 P2/P2-CORRECTION/P1/P0 文件；保留 P3 原结果 SHA；新增一份窄范围补正记录，处理：① #4 ABI 参数映射——纠正或证明 x0–x3，据证据决定 CLOSED/候选是否保留；② #1 0x136408 分支角色——给出指令/数据流依据，并与真正消费分支 0x136440/0x136480 区分；③ 更新 HANDOFF §1，明确补正后的 #4 分级与候选数量；不得覆盖原始 P3 结果。补正后只需提交补正记录、原 P3、P2、P2-CORRECTION 及更新后的 HANDOFF §1，进行窄范围复审。若 #4 ABI 闭合且 #1 分支角色有证据，其他既有结论无新反证，即可授予 054-P3「阶段性通过」；不要求 22 条全部 CLOSED。
-   - **#2 CANDIDATE 成立保留（GPT 12:04、12:35、13:21 三次确认）**：三要素与 types 均闭合，候选成立，但只代表该条局部契约闭合，不代表 E-C14 全局闭合。本轮不得重复验证 #2，不得以任何方式改动其结论。
-   - **父侧注（GPT 会话）**：GPT 在 13:21 回复后页面底部出现「上下文窗口已达上限」提示；本任务书与补正结果的 GPT 审查会话由父侧在送审时另定，任务书不指定会话号。
-6. **终极方案 §4（本轮范围）**：054 Purify 窄范围补正——§1 #4 ABI 参数映射 + #1 0x136408 分支角色；不接线、不恢复安装器代码、不编译、不产包、不重扫、不重做映射、不重新验证 #2、不重做 P3。证据来源：054 设计；054-REV1；050；054-P0；054-P1；054-P1-CORRECTION；054-P2；054-P2-CORRECTION；054-P3；048-IMG-C/D；fkj 起步源码与姐妹工程；Enhancer 抽取报告；原版 dylib。
-7. **裁决点 5 的 3 条硬约束（终极方案 §5，GPT 02:39 同意，本轮逐条遵守）**：①本轮开始前先列出本轮 hook 清单及其证据状态（即 §1 的 #4 与 #1 两行，以 P3 §2 与 P2 §1 为准）；②只分析本轮功能依赖的 hook，不因同类或同 key 自动扩大范围；③本轮结束后更新证据台账，未分析项保持 UNKNOWN，不影响已闭合部分的验收。
+## 0. 基线与漂移
 
-## 1. 两项窄范围补正（GPT 2026-12-05 13:21 唯一阻塞，必须补做）
+| 基线项 | 复核方式 | 结果 |
+|---|---|---|
+| 源码快照 `project-sync/proj-R2-FIX1.tar.gz` | `sha256sum` | `b41d97513ce0c0709515bd6c41ffbd0cab537411e06e10d5e9e1579180240988` — 与 P0–P3-CORRECTION 一致（DIRECT），无漂移方可开工；不一致则停并报告 |
+| `HushSettingsRows.inc` | `sha256sum` | `57b0edc444d76fe24392d65e82c8b3e711d62713b85179571b6b854caa36d839` — 一致（DIRECT） |
+| 109 SwitchRow / 108 唯一 key | 复算 `/tmp/master.json` | 109 行 / 108 唯一 key，重复键仅 `switch_regret_auto` — 无漂移 |
+| P3 统计 | 沿用已核验值 | CLOSED 7 / PARTIAL 9 / UNKNOWN 6（合计 22）；候选 1+6（#2 + #4/#5/#6/#7/#11/#13）；054-P3 阶段性通过（2026-12-05 14:20，GPT 会话 16） |
+| 工程路径 | 实测 | 沙盒工作拷贝 `/tmp/r2work/BluedHush`；原版 `/tmp/imgc048/OriginalHush.dylib`（2,993,960 B）；宿主 `/tmp/imgc048/Blued`（161,699,808 B）；若路径有变，记录实际路径 |
+| 工具链 | 实测 | Theos `/root/theos` + iPhoneOS16.5.sdk；`make -j1 package DEBUG=0`（沙盒约 2G 内存，只用 -j1；release 加 DEBUG=0） |
 
-### 1.1 #4 ABI 参数映射矛盾：P3 的寄存器说明与 types 编码不一致
+**本轮出发点（已核对的对应关系，执行前复核）**：`Modules/HushPurify.m` 的 `kHushPurifyHooks` 表第三字段当前值与 P3 安装器表的 **replacement 地址**逐条一致（#2 0x1364e4、#4 0x13749c、#5 0x1375c0、#6 0x1376a4、#7 0x137788、#11 0x137a18、#13 0x137bec）——**该字段是原版 dylib 内 replacement 函数地址，不是 orig IMP**。orig 槽地址见 §2 各条（0x298d18/d38/d40/d48/d50/d70/d88，P3 §0 安装器登记表）；orig IMP 由 `MSHookMessageEx` 在安装时经 `origOut` 回填，**不得把表第三字段当作 orig 使用**。安装器现状：`HushInstallPurify()` 只计数（pending=260，installed=0），未调 `HushPatch`；`Tweak.x` 中 `HushInstallPurify();` 仍被注释（临时禁用，二分定位）。
 
-**P3 的原文（逐字抄录，本轮的补正对象）**：
+---
 
-- P3 §2 表 #4 行：`BDADXBaseSplashAdManager assembleSplashContainerView:needRemoveHandler:`，replacement 0x13749c，函数 292 B；读 key 0x1374f8；msgSend 0x137504 → x24（0x137508）；消费分支 `cbz w24` @0x137514 → 0x137558；ON 0x137594 `mov x21,#0` → 返回 **nil**（0x1375bc `b _objc_autoreleaseReturnValue`）；OFF 0x137558 `ldr x8,[0x298d38]` → 四参数原样 → 0x137570 `blr x8` → 0x137574 retainAutoreleased → 返回 **orig 的返回对象**；types `@32@0:8@16@?24`（ro 0x1081d5898，entry 0x1081d5618）；分级 **CLOSED**。
-- P3 §2 逐条说明 #4（原文）：「ON 返回 nil（0x137594 `mov x21,#0`，经 `_objc_autoreleaseReturnValue` 归一），OFF 返回 orig 的 autoreleased 返回对象（0x137574 `/0x137578 _objc_retainAutoreleasedReturnValue`）；参数在 orig 调用前逐个还原（x0=x22 容器、x1=x21 `needRemoveHandler:`、x2=x19、x3=x20）；types `@32@0:8@16@?24`（返回对象，与两路均有返回值一致）。orig 槽 0x298d38 由安装器 0x13401c 一对一登记，**静态判定，未运行时核验**。」
-- P3 §3 候选表 #4 行：gating key `purify_splash_ad` 0x1374f8（→ `-isEnabled:` 0x137504）；消费者点 `cbz w24` 0x137514 → 0x137558；ON 返回 **nil**，不组装容器（0x137594）；OFF orig 返回对象（0x137558/0x137570）；types `@32@0:8@16@?24`。
+## 1. 本轮 hook 清单与证据状态
 
-**GPT 13:21 指出的矛盾（逐字转述）**：types `@32@0:8@16@?24` 明确表示返回值对象、self 偏移 0、_cmd 偏移 8、第一个显式参数对象偏移 16、第二个显式参数 block 偏移 24；因此 Objective-C 方法调用时，x0/x1 应分别承载 self/_cmd，显式参数对应 x2/x3。但 P3 §2 #4 的逐条说明写成「x0=x22 容器、x1=x21 `needRemoveHandler:`、x2=x19、x3=x20」，与上述 method type encoding 不一致。可能是报告中的寄存器说明错误，也可能是调用前寄存器恢复链尚未正确解释；当前材料不能直接把它当作已闭合。**在此问题闭合前，#4 的 CLOSED 与候选资格暂不确认。**
+**接线范围（仅 7 条，全部 CLOSED，全部有三要素 + types）：**
 
-**每项须记录的补正字段（缺字段记 PARTIAL，不得省略，不得把 P3 的映射原文原样复述当作补正）**：
+| # | 宿主类 | 方法 | replacement | types（宿主 class_ro，DIRECT） | orig 槽（安装器登记） | 证据来源 |
+|---|---|---|---|---|---|---|
+| 2 | AppDelegateModel | `isNeedShowSplashAd` | 0x1364e4 | `B16@0:8`（ro 未单列，P2 §3 B 档 DIRECT） | 0x298d18（inst 0x133f7c） | P2 §3 |
+| 4 | BDADXBaseSplashAdManager | `assembleSplashContainerView:needRemoveHandler:` | 0x13749c | `@32@0:8@16@?24`（ro 0x1081d5898，entry 0x1081d5618） | 0x298d38（inst 0x13401c） | P3 §2 + P3-CORRECTION §1.1（出口 A） |
+| 5 | BDGDTSplashAdManager | `showGDTSplash` | 0x1375c0 | `v16@0:8`（ro 0x10812f278，entry 0x10812ef78） | 0x298d40（inst 0x134044） | P3 §2 |
+| 6 | BDKSSplashAdManager | `showKSSplash` | 0x1376a4 | `v16@0:8`（ro 0x10829bfe0，entry 0x10829bd78） | 0x298d48（inst 0x13406c） | P3 §2 |
+| 7 | BDPangleSplashAdManager | `showPangleSplash` | 0x137788 | `v16@0:8`（ro 0x10827ac38，entry 0x10827aa28） | 0x298d50（inst 0x134094） | P3 §2 |
+| 11 | BDADX_Blued_Splash_Image_ViewController | `presentBluedSplashImageViewController` | 0x137a18 | `v16@0:8`（ro 0x10803a408，entry 0x108039750） | 0x298d70（inst 0x134140） | P3 §2 + P2-CORRECTION §1 |
+| 13 | BDSplashImageAdViewController | `presentInViewController:` | 0x137bec | `v24@0:8@16`（ro 0x1081855b0，entry 0x108184ac0） | 0x298d88（inst 0x1341ac） | P3 §2 + P2-CORRECTION §1 |
 
-1. **原始指令逐条表（OFF 路径，0x137558–0x137570）**：对照 0x137558–0x137570 的原始指令，逐条列出地址、助记符与操作数（`ldr x8,[0x298d38]` 0x137558 与 `blr x8` 0x137570 为两端锚点；其间每条恢复/传送指令逐条列出，不得跳过）。若参数恢复指令始于分支目标 0x137558 之前（例如恢复链跨越分支目标），须注明实际起止地址并说明跨越原因；不得只写起止地址而不列中间指令。
-2. **入口保存链**：对 x19/x20/x21/x22 等被引用寄存器，逐项追溯其值在函数入口处的来源（入口保存指令地址、源寄存器 x0–x3 或其他），写明每个寄存器在入口时承载的是 self、_cmd、容器对象还是 `needRemoveHandler:` block。**不得只写恢复时的目标寄存器而不写来源。**
-3. **x0–x3 映射表**：逐项写明调用 orig 前 x0、x1、x2、x3 的实际值（源寄存器或立即数 + 证据地址），并明确区分 self、_cmd 与两个显式参数（容器对象、`needRemoveHandler:` block）。映射表须与 types `@32@0:8@16@?24` 逐项对照：x0=self（偏移 0）、x1=_cmd（偏移 8）、x2=第一个显式参数对象（偏移 16）、x3=第二个显式参数 block（偏移 24）。
-4. **两种出口（二选一，必须明确写出，不留第三种含糊状态）**：
-   - **出口 A——纠正保留 CLOSED/候选**：原始指令证明 x0–x3 映射与 types 一致，P3 的「x0=x22 容器、x1=x21 `needRemoveHandler:`、x2=x19、x3=x20」只是文字/寄存器标注错误；给出正确映射（逐项 + 证据地址）并说明原标注错在哪里（哪几个寄存器角色写错、正确的源寄存器是什么）。#4 保持 CLOSED，新增候选保留，候选总数保持 1+6（#2 + #4/#5/#6/#7/#11/#13）。
-   - **出口 B——降回 PARTIAL + 移出候选**：原始指令无法证明参数/调用形态闭合（例如恢复链缺失、源寄存器无法追溯、或证明 P3 的映射确实错误且无法还原正确的参数传递）；#4 必须降回 PARTIAL，并从新增候选中移除；候选总数变为 1+5（#2 + #5/#6/#7/#11/#13）。降级原因须逐项写明（哪几项 x0–x3 未能闭合、缺口地址），不得只写「无法闭合」。
-5. **分级更新**：按出口 A/B 重新定级——出口 A 保持 CLOSED（ON 与 OFF 两路行为均已确定且每项均有证据位置、types 已闭合）；出口 B 降回 PARTIAL（参数/调用形态未闭合）。**不得在映射未闭合的情况下保留 CLOSED；不得把 #4 的 CLOSED 暂缓状态写成已确认。**
-6. **原映射处置**：结果文件中须同时列出 P3 原映射文字与补正后映射，说明原映射为何与 types 矛盾（逐项对照 x0–x3 的 ABI 角色）；不得只写补正后映射而不提原文，不得把原映射悄悄改掉而不留痕。
+**不在本轮范围内（15 条，一律不接线、不顺带分析、不升级分级）：**#1（PARTIAL，ON 尾部 `b 0x1434c0` 未展开）、#15–#21（PARTIAL，`finished:` YES 语义「静态推断，未运行时核验」）、#22（PARTIAL，types UNKNOWN）、#3/#8/#9/#10/#12/#14（UNKNOWN，本轮已检查范围内未找到真实消费者）。**SVGA 三条 #119–121（`BDSVGAAnimationView` playWithResource:/playWithURLString:/startAnimation）与 #97 `BDMineSVGAFloatView` 不在本轮**（purify_svg_ad，另轮按终极方案 §5 裁决点 1 处理）。**其余 238 条 Purify 表项不碰**（253 条待实现保持计数状态）。
 
-**方法边界**：只做 #4 这一条的 ABI 参数映射补正。ON 路径（0x137594 `mov x21,#0` → 返回 nil）不调 orig，不在本次 ABI 争议范围，不重做。types 字符串 `@32@0:8@16@?24` 沿用 P3（ro 0x1081d5898，entry 0x1081d5618）；若映射证据与 types 冲突，须如实记录冲突并按出口 B 降级，**不得改写 types 字符串**，不得为凑一致改动 class_ro 读数。**禁止**：不要求重做其他 21 条；#2 已闭合不得重复分析；不得把 #4 的 ABI 问题扩大为对 P3 §2 其余 14 条的重新审查；不得把补正后的 #4 自动保留候选（出口 B 时必须移出）。
+**先核 types 再写替换（铁规则）**：写每条 replacement 之前，先在沙盒宿主 `Blued` 的 class_ro 中复核 §2 给出的 types 字符串（ro 地址 + entry 地址逐项对）；复核不一致则该条停住不写、不猜、不拿同类或相邻 hook 的 types 顶替，并在结果文件中如实记录。**绝不使用默认 `void (id, SEL, id)` 模板**（2026-12-01 签名根因）。
 
-### 1.2 #1 的 P2 分支 0x136408 角色未写清
+---
 
-**P2 与 P3 的原文（逐字抄录，本轮的补正对象）**：
+## 2. 7 条逐条接线规范
 
-- P2 §1 #1 行：`AppDelegateModel showSplashAd:`，replacement 0x13637c，函数 360 B；读 key 0x1363c8；首个条件分支 0x136408 cbz → 0x136470；未见 blr（可能 tail-br/无 orig）；结论 PARTIAL。
-- P3 §2 表 #1 行：读 key 0x1363c8；msgSend 0x1363d4 → x22（0x1363d8）；消费分支 `cbnz w22` @0x136440（→0x136484）/ `cbz w22` @0x136480（→0x136444）；ON 0x136484 日志 → 0x1364e0 `b 0x1434c0`（非 orig 槽）；OFF 0x136444 `ldr x3,[0x298d10]` → x0/x1/x2 还原 → 0x13646c `br x3` orig；types `v20@0:8B16`（ro 0x107f51ef0，entry 0x108cfd810）；分级 PARTIAL。
-- P3 §2 逐条说明 #1（原文）：「数据流闭合（key→x2→`-isEnabled:`→x0→x22；w22 在 0x13641c `cmp w22,#0`+`csel` 仅用于选择日志格式串，真正的控制分支是 0x136440 `cbnz w22` / 0x136480 `cbz w22`）。OFF 路径完整（`br x3` 尾调 orig 槽 0x298d10，三参数原样，返回 orig 的 void 结果）。**ON 路径不调 orig（DIRECT），但尾部 `b 0x1434c0`**：该地址为原版 dylib 内另一函数（区间 0x1434c0–0x143de0，不在 `kHushPurifyHooks` 表内；函数体以 `_objc_getClass("LaunchView")` 起始，构建 LaunchView 相关对象），其入参与返回值未展开（第二层调用，按边界不追）。故 ON 的返回/副作用未闭合 → 维持 PARTIAL（缺口：0x1434c0 的入参与返回值）。」
+**通用写法（7 条全同，缺一不可）：**
 
-**GPT 13:21 指出的缺项（逐字转述）**：P3 已明确 0x13641c 的 cmp+csel 用于日志格式串选择、真正控制 ON/OFF 行为的分支为 0x136440 cbnz 与 0x136480 cbz、ON 尾部 b 0x1434c0 未展开因此 #1 保持 PARTIAL；这构成对 P2「首个条件分支」记录的细化，不影响 #1 继续 PARTIAL。但 P3 结果没有明确说明 P2 所列 0x136408 cbz → 0x136470 的具体作用。补正时应依据该处指令及数据流，明确它是日志闸门还是其他控制分支；**不能仅凭地址顺序直接称为日志分支**。随后注明真正的 key 消费分支是 0x136440/0x136480。
+1. **入口日志首行**：replacement 函数的第一条语句必须是入口日志，写在任何 gate、检查、函数调用之前，格式 `[HushLogger log:@"[Purify] 入口 <类名> <方法名>"];`（例如 `[HushLogger log:@"[Purify] 入口 AppDelegateModel isNeedShowSplashAd"];`）。无入口日志的 hook 视为未安装。
+2. **门控读取**：入口日志之后读开关，`BOOL enabled = [[HushConfig shared] isEnabled:HushKeyPurifySplashAd];`（`HushKeyPurifySplashAd` = `@"purify_splash_ad"`，见 `HushKeys.h:141`；注册默认值 0，见 `HushDefaults.inc:107`）。**默认值 0 的安全含义**：开关关时 7 条全部走 OFF 路径原样调 orig，与未装 hook 行为一致；接线本身不改变默认行为。
+3. **orig 调用**：OFF 路径经 `HushPatch hookClass:selector:replacement:original:` 安装时回填的 orig 函数指针调用（静态声明见各条），参数原样传入，不得改写、不得重排。orig 函数指针按 `HushAntiRecall.m` 既有命名法声明，例如 `static BOOL (*orig_AppDelegateModel_isNeedShowSplashAd)(id, SEL);`（`:` 换 `_`，无参数名）。
+4. **同一方法只装一套钩子**：写代码前先在全工程 grep 每条的类 + selector，确认无其他模块已安装；有则停住报告，不得叠加第二套。
+5. **block 参数一律按 `id` 声明**：只透传给 orig，**不得调用、不得解析 block 签名、不得猜 block 内部结构**。
+6. **开工前先核 HushPatch 接口契约（GPT 审查补项）**：写任何一条 replacement 之前，先在当前工程中核对 `HushPatch.h` / `HushPatch.m` 的实际声明与实现（本地已核对，沙盒拷贝须复核）：`hookClass:selector:replacement:original:` 的 replacement 形参为 `IMP`（C 函数指针须显式转 `(IMP)` 传入），original 形参为 `IMP *`（须传 orig 指针变量的地址，即 `(IMP *)&orig_...`）；成功路径先 `*origOut = orig` 再调 `MSHookMessageEx` 回填；`SKIP_CLASS` / `SKIP_METHOD` 返回 NO 且**不回填**（文件作用域 static 指针初始为 NULL，SKIP 项的 orig 指针必须保持 NULL、**不得调用**）；`OK(已装载)`（去重集合已含该键）直接返回 YES、**同样不回填**——因此只有首次安装返回 OK 时 orig 指针才有效，OFF 路径只在安装成功时走。调用形式逐条写为 `[HushPatch hookClass:@"<类名>" selector:@selector(<方法>) replacement:(IMP)HushRepl_... original:(IMP *)&orig_...]`，7 条的类名、selector、orig 指针地址逐条与 §2 对照。
 
-**每项须记录的补正字段（缺字段记 PARTIAL，不得省略，不得仅凭地址顺序定性）**：
+### 2.1 #2 `AppDelegateModel isNeedShowSplashAd`（P2 §3 完整链）
 
-1. **0x136408 处指令原文**：逐条列出 0x136408 的指令（助记符、被测寄存器、分支目标 0x136470）及该分支两路的走向（跳与不跳各自到达的地址与代码）。若该 cbz 的目标 0x136470 处另有指令，须列出目标处代码，不得只写目标地址。
-2. **被测寄存器的数据流来源**：追溯 0x136408 所测寄存器的值由哪条指令产生（产生指令地址、产生方式），并明确该值是 key 读取返回值（x22/w22 链）、HushLogger 日志闸门返回值（`isEnabledForLevel:3` 返回值，沿用 P2-CORRECTION §1 的日志闸门定性方法：返回值进 w8、地址早于读 key——但**须以本条实际指令为准**，不得把 P2-CORRECTION 的 9 条结论直接套用到 #1），还是其他值（逐项排除并写明依据）。
-3. **定性**：明确写出 0x136408 是日志闸门还是其他控制分支（例如 key 依赖的另一形态分支、参数空值守卫、与 key 无关的控制分支）；定性须以第 1、2 项的指令与数据流为依据。**禁止仅凭「0x136408 早于读 key 之后的消费分支」或「地址在日志区」就定性为日志闸门。**
-4. **与真正消费分支的区分**：随后明确注明真正的 key 消费分支是 0x136440 `cbnz w22` / 0x136480 `cbz w22`（P3 已闭合），并写明 0x136408 与这两条分支的关系（例如 0x136408 先于消费分支执行、测试另一寄存器、与 key 消费链无数据流交集——以实际指令为准，不得猜）。
-5. **分级更新**：#1 维持 PARTIAL（ON 尾部 `b 0x1434c0` 未展开，缺口不变）；本项补正只补 0x136408 的角色说明，**不改变 #1 的 PARTIAL 分级，不升级 CLOSED，不列候选**。
-6. **原分支栏处置**：结果文件中须同时列出 P2 原分支栏（0x136408 cbz → 0x136470）与 P3 细化后的消费分支（0x136440/0x136480），说明 P2 的「首个条件分支」记录如何被细化（0x136408 的角色 + 真正消费分支的地址）；不得只写细化后地址而不提 P2 原记录，不得把 P2 分支栏悄悄改掉而不留痕。
+- **签名**：`static BOOL HushRepl_AppDelegateModel_isNeedShowSplashAd(id self, SEL _cmd)`；orig 指针 `static BOOL (*orig_AppDelegateModel_isNeedShowSplashAd)(id, SEL);`；types `B16@0:8`。
+- **证据链**：读 key 0x13651c `adrp` + 0x136524 `ldr x2,[x8,#0x2c8]` → `-isEnabled:` 0x13652c → `mov x22,x0` 0x136534 → `tbz w22,#0,0x136558` 0x136540。
+- **ON**（key 开）：`return NO;`（0x136544 `mov w0,#0` → 0x136554 `ret`），**不调 orig**，抑制开屏。
+- **OFF**（key 关）：`return orig_AppDelegateModel_isNeedShowSplashAd(self, _cmd);`（tbz 跳 0x136558 → 0x13655c `ldr x2,[0x298d18]` → 0x136574 `br x2` 尾调 orig，返回 orig 的 BOOL）。
 
-**方法边界**：只做 #1 这一条的 0x136408 分支角色补正。0x1434c0 目标函数（0x1434c0–0x143de0，非 Purify 表内）的入参与返回值仍按 P3 边界不追（第二层调用），本轮不展开。**禁止**：不要求重做其他 21 条；#2 已闭合不得重复分析；不得把 #1 的分支角色补正扩大为对 P3 §2 其余 14 条的重新审查；不得以本项补正为由把 #1 升级为 CLOSED。
+### 2.2 #4 `BDADXBaseSplashAdManager assembleSplashContainerView:needRemoveHandler:`（P3 §2 + P3-CORRECTION §1.1 出口 A）
 
-**证据标准（沿用 P2 §2、GPT 11:44 与 GPT 12:10，不得放宽）**：指令地址 + 被测寄存器 + 数据流来源 + 分支目标代码为每项的必需证据位置；key 槽 xref 落点仅为辅助证据，单独计数不算；fkj / Enhancer 交叉证据只作检索线索，不得直接当作 BluedHush 原版的分支定性。
+- **签名**：`static id HushRepl_BDADXBaseSplashAdManager_assembleSplashContainerView_needRemoveHandler_(id self, SEL _cmd, id container, id needRemoveHandler);`；orig 指针 `static id (*orig_BDADXBaseSplashAdManager_assembleSplashContainerView_needRemoveHandler_)(id, SEL, id, id);`；types `@32@0:8@16@?24`。
+- **证据链**：读 key 0x1374f8 → `-isEnabled:` 0x137504 → `mov x24,x0` 0x137508 → `cbz w24` 0x137514 → 0x137558。
+- **参数映射（P3-CORRECTION 纠正后，以此为准；P3 原标注已废弃）**：调用 orig 前 x0=x22=self（入口 0x1374bc）、x1=x21=_cmd（入口 0x1374b8）、x2=x19=容器对象（入口 0x1374b4）、x3=x20=`needRemoveHandler:` block（入口 0x1374b0）；与 types `@32@0:8@16@?24` 逐项一致。**不得沿用 P3 原文「x0=x22 容器、x1=x21 `needRemoveHandler:`」的错误标注**。
+- **ON**（key 开）：`return nil;`（0x137594 `mov x21,#0` → `_objc_autoreleaseReturnValue`；ARC 下直接 `return nil;`），不组装容器，**不调 orig**。
+- **OFF**（key 关）：`return orig_...(self, _cmd, container, needRemoveHandler);`（0x137558 `ldr x8,[0x298d38]` → 0x137560–0x13756c 四参数还原 → 0x137570 `blr x8` → 返回 orig 的对象）。
 
-## 2. HANDOFF §1 正式记录——补正后的 #4 分级与候选数量（GPT 2026-12-05 13:21 最小补正第 3 项）
+### 2.3 #5 `BDGDTSplashAdManager showGDTSplash`（P3 §2）
 
-**记录对象（原文为准）**：P3 执行结果（`results/task-048-054-p3.md`，内容 SHA-256 `b75c07c1cc538ac9bddc8bd2d3b4afc980f8ab7649ba49dd989ffc8b7c230f83`，结果引入 commit `a34e474ad508a14231f14703e937f787986d4e22` 服务器时间 2026-12-05T05:03:32Z = 13:03:32 +08:00）§2 #4 行与 §3 候选表 #4 行。**原始 P3 结果文件不改写**；补正只以本轮结果文件 + HANDOFF §1 补记的方式记录。
+- **签名**：`static void HushRepl_BDGDTSplashAdManager_showGDTSplash(id self, SEL _cmd)`；orig 指针 `static void (*orig_BDGDTSplashAdManager_showGDTSplash)(id, SEL);`；types `v16@0:8`。
+- **证据链**：读 key 0x137600 → 0x13760c → `mov x22,x0` 0x137610 → `cbz w22` 0x13761c → 0x137668。
+- **ON**：只写一条抑制日志（例如 `[HushLogger log:@"[Purify] 已过滤 showGDTSplash"];`）后 `return;`（0x137620–0x137664 日志，尾部 `b _objc_msgSend`），**不调 orig**。
+- **OFF**：`orig_BDGDTSplashAdManager_showGDTSplash(self, _cmd);`（0x137668 `ldr x2,[0x298d40]` → 0x137684 `br x2` 尾调 orig）。
 
-**记录准确措辞（写入本轮结果文件记录节，并随 HANDOFF §1 补记；两种出口的措辞须与下文一致，不得改写核心结论）**：
+### 2.4 #6 `BDKSSplashAdManager showKSSplash`（P3 §2）
 
-- **出口 A（纠正保留）措辞**：
+- 与 #5 同构，仅类名、地址、槽位不同。签名 `static void HushRepl_BDKSSplashAdManager_showKSSplash(id self, SEL _cmd)`；orig 指针同名法；types `v16@0:8`。
+- **证据链**：读 key 0x1376e4 → 0x1376f0 → `mov x22,x0` 0x1376f4 → `cbz w22` 0x137700 → 0x13774c。
+- **ON**：抑制日志后 `return;`，**不调 orig**。**OFF**：`orig_...(self, _cmd);`（0x13774c `ldr x2,[0x298d48]` → 0x137768 `br x2`）。
 
-> 补正（2026-12-05，GPT 13:21 裁决，依据本轮补正结果 `results/task-048-054-p3-correction.md`，内容 SHA-256 〈本轮结果 SHA〉，结果引入 commit 〈本轮结果引入 commit〉）：#4 `BDADXBaseSplashAdManager assembleSplashContainerView:needRemoveHandler:`（replacement 0x13749c）的 ABI 参数映射已纠正——调用 orig 前 x0–x3 的实际值为〈逐项写明：x0=〈源寄存器/值〉（self）、x1=〈源寄存器/值〉（_cmd）、x2=〈源寄存器/值〉（容器对象）、x3=〈源寄存器/值〉（`needRemoveHandler:` block）〉，与 types `@32@0:8@16@?24`（ro 0x1081d5898，entry 0x1081d5618）逐项一致；P3 §2 原标注「x0=x22 容器、x1=x21 `needRemoveHandler:`、x2=x19、x3=x20」为文字/寄存器标注错误，错在〈逐项写明哪几个寄存器角色写错〉，正确映射见本轮补正结果 §1.1。#4 保持 CLOSED，新增候选保留；候选总数保持 1+6（#2 + #4/#5/#6/#7/#11/#13）。#1 的 P2 分支 0x136408 cbz → 0x136470 已补角色说明：〈日志闸门/其他控制分支，定性依据见本轮补正结果 §1.2〉；真正的 key 消费分支仍为 0x136440 `cbnz w22` / 0x136480 `cbz w22`；#1 维持 PARTIAL。原始 P3 结果文件不改写。
+### 2.5 #7 `BDPangleSplashAdManager showPangleSplash`（P3 §2）
 
-- **出口 B（降级）措辞**：
+- 与 #5 同构。签名 `static void HushRepl_BDPangleSplashAdManager_showPangleSplash(id self, SEL _cmd)`；orig 指针同名法；types `v16@0:8`。
+- **证据链**：读 key 0x1377c8 → 0x1377d4 → `mov x22,x0` 0x1377d8 → `cbz w22` 0x1377e4 → 0x137830。
+- **ON**：抑制日志后 `return;`，**不调 orig**。**OFF**：`orig_...(self, _cmd);`（0x137830 `ldr x2,[0x298d50]` → 0x13784c `br x2`）。
 
-> 补正（2026-12-05，GPT 13:21 裁决，依据本轮补正结果 `results/task-048-054-p3-correction.md`，内容 SHA-256 〈本轮结果 SHA〉，结果引入 commit 〈本轮结果引入 commit〉）：#4 `BDADXBaseSplashAdManager assembleSplashContainerView:needRemoveHandler:`（replacement 0x13749c）的 ABI 参数映射未能闭合——〈逐项写明哪几项 x0–x3 未能闭合、缺口地址〉；P3 §2 原标注「x0=x22 容器、x1=x21 `needRemoveHandler:`、x2=x19、x3=x20」与 types `@32@0:8@16@?24` 矛盾且无法纠正。#4 由 CLOSED 降回 PARTIAL，并从新增候选中移除；候选总数变为 1+5（#2 + #5/#6/#7/#11/#13）。#1 的 P2 分支 0x136408 cbz → 0x136470 已补角色说明：〈日志闸门/其他控制分支，定性依据见本轮补正结果 §1.2〉；真正的 key 消费分支仍为 0x136440 `cbnz w22` / 0x136480 `cbz w22`；#1 维持 PARTIAL。原始 P3 结果文件不改写。
+### 2.6 #11 `BDADX_Blued_Splash_Image_ViewController presentBluedSplashImageViewController`（P3 §2 + P2-CORRECTION §1）
 
-**执行要求**：
+- **签名**：`static void HushRepl_BDADX_Blued_Splash_Image_ViewController_presentBluedSplashImageViewController(id self, SEL _cmd)`；orig 指针同名法；types `v16@0:8`。
+- **证据链**：读 key 0x137ab0 → `-isEnabled:` 0x137abc → `mov x23,x0` 0x137ac0 → `cbz w23` 0x137acc → 0x137b14。（P2 原列分支 0x137a58 是 HushLogger 日志闸门，早于读 key，**不是消费分支**，不得据此写 gate。）
+- **ON**：抑制日志后 `return;`（0x137ad0 落入日志闸门，0x137aec–0x137b00 `logLevel:format:` 或 0x137b38–0x137b54 `noteFiltered:`，尾部 `b _objc_msgSend`），不 present，**不调 orig**；**无 `finished:` 回调**（明记，不得补一个）。
+- **OFF**：`orig_...(self, _cmd);`（0x137b18 `ldr x2,[0x298d70]` → 0x137b34 `br x2` 尾调 orig）。
 
-1. 本轮结果文件须设记录节，按实际出口逐字写入上述对应措辞（〈〉内逐项填实，不得留空），并列出 #4 的补正后分级与候选数量。
-2. HANDOFF §1 须随同一推送补记该记录（引用本轮补正结果文件及引入 commit，列出 #4 的补正后分级与候选数量）；若 Minis 已自行更新 HANDOFF §1，须先核对线上版本再补记，不得重复写同一条。
-3. **不得原地重写 `results/task-048-054-p3.md`（内容 SHA-256 `b75c07c1…` 已存档）**。补正以本轮结果文件的记录节 + HANDOFF §1 补记的方式记录，保留原始 #4 映射文字及其矛盾状态。
-4. 本记录不改变 P3 的任何其他技术结论（6 条 UNKNOWN 收敛、其余 14 条分级、其余候选 #5/#6/#7/#11/#13 + #2、orig 槽静态判定、统计 7/9/6、只读边界与时间记录均保留有效）；本记录不改变 054-P3 的「需修改」状态（阶段性通过须另行复审，见 §5）。
+### 2.7 #13 `BDSplashImageAdViewController presentInViewController:`（P3 §2 + P2-CORRECTION §1）
 
-## 3. 交付
+- **签名**：`static void HushRepl_BDSplashImageAdViewController_presentInViewController_(id self, SEL _cmd, id viewController)`；orig 指针 `static void (*orig_BDSplashImageAdViewController_presentInViewController_)(id, SEL, id);`；types `v24@0:8@16`。
+- **证据链**：读 key 0x137c94 → 0x137ca0 → `mov x24,x0` 0x137ca4 → `cbz w24` 0x137cb0 → 0x137cec。（P2 原列分支 0x137c3c 是日志闸门，**不是消费分支**。）
+- **ON**：抑制日志后 `return;`（0x137cb4 日志闸门 → 0x137ce8 `b 0x137d18`），不 present，**不调 orig**；**无 `finished:` 回调**（明记，不得补一个）。
+- **OFF**：`orig_...(self, _cmd, viewController);`（0x137cf0 `ldr x8,[0x298d88]` → x0/x1/x2 还原 → 0x137d00 `blr x8`；两路汇合 0x137d18，返回值 void）。
 
-- **只交一个新文件**：结果文件 `results/task-048-054-p3-correction.md`。内容：§0 基线复核与漂移；§1 两项窄范围补正（§1.1 #4 ABI 参数映射：原始指令逐条表 + 入口保存链 + x0–x3 映射表 + types 对照 + 出口 A/B 判定；§1.2 #1 0x136408 分支角色：指令原文 + 数据流来源 + 定性 + 与 0x136440/0x136480 的区分）；§2 HANDOFF §1 正式记录（按实际出口逐字措辞 + #4 补正后分级与候选数量）；§3 证据台账更新（两项补正后证据位置、#4 分级与候选数量更新、复审提交材料）；§4 边界与冻结确认；§5 未闭合项清单。执行完立即推 GitHub，并报告文件内容 SHA-256（**内容 SHA-256，不是 git blob SHA**；核对以内容 SHA 为准）。
-- 不得改写 054 / 054-REV1 / 050 / 054-P0 / 054-P1 / 054-P1-CORRECTION / 054-P2 / 054-P2-CORRECTION / 054-P3 结果文件（§2 记录不原地重写 P3 文件），不得新建其他结果文件。
-- HANDOFF 更新：本轮推送须随同一推送更新 `bluedhush-exchange/HANDOFF.md` 第 1 节（当前任务改为 054-P3-CORRECTION，记录本轮补正结果与 GPT 裁决；同时补记 054-P3 执行结果与 GPT 13:21「需修改」裁决 + §2 的正式记录）。HANDOFF 是唯一接手档案，每做完一次任务就更新。**注意**：P3 轮 Minis 已按任务书 §3 自行在结果提交 commit（`a34e474a`）中更新了 HANDOFF §1，但 P2-CORRECTION 轮 Minis 未自行更新 HANDOFF §1（结果 §2 称已补记、线上未见，父侧以 commit `caa8022e` 补记）——**推送 HANDOFF 前必须先读线上最新版再改，不得用本地旧副本直接覆盖；若 Minis 已自行更新，先核对线上版本再补记，不得重复写同一条**。
-- **本轮不授予阶段性通过**：补正完成后再提交 P3 阶段性通过复审（复审材料为本轮补正记录 + 原 P3 + P2 + P2-CORRECTION + 更新后 HANDOFF §1，见 §5）；不得把本轮补正包装成 054-P3 已阶段性通过。
+---
 
-## 4. 红线
+## 3. 安装器改造（只改两处）
 
-- 只读窄范围补正：不写 replacement、不恢复安装器代码（只读恢复映射 ≠ 恢复安装器代码）、不改 `Tweak.x`、不改代码、不编译、不产包。
-- 不重做 P3（不重做 6 条 UNKNOWN 重新定位、不重做 15 条 PARTIAL 闭合、不重验统计 7/9/6）；不重扫 P1 的 619 个调用点；不重复已经完成的 133+48 勾稽；不重新验证 #2（已闭合候选，不得重复分析）；不要求本轮把剩余 21 条全部闭合；不做实施轮工作（未闭合行为契约的条目不得进入实施候选；实施轮不应承担补证工作）。
-- 不改 P3 技术结论（6 条 UNKNOWN 收敛、其余 14 条分级、其余候选 #5/#6/#7/#11/#13 + #2、orig 槽静态判定、统计 7/9/6、只读边界与时间记录均保留有效；本轮只更新 §1 的 #4 与 #1 两项，不重议已通过部分）；不改 P2/P2-CORRECTION 技术结论（函数边界纠正、6 条窗口误读解释、#2 候选链、9 条更正后分支、P1 正式勘误、统计 1/15/6、只读边界与时间记录均保留有效）；不改 P1 技术结论（133/181 映射、133+48 勾稽、111 条未命中、35 个 key 未发现 hook 级读取均保留有效，仅「22 条均读 key」子结论已按 P2-CORRECTION §2 勘误降级，不重议）。
-- 不绕授权门禁；不碰 HushLicense（049 的 6 门禁开关与本轮无关，`purify_splash_ad` 非门禁）。
-- 不改 R1 冻结基线（mapping、108 闭合、switch_image_save_menu OPEN）；不为未归属 key 新建开关行；不改产品面板代码。
-- 不碰 050 / 056 / 055 / 052 / 053 / 057 / 058 及 051（一次一个任务；SVGA 属 054 实施轮另行处理，本轮不碰；`is_open_pic_ban_save` 与保存闸门属 -47 冻结，本轮不碰）。
-- AntiRecall 三文件零改动（-47 冻结）；不为核验新增 hook 或改动冻结模块。
-- 原版 dylib 与老师材料（fkj / Enhancer / FakeGPS / FakeTools / eric deb / 注入包 / Surge 脚本）绝不推公开仓库；只读核查，不安装、不运行、不改动。
-- 不新增 hook（超出 048-C 605 清单的 hook 须单独授权）。
-- 不解阻 11 条 origImp=0（运行时核验不在本轮范围）；不把本轮补正当作 orig IMP 解阻；#4 即使出口 A 保留 CLOSED/候选，也须按 P2 §3（types 必需）重新判定候选——types 已闭合（`@32@0:8@16@?24`），候选保留与否只由 ABI 映射证据决定，不得自动保留。
-- 不把 key 槽 xref 直接等同于 hook 消费者；不把「读了 key」等同于「开关生效」；不把 PARTIAL 升级为 CLOSED 除非满足 §1 全部条件；不得把补正包装成 054-P3 阶段性通过。
-- 结果文件执行完立即推 GitHub 并报内容 SHA-256（不得等 GPT 审查）。
+### 3.1 `Modules/HushPurify.m`：7 条装机 + 253 条继续计数
 
-## 5. 复审材料与范围、停止规则与验收
+- 在 `kHushPurifyHooks` 表上方（或表后）按 §2 写 7 个 replacement 函数 + 7 个 orig 指针静态声明；函数名按 §2，不得另起名。
+- 改写 `HushInstallPurify()`：对 §1 表中的 7 条逐条调 `[HushPatch hookClass:selector:replacement:original:]`（replacement 传 §2 的函数指针，original 传对应 orig 指针地址）；其余 253 条保持现有计数逻辑（pending++），**不得向 `HushPatch` 传 NULL replacement**。
+- 表头注释纠正：把「按深挖报告 §6 的原 IMP 地址逐个反编译」改为「第三字段为原版 dylib 内 replacement 函数地址（P3 安装器表 repl 列），不是 orig IMP；orig 由安装时 `MSHookMessageEx` 经 `origOut` 回填」。同时在 7 条表项行尾加注释标 orig 槽，例如 `{ "AppDelegateModel", "isNeedShowSplashAd", 0x1364e4 }, // orig slot 0x298d18, inst 0x133f7c`。**不重排、不改值、不动其余 253 行。**
+- 安装汇总日志改为实数（GPT 审查补项）：installed **只在 `HushPatch` 首次安装返回 OK 时递增**（`OK(已装载)` 不重复计入）；pending 按未安装的其余 253 条计数；**若 7 条中有 SKIP，结果必须报告实际成功数，不得汇总成「已装 7 条」**（代码里用变量累加，不得写死数字）。
+- 安装失败处理：`HushPatch` 已在内部记 `SKIP_CLASS` / `SKIP_METHOD` 并继续下一条；7 条中任一条 SKIP 不得中断其余 6 条，不得为 SKIP 的条目改写 types 或换 selector 重试；结果文件中逐条记录安装结果（OK / SKIP_CLASS / SKIP_METHOD / OK(已装载)）。
 
-**复审材料与范围**：
+### 3.2 `Tweak.x`：只取消注释一行
 
-- 补正完成后，直接提交以下五份材料进行窄范围复审，不另立汇总文件：本轮补正结果 `results/task-048-054-p3-correction.md`；原 P3 结果 `results/task-048-054-p3.md`（内容 SHA-256 `b75c07c1…`）；原始 P2 结果 `results/task-048-054-p2.md`（内容 SHA-256 `d4579184…`）；P2-CORRECTION 结果 `results/task-048-054-p2-correction.md`（内容 SHA-256 `417f17d8…`）；更新后的 HANDOFF §1。
-- 复审只核验：#4 ABI 参数映射是否逐项闭合（原始指令 + x0–x3 映射 + types 对照）、出口 A/B 判定是否有据；#1 0x136408 分支角色是否有指令/数据流证据、与 0x136440/0x136480 的区分是否写明；#4 分级与候选数量是否与出口一致；HANDOFF §1 记录是否按 §2 措辞写入；边界与时间记录是否正确。不重审 P3 已通过的其他结论（6 条 UNKNOWN 收敛、其余 14 条分级、其余候选、orig 槽静态判定），除非补正证据直接暴露其具体错误。
-- 若 #4 ABI 闭合且 #1 分支角色有证据，其他既有结论无新反证，即可授予 054-P3「阶段性通过」；不要求 22 条全部 CLOSED（沿用 GPT 13:21 裁决）。
-- **本补正本身不授予阶段性通过**：按 P1-CORRECTION 10:58 与 P2-CORRECTION 12:10 裁决的先例，本轮只完成补正并提交证据；之后再按上述材料与范围进行 054-P3 阶段性通过复审；不要在补正结果中提前写「P3 阶段性通过」。
+- 把 `// HushInstallPurify();  // 临时禁用，二分定位` 改为 `HushInstallPurify();`（保持它在原注释块中的位置）。**取消注释前须核实该行不在外围 `/* ... */` 块注释内**（本地 `Tweak.x:45` 为 `//` 行注释且全文件无块注释，沙盒拷贝须复核）；取消注释后 grep 确认最终源码中的 `HushInstallPurify();` 是有效代码行，而不是仍被块注释屏蔽。**不改动其他模块的注释行、不调整 %ctor 内调用顺序、不碰 `kHushHostBundleID` 与授权自检逻辑。**
 
-**停止规则**：
+---
 
-1. 只做本任务书范围；超出范围先停，写入结果文件「未做」并说明原因。
-2. #4 的参数恢复链无法定位或源寄存器无法追溯 → #4 按出口 B 降回 PARTIAL 并移出候选，不得猜映射、不得凭空编实现（#1 的补正继续做）。
-3. #1 的 0x136408 被测寄存器数据流无法追溯 → 该项记 PARTIAL 并说明阻塞点，不得仅凭地址顺序定性为日志闸门，不得按方法名猜分支角色。
-4. 补正需要改动 R1 冻结基线 → 停下并报告，不得擅自改动。
-5. 补正需要绕过授权门禁或改 License 语义 → 停下并报告（049 范围）。
-6. 需要新增 hook（超出 605 清单）→ 停下并报告，新增须单独授权。
-7. 需要为核验新增 hook 或改动冻结模块 → 停下并报告，不得擅自做。
-8. 需要改写 P3/P2/P2-CORRECTION/P1/P0 原始结果文件 → 停下并报告（补正只以本轮结果文件 + HANDOFF §1 方式记录，不得原地重写）。
+## 4. 编译与产包（-55）
 
-**验收（GPT 审查标准）**：
+1. 构建命令：`export THEOS=/root/theos && make -j1 package DEBUG=0`（-j1 是硬性要求；沙盒约 2G 内存，并行编译会 OOM）。构建编号 **-55**（上一包是 -54；050 未产包，-55 未被占用）。
+2. 编译失败处理：**不许改证据去凑编译**——types 不符、签名冲突、重复 hook 等问题先停住，在结果文件中如实记录错误原文与已定位原因；同一修法最多两轮，两轮无进展换思路并记录（hook 纪律规则 4、8）。
+3. 产包：构建成功后取 `BluedHush.deb` / `BluedHush.dylib` / `BluedHush.plist`（覆盖式命名，不带版本号），记录三者大小与 SHA-256；包暂存沙盒工作目录，**等 GPT 事后审查通过后再推 `builds/`**（成品包不适用「执行完立即推」规则）。`builds/` 只留最新一份。
+4. 静态核查（编译通过后必做，写入结果文件 §4）：
+   - `grep` 核查：7 个 replacement 函数首行均为入口日志；全工程除 `HushPurify.m` 外无新增 `hookClass` 调用；7 条类 + selector 在其他模块中无重复安装。
+   - `nm`/`llvm-objdump` 核查：产出 dylib 含 7 个 replacement 符号；`HushInstallPurify` 符号存在。
+   - `git diff --stat`（或等价 diff）核查：改动文件只有 `Modules/HushPurify.m` 与 `Tweak.x`（加新快照 tarball 除外）；`Modules/HushAntiRecall.m`、`HushAntiRecallSnapshot.m`、`HushAntiRecallSnapshot.h` 零改动；`HushLicense.*`、`HushSettingsRows.inc`、`HushDefaults.inc` 零改动。
+5. 快照：把修改后的工程重新打包为 `project-sync/proj-054-IMPL1.tar.gz`，随结果文件一并推上 GitHub；结果文件中记录新旧快照 SHA-256。
 
-1. §1.1 #4 ABI 参数映射补正已交付（原始指令逐条表 0x137558–0x137570 齐全、入口保存链齐全、x0–x3 映射表与 types `@32@0:8@16@?24` 逐项对照齐全、出口 A/B 判定明确且与分级/候选数量一致；原映射文字与补正后映射对照齐全；出口 B 时 #4 已降回 PARTIAL 并移出候选）。
-2. §1.2 #1 0x136408 分支角色补正已交付（指令原文、被测寄存器数据流来源、定性依据、与 0x136440/0x136480 的区分均已写明；未仅凭地址顺序定性；P2 原分支栏与细化后分支对照齐全；#1 维持 PARTIAL，未升级 CLOSED，未列候选）。
-3. §2 HANDOFF §1 正式记录已按实际出口逐字措辞记录（#4 补正后分级与候选数量齐全；原始 P3 文件未改写）。
-4. §3 证据台账更新已记录（两项补正后证据位置、#4 分级与候选数量更新、复审提交材料）；未原地重写 P3 结果文件。
-5. 本轮结束后证据台账已更新（裁决点 5 第 3 条）；未分析项保持 UNKNOWN；未重做 P3、未重扫 619 调用点、未重做 133+48 勾稽、未重新验证 #2、未做实施轮工作。
-6. 本轮结果文件未把补正包装成 054-P3 阶段性通过（阶段性通过须另行复审，见 §5 复审材料与范围）。
-7. **时间记录**：结果文件头只写可核验的时间锚点（执行时仓库 commit、结果引入 commit 时间、watch 首次发现窗口）；不得写入无法核验的自记结束时间；结束时间无独立记录时写「结束时间未核实」；P0/P1/CORRECTION/P2/P2-CORRECTION/P3 的时间勘误结论已沿用，不重复勘误。执行解释（GPT 12:10）：不要求保留未经核验的 Minis 自记起止时间；若保留自记时间，必须明确标注「执行者自记，未独立核验」，不得作为正式时间事实。
+---
 
-## 6. 本轮不裁定事项与待 GPT 裁决的问题清单
+## 5. 交付物与验收
 
-**本轮不裁定事项**：
+**结果文件 `results/task-048-054-impl1.md` 必须包含：**
 
-- E-C14 全局闭合（只补两项窄范围证据，不拼接全局契约）。
-- SVGA 契约选择（条件版 vs 无条件版）：属 054 实施轮，本轮不选方案。
-- 605 总账勾稽（终极方案 §6 第 2 项）：须先做只读总账勾稽才可作最终验收指标，本轮不做总账勾稽；本轮验收分母为 §1 的两项补正 + §2 的记录，不以 605 为分母。
-- E-C05/P3 与 purify_master 三选一（改子项 / 仅 UI / 仅 gate）：054-REV1 已定为未闭合/P3，本轮不重议、不选 gating 方案；23 项清单差 1 未定位，不重议。
-- 11 条 origImp=0 的运行时 IMP 核验：本轮为静态核实，暂不优先；待某条确实成为候选前置条件，再单独审查是否允许运行时核验（GPT 10:16 路线）。
-- 三边定位（052）：属 052 轮，本轮不碰；`social.irisgw.cn` 与 `BDBCSignRequestSigner` 不在本轮范围。
-- FakeTools 抽取：单独立任务，058 轮之前，本轮不做。
-- Gallery E-C14（20 条 gating key 与 ON 契约）：050 已封存，本轮不补；superclass=0 复核已在 P0 静态闭合，本轮不重做。
-- 054 实施轮（SVGA 接线、Purify 36 开关接线、安装器恢复）：本轮只做窄范围补正，不接线、不恢复安装器、不编译、不产包；实施轮任务书另立，须 GPT 另行审查。
-- #117 PARTIAL 溯源 standing note（GPT 11:35）：后续若要引用 #117 的 PARTIAL 作为更强结论，应保留可直接复核的调用点与 replacement 对应关系；本轮两项补正全部出自已交付的 P3/P2 文件，无此缺口。
+- §0 基线复核（快照 SHA、行表 SHA、执行时仓库 commit、工具链实测路径；结束时间未核实或标注自记）。
+- §1 7 条逐条接线记录：每条写明 types 复核结果（ro/entry 地址是否对上）、C 签名、ON/OFF 实现对照的证据地址、orig 指针声明、安装结果（OK / SKIP_*）。
+- §2 源码 diff 摘要：逐条列文件、行号范围、改动内容（replacement 函数、orig 指针、安装器调用、表头注释、Tweak.x 一行）；附新快照 SHA-256。
+- §3 编译结果：完整构建命令、成功/失败、产物三件套的大小与 SHA-256、构建日志关键行（失败时贴错误原文）。
+- §4 静态核查表：§4 第 4 项的三项 grep/nm/diff 核查逐项给结果。
+- §5 未闭合项清单：15 条未接线（#1、#15–#21、#22、#3/#8/#9/#10/#12/#14）保持原分级；11 条 origImp=0 未解阻；E-C14 未闭合；SVGA #119–121/#97 留待另轮；purify_master 三选一保持 UNKNOWN；全部条目「静态判定，未运行时核验」。
+- §6 HANDOFF §1 记录（见 §6，逐字填入实际 SHA/commit 后由 Minis 或父侧补记）。
 
-**待 GPT 裁决的问题清单（本稿送审时一并提交；获批的执行边界按 054-REV1 §6 / 050 REV1 §13 / 054-P0 REV1 §13 / 054-P1 REV1 §12 / 054-P1-CORRECTION REV1 §9 / 054-P2 REV1 §8 / 054-P2-CORRECTION REV1 §8 / 054-P3 REV1 §7 写法补入本任务书 §7 并以 REV1 推送）**：
+**决定性验证问题（本轮验收只认这六问，缺一不可）：**
 
-1. §1 的两项补正范围是否够窄？只补 #4 ABI 参数映射与 #1 0x136408 分支角色、不重做 P3 其余 20 条、不重审已通过结论，是否符合 GPT 13:21「最小补正」要求，还是 GPT 要求扩大或缩小范围？
-2. #4 的证据标准是否足够？原始指令逐条表（0x137558–0x137570）+ 入口保存链 + x0–x3 映射表 + types `@32@0:8@16@?24` 逐项对照，是否足以判定 ABI 映射闭合；出口 A（纠正保留 CLOSED/候选）与出口 B（降回 PARTIAL + 移出候选）的二选一是否明确；若只是文字/寄存器标注错误，给出正确映射并保留证据地址是否可接受？
-3. #1 的证据标准是否足够？0x136408 处指令原文 + 被测寄存器数据流来源 + 定性，是否足以判定它是日志闸门还是其他控制分支；「不能仅凭地址顺序直接称为日志分支」的禁令是否已落实；与真正消费分支 0x136440/0x136480 的区分写法是否足够？
-4. §2 的 HANDOFF §1 记录方式是否足够？以本轮结果文件记录节 + HANDOFF §1 补记的方式、原始 P3 文件不改写、两种出口各一套逐字措辞，是否可接受，还是 GPT 要求另立勘误文件？#4 降级时候选总数 1+6 变为 1+5 的记法是否正确？
-5. 补正完成后 P3 阶段性通过复审的提交方式：是否直接以本轮补正记录 + 原 P3 结果 + P2 结果 + P2-CORRECTION 结果 + 更新后 HANDOFF §1 一并提交复审，还是 GPT 要求另立汇总文件？复审是否只复核两项补正 + #4 分级/候选数量 + HANDOFF 记录 + 边界/时间，不重审 P3 已通过的其他结论？若 #4 ABI 闭合且 #1 分支角色有证据、其他既有结论无新反证，是否即可授予 054-P3「阶段性通过」（不要求 22 条全部 CLOSED）？
-6. 本补正任务本身是否不授予阶段性通过（按 P1-CORRECTION 10:58 与 P2-CORRECTION 12:10 裁决的先例：本轮只完成补正并提交证据，之后再按第 5 问的材料与范围进行阶段性通过复审）？还是 GPT 认为本轮补正可直接与 P3 阶段性通过合并裁决？
+1. 7 个 replacement 是否首行均为入口日志？（grep，7/7）
+2. 7 条 C 签名是否与 §2 的 types 字符串逐条对应？（逐条列签名 + types）
+3. 最终构建是否成功；是否完整记录全部构建尝试与错误；修法是否遵守最多两轮限制；-55 三件套大小及 SHA-256 是否齐全？**不得把修复后的成功描述为首次构建成功。**（GPT 审查补项：§4 允许编译失败后修复，旧措辞「一次构建通过」与之歧义，已改。）
+4. 安装器是否只装 7 条（253 条仍为计数 pending，无 NULL 传给 `HushPatch`）？
+5. 默认值 0 下 OFF 路径是否原样调 orig（参数未改写）？（逐条对照 §2 的 OFF 证据地址；**结果文件须逐条列出实际 C 调用参数与 §2 声明的对应关系，尤其 #4 的 self, _cmd, container, needRemoveHandler。**）
+6. 7 条 `HushPatch` 调用的 replacement/original 参数是否逐条对应；成功安装时 orig 指针回填路径是否确认；SKIP 项是否未被计入 installed，且不会调用未回填的 orig？（GPT 审查补项）
 
-## 7. GPT 审查边界（2026-12-05 13:32，会话 16，裁决「方案可执行」，六问逐项全过，首轮通过）
+---
 
-1. **补正范围够窄**：仅处理 #4 ABI 映射与 #1 分支角色，不重做 P3；禁止清单成立（不改原始 P2/P2-CORRECTION/P1/P0、不重扫 619、不重做 133+48、不重验 #2、不做实施轮、不碰冻结范围），符合最小必要补正原则。
-2. **#4 证据标准**：逐条列 0x137558–0x137570 原始指令，结合入口保存链、恢复链与实际分支路径解释 x0–x3，足以纠正寄存器映射矛盾；不得只凭寄存器名称或反编译伪变量推断；必须对照 `@32@0:8@16@?24`；必须说明实际调用时的 x0–x3；types 字符串保持原样，不得为匹配解释而改写；ABI 无法闭合时必须降为 PARTIAL 并移出候选；A/B 出口明确，候选数量 A 为 1+6、B 为 1+5。
-3. **#1 证据标准**：0x136408 须提供原始指令、追踪被测寄存器数据来源、区分 key 返回值 / HushLogger 日志闸门返回值 / 其他可能值并逐项排除、不得仅凭地址顺序认定为日志分支、明确真正消费分支为 0x136440/0x136480；#1 继续保持 PARTIAL，不升级 CLOSED、不列候选，分级控制正确。
-4. **HANDOFF 更新**：原 P3 结果文件不变，HANDOFF §1 正式记录补正结果；A/B 两套逐字措辞与候选数量要求成立，可保证后续交接不把补正结果误写成原 P3 已证明的结论。
-5. **复审材料与范围**：五份材料（补正记录 + 原 P3 + P2 + P2-CORRECTION + 更新后 HANDOFF §1）足以支持窄范围复审；复审只查 #4 ABI 是否闭合或按规定降级、#1 分支角色是否获指令/数据流证据、HANDOFF 是否与补正结果一致、既有结论是否出现新反证；不要求 22 条全部 CLOSED，不重审已通过部分；阶段性通过条件：#4 ABI 闭合、#1 分支角色有证据、其他既有结论无新反证。
-6. **本补正不授予阶段性通过**：任务书裁决（方案可执行）、Minis 执行补正（产出证据）、后续 GPT 复审（决定是否授予阶段性通过）三者严格分离，不得合并；补正结束后按五份材料提交窄范围复审。
+## 6. HANDOFF §1 正式记录（逐字措辞，SHA/commit 以实际推送回填）
 
-## 8. 修订行
+> 实施（2026-12-05，依据本轮结果 `results/task-048-054-impl1.md`，内容 SHA-256 与结果引入 commit **以 HANDOFF §1 补记与本轮提交报告为准**——本文件不能自引用自身内容哈希，故此处不写自身 SHA）：054-IMPL1 已接线 7 条 CLOSED splash hook（#2 `AppDelegateModel isNeedShowSplashAd` 返回 NO 抑制开屏；#4 `BDADXBaseSplashAdManager assembleSplashContainerView:needRemoveHandler:` ON 返回 nil / OFF 返回 orig 对象，参数映射按 P3-CORRECTION 出口 A；#5/#6/#7 GDT/KS/Pangle `show*Splash` ON 只写日志 / OFF 调 orig；#11 `presentBluedSplashImageViewController` ON 不 present / OFF 调 orig；#13 `presentInViewController:` ON 不 present / OFF 调 orig），门控 key 均为 `purify_splash_ad`（默认值 0，OFF 原样透传）；安装器 `HushInstallPurify` 已恢复 7 条安装（若有 SKIP，按实际成功数写，不得写 7 条）、253 条继续计数，`Tweak.x` 已取消注释；编包 -55（`make -j1 package DEBUG=0`），三件套 SHA 见本轮结果 §3，待 GPT 事后审查通过后再推 `builds/`。未接线 15 条（#1、#15–#21、#22、#3/#8/#9/#10/#12/#14）保持原分级；11 条 origImp=0 未解阻；E-C14 未闭合；SVGA 另轮。真机测试由 Arue 在 GPT 审查通过后进行。
 
-- 修订：REV1（GPT 2026-12-05 13:32 会话 16 审查「方案可执行」，六问逐项全过，首轮通过；§7 已填入六项边界）。GPT 裁决基于任务书要点及父侧核验说明，未逐字审查全文。
+---
 
-## 附录：材料位置
+## 7. GPT 审查裁决填空区（REV1 时由父侧填入，不由执行者填写）
 
-- 终极方案：`~/workspace/goals/bluedhush/files/BluedHush-终极方案-2026-12-05.md`（§4 = 054 Purify；§5 裁决点 1/4/5；§6 终极验收 GPT 修订）。
-- 054-P3 执行结果：`results/task-048-054-p3.md`（24,678 B，159 行，内容 SHA-256 `b75c07c1cc538ac9bddc8bd2d3b4afc980f8ab7649ba49dd989ffc8b7c230f83`，blob `7f6fcdc8…`，结果引入 commit `a34e474ad508a14231f14703e937f787986d4e22` 服务器时间 2026-12-05T05:03:32Z = 13:03:32 +08:00；执行时仓库 commit `157109d1`；§1 6 条 UNKNOWN 重新定位表、§2 15 条 PARTIAL 闭合表、§3 候选清单更新、§4 证据台账更新、§5 边界与冻结确认、§6 未闭合项清单）。
-- 054-P3 任务书 REV1：`~/workspace/goals/bluedhush/hidden_files/task-048-054-p3-draft-rev1.md`（62,299 B，213 行，内容 SHA-256 `be93652574e7635345fdfc4c0c914e223934c48bd0ff1ef5f6a02f99c29ecd65`；§7 六项 GPT 边界写法范本）。
-- 054-P2 执行结果：`results/task-048-054-p2.md`（7,960 B，81 行，内容 SHA-256 `d4579184e89375ae2eb3e55be9d857b98e61d5871e25175c5d0e67f6e2110317`，blob `beae5150…`，结果引入 commit `e57ae9073` 11:57:01，HANDOFF 更新 commit `aae00bfd7` 11:57:41，父侧补记核验 commit `99c7a928`；§1 22 条逐条核实表、§3 #2 候选清单、§6 未闭合 4 项）。
-- 054-P2-CORRECTION 执行结果：`results/task-048-054-p2-correction.md`（24,331 B，175 行，内容 SHA-256 `417f17d8c69394ca05192f0e4dff68a843f9f653e555758aa0026558b6f1bf8c`，blob `559c3f21…`；执行时仓库 commit `03f6596d0e5c7d7fa273c60e5894c841985d763a` 12:15:52；§1 9 条更正后分支总表与逐条 6 项字段、§2 P1 正式勘误、§5 未闭合 6 项）。
-- 054-P2-CORRECTION 任务书 REV1：`~/workspace/goals/bluedhush/hidden_files/task-048-054-p2-correction-draft-rev1.md`（45,142 B，199 行，内容 SHA-256 `7e0369ad8e96e6c4f61a936c7e5c13b988b9c8eba7ac8b134610f2786d5d66e7`；§8 六项 GPT 边界与 §6 六问写法范本）。
-- 054-P2 任务书 REV1：`~/workspace/goals/bluedhush/hidden_files/task-048-054-p2-draft-rev1.md`（39,601 B，内容 SHA-256 `00080ad022a950f82835fbb9f27c356e03c4f404ed2ea8d6e5e1eb829641ff95`；§2 逐条核实字段与 GPT 11:44 执行解释、§8 七项 GPT 边界写法范本）。
-- 054-P1 执行结果：`results/task-048-054-p1.md`（23,846 B，267 行，内容 SHA-256 `b3d9fcbb33e82b64b168223cc90e718ebdc9c424db24b0d2c1a96d88c40bea91`，blob `b218b72d…`；§3 22 条消费者映射表、§4 133 条逐条映射表、§5 候选判定、§8 未闭合项）。
-- 054-P1-CORRECTION 执行结果：`results/task-048-054-p1-correction.md`（7,718 B，124 行，内容 SHA-256 `472365ea9df52e92e46ff4c467a17e38a810f2569f936073fd6b53a7356b0fc4`，blob `58910d27…`，提交 `169594ea` 服务器时间 11:21:49；§1 计数口径闭合、§2 三行 BLOCKED 处置、§3 时间勘误）。
-- 054-P1 任务书 REV1：`~/workspace/goals/bluedhush/hidden_files/task-048-054-p1-draft-rev1.md`（45,827 B，218 行，内容 SHA-256 `7bb1c91f4ed544ced4705a0e85dd91e84b031acb1307ff00d1bb8dd55850891e`；§12 GPT 审查边界写法范本）。
-- 054-P0 执行结果：`results/task-048-054-p0.md`（46,815 B，412 行，内容 SHA-256 `d3b242603eaa19dc0770c176cfc04230475d5468958be1d6ed63d98ccc036322`，blob `67098c53…`；§4 36 开关表——`purify_splash_ad` 行 27，槽 0x2392c8，xref 18；§5 260 行处置表）。
-- 054 设计：`results/task-048-054-design.md`（44,806 B，内容 SHA-256 `1990b6c9…`，blob `878a3e43…`；§1 36 开关表、§2 260 条表、§3 11 条 BLOCKED、§4 master、§5 安装器）。
-- 054-REV1：`results/task-048-054-rev1.md`（6,642 B，内容 SHA-256 `dce79a59…`，blob `c0fa3beb…`；E-C05 未闭合/P3）。
-- 050 执行结果：`results/task-048-050.md`（10,748 B，内容 SHA-256 `a1d32248…`，blob `5194c1d5…`）。
-- 048-C 设计：`results/task-048-c-design.md`（§4 接线契约、§6 E-C02/E-C05/E-C14/E-C15）。
-- 048-IMG-C/D：`results/task-048-img-c.md`（14,385 B，内容 SHA-256 `04a5f8f4…`）、`results/task-048-img-d.md`（保存链路；闸门 getter 契约；key 槽 xref 方法）。
-- Enhancer 抽取：`~/workspace/goals/bluedhush/hidden_files/enhancer-key-materials.md`（110,928 B；§3.6 SVGA 条件拦截与开屏 `isNeedShowSplashAd → NO` 最简契约——仅作检索线索）。
-- fkj 起步源码：`~/workspace/bluedhush-work/bluedhook-candidates/BluedHook-main/BluedHook-main/Tweak.xm`（12 组 hook 原始实现，含 `AppDelegateModel showSplashAd:` 开屏拦截）；姐妹工程 `~/workspace/bluedhush-work/bluedhook-candidates/batch2/Blued-main/Blued-main/Tweak.xm`（985 B，SVGA 无条件拦截）。
-- 源码基线：`project-sync/proj-R2-FIX1.tar.gz`（SHA-256 `b41d97513ce0c0709515bd6c41ffbd0cab537411e06e10d5e9e1579180240988`）；调查路径 `/tmp/r2work/BluedHush`；原版 dylib `/root/bluedhush/`（P0/P1/P2/P2-CORRECTION/P3 实际路径 `/tmp/imgc048/OriginalHush.dylib`）；宿主脱壳版 `/root/blued/`（调查路径 `/tmp/imgc048/Blued`）。
+**GPT 审查裁决（2026-12-05 14:38，会话 16）：「需修改」，暂不授予「方案可执行」。** 整体实施范围合理，7 条 CLOSED hook 接线设计与 P3-CORRECTION 出口 A 一致；无扩大到 15 条未闭合项、SVGA、-47 或授权模块的理由。GPT 原文：「执行前只需落实以下三项」——父侧理解为三项写进 REV1 后即可推 Minis 执行（与 P3 12:45「需修改」先例同口径）；「方案可执行」的正式授予以 GPT 事后审查为准，若事后审查另有要求，再按裁决办。以下三项为执行前必须补正的验收与安装约束，不要求重做 P3、不要求重新分析 7 条 hook：
 
-## 核对记录（本稿机械核对，子代理执行）
+1. **范围：通过。** 只接线 7 条 CLOSED，15 条保持原分级；SVGA 另轮；-47、HushLicense、HushSettingsRows.inc、HushDefaults.inc 零改动。#1 ON 尾部 b 0x1434c0 不影响本轮，不得顺带追查；#15–#21 finished: YES 仍是静态推断，不升级；11 条 origImp=0 与 E-C14 继续作为全局未闭合项记录，不得因本轮接线或编包自动关闭；不做真机测试的边界合理。
+2. **逐条接线规范：基本通过，补一项核对。** #2/#4/#5/#6/#7/#11/#13 的签名、types、ON/OFF、orig 槽均与证据一致；#4 用出口 A 参数映射、block 按 id 透传不调用；#11/#13 不沿用 P2 原列日志闸门分支，纠正正确。**补项**：每条写入前除核对 class_ro types 外，还须在当前工程中核对 HushPatch 实际方法声明与实现（replacement 是否接受 C 函数指针、original 是否为 orig 函数指针的输出地址、成功时是否回填 orig、SKIP 时是否留下可误调的未初始化 orig、类名/selector/orig 指针地址是否逐条正确）。已按父侧核对的 HushPatch.h/.m 实际接口写入 §2 第 6 条（replacement 为 IMP 须显式转 `(IMP)`；original 为 `IMP *` 须传 `(IMP *)&orig_...`；成功路径 `*origOut = orig` 后调 `MSHookMessageEx`；SKIP 不回填、static 指针初始 NULL 不得调用；`OK(已装载)` 不回填、只有首次 OK 时 orig 有效）。
+3. **安装器改造：方向正确，补防误计数。** 只改 HushPurify.m 与 Tweak.x、7 装 253 计、表第三字段为 replacement 地址、orig 安装时回填，均正确。**补项**：installed 只在 HushPatch 确认安装成功后递增，pending 按其余 253 条计；有 SKIP 时报告实际成功数，不得汇总成「已装 7 条」；取消 Tweak.x 注释时须核实该行不在外围 `/* ... */` 块注释中，静态检查确认最终源码中的 `HushInstallPurify();` 是有效代码。已写入 §3.1、§3.2（本地 Tweak.x:45 为 `//` 行注释且全文件无块注释，沙盒拷贝须复核）。
+4. **编译与产包：通过，验收措辞统一。** make -j1 package DEBUG=0、-55、产物等审查后再推 builds/、新快照归档均合理。**补项**：§4 允许编译失败后修复与 §5 第 3 问「一次构建通过」歧义，Q3 已按 GPT 建议改写为「最终构建是否成功；是否完整记录全部构建尝试与错误；修法是否遵守最多两轮限制；-55 三件套大小及 SHA-256 是否齐全。不得把修复后的成功描述为首次构建成功。」
+5. **验收五问：补强。** 现有五问方向正确，但缺安装器输出指针与失败状态验收。**补项**：新增第 6 问（7 条 HushPatch 调用的 replacement/original 参数逐条对应、成功安装时 orig 回填路径确认、SKIP 未计入 installed 且不调用未回填 orig）；OFF 路径验收须逐条列实际 C 调用参数与 §2 声明的对应关系，尤其 #4 的 self, _cmd, container, needRemoveHandler。已写入 §5 Q5、Q6。
+6. **修改清单（三项，均已写入 REV1）**：① §2/§3 增加 HushPatch 接口与 orig 输出指针契约核对；② §3.1 明确 installed 只计成功安装、SKIP 不得计入，确认 Tweak.x 调用行未被外围块注释屏蔽；③ §5 将「一次构建通过」改为最终构建成功并完整记录尝试，增加 replacement/orig 参数及 orig 回填验收。以上修改均属任务书精确补强，不扩大实施范围，不要求重开 P3。审查依据：本轮提交的 054-IMPL1 任务书及其中列明的 P3-CORRECTION 接线依据；此裁决是任务书审查，不代表已对工程源码或二进制执行独立核验。
 
-- P3 结果文件：24,678 B、159 行（实测），内容 SHA-256 `b75c07c1cc538ac9bddc8bd2d3b4afc980f8ab7649ba49dd989ffc8b7c230f83`；§2 表 #4 行（读 key 0x1374f8、msgSend 0x137504 → x24、cbz w24 0x137514 → 0x137558、OFF 0x137558 `ldr x8,[0x298d38]` → 0x137570 `blr x8`、types `@32@0:8@16@?24`、CLOSED）与逐条说明 #4 原文（「x0=x22 容器、x1=x21 `needRemoveHandler:`、x2=x19、x3=x20」）已逐字核对；§2 表 #1 行（读 key 0x1363c8、消费分支 0x136440/0x136480、OFF 0x136444 `ldr x3,[0x298d10]` → 0x13646c `br x3`、types `v20@0:8B16`、PARTIAL）与逐条说明 #1 原文（0x13641c cmp+csel 日志格式串、0x136440/0x136480 真正消费分支）已逐字核对；§3 候选表 6 条新增候选（#4/#5/#6/#7/#11/#13）与 §4 统计 7/9/6=22 已核对。
-- P2 结果文件：7,960 B、81 行（实测），内容 SHA-256 `d4579184e89375ae2eb3e55be9d857b98e61d5871e25175c5d0e67f6e2110317`；§1 #1 行（读 key 0x1363c8、分支 0x136408 cbz → 0x136470、PARTIAL）已逐字核对。
-- P2-CORRECTION 结果文件：24,331 B、175 行（实测），内容 SHA-256 `417f17d8c69394ca05192f0e4dff68a843f9f653e555758aa0026558b6f1bf8c`；§1 总表 9 条更正后分支与 §2 勘误措辞已核对。
-- P3 任务书 REV1：62,299 B、213 行（实测），内容 SHA-256 `be93652574e7635345fdfc4c0c914e223934c48bd0ff1ef5f6a02f99c29ecd65`；§7 六项 GPT 边界（12:45）已抄录为本稿 §0 第 5 项的执行解释来源；§1 六项定位字段与 §2 七项闭合字段为本稿 §1 的体例范本。
-- P2-CORRECTION 任务书 REV1：45,142 B、199 行（实测），内容 SHA-256 `7e0369ad8e96e6c4f61a936c7e5c13b988b9c8eba7ac8b134610f2786d5d66e7`；§8 六项 GPT 边界（12:10）与 §7 六问为本稿 §6 的体例范本。
-- GPT 13:21 裁决：父侧转述（2026-12-05 13:21）——「需修改，暂不授予 054-P3「阶段性通过」」，通过项 4 组、两处窄范围补正、最小补正要求 3 项、复审五份材料、#4 闭合 + #1 有证据即可授予阶段性通过，均已按父侧转述写入本稿 §0 第 5 项与 §5；本稿未自行添加裁决内容。
-- **§0 待核对项：无**——本稿引用的 2 条补正对象地址、SHA-256、commit、编号均已在来源文件中找到，无一处凭记忆写入；未发现与 P3/P2/P2-CORRECTION 原文矛盾的引用。
-- 提醒父侧（HANDOFF 滞后风险）：P3 轮 Minis 已自行更新 HANDOFF §1（commit `a34e474a`），但 P2-CORRECTION 轮 Minis 未自行更新（父侧以 commit `caa8022e` 补记）；本稿 §3 已写明推送 HANDOFF 前必须先读线上最新版，不得用本地旧副本直接覆盖。
-- 提醒父侧（GPT 会话）：GPT 在 13:21 回复后页面底部出现「上下文窗口已达上限」提示；本任务书与补正结果的 GPT 审查会话由父侧在送审时另定，任务书不指定会话号。
+---
+
+## 8. revision
+
+task_id: 048 · task_revision: 054-IMPL1
