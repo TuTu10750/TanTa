@@ -5,6 +5,7 @@
 - 前置：任务 061 已交付并真机验证（Arue 2026-12-06 18:05 录屏反馈）：**玻璃仍不透明**（白底白块还在），且 061 的主面板位置理解错了——061 把主面板锚到入口球，Arue 要的是屏幕正中。本轮纠正这两点。
 - 审查记录：本任务书为新搭建任务的机械指令，父侧直接下发，不经过 GPT 审查（沿用 060/061 的先例）。
 - 证据：Arue 真机录屏（18:05，13.7 秒，Blued 交友页）：主面板外围一圈实心白方块（约场域大小，方块内是黑圈水晶球）；子面板圆也是实心白（功能小圆与横条正常）；主面板不在屏幕正中。
+- **062-REV1（父侧 2026-12-06 18:15 修正，执行前必读）**：初版 §1.2 的“找白底”前提是错的——父侧已拉取 Ai-TuTu 最新 BHOverlay.m（1063 行）全量 grep：窗口 backgroundColor clear（L962）、根视图 clear（L964）、_field/fieldBg/_funcPanel/circleBg/_bar 全部 clear，**没有任何不透明白底**。白方块的真因见新 §1.2（独立窗口装不了 blur），本轮不再重复审计，直接按根因修。
 
 ## 0. 基线（执行前逐项核对，任一项不符即停）
 
@@ -21,15 +22,16 @@
 - 061 把主面板锚到入口球是错的。**主面板（水晶球区域）中心 = 屏幕中心**，从屏幕中心缩放展开（0.6→1，spring 轻微冲过头）；入口球位置不再决定主面板位置。
 - 子面板仍按 061 的做法：锚在被点分类球上（`convertPoint` 从 field 坐标换算到遮罩坐标，夹紧在屏内），这一点 Arue 没改口，保留。
 
-### 1.2 真透明——找白底来源（本轮重点，061 只换 blur 材质没找到它）
+### 1.2 真透明——根因已定：独立窗口装不了 blur（REV1 修正，初版“找白底”作废）
 
-- 视频证明：遮罩层级里至少有一处不透明白色背景——主面板的白方块（约场域大小）与子面板白圆。只换 blur 材质解决不了它，必须把白色来源找出来。
-- 做法：**全量审计**，不要只看 BHAddGlass：
-  - grep 整个 `BHOverlay.m` 与 `Tweak.xm` 里窗口创建/面板创建代码：所有 `backgroundColor`、`UIColor.white`、`whiteColor`、`colorWithWhite`、`alpha = 1` 的填充；
-  - 列出遮罩窗口里每一个 UIView/UIWindow 及其 backgroundColor（结果文件 §1 必须贴这张表：视图名 + 背景色 + 来源行号）；
-  - 重点查：窗口根视图（`rootViewController.view`）、面板容器（BHGlassPanel 的 view）、`_field`、`fieldBg`、任何 backdrop/背景视图、%ctor 里创建窗口时的设置。
-- 改法：把白色来源全部改 `clear`。原则：**窗口根视图到 effectView 之间的每一层都必须是 clear**，只有 effectView + 低透明 tint 负责玻璃感；blur 材质保留 061 的 ultraThin（iOS 26+ 优先 UIGlassEffect，无则 UIBlurEffect）。
-- 退路：如果 effectView 在本遮罩窗口里始终渲成白色（静态无法验证，真机仍白），用纯半透明 tint（白 30% 左右，不带 blur）代替玻璃层，保证至少是透的、能看到 Blued 界面——**透明优先于模糊**。不要再交一个实心白的版本。
+- **根因（父侧已证实）**：父侧拉取 Ai-TuTu 最新 BHOverlay.m（1063 行）全量 grep——窗口 backgroundColor clear（L962）、根视图 clear（L964）、_field/fieldBg/_funcPanel/circleBg/_bar 全部 clear，**没有任何不透明白底**。白方块不是白底视图，是 UIVisualEffectView 在独立遮罩窗口里没有可模糊的内容，只能渲出材质底色（白）。
+- **依据（已查 GitHub/Apple 文档，验过）**：
+  - Apple UIVisualEffectView 文档：blur 只渲染宿主窗口内的内容；superview 上加 mask 会让 effect 失效；直接加在 effectView 自身的 mask 会被转发，是允许的；effectView 或其 superview 的 alpha < 1 会让效果不正确。
+  - slavins-co/keep-in-touch `tasks/lessons.md`：独立 UIWindow（alert+1）盖得住系统弹窗，但装不了 UIVisualEffectView blur——blur 只采宿主窗口的内容；要真模糊就放同一窗口，独立窗口只适合不透明遮罩。
+- **改法（按顺序做）**：
+  1. 面板（_field + _funcPanel + _dim + _bar，整个 BHGlassPanel 的显示层）不再放在独立遮罩窗口里，改为加到宿主 Blued 的 key window 上。每次打开时重新取当前 key window（foreground scene 的 keyWindow，取不到则退回 `UIApplication.windows` 里 `isKeyWindow` 的那个；不要缓存）。入口球窗口不动（它不需要模糊，独立窗口没问题）。
+  2. 圆角改回 effectView 自身：`UIVisualEffectView.layer.cornerRadius` + 自身 `masksToBounds`；删掉祖先容器（_field/_circleView/_clip/_barClip）上的 cornerRadius + clipsToBounds（祖先 mask 会让 effect 失效；061 把圆角移到容器上是反方向，作废）。tint（38%/22%）与 ultraThin 材质保留（iOS 26+ 优先 UIGlassEffect，无则 UIBlurEffect）。
+  3. 兜底：如果同窗口方案走不通（key window 取不到或面板被宿主遮住），去掉 UIVisualEffectView，改用纯半透明 tint（白 30% 左右）——普通 alpha 合成跨窗口是通的，保证至少是透的。不要再交一个实心白的版本。
 - 验证标准（写进结果）：真机录屏里，主面板圆与子面板圆内都能看到模糊的 Blued 列表内容（字与头像糊成一片但能认出是列表），外围没有白方块。
 
 ### 1.3 子面板透明
