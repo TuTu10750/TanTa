@@ -8,7 +8,7 @@
 
 1. 重新解包 `Blued X-上小蓝遇见有趣的人_7.50.3_decrypted.ipa`，取 `Payload/Blued.app/Blued`（161,699,808 字节）。
 2. 自写 Mach-O 只读解析：`__objc_classlist` / `__objc_data` / `__objc_selrefs` / `__objc_classrefs` / `__objc_stubs` / `LC_DYLD_INFO_ONLY` bind。
-3. capstone 反汇编 14,839 个 ObjC 类、24 万+ 方法，解析 `adrp+ldr` 选择器槽、`bl` 选择器 stub、类引用 bind、字符串引用。
+3. capstone 反汇编 2,001 个 UI 相关类、44,169 个方法（ObjC 元数据全量 14,839 个类），解析 `adrp+ldr` 选择器槽、`bl` 选择器 stub、类引用 bind、字符串引用。
 4. 按面归档：底栏、导航栏、身边列表、聊天列表+消息页、我的、弹窗/菜单/Sheet、悬浮按钮。
 5. 扫描 nib 类名（783 个 nib）与全 App 玻璃符号使用点。
 
@@ -44,7 +44,7 @@
 1. 主题色（`ColorMid01` / `Color_B` / `Color_C` / `Color_HomePageList` 等）具体值未取，需运行时或主题表。
 2. `BDNearbyBViewController.isClearBackgroundColor` 的调用方/用途未找到。
 3. `BDSessionBackgroundManager` 是否作用于主会话列表未证实（消息页 `sessionBackgroundView` 已确认可换图）。
-4. 755 个 UI 类之外的 14,084 个类未做 `UIGlassEffect` 全量交叉引用。
+4. 2,001 个 UI 相关类之外的 12,838 个类未做 `UIGlassEffect` 全量交叉引用。
 5. 未做真机/模拟器渲染验证；玻璃叠加后的对比度、性能、滚动掉帧未测。
 6. `BluedTabBar` item 图标资源名未逐个列出。
 
