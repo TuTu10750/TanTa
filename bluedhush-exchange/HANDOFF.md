@@ -4,7 +4,10 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-06 09:46，055-HANDOFF-FIX-REV1 任务书已批准待推；-57 已推 builds/，待 Arue 批量真机；会话 23 在用）
+## 1. 当前状态（最后更新：2026-12-06 10:52，049-ACTIVATION-UI-REV2 任务书已批准待推；-57 真机反馈：除开屏广告没了外其余未生效，Arue 立规做实质性接线；055 链已全部阶段性闭合；会话 24 在用）
+- **049-ACTIVATION-UI-REV2 任务书已批准待推**（GPT 会话 24 窄审复核 10:52「方案可执行」：REV1 唯一未闭合的第⑧项已闭合，§2.5 增加约束——门禁接线文件不属于默认允许修改清单，须改时先加清单、记基线 SHA、报父侧确认；REV1 窄审 10:50「需修改」（12 项中 11 项落实）；初审 10:47「需修改」12 项；会话 23 于 10:46 达上下文上限已满，转会话 24 https://chatgpt.com/c/6b14cca5-5690-83ec-91eb-02064b99b65a；仅批准任务书，不代表激活 UI 已实现或已验收）
+- **-57 真机测试反馈已回**（Arue 2026-12-06 10:51）：-57 与上个版本测的一模一样，除了开屏广告没了，其他一概未生效；附日志 `hush-6dc454dc.log`（1,606 行，10:50:27–10:50:42）。父侧核对：[Unlock] 0 行、[License] 0 行、[Purify] 仅 2 行（isNeedShowSplashAd 入口 + 已过滤）；[AntiRecall] 268、[Snap] 330、[Call] 904、[FloatBall] 3。注意：日志仅 15 秒、同一聊天会话内，8 个 Unlock 方法可能根本没被调用——0 行不等于接线已坏；但面板级「其余未生效」是本次测试结论。Arue 立规：做实质性接线。
+- **055 链全部阶段性闭合**（GPT 会话 23，2026-12-06 10:26）：HANDOFF-FIX 窄审复核与 055-IMPL1-PUSH-CORRECTION 最终裁决双「阶段性通过」；09:43「需补做」的唯一缺口（两行摘要）已闭合；§1 记录行措辞偏差与「最后更新」行 09:46 均不阻断（前者以线上实际文本为准，后者由父侧下次正常更新时统一维护）；边界保留：-57 待 Arue 批量真机测试，本次不构成真机验收。
 - **055-HANDOFF-FIX 执行结果已回**（2026-12-06，Minis；结果文件 `results/task-048-055-handoff-fix.md`）：恢复 09:26/09:39 两次 HANDOFF 更新误删的两行 compact 摘要行（055-IMPL1、055-P1-CORRECTION-2），以 §1 完整记录为来源原文恢复；限定范围 diff 仅新增 3 行（2 行摘要行 + 本记录行），零删除、零修改；其余内容未变。-57 待 Arue 批量真机测试。
 - **055-HANDOFF-FIX-REV1 任务书已批准待推**（GPT 会话 23 窄审复核 09:46「方案可执行」：§1 标题已改为「恢复两行摘要 + 新增一行修复记录；其余不动」，头部类型行已澄清「只恢复两行」指摘要行本身为两条、diff 新增 3 行；除两处修订外任务范围、两行原文、插入顺序、身份基线、交付物、验收和冻结边界均一致；执行时严格遵守限定范围 diff：只新增 3 行，零删除、零修改，任何偏差立即停止、不推送）。结果文件 `results/task-048-055-handoff-fix.md`；本轮只恢复两行摘要行 + 新增一行 §1 修复记录，不改任何技术结论。等 Minis 执行。
 - **055-IMPL1-PUSH-CORRECTION 窄审复核「需补做」**（2026-12-06 09:43，GPT 会话 23）：更正结果全部通过（锚点 `4e35f720` + 时间 `2026-12-06T01:23:29Z`、更正说明准确、原结果文件未改写、三件套未动）；「提交记录→提交报告」一字改动不构成阻断（REV1 规定的新锚点行措辞本就是「见提交报告」）；唯一缺口是 HANDOFF §1 误删的摘要行（09:39 更新删 055-IMPL1 行；09:26 更新删 P1-CORRECTION-2 行），须另立独立窄范围任务恢复，完成后父侧确认再裁决「阶段性通过」。
@@ -155,6 +158,9 @@
 
 - 2026-12-04 17:40（048-IMG-C 只读，Arue 手动「执行」）：完成宿主照片菜单与保存链路静态调查（只读，全二进制）。核心证据：①**BDCustomMenuView**（Swift `_TtC5Blued16BDCustomMenuView`）用于**聊天消息长按菜单**：`BDMessageViewController longPressed:` / `exchangePhotolongPressed:message:position:` → `BDLongPressMenuView showMenuAtRect:inView:tableView:withMessage:menuItems:parentViewController:completionHandle:` → `BDCustomMenuView showMenuFrom:in:tableView:isText:`；插件对 reloadData/layout/hideMenu 的 hook 有运行时日志（CORROBORATED，追加后悔药项）。②**照片保存菜单是另一条路径**：`BDPhotoBrowserBasicCell handleLongpress:` → `gjw_actionSheet:clickedButtonIndex:` → `p_savePhoto` → `UIImageWriteToSavedPhotosAlbum`（桩 0x10641a47c；全 __text 15 处调用点已按类归属，DIRECT 静态）。③**插件介入点在保存权限闸门**：原版 508 条 hook 表含 `BDPhotoBrowserBasicCell album_ban_save/feed_pic_ban_save` 及 setter、`BDPhotoBrowserController isChatProtection/isSecurity/privatePhoto(On)/waterMarkText`（DIRECT 静态存在；替换体返回值行为 UNKNOWN）；插件字符串无 `p_savePhoto`（未替换保存本体）。④**switch_image_save_menu**：原版 v5.19.4 字符串仅 1 处（0x1d8ac7）+ 导出全局 `_HushKeyImageSaveMenu`（0x2390b0）+ 唯一 CFString 对象（0x243fd8）；全 __text 代码引用：cstring 0 处、CFString 1 处（0x18ddc）、全局槽 0 处；该唯一引用点是默认值表 `numberWithBool:0`（**默认 false**）；508 条 hook 表无该 key → **无功能消费者**（DIRECT 限静态范围）。plist 两时点 NOT_PRESENT 与注册域默认 false 不矛盾（CORROBORATED 推断）。⑤结论：Arue 原猜测（该 key 控制保存菜单）降级为待证实、静态证据倾向否证；按禁令不标 OFF/废弃/未实现。交付 `results/task-048-img-c.md`（14,385B）。未改代码/配置、未编译、未产包；108+1、R1/R2、-47/-52 冻结不变，049 不启动。
 ### 档案更新记录（最近 3 次）
+- 2026-12-06（049-ACTIVATION-UI-REV2）：任务书已批准待推（会话 24 窄审 10:52「方案可执行」；REV1 11/12、初审 12 项；会话 23 已满转 24）。
+- 2026-12-06（-57 真机）：与上版相同，仅开屏广告没了、其余未生效；日志 1,606 行 [Unlock] 0、[Purify] 仅 2 行；Arue 立规做实质性接线。
+- 2026-12-06（055 链闭合）：HANDOFF-FIX 与 PUSH-CORRECTION 双「阶段性通过」（会话 23，10:26）；055 全链阶段性闭合，-57 待批量真机。
 - 2026-12-06（055-IMPL1-PUSH-CORRECTION）：执行锚点 a800c38198（blob SHA）→ commit `4e35f720`（01:23:29Z），占位符消除；diff 仅锚点行+更正说明；结果 `5fe9618e…`、commit `85e7dcae`。
 - 2026-12-06（055-IMPL1-PUSH）：-57 三件套覆盖推 builds/（deb `a353d189…` / dylib `a2b4435c…` / plist `4f552146…`），推后重核 3/3 一致；结果 `fca86148…`、commit `4baea3f5`；待批量真机。
 - 2026-12-06（055-IMPL1-CORRECTION-2）：orig 回填链闭合（8 声明+8 调用+回填）、PARTIAL 7 selector 注册命中 0、orig-null guard 逐行记录（(a)–(g) 限正常路径）；结果 `0eb52e79…`、commit `cd9f831b`。
