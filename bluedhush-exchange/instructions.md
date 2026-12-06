@@ -1,72 +1,70 @@
-# 任务 062 — 主面板回屏幕正中 + 真透明（找白底来源）（新搭建）
+# 任务 063 — 面板点了没反应（062 回归：宿主 key window 方案打不开面板）（新搭建）
 
-- task_id: 062 · task_revision: 062-PANEL-CENTER-GLASS · 类型：修 UI + 沙盒编译 + 交付
+- task_id: 063 · task_revision: 063-PANEL-NOT-SHOWING · 类型：修 UI（回归）+ 沙盒编译 + 交付
 - 执行锚点：执行时仓库 commit（任务书推送 commit，见提交报告）；结果引入 commit 见提交报告；结束时间未核实
-- 前置：任务 061 已交付并真机验证（Arue 2026-12-06 18:05 录屏反馈）：**玻璃仍不透明**（白底白块还在），且 061 的主面板位置理解错了——061 把主面板锚到入口球，Arue 要的是屏幕正中。本轮纠正这两点。
-- 审查记录：本任务书为新搭建任务的机械指令，父侧直接下发，不经过 GPT 审查（沿用 060/061 的先例）。
-- 证据：Arue 真机录屏（18:05，13.7 秒，Blued 交友页）：主面板外围一圈实心白方块（约场域大小，方块内是黑圈水晶球）；子面板圆也是实心白（功能小圆与横条正常）；主面板不在屏幕正中。
-- **062-REV1（父侧 2026-12-06 18:15 修正，执行前必读）**：初版 §1.2 的“找白底”前提是错的——父侧已拉取 Ai-TuTu 最新 BHOverlay.m（1063 行）全量 grep：窗口 backgroundColor clear（L962）、根视图 clear（L964）、_field/fieldBg/_funcPanel/circleBg/_bar 全部 clear，**没有任何不透明白底**。白方块的真因见新 §1.2（独立窗口装不了 blur），本轮不再重复审计，直接按根因修。
+- 前置：任务 062 已交付并真机验证失败（Arue 2026-12-06 19:49 录屏反馈）：**面板彻底不显示**——比 061 的白底更糟，是回归。061 时面板至少能打开（白底圆圈），062 连开都开不出来。
+- 审查记录：本任务书为新搭建任务的机械指令，父侧直接下发，不经过 GPT 审查（沿用 060/061/062 的先例）。
+- 证据：Arue 真机录屏（19:49，9.5 秒，Blued 交友页）。父侧逐帧抽查（1 fps）：t≈1–3s 小球沿屏幕右侧漂移（漂移动画正常，球在右缘略被裁切）；t≈4s 帧小球已消失，之后到 t≈9s 结束全程无面板；其间他滑动列表，列表正常滚动，面板一直没出来。点按时刻是推断：Arue 自述约 4–5 秒点下小球，帧证据是小球在 t≈3s 帧还在、t≈4s 帧已无——点按发生在 3–5 秒之间，面板在点按后从未出现。
+- 062 改了什么（父侧已核对 Ai-TuTu commit 8fbe639e 的 BHOverlay.m，SHA b323f48ce68d，1108 行）：主面板回屏幕正中（present L455，_field.center = bounds 中心 L466）；面板显示层从独立 overlay 窗口搬进宿主 key window（bhHostWindow L1054–1067，每次打开重取，不缓存；openPanel L1069–1094，[hostWindow addSubview:_panel] L1087；面板期间 gBHWindow.hidden = YES L1091）；圆角回 effectView 自身（L54–55）；描边 CAShapeLayer 圆路径（addCircleBorder:）；无 key window 时只铺 30% 白 tint（gBHGlassPlainFallback）；子面板仍锚在被点球上（convertPoint L719）；Tweak.xm 未动（SHA 5393c47c8f78…，BHSwitchEnabled 31 处）。
 
 ## 0. 基线（执行前逐项核对，任一项不符即停）
 
 1. 沙盒有 Theos + iPhoneOS16.5.sdk，可编译（`make -j1`，禁止 -j2 及以上）。
 2. Ai-TuTu 可读可推（`TuTu10750/Ai-TuTu`，分支 main）；TanTa 可推。
-3. 当前源码基线：Ai-TuTu `projects/bluedhush/`，任务 061 提交 `dcbb7b1d`（BHOverlay.m 三修版）；拉取最新 main 核对这 7 个文件在，再动手。
+3. 当前源码基线：Ai-TuTu `projects/bluedhush/`，任务 062 提交 `8fbe639e`（BHOverlay.m SHA-256 `b323f48ce68d…`，1108 行）；拉取最新 main 核对这 7 个文件在，再动手。核对 Tweak.xm SHA-256 仍为 `5393c47c8f78…` 且 `BHSwitchEnabled` 仍 31 处——062 未动它，本轮也不动。
 4. 设计稿：Ai-TuTu `projects/bluedhush/reference/panel-design/panel-balls.html`（commit 55bfb3dc），玻璃与位置以它为准。
 5. 绝对禁止的东西（见 §4）：原版 dylib、宿主 IPA、老师的 dylib/deb/zip、任何真实激活码值。
 
 ## 1. 做（只改 BHOverlay.m，必要时动 BHOverlay.h 与 Tweak.xm 的窗口创建处；不动 BHSettings.* 与 Tweak.xm 的门控）
 
-### 1.1 主面板回屏幕正中（纠正 061 的理解错误）
+### 1.1 根因排查清单（按优先级；执行时先读代码逐条核对是可能/排除，再动手修；结论写进结果 §1）
 
-- 061 把主面板锚到入口球是错的。**主面板（水晶球区域）中心 = 屏幕中心**，从屏幕中心缩放展开（0.6→1，spring 轻微冲过头）；入口球位置不再决定主面板位置。
-- 子面板仍按 061 的做法：锚在被点分类球上（`convertPoint` 从 field 坐标换算到遮罩坐标，夹紧在屏内），这一点 Arue 没改口，保留。
+① **bhHostWindow 解析错了（头号嫌疑）**：Blued 是多 window / 多 scene 应用，062 的取法（foreground scene 里第一个 isKeyWindow → UIApplication.windows 里 isKeyWindow → 已废弃的 keyWindow）可能取到的不是可见主窗口。重点核三种子情况：(a) 取到自己的入口球窗口 gBHWindow——它是独立 UIWindow（level Alert+1，L981），一旦它在某个时刻成了 key window，bhHostWindow 就会把它返回，面板被加进 56×56 的小球窗口（_fieldSide = MIN(56−32, 340) = 24px），随后再执行 L1091 `gBHWindow.hidden = YES` 把球和面板一起藏掉——与录屏“一点小球就消失、面板从不出现”完全吻合；(b) 取到键盘、toast、后台 scene 的窗口；(c) 取到的窗口 bounds 为零或 hidden——这时 `_panel` frame 为零，present 里 `_fieldSide = MIN(宽−32, 340)` 会是负数，_field 与 _dim 都是零/负尺寸，什么都渲不出来。
+② **面板加进 key window 后被宿主后加的视图盖住（z-order）**：062 只在 addSubview 当时在最上层，之后 Blued 加的视图（列表刷新、弹窗、键盘）可以盖住它；全程没有 bringSubviewToFront，也没有监听窗口变化。注意：这条解释不了“点按瞬间就没出现”，只能作并列嫌疑，不能当唯一根因。
+③ **打开流程先藏球、无验证、无恢复（死局，代码已证实）**：openPanel 是先 `[hostWindow addSubview:_panel]`、`[_panel present]`，再无条件 `gBHWindow.hidden = YES`（L1091），全程不检查面板是不是真的可见；面板加失败（错窗口/零 frame/被盖）时球已经没了。更糟的是 `handleTap:` 开头 `if (_panel) return;`（L1049）——_panel 非空后此后一切点按都被吞掉；关闭路径只剩面板自己的 onClose → panelDidClose，而面板不可见，用户根本点不到。结果就是录屏里的状态：没球、没面板、没有任何办法恢复，只能杀进程。这是本轮必须修掉的结构缺陷，与根因 ①/②/④ 哪条成立无关。
+④ **effectView / 面板视图 frame / hidden / alpha / superview 异常**：present（L455）里 _dim 初始 alpha 0 靠 0.34s 动画升到 1、_field 从 0.6 缩放展开；若 panel frame 为零（见 ①(c)），_fieldSide 为负；若动画没跑完或视图层级不对，面板同样不可见。核对 present 里所有 frame 是否都由 hostWindow.bounds 派生、_fieldSide 有无下限保护。
+⑤ **无 key window 兜底分支走到死路**：bhHostWindow 返回 nil 时 fallback 复用 gBHWindow 全屏 + gBHGlassPlainFallback = YES（只铺 30% tint）；若这条路也失败（例如 gBHWindow 本身已不可用），openPanel 末尾 `if (!hostWindow) return;` 直接返回，没有任何后手；且 gBHGlassPlainFallback 是全局状态，panelDidClose 才清零，中途失败会残留。核对 fallback 每一步。
 
-### 1.2 真透明——根因已定：独立窗口装不了 blur（REV1 修正，初版“找白底”作废）
+### 1.2 修复（按顺序做；修完每一条都要能在结果里说清改了哪里）
 
-- **根因（父侧已证实）**：父侧拉取 Ai-TuTu 最新 BHOverlay.m（1063 行）全量 grep——窗口 backgroundColor clear（L962）、根视图 clear（L964）、_field/fieldBg/_funcPanel/circleBg/_bar 全部 clear，**没有任何不透明白底**。白方块不是白底视图，是 UIVisualEffectView 在独立遮罩窗口里没有可模糊的内容，只能渲出材质底色（白）。
-- **依据（已查 GitHub/Apple 文档，验过）**：
-  - Apple UIVisualEffectView 文档：blur 只渲染宿主窗口内的内容；superview 上加 mask 会让 effect 失效；直接加在 effectView 自身的 mask 会被转发，是允许的；effectView 或其 superview 的 alpha < 1 会让效果不正确。
-  - slavins-co/keep-in-touch `tasks/lessons.md`：独立 UIWindow（alert+1）盖得住系统弹窗，但装不了 UIVisualEffectView blur——blur 只采宿主窗口的内容；要真模糊就放同一窗口，独立窗口只适合不透明遮罩。
-- **改法（按顺序做）**：
-  1. 面板（_field + _funcPanel + _dim + _bar，整个 BHGlassPanel 的显示层）不再放在独立遮罩窗口里，改为加到宿主 Blued 的 key window 上。每次打开时重新取当前 key window（foreground scene 的 keyWindow，取不到则退回 `UIApplication.windows` 里 `isKeyWindow` 的那个；不要缓存）。入口球窗口不动（它不需要模糊，独立窗口没问题）。
-  2. 圆角改回 effectView 自身：`UIVisualEffectView.layer.cornerRadius` + 自身 `masksToBounds`；删掉祖先容器（_field/_circleView/_clip/_barClip）上的 cornerRadius + clipsToBounds（祖先 mask 会让 effect 失效；061 把圆角移到容器上是反方向，作废）。tint（38%/22%）与 ultraThin 材质保留（iOS 26+ 优先 UIGlassEffect，无则 UIBlurEffect）。
-  3. 兜底：如果同窗口方案走不通（key window 取不到或面板被宿主遮住），去掉 UIVisualEffectView，改用纯半透明 tint（白 30% 左右）——普通 alpha 合成跨窗口是通的，保证至少是透的。不要再交一个实心白的版本。
-- 验证标准（写进结果）：真机录屏里，主面板圆与子面板圆内都能看到模糊的 Blued 列表内容（字与头像糊成一片但能认出是列表），外围没有白方块。
+1. **打开时逐项打日志（日志是本轮的交付物之一，下一轮靠它定根因）**：用 NSLog，固定前缀 `[BHOverlay]`，点按打开时输出：候选窗口清单（foreground scene 每个 window 的 class、level、frame、isKeyWindow、hidden、rootViewController 的 class）+ 最终选中的 hostWindow（是不是 gBHWindow、bounds、hidden）+ `_panel` 的 frame / superview / alpha / hidden（addSubview 后、present 后、0.5 秒后各一次）+ 面板是不是 hostWindow 最上层子视图（index）+ 验证通过/失败及原因。日志格式写进结果 §1，Arue 真机复现后把日志贴回来，下一轮凭日志定根因，不再猜。
+2. **bhHostWindow 绝不许返回自己的窗口**：显式排除 gBHWindow；候选窗口必须同时满足：非 hidden、bounds 尺寸与屏幕一致（宽高 > 0）、level 为 UIWindowLevelNormal、在前台 scene 内；有多个符合时选 level 最高且 frame 等于屏幕的那个。仍取不到时走第 5 条退路，不要拿可疑窗口硬上。
+3. **面板必须加到 key window 最上层**：`[hostWindow addSubview:_panel]` 后立即 `[hostWindow bringSubviewToFront:_panel]`；present 完成后再 bring 一次；面板打开期间监听 `UIWindowDidBecomeKeyNotification` 与 `UISceneDidActivateNotification`，key window 变化时把面板移到新 key window 并重新置顶；宿主加新视图时面板不得被盖住。
+4. **入口球窗口只有在面板确认可见后才隐藏；打开失败立即恢复小球**：openPanel 改成“验证后隐藏”——addSubview + present 后同步检查（panel.superview == hostWindow、panel.window == hostWindow、panel.frame 宽高 > 0、_field 宽高 > 0、面板是 hostWindow 最上层），0.3 秒后再复查一次；两项都通过才执行 `gBHWindow.hidden = YES`。任一项失败：立即拆掉面板（_panel = nil）、恢复 `gBHWindow.hidden = NO`、记日志、走第 5 条退路。`handleTap:` 的 `if (_panel) return;` 加防呆：如果 _panel 存在但 panel.window == nil 或 hidden 或 frame 为零，视为过期残留，先清掉再重新打开——点按永远不能被吞掉。
+5. **退路（硬性要求）**：宿主窗口方案修不好时，回 061 的独立窗口方案但用半透明 tint 代替玻璃——面板放进独立 overlay 窗口（level Alert+1，全屏），gBHGlassPlainFallback = YES，不建 UIVisualEffectView，只铺 30% 白 tint（061 已证明独立窗口能打开面板；062 已证明纯 tint 是透的）。**面板能打开优先于玻璃效果，绝不允许再出现“点了没反应”**：一次点按的终态只许是两种——面板可见，或小球回来；绝不许没球也没面板。
+6. **不动的东西**：主面板仍在屏幕正中（_field.center = bounds 中心）；子面板仍锚在被点球上（convertPoint L719）；关闭分层不变（closeSubPanel / closeAll / handleBackgroundTap，061 已修的“关子面板回主面板”不得退化）；Tweak.xm 与 31 处门控不动（SHA 须仍为 5393c47c8f78…）；不加新功能。
 
-### 1.3 子面板透明
-
-- 同 1.2 的修法：子面板圆也必须是透的（玻璃或半透明 tint），圆内能看到模糊的 Blued 列表；子面板仍锚在被点球上。
-
-### 1.4 编译与交付
+### 1.3 编译与交付
 
 - 沙盒 Theos：`make -j1 package DEBUG=0`（release）。产物 deb/dylib/plist。
 - 编译失败：读日志修，同一错误最多修两轮；修不好如实报，不猜。构建产物不得进 Ai-TuTu。
 - 三件套推到 TanTa `bluedhush-exchange/builds/`，覆盖写 `BluedHush.deb` / `BluedHush.dylib` / `BluedHush.plist`（不要带版本号后缀）。
-- 改动的源码推回 Ai-TuTu `projects/bluedhush/`（git，main 分支；只改本项目文件；提交信息 `bluedhush: panel centered + real transparency`）。
-- 结果文件推到 TanTa `bluedhush-exchange/results/task-062-panel-center-glass.md`。
+- 改动的源码推回 Ai-TuTu `projects/bluedhush/`（git，main 分支；只改本项目文件；提交信息 `bluedhush: fix panel not showing (062 regression)`）。
+- 结果文件推到 TanTa `bluedhush-exchange/results/task-063-panel-not-showing.md`。
 
 ## 2. 验收
 
-1. 主面板在屏幕正中（录屏核对；仍是锚在入口球即未通过）。
-2. 真透明：主面板圆与子面板圆内可见模糊 Blued 列表，外围无白方块（录屏核对；仍是白块即未通过）。
+1. 点小球 → 主面板在屏幕正中出现（录屏核对；不出现即未通过）。
+2. 透明：主面板圆与子面板圆内可见模糊的 Blued 列表，或至少是半透明 tint、外围无白方块（录屏核对；仍是实心白即未通过——但白与“打不开”相比，白是次要问题）。
 3. 子面板锚在被点球上（录屏核对）。
-4. 回归：关闭分层（061 已修：关子面板回总面板，关总面板只剩入口球）与 12 开关门控未退化（Tweak.xm SHA 未变，BHSwitchEnabled 仍 31 处）。
-5. 未改动 fkj hook 的目标方法签名与替换逻辑；未碰原版 dylib、宿主 IPA、老师材料；未碰 LiveContainer 与其他项目。
-6. 编译无错误（警告可留，列出数量）。
+4. 关闭分层：关子面板回主面板，关主面板小球回来（录屏核对；061 已修，不得退化）。
+5. **防死局（本轮新增硬性验收）**：若面板因任何原因没能显示，小球必须自己回来（1 秒内），点按永远有回应——录屏里绝不许再出现“没球也没面板”的状态。
+6. 回归：12 开关门控未退化（Tweak.xm SHA 未变，BHSwitchEnabled 仍 31 处）。
+7. 未改动 fkj hook 的目标方法签名与替换逻辑；未碰原版 dylib、宿主 IPA、老师材料；未碰 LiveContainer 与其他项目。
+8. 编译无错误（警告可留，列出数量）。
 
-## 3. 回（results/task-062-panel-center-glass.md，推到 TanTa 的 bluedhush-exchange/results/）
+## 3. 回（results/task-063-panel-not-showing.md，推到 TanTa 的 bluedhush-exchange/results/）
 
 - §0 基线核对结果（逐项）。
-- §1 修法：①主面板回正中改了哪里；②白底来源审计表（视图名 + 背景色 + 行号）与改法；③子面板透明改法。
-- §2 验收逐项结论（已证实/未证实；未证实的写明原因；三项 UI 均需真机录屏描述）。
+- §1 修法：① §1.1 五条嫌疑逐条结论（代码核对：可能 / 排除 + 行号证据）；② 日志格式（前缀 `[BHOverlay]`，每条日志的字段，Arue 回贴日志后怎么读）；③ 验证后隐藏 / 置顶 / 监听 / 防呆 / 退路各改了哪里（文件 + 行号）。
+- §2 验收逐项结论（已证实/未证实；未证实的写明原因；全部 UI 项均需真机录屏描述，静态核对不能算通过）。
 - §3 未闭合项（如有）。
 - §4 三件套 SHA + 大小 + Ai-TuTu 提交 SHA。
 - 每个结论分已证实/未证实；不含任何激活码值。
 
 ## 4. 执行边界
 
-- 只做本任务书的两件事（主面板回正中 + 真透明）；不动 BHSettings.* 与 Tweak.xm 的门控；不做真机测试（真机由 Arue 测）。
+- 只做本任务书的一件事（修面板打不开 + 防死局）；不动 BHSettings.* 与 Tweak.xm 的门控；不做真机测试（真机由 Arue 测，日志由他贴回）。
 - 原版 dylib（`/root/bluedhush/BluedHush_5.19.4_1031-0011.dylib`）、宿主 IPA、老师的 dylib/deb/zip 绝不复制、绝不推任何公开仓库。
 - 不出现、不使用、不记录任何真实激活码值。
 - 不碰 TanTa 的 builds/ 与 instructions.md 以外的文件；不碰 Ai-TuTu 里 `projects/livecontainer-autopip/` 与其他 AI 的项目文件夹。
