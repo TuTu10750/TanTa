@@ -1,63 +1,43 @@
-# 任务 049-ACTIVATION-WINDOW-INVESTIGATE — 只读定位：永久通用激活码为何报「已过激活期限」（不改代码、不编译、不产包）
+# 任务 ARCHIVE-SANDBOX-01 — 把沙盒里的重建工程源码封存到新仓库 Ai-TuTu 的项目参考文件夹（只读复制，不改源码、不编译、不产包）
 
-- task_id: 049 · task_revision: 049-ACTIVATION-WINDOW-INVESTIGATE · 类型：只读证据（不改源码、不编译、不产包、不做真机测试）
+- task_id: ARCHIVE · task_revision: ARCHIVE-SANDBOX-01 · 类型：只读复制 + 推送（不改源码、不编译、不产包、不做真机测试）
 - 执行锚点：执行时仓库 commit（任务书推送 commit，见提交报告）；结果引入 commit 见提交报告；结束时间未核实
-- 前置触发：-58 真机测试（2026-12-06 13:20，Arue）：激活 UI 已能弹出、输入、失败提示正常，但老师给的永久通用激活码报「激活码已过激活期限」；6 个门禁开关仍锁住。本轮只定位原因，不修。
-- 审查记录：本任务书待 GPT 会话 25 审查；批准后推。
+- 前置：旧逆向任务已暂停封存；新搭建任务在仓库 TuTu10750/Ai-TuTu、项目目录 projects/bluedhush/ 下进行。本轮只把沙盒里那份我们自己的重建工程源码复制封存到新仓库的参考文件夹，供以后调用；不是恢复旧逆向。
+- 审查记录：本任务书为新搭建任务的第一条机械指令（只读复制），父侧直接下发，不经过 GPT 审查。
 
 ## 0. 基线（执行前逐项核对，任一项不符即停）
 
-1. 重建工程源码（`/tmp/r2work/BluedHush`；路径若不可用，记录路径不可用及原因并停止本轮；不得用历史 SHA 替代当前执行前文件身份；若有另一份可直接核验的同一工程工作副本，必须对该副本三份文件实际计算 SHA，且仅与指定基线一致后才能继续）：**三份文件任一实际 SHA 与下列基线不符，必须记录实际 SHA 并停止**；不得继续分析，也不得自行重建或用旧 SHA 代替：
-   - `HushLicense.m` SHA `91b9382261eeea3c372e8e6570312c5ad755ac1e4327de0bae6e14fa6800d565`
-   - `HushConfig.m` SHA `c3a8167644c8ba5c9665862885d3e2e53711bc35002b66b30e58570da64a65a0`
-   - `HushSettingsModels.m` SHA `59e2dd4178283bbbf0bb710a26a54de2f36463ab2df96f4429346b80728e67cd`（实现轮改后）
-2. 原版 dylib（沙盒 `/root/bluedhush/BluedHush_5.19.4_1031-0011.dylib`）：2,826,832 B，SHA-256 `57c990affc2f940e6bd93254fcebf3bd744be8e8628f7449cf00f67ef3020063`，LC_UUID `4C4C4458-5555-3144-A1F0-8DB24AFF3DFD`。**原版二进制绝不推公开仓库；本轮只读。**
-3. 已知证据（来自 049 停止轮/补证轮，不复述为新发现）：
-   - 重建 `+[HushLicense activateWithCode:error:]`（`HushLicense.m` ~179）；`+parseCode:`（版本字节 1、长度 N+20、subject/tail/window/duration/sig）；`+failureReason:code:` 顺序：签名→设备→window→duration；失败返回中文原因且写前返回 NO；`+expiryTimestamp` = MIN(window, first+duration)——源码 TODO，**部分证实**。
-   - 真机现象：失败提示为「激活码已过激活期限」（window 段失败；按顺序签名与设备已通过）。
-   - **全程不出现、不使用 Arue 的真实激活码值**：本轮只分析逻辑与结构；如需验证向量，用格式文档推导的合成向量，绝不用真实码。
-4. 停止轮与补证轮结果文件未改写，本轮不触碰。
+1. 沙盒工程路径 `/tmp/r2work/BluedHush` 存在、可读；若不可用，记录原因并停止本轮。
+2. 新仓库 Ai-TuTu 可推送（`TuTu10750/Ai-TuTu`，分支 main）；若推送鉴权失败，记录错误原文并停止本轮，不得把文件推到其他仓库。
+3. 绝对禁止复制的东西（见 §4）：原版 dylib、宿主 IPA、老师的 dylib/deb/zip（BluedEnhancer、FakeGPS、FakeTools、eric.deb、两份注入包 zip 及其解压出的 dylib）、任何真实激活码值。
 
-## 1. 做（只读）
+## 1. 做
 
-1. **重建侧（HushLicense.m，全文逐行核对）**：抄录 `+parseCode:` 完整实现（每字段的偏移/长度/单位：subject、tail、window、duration、sig，版本字节判定）；抄录 `+failureReason:code:` 完整实现（四段检查的**精确条件与比较式**，特别是 window 段：与什么比较、单位是秒还是毫秒、window=0 的含义、是否涉及 `first_activated_at`）；抄录 `+isActivated` 与 `+expiryTimestamp` 完整实现（MIN 的两端各是什么、单位、首次激活时 `first_activated_at`=0 会怎样）。每项给行号。
-2. **原版侧（dylib，只读反汇编）**：用 ObjC 元数据定位原版 `HushLicense` 类的校验方法（与 `parseCode:` / `failureReason:code:` / `isActivated` / `expiryTimestamp` 对应的实现）；逐段反汇编 window 相关检查，记录：字段偏移/单位、比较式、window=0（或等价永久值）的处理分支、首次激活时 `first_activated_at` 的取值与影响。每项给方法地址与关键指令地址。
-3. **逐项对照表**：重建 vs 原版，按检查段（签名/设备/window/duration/到期计算）逐行对照：条件是否一致、单位是否一致、永久值处理是否一致、首次激活边界是否一致；**不一致处标红**，一致处给证据指针。
-4. **数据依赖追踪（必做，先于假设评价）**：核实 `+failureReason:code:` 的 window 条件是否调用或依赖 `+expiryTimestamp`（或其 MIN 计算），给调用点/数据流证据（行号）；若无依赖，明确写「window 失败与 expiryTimestamp 的 MIN 计算无直接依赖」，再分别评价第 5 项的 (d) 与 window 分支假设；**不得仅凭源码 TODO 或真机提示推断根因**。
-5. **假设检验（只检验，不下无证据结论）**：逐条检验以下假设，给出支持/排除的证据或标「证据不足」——(a) window 单位错（秒当毫秒或反之）；(b) window=0 被当过期而非永久；(c) window 与 `first_activated_at` 的组合计算在首次激活（first=0）时直接判过期；(d) `expiryTimestamp` 的 MIN 两端取反或取错；(e) `parseCode:` 字段偏移错位导致 window 读到错误值；(f) 其他（写明）。
-6. **定位结论**：指出最可能的根因（精确到函数+条件+行号/地址），并列出候选修复方向（逻辑级描述，如「window 段应与原版一致处理永久值」，**不写代码、不改文件**）；若证据不足以定位，明确写「未定位」并列出缺失的证据与下一步取证方法（「定位到根因」不是必须成功的验收条件，写明「未定位」即合格）。
-7. **附带核对**：原版对「通用码」（subject/设备字段通配）的处理与重建是否一致（设备段已通过，但需确认通用码在重建侧无其他隐含限制）；`recheckRemoteAsync:` 是否参与 window 判定（若参与，记录其触发条件与失败影响）。
+1. 清点 `/tmp/r2work/BluedHush/` 下的源码文本文件：`*.m`、`*.h`、`*.inc`、Makefile、control、`*.plist`、Tweak.x（含 Modules/ 子目录）。只复制这些文本文件；不要复制 `.theos/`、`packages/`、`rootless/`、任何 `.deb`、`.dylib`、`.o`、`.a` 构建产物。
+2. 在新仓库 `projects/bluedhush/reference/rebuild-source/` 下按原目录结构存放复制的文件（保持相对路径与文件名不变）。
+3. 在 `projects/bluedhush/reference/` 下新建 `README.md`，写明：本文件夹为旧逆向重建工程源码的封存副本（我们自己的代码，供新搭建参考调用）；原版二进制与老师材料绝不在此；封存时间；来源路径 `/tmp/r2work/BluedHush`。
+4. 在 `projects/bluedhush/reference/` 下新建 `ARCHIVE-LOG.md`，记录：封存时间、复制的文件清单（相对路径 + 每文件 SHA-256 前 12 位）、来源 commit（本任务书推送 commit）、执行结果 commit。
+5. 推送到 Ai-TuTu 的 main 分支（一次提交，提交信息 `bluedhush: archive rebuild source (reference only)`）。
 
 ## 2. 验收
 
-1. 重建侧四项（parseCode/failureReason/isActivated/expiryTimestamp）均有逐行抄录 + 行号。
-2. 原版侧 window 相关检查有方法地址 + 关键指令地址 + 语义解读。
-3. 逐项对照表完整（五段全覆盖；不一致处标红并给证据指针）。
-4. 六条假设逐条有检验结论（支持/排除/证据不足），无无证据断言。
-5. 定位结论精确到函数+条件，或明确「未定位」+ 缺失证据清单（「定位到根因」不是必须成功的验收条件，写明「未定位」即合格）。
-6. 全文无任何激活码值；无源码修改、无编译、无产包。
-7. 只读完整性证据：执行前后分别记录三份源码 SHA 与 `git status --short`（工程仓库）；另对本轮可能涉及的构建/产物目录做执行前后只读清点或文件清单比较（覆盖被 Git 忽略的文件；至少核对 builds/ 及工程实际构建输出目录）；结果证明三份源码未变、未产生或修改构建产物；若执行前仓库已有改动或产物，列明并与本轮区分，不得把已有改动归因于本轮。
+1. 新仓库里 `projects/bluedhush/reference/rebuild-source/` 的文件清单与沙盒清点一致（文件名 + 数量一致，抽查 SHA 一致）。
+2. `reference/README.md` 与 `reference/ARCHIVE-LOG.md` 已建，内容与本轮实际一致。
+3. 未复制任何 §0.3 禁止的东西（逐项确认并写进结果）。
+4. 未改沙盒源码、未编译、未产包、未碰 TanTa 仓库的 builds/。
 
-## 3. 回（results/task-049-activation-window-investigate.md）
+## 3. 回（results/task-archive-sandbox-01.md，推到 TanTa 的 bluedhush-exchange/results/）
 
-- §0 基线表（逐项是/否 + 证据指针；含工程路径可用与否的如实记录；含执行前后三份源码 SHA 与 `git status --short` 的只读完整性证据；含构建/产物目录执行前后清点）。
-- §1 重建侧抄录（四项，逐行 + 行号）。
-- §2 原版侧反汇编证据（方法地址 + 关键指令 + 语义）。
-- §3 逐项对照表（五段；不一致标红）。
-- §4 数据依赖追踪结论 + 六条假设检验表。
-- §5 定位结论 + 候选修复方向（逻辑级）或「未定位」+ 缺失证据清单。
-- §6 未闭合项（真机验收待 Arue、K1 逐键证据仍未找到、到期语义本轮结论状态）。
-- 每个结论分已证实/部分证实/未证实；事实与推断分开；不含任何激活码值。
+- §0 基线表（沙盒路径可用与否、新仓库推送是否成功）。
+- §1 复制清单（相对路径 + SHA-256 前 12 位 + 字节数）。
+- §2 验收逐项结论。
+- §3 未闭合项（如有：缺失文件、推送失败原因）。
+- 每个结论分已证实/未证实；不含任何激活码值。
 
 ## 4. 执行边界
 
-- 只读；不改源码、不编译、不产包、不做真机测试、不推 builds/。
-- 不出现、不使用、不记录 Arue 的真实激活码值；验证向量只用合成推导值。
-- 不推送原版 dylib 到公开仓库；不在任务结果中复制完整原版二进制、可直接重建的二进制内容或大段原版实现代码（反汇编证据只抄关键指令与语义，不贴整函数）。
-- 每个结论分已证实/部分证实/未证实；事实与推断分开；不把阶段性结论写成最终定稿。
-
-## 5. 设计依据（本任务书的审查记录）
-
-- 链路：049 实现轮 12:08（激活 UI + 编 -58）→ 12:14 需补做（锚点）→ 锚点更正 12:50 → 12:54 阶段性通过 → PUSH 轮 13:03 执行 → 13:11 阶段性通过 → -58 成品发 Arue → **真机 13:20 报激活失败「已过激活期限」**。激活 UI 本身工作正常（弹出/输入/失败提示），失败在 HushLicense 校验逻辑的 window 段。
-- 本轮是 049 链的第一次「原因定位」轮：只读，只定位，不修；修复另行任务书。
-- fkj 起步源码（BluedHook-main.zip）无 HushLicense 授权逻辑，本轮不引用；Arue 已指示后续实质性接线轮以该源码为实现参照（另行记录，不属本轮范围）。
+- 只读复制；不改沙盒源码、不编译、不产包、不做真机测试。
+- 原版 dylib（`/root/bluedhush/BluedHush_5.19.4_1031-0011.dylib`）、宿主 IPA、老师的 dylib/deb/zip 绝不复制、绝不推任何公开仓库。
+- 不出现、不使用、不记录任何真实激活码值。
+- 不碰 TanTa 的 builds/ 与 instructions.md 以外的文件；不碰 Ai-TuTu 里 `projects/livecontainer-autopip/` 与其他 AI 的项目文件夹。
+- 推送失败即停并如实报告，不得换仓库、换分支、改文件名绕过。
