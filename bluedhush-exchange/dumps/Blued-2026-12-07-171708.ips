@@ -1,0 +1,496 @@
+{"app_name":"Blued","timestamp":"2026-12-07 17:17:08.00 +0800","app_version":"7.50.3","slice_uuid":"5011ef41-3065-3a51-9104-c30c54190d58","build_version":"0","platform":2,"bundleID":"com.danlan.xiaolan","share_with_app_devs":0,"is_first_party":0,"bug_type":"309","os_version":"iPhone OS 27.0.1 (24A446)","roots_installed":0,"name":"Blued","incident_id":"32A5AFC2-52D6-42AD-92D2-B245B405651F"}
+{
+  "uptime" : 2200000,
+  "procRole" : "Foreground",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "iPhone18,2",
+  "coalitionID" : 42286,
+  "osVersion" : {
+    "isEmbedded" : true,
+    "train" : "iPhone OS 27.0.1",
+    "releaseType" : "User",
+    "build" : "24A446"
+  },
+  "captureTime" : "2026-12-07 17:17:06.9747 +0800",
+  "codeSigningMonitor" : 2,
+  "incident" : "32A5AFC2-52D6-42AD-92D2-B245B405651F",
+  "pid" : 21421,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "procLaunch" : "2026-12-07 17:16:12.1808 +0800",
+  "procStartAbsTime" : 53954163973167,
+  "procExitAbsTime" : 53955477578203,
+  "procName" : "Blued",
+  "procPath" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Blued",
+  "bundleInfo" : {"CFBundleShortVersionString":"7.50.3","CFBundleVersion":"0","CFBundleIdentifier":"com.danlan.xiaolan","DTAppStoreToolsBuild":"27A261"},
+  "storeInfo" : {"deviceIdentifierForVendor":"921EB1FB-82B2-4AAF-AF0E-7E16615E5660","thirdParty":true},
+  "parentProc" : "launchd",
+  "parentPid" : 1,
+  "coalitionName" : "com.danlan.xiaolan",
+  "crashReporterKey" : "37f5a0e9a4e402fdfea5201b382f747bef643f16",
+  "chargingStatus" : {"externalSourceConnected":true},
+  "developerMode" : 1,
+  "bootProgressRegister" : "0x2000000c",
+  "wasUnlockedSinceBoot" : 1,
+  "isLocked" : 0,
+  "codeSigningID" : "com.danlan.xiaolan",
+  "codeSigningTeamID" : "P2AJ67KZNA",
+  "codeSigningFlags" : 570434305,
+  "codeSigningValidationCategory" : 5,
+  "codeSigningTrustLevel" : 4,
+  "codeSigningAuxiliaryInfo" : 9007199254740992,
+  "instructionByteStream" : {"beforePC":"4h8A+bcLQPm7AED52QBAueoAQPnoAkA5OABAuR8HADHgCwBU9gMEqg==","atPC":"4wMA+eATAPnqbwGp6DcAuQhIQPkJ53rTKQ0YyxoBCYtLB0C5yCpAKQ=="},
+  "bootSessionUUID" : "E2C6292E-2B29-4160-921D-3E3F52D0ABCB",
+  "basebandVersion" : "2.10.04",
+  "vmRegionInfo" : "0x16ce93ff0 is in 0x16ce90000-0x16ce94000;  bytes after start: 16368  bytes before end: 15\n      REGION TYPE                   START - END        [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      CG Raster Data             161508000-16150c000   [   16K] r--\/r-- SM=PRV  \n      GAP OF 0xb984000 BYTES\n--->  Stack Guard                16ce90000-16ce94000   [   16K] ---\/rwx SM=PRV  \n      Stack                      16ce94000-16cf90000   [ 1008K] rw-\/rwx SM=SHM  ",
+  "exception" : {"codes":"0x0000000000000002, 0x000000016ce93ff0","message":"Could not determine thread index for stack guard region","rawCodes":[2,6122192880],"type":"EXC_BAD_ACCESS","signal":"SIGSEGV","subtype":"KERN_PROTECTION_FAILURE at 0x000000016ce93ff0"},
+  "termination" : {"flags":0,"code":11,"namespace":"SIGNAL","indicator":"Segmentation fault: 11","byProc":"exc handler","byPid":21421},
+  "vmregioninfo" : "0x16ce93ff0 is in 0x16ce90000-0x16ce94000;  bytes after start: 16368  bytes before end: 15\n      REGION TYPE                   START - END        [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      CG Raster Data             161508000-16150c000   [   16K] r--\/r-- SM=PRV  \n      GAP OF 0xb984000 BYTES\n--->  Stack Guard                16ce90000-16ce94000   [   16K] ---\/rwx SM=PRV  \n      Stack                      16ce94000-16cf90000   [ 1008K] rw-\/rwx SM=SHM  ",
+  "webkitMessageRingBuffer" : {"capacity":256,"currentIndex":526,"ringBuffer":[2920,2437,2920,3953,241,218,237,212,218,2959,4558,3290,87,907,348,348,348,348,348,360,359,222,3031,209,209,209,209,209,3141,2973,2986,2974,2948,2971,2968,413,238,210,239,237,243,239,216,238,231,230,234,232,238,210,209,209,209,209,3952,3198,1904,1903,3356,2957,2932,364,393,407,408,426,336,336,336,336,336,336,336,3668,336,336,3668,3668,3668,238,210,239,237,243,239,2957,216,238,231,230,234,232,238,210,1902,209,209,209,209,336,336,336,401,336,226,238,212,218,364,393,407,408,426,364,393,407,408,426,241,218,241,218,237,212,218,2932,3668,3668,2959,2920,2958,336,336,401,336,226,238,212,218,3668,2959,3692,3118,336,336,336,336,336,2943,3141,3066,3198,1904,1903,1902,3198,1904,1903,1902,3198,1904,1903,1902,1904,433,430,336,429,370,3198,1904,1903,433,1902,3198,1904,1903,1902,1904,430,429,370,3198,1904,1903,1902,3198,1904,1903,1902,1904,433,430,429,370,705,705,3198,1904,1903,1902,1904,433,3198,1904,1903,1902,1904,433,430,429,370,3138,430,336,336,336,429,370,3942,3019,3047,696,336,336,3668,241,218,241,218,424,336,3971,336,336,422,417,421,336,423,419,336,336,336,336,425,336,420,414,4029,2437,241,218,237,212,218],"elementSize":2,"version":0},
+  "faultingThread" : 0,
+  "threads" : [{"frames":[{"imageOffset":370256,"symbol":"_CFXNotificationRegistrarFindObservers","symbolLocation":88,"imageIndex":29},{"imageOffset":369492,"symbol":"CFXNotificationRegistrarFind","symbolLocation":556,"imageIndex":29},{"imageOffset":348248,"symbol":"_CFXNotificationPost","symbolLocation":532,"imageIndex":29},{"imageOffset":286524,"symbol":"-[NSNotificationCenter postNotificationName:object:userInfo:]","symbolLocation":92,"imageIndex":30},{"imageOffset":4386052,"symbol":"-[UIScrollView _setContentOffset:animated:animationCurve:animationAdjustsForContentOffsetDelta:animation:animationConfigurator:]","symbolLocation":412,"imageIndex":31},{"imageOffset":4386568,"symbol":"-[UICollectionView setContentOffset:animated:]","symbolLocation":348,"imageIndex":31},{"imageOffset":28228448,"imageIndex":0},{"imageOffset":28229824,"imageIndex":0},{"imageOffset":3317824,"symbol":"-[UIScrollView _notifyDidScroll]","symbolLocation":96,"imageIndex":31},{"imageOffset":704024,"symbol":"-[UIScrollView setContentOffset:]","symbolLocation":1044,"imageIndex":31},{"imageOffset":35960520,"imageIndex":0},{"imageOffset":2541120,"symbol":"-[UICollectionView setContentOffset:]","symbolLocation":52,"imageIndex":31},{"imageOffset":4386068,"symbol":"-[UIScrollView _setContentOffset:animated:animationCurve:animationAdjustsForContentOffsetDelta:animation:animationConfigurator:]","symbolLocation":428,"imageIndex":31},{"imageOffset":4386568,"symbol":"-[UICollectionView setContentOffset:animated:]","symbolLocation":348,"imageIndex":31},{"imageOffset":28228448,"imageIndex":0},{"imageOffset":28229824,"imageIndex":0},{"imageOffset":3317824,"symbol":"-[UIScrollView _notifyDidScroll]","symbolLocation":96,"imageIndex":31},{"imageOffset":704024,"symbol":"-[UIScrollView setContentOffset:]","symbolLocation":1044,"imageIndex":31},{"imageOffset":35960520,"imageIndex":0},{"imageOffset":2541120,"symbol":"-[UICollectionView setContentOffset:]","symbolLocation":52,"imageIndex":31},{"imageOffset":4386068,"symbol":"-[UIScrollView _setContentOffset:animated:animationCurve:animationAdjustsForContentOffsetDelta:animation:animationConfigurator:]","symbolLocation":428,"imageIndex":31},{"imageOffset":4386568,"symbol":"-[UICollectionView setContentOffset:animated:]","symbolLocation":348,"imageIndex":31},{"imageOffset":28228448,"imageIndex":0},{"imageOffset":28229824,"imageIndex":0},{"imageOffset":3317824,"symbol":"-[UIScrollView _notifyDidScroll]","symbolLocation":96,"imageIndex":31},{"imageOffset":704024,"symbol":"-[UIScrollView setContentOffset:]","symbolLocation":1044,"imageIndex":31},{"imageOffset":35960520,"imageIndex":0},{"imageOffset":2541120,"symbol":"-[UICollectionView setContentOffset:]","symbolLocation":52,"imageIndex":31},{"imageOffset":4386068,"symbol":"-[UIScrollView _setContentOffset:animated:animationCurve:animationAdjustsForContentOffsetDelta:animation:animationConfigurator:]","symbolLocation":428,"imageIndex":31},{"imageOffset":4386568,"symbol":"-[UICollectionView setContentOffset:animated:]","symbolLocation":348,"imageIndex":31},{"imageOffset":28228448,"imageIndex":0},{"imageOffset":28229824,"imageIndex":0},{"imageOffset":3317824,"symbol":"-[UIScrollView _notifyDidScroll]","symbolLocation":96,"imageIndex":31},{"imageOffset":704024,"symbol":"-[UIScrollView setContentOffset:]","symbolLocation":1044,"imageIndex":31},{"imageOffset":35960520,"imageIndex":0},{"imageOffset":2541120,"symbol":"-[UICollectionView setContentOffset:]","symbolLocation":52,"imageIndex":31},{"imageOffset":4386068,"symbol":"-[UIScrollView _setContentOffset:animated:animationCurve:animationAdjustsForContentOffsetDelta:animation:animationConfigurator:]","symbolLocation":428,"imageIndex":31},{"imageOffset":4386568,"symbol":"-[UICollectionView setContentOffset:animated:]","symbolLocation":348,"imageIndex":31},{"imageOffset":28228448,"imageIndex":0},{"imageOffset":28229824,"imageIndex":0},{"imageOffset":3317824,"symbol":"-[UIScrollView _notifyDidScroll]","symbolLocation":96,"imageIndex":31},{"imageOffset":704024,"symbol":"-[UIScrollView setContentOffset:]","symbolLocation":1044,"imageIndex":31},{"imageOffset":35960520,"imageIndex":0},{"imageOffset":2541120,"symbol":"-[UICollectionView setContentOffset:]","symbolLocation":52,"imageIndex":31},{"imageOffset":4386068,"symbol":"-[UIScrollView _setContentOffset:animated:animationCurve:animationAdjustsForContentOffsetDelta:animation:animationConfigurator:]","symbolLocation":428,"imageIndex":31},{"imageOffset":4386568,"symbol":"-[UICollectionView setContentOffset:animated:]","symbolLocation":348,"imageIndex":31},{"imageOffset":28228448,"imageIndex":0},{"imageOffset":28229656,"imageIndex":0},{"imageOffset":1390460,"symbol":"__NSFireTimer","symbolLocation":96,"imageIndex":30},{"imageOffset":526992,"symbol":"__CFRUNLOOP_IS_CALLING_OUT_TO_A_TIMER_CALLBACK_FUNCTION__","symbolLocation":32,"imageIndex":29},{"imageOffset":525120,"symbol":"__CFRunLoopDoTimer","symbolLocation":624,"imageIndex":29},{"imageOffset":524316,"symbol":"__CFRunLoopDoTimers","symbolLocation":284,"imageIndex":29},{"imageOffset":239976,"symbol":"__CFRunLoopRun","symbolLocation":1924,"imageIndex":29},{"imageOffset":243700,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":344,"imageIndex":29},{"imageOffset":3876,"symbol":"GSEventRunModal","symbolLocation":120,"imageIndex":32},{"imageOffset":762316,"symbol":"UIApplicationMain","symbolLocation":336,"imageIndex":31},{"imageOffset":17500,"imageIndex":0},{"imageOffset":21944,"symbol":"start","symbolLocation":6616,"imageIndex":33}],"id":23553091,"recursionInfoArray":[{"hottestElided":23,"coldestElided":7494,"depth":940,"keyFrame":{"imageOffset":28228448,"imageIndex":0}}],"originalLength":7531,"triggered":true,"threadState":{"x":[{"value":4614080384},{"value":5335231608},{"value":8696976400},{"value":8692942256},{"value":6122193392},{"value":6122193096},{"value":6122193092},{"value":6122193080},{"value":0},{"value":9193753443287433469},{"value":32},{"value":36028797018963960},{"value":6943207748,"symbolLocation":0,"symbol":"__CFMacRomanCharToUnicharTable"},{"value":108},{"value":6943207748,"symbolLocation":0,"symbol":"__CFMacRomanCharToUnicharTable"},{"value":1688042820},{"value":7139135356,"symbolLocation":0,"symbol":"os_unfair_lock_unlock"},{"value":8661208000,"symbolLocation":0,"symbol":"__CFConstantStringClassReference"},{"value":0},{"value":6122193080},{"value":6122193092},{"value":6122193096},{"value":6122193392},{"value":6122193079},{"value":1941},{"value":0},{"value":1},{"value":6122193152},{"value":5335231584}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6940808020},"cpsr":{"value":0},"fp":{"value":6122193024},"sp":{"value":6122192880},"esr":{"value":2449473607,"description":"(Data Abort) byte write Translation fault"},"pc":{"value":6940808784,"matchesCrashFrame":1},"far":{"value":6122192880}},"queue":"com.apple.main-thread"},{"id":23553118,"frames":[],"threadState":{"x":[{"value":6124924928},{"value":5395},{"value":6124388352},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6124924928},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6939650312},"far":{"value":0}}},{"id":23553123,"threadState":{"x":[{"value":4},{"value":0},{"value":4294967295},{"value":4388414128},{"value":4388210920},{"value":341},{"value":4387648320},{"value":1027},{"value":10020180180,"symbolLocation":0,"symbol":"poll"},{"value":6597069768194},{"value":6597069768192},{"value":6597069768194},{"value":1536},{"value":6597069768192},{"value":32768},{"value":0},{"value":230},{"value":4631874560},{"value":0},{"value":0},{"value":1},{"value":6127790368},{"value":0},{"value":6127790368},{"value":1},{"value":1},{"value":6127786528},{"value":9223372036854775807},{"value":4294967295}],"flavor":"ARM_THREAD_STATE64","lr":{"value":4388400936},"cpsr":{"value":2684354560},"fp":{"value":6127791232},"sp":{"value":6127786336},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020180188},"far":{"value":0}},"queue":"com.apple.root.default-qos","frames":[{"imageOffset":86236,"symbol":"poll","symbolLocation":8,"imageIndex":36},{"imageOffset":44740392,"imageIndex":0},{"imageOffset":44753688,"imageIndex":0},{"imageOffset":44550736,"imageIndex":0},{"imageOffset":43860468,"imageIndex":0},{"imageOffset":7372,"symbol":"_dispatch_call_block_and_release","symbolLocation":32,"imageIndex":37},{"imageOffset":114612,"symbol":"_dispatch_client_callout","symbolLocation":16,"imageIndex":37},{"imageOffset":84320,"symbol":"_dispatch_root_queue_drain","symbolLocation":488,"imageIndex":37},{"imageOffset":86244,"symbol":"_dispatch_worker_thread2","symbolLocation":196,"imageIndex":37},{"imageOffset":4604,"symbol":"_pthread_wqthread","symbolLocation":232,"imageIndex":38},{"imageOffset":2320,"symbol":"start_wqthread","symbolLocation":8,"imageIndex":38}]},{"id":23553124,"name":"com.bluecity.anr.thread","threadState":{"x":[{"value":4},{"value":0},{"value":1},{"value":1},{"value":0},{"value":100000000},{"value":6128362116},{"value":6128362104},{"value":8660904876,"symbolLocation":0,"symbol":"clock_sem"},{"value":3},{"value":17},{"value":31},{"value":2},{"value":5259090448},{"value":144115192567716021},{"value":4491860144},{"value":334},{"value":4343681736},{"value":0},{"value":0},{"value":6128364800},{"value":1148846080},{"value":4491034624},{"value":1000},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":7067391560},"cpsr":{"value":2684354560},"fp":{"value":6128364784},"sp":{"value":6128364736},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120600},"far":{"value":0}},"frames":[{"imageOffset":26648,"symbol":"__semwait_signal","symbolLocation":8,"imageIndex":36},{"imageOffset":54856,"symbol":"nanosleep","symbolLocation":220,"imageIndex":39},{"imageOffset":54624,"symbol":"usleep","symbolLocation":68,"imageIndex":39},{"imageOffset":21108,"imageIndex":0},{"imageOffset":2223836,"symbol":"__NSThread__start__","symbolLocation":732,"imageIndex":30},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553139,"name":"GTCommonThread","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":185899069472768},{"value":0},{"value":185899069472768},{"value":2},{"value":4294967295},{"value":0},{"value":0},{"value":2},{"value":0},{"value":0},{"value":43283},{"value":2048},{"value":8796093024256},{"value":18446744073709551569},{"value":8692709208},{"value":0},{"value":4294967295},{"value":2},{"value":185899069472768},{"value":0},{"value":185899069472768},{"value":21592279046},{"value":6128934408},{"value":8589934592},{"value":18446744073709550527},{"value":10963025920,"symbolLocation":0,"symbol":"_libkernel_string_functions"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":10020111112},"cpsr":{"value":0},"fp":{"value":6128934256},"sp":{"value":6128934176},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020097236},"far":{"value":0}},"frames":[{"imageOffset":3284,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":36},{"imageOffset":17160,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":36},{"imageOffset":16936,"symbol":"mach_msg_overwrite","symbolLocation":424,"imageIndex":36},{"imageOffset":16500,"symbol":"mach_msg","symbolLocation":24,"imageIndex":36},{"imageOffset":242796,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":136,"imageIndex":29},{"imageOffset":238648,"symbol":"__CFRunLoopRun","symbolLocation":596,"imageIndex":29},{"imageOffset":243700,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":344,"imageIndex":29},{"imageOffset":138664,"symbol":"-[NSRunLoop(NSRunLoop) runMode:beforeDate:]","symbolLocation":212,"imageIndex":30},{"imageOffset":86353164,"imageIndex":0},{"imageOffset":2223836,"symbol":"__NSThread__start__","symbolLocation":732,"imageIndex":30},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553140,"name":"GCSDKThread","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":147347443023872},{"value":0},{"value":147347443023872},{"value":2},{"value":4294967295},{"value":0},{"value":0},{"value":2},{"value":0},{"value":0},{"value":34307},{"value":0},{"value":0},{"value":18446744073709551569},{"value":8692709208},{"value":0},{"value":4294967295},{"value":2},{"value":147347443023872},{"value":0},{"value":147347443023872},{"value":21592279046},{"value":6129507816},{"value":8589934592},{"value":18446744073709550527},{"value":10963025920,"symbolLocation":0,"symbol":"_libkernel_string_functions"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":10020111112},"cpsr":{"value":0},"fp":{"value":6129507664},"sp":{"value":6129507584},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020097236},"far":{"value":0}},"frames":[{"imageOffset":3284,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":36},{"imageOffset":17160,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":36},{"imageOffset":16936,"symbol":"mach_msg_overwrite","symbolLocation":424,"imageIndex":36},{"imageOffset":16500,"symbol":"mach_msg","symbolLocation":24,"imageIndex":36},{"imageOffset":242796,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":136,"imageIndex":29},{"imageOffset":238648,"symbol":"__CFRunLoopRun","symbolLocation":596,"imageIndex":29},{"imageOffset":243700,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":344,"imageIndex":29},{"imageOffset":138664,"symbol":"-[NSRunLoop(NSRunLoop) runMode:beforeDate:]","symbolLocation":212,"imageIndex":30},{"imageOffset":86553724,"imageIndex":0},{"imageOffset":2223836,"symbol":"__NSThread__start__","symbolLocation":732,"imageIndex":30},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553144,"name":"GBDThread","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":159442070929408},{"value":0},{"value":159442070929408},{"value":2},{"value":4294967295},{"value":0},{"value":0},{"value":2},{"value":0},{"value":0},{"value":37123},{"value":0},{"value":0},{"value":18446744073709551569},{"value":8692709208},{"value":0},{"value":4294967295},{"value":2},{"value":159442070929408},{"value":0},{"value":159442070929408},{"value":21592279046},{"value":6130654728},{"value":8589934592},{"value":18446744073709550527},{"value":10963025920,"symbolLocation":0,"symbol":"_libkernel_string_functions"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":10020111112},"cpsr":{"value":0},"fp":{"value":6130654576},"sp":{"value":6130654496},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020097236},"far":{"value":0}},"frames":[{"imageOffset":3284,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":36},{"imageOffset":17160,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":36},{"imageOffset":16936,"symbol":"mach_msg_overwrite","symbolLocation":424,"imageIndex":36},{"imageOffset":16500,"symbol":"mach_msg","symbolLocation":24,"imageIndex":36},{"imageOffset":242796,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":136,"imageIndex":29},{"imageOffset":238648,"symbol":"__CFRunLoopRun","symbolLocation":596,"imageIndex":29},{"imageOffset":243700,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":344,"imageIndex":29},{"imageOffset":138664,"symbol":"-[NSRunLoop(NSRunLoop) runMode:beforeDate:]","symbolLocation":212,"imageIndex":30},{"imageOffset":86353164,"imageIndex":0},{"imageOffset":2223836,"symbol":"__NSThread__start__","symbolLocation":732,"imageIndex":30},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553148,"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":46120936,"imageIndex":0},{"imageOffset":44790800,"imageIndex":0},{"imageOffset":46192176,"imageIndex":0},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}],"threadState":{"x":[{"value":260},{"value":0},{"value":0},{"value":0},{"value":0},{"value":160},{"value":0},{"value":0},{"value":6132379112},{"value":0},{"value":0},{"value":2},{"value":2},{"value":0},{"value":0},{"value":0},{"value":305},{"value":4631853056},{"value":0},{"value":4634216960},{"value":4634217040},{"value":6132379872},{"value":0},{"value":0},{"value":0},{"value":1},{"value":256},{"value":32},{"value":19}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6132379232},"sp":{"value":6132379088},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}}},{"id":23553149,"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":46120936,"imageIndex":0},{"imageOffset":44790800,"imageIndex":0},{"imageOffset":46192176,"imageIndex":0},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}],"threadState":{"x":[{"value":260},{"value":0},{"value":0},{"value":0},{"value":0},{"value":160},{"value":0},{"value":0},{"value":6132952552},{"value":0},{"value":0},{"value":2},{"value":2},{"value":0},{"value":0},{"value":0},{"value":305},{"value":4631860224},{"value":0},{"value":4634224640},{"value":4634224720},{"value":6132953312},{"value":0},{"value":0},{"value":0},{"value":1},{"value":256},{"value":32},{"value":19}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6132952672},"sp":{"value":6132952528},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}}},{"id":23553150,"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":46120920,"imageIndex":0},{"imageOffset":46219788,"imageIndex":0},{"imageOffset":46192176,"imageIndex":0},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}],"threadState":{"x":[{"value":4},{"value":0},{"value":17408},{"value":0},{"value":0},{"value":160},{"value":0},{"value":999937000},{"value":6133525992},{"value":0},{"value":0},{"value":2},{"value":2},{"value":0},{"value":0},{"value":0},{"value":305},{"value":4631867392},{"value":0},{"value":4495665888},{"value":4495665952},{"value":6133526752},{"value":999937000},{"value":0},{"value":17408},{"value":18688},{"value":19200},{"value":9223372036854775807},{"value":4495663104}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6133526112},"sp":{"value":6133525968},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}}},{"id":23553153,"name":"com.apple.NSURLConnectionLoader","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":197924977901568},{"value":0},{"value":197924977901568},{"value":2},{"value":4294967295},{"value":0},{"value":0},{"value":2},{"value":0},{"value":0},{"value":46083},{"value":26368},{"value":113249697687296},{"value":18446744073709551569},{"value":8692709208},{"value":0},{"value":4294967295},{"value":2},{"value":197924977901568},{"value":0},{"value":197924977901568},{"value":21592279046},{"value":6134668696},{"value":8589934592},{"value":18446744073709550527},{"value":10963025920,"symbolLocation":0,"symbol":"_libkernel_string_functions"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":10020111112},"cpsr":{"value":0},"fp":{"value":6134668544},"sp":{"value":6134668464},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020097236},"far":{"value":0}},"frames":[{"imageOffset":3284,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":36},{"imageOffset":17160,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":36},{"imageOffset":16936,"symbol":"mach_msg_overwrite","symbolLocation":424,"imageIndex":36},{"imageOffset":16500,"symbol":"mach_msg","symbolLocation":24,"imageIndex":36},{"imageOffset":242796,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":136,"imageIndex":29},{"imageOffset":238648,"symbol":"__CFRunLoopRun","symbolLocation":596,"imageIndex":29},{"imageOffset":243700,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":344,"imageIndex":29},{"imageOffset":922476,"symbol":"+[__CFN_CoreSchedulingSetRunnable _run:]","symbolLocation":392,"imageIndex":40},{"imageOffset":2223836,"symbol":"__NSThread__start__","symbolLocation":732,"imageIndex":30},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553155,"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":46120920,"imageIndex":0},{"imageOffset":46214608,"imageIndex":0},{"imageOffset":46217496,"imageIndex":0},{"imageOffset":46358900,"imageIndex":0},{"imageOffset":46357812,"imageIndex":0},{"imageOffset":46357048,"imageIndex":0},{"imageOffset":46359668,"imageIndex":0},{"imageOffset":46192176,"imageIndex":0},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}],"threadState":{"x":[{"value":260},{"value":0},{"value":29696},{"value":0},{"value":0},{"value":160},{"value":0},{"value":367999000},{"value":6135246232},{"value":0},{"value":0},{"value":2},{"value":2},{"value":0},{"value":0},{"value":0},{"value":305},{"value":4841570304},{"value":0},{"value":4841506944},{"value":4841507008},{"value":6135247072},{"value":367999000},{"value":0},{"value":29696},{"value":96769},{"value":97024},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6135246352},"sp":{"value":6135246208},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}}},{"id":23553156,"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":46120920,"imageIndex":0},{"imageOffset":46358784,"imageIndex":0},{"imageOffset":46358116,"imageIndex":0},{"imageOffset":46357048,"imageIndex":0},{"imageOffset":46359668,"imageIndex":0},{"imageOffset":46192176,"imageIndex":0},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}],"threadState":{"x":[{"value":4},{"value":0},{"value":773632},{"value":0},{"value":0},{"value":160},{"value":0},{"value":317999000},{"value":6135819752},{"value":0},{"value":35328},{"value":151732604668418},{"value":151732604668418},{"value":35328},{"value":0},{"value":151732604668416},{"value":305},{"value":4841577472},{"value":0},{"value":4840794304},{"value":4840794368},{"value":6135820512},{"value":317999000},{"value":0},{"value":773632},{"value":773632},{"value":774400},{"value":9223372036854775809},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6135819872},"sp":{"value":6135819728},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}}},{"id":23553157,"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":46120920,"imageIndex":0},{"imageOffset":46358784,"imageIndex":0},{"imageOffset":46358116,"imageIndex":0},{"imageOffset":46357048,"imageIndex":0},{"imageOffset":46359668,"imageIndex":0},{"imageOffset":46192176,"imageIndex":0},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}],"threadState":{"x":[{"value":4},{"value":0},{"value":773632},{"value":0},{"value":0},{"value":160},{"value":0},{"value":66999000},{"value":6136393192},{"value":0},{"value":35328},{"value":151732604668418},{"value":151732604668418},{"value":35328},{"value":0},{"value":151732604668416},{"value":305},{"value":4841584640},{"value":0},{"value":4840794304},{"value":4840794368},{"value":6136393952},{"value":66999000},{"value":0},{"value":773632},{"value":776448},{"value":777728},{"value":9223372036854775809},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6136393312},"sp":{"value":6136393168},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}}},{"id":23553158,"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":46120920,"imageIndex":0},{"imageOffset":46358784,"imageIndex":0},{"imageOffset":46358116,"imageIndex":0},{"imageOffset":46357048,"imageIndex":0},{"imageOffset":46359668,"imageIndex":0},{"imageOffset":46192176,"imageIndex":0},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}],"threadState":{"x":[{"value":4},{"value":0},{"value":755200},{"value":0},{"value":0},{"value":160},{"value":1},{"value":526999000},{"value":6136966632},{"value":0},{"value":34816},{"value":149533581412354},{"value":149533581412354},{"value":34816},{"value":0},{"value":149533581412352},{"value":305},{"value":4841591808},{"value":0},{"value":4840794304},{"value":4840794368},{"value":6136967392},{"value":526999000},{"value":1},{"value":755200},{"value":759296},{"value":760576},{"value":9223372036854775809},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6136966752},"sp":{"value":6136966608},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}}},{"id":23553159,"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":46120920,"imageIndex":0},{"imageOffset":46358784,"imageIndex":0},{"imageOffset":46358116,"imageIndex":0},{"imageOffset":46357048,"imageIndex":0},{"imageOffset":46359668,"imageIndex":0},{"imageOffset":46192176,"imageIndex":0},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}],"threadState":{"x":[{"value":4},{"value":0},{"value":773632},{"value":0},{"value":0},{"value":160},{"value":0},{"value":188999000},{"value":6137540072},{"value":0},{"value":35328},{"value":151732604668418},{"value":151732604668418},{"value":35328},{"value":0},{"value":151732604668416},{"value":305},{"value":4841598976},{"value":0},{"value":4840794304},{"value":4840794368},{"value":6137540832},{"value":188999000},{"value":0},{"value":773632},{"value":776192},{"value":777472},{"value":9223372036854775809},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6137540192},"sp":{"value":6137540048},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}}},{"id":23553160,"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":46120920,"imageIndex":0},{"imageOffset":46358784,"imageIndex":0},{"imageOffset":46358116,"imageIndex":0},{"imageOffset":46357048,"imageIndex":0},{"imageOffset":46359668,"imageIndex":0},{"imageOffset":46192176,"imageIndex":0},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}],"threadState":{"x":[{"value":260},{"value":0},{"value":773632},{"value":0},{"value":0},{"value":160},{"value":0},{"value":51998000},{"value":6138113512},{"value":0},{"value":35328},{"value":151732604668418},{"value":151732604668418},{"value":35328},{"value":0},{"value":151732604668416},{"value":305},{"value":4631888896},{"value":0},{"value":4840794304},{"value":4840794368},{"value":6138114272},{"value":51998000},{"value":0},{"value":773632},{"value":775936},{"value":777216},{"value":9223372036854775809},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6138113632},"sp":{"value":6138113488},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}}},{"id":23553161,"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":46120920,"imageIndex":0},{"imageOffset":46355448,"imageIndex":0},{"imageOffset":46355188,"imageIndex":0},{"imageOffset":46192176,"imageIndex":0},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}],"threadState":{"x":[{"value":260},{"value":0},{"value":0},{"value":0},{"value":0},{"value":160},{"value":0},{"value":999999000},{"value":6138686984},{"value":0},{"value":0},{"value":2},{"value":2},{"value":0},{"value":0},{"value":0},{"value":305},{"value":4631896064},{"value":0},{"value":4634102144},{"value":4634102208},{"value":6138687712},{"value":999999000},{"value":0},{"value":0},{"value":16897},{"value":17152},{"value":4000000000},{"value":9223372036854775808}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6138687104},"sp":{"value":6138686960},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}}},{"id":23553162,"name":"com.apple.CFStream.LegacyThread","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":206721070923776},{"value":0},{"value":206721070923776},{"value":2},{"value":4294967295},{"value":0},{"value":0},{"value":2},{"value":0},{"value":0},{"value":48131},{"value":26624},{"value":114349209315328},{"value":18446744073709551569},{"value":8692709208},{"value":0},{"value":4294967295},{"value":2},{"value":206721070923776},{"value":0},{"value":206721070923776},{"value":21592279046},{"value":6139256936},{"value":8589934592},{"value":18446744073709550527},{"value":10963025920,"symbolLocation":0,"symbol":"_libkernel_string_functions"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":10020111112},"cpsr":{"value":0},"fp":{"value":6139256784},"sp":{"value":6139256704},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020097236},"far":{"value":0}},"frames":[{"imageOffset":3284,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":36},{"imageOffset":17160,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":36},{"imageOffset":16936,"symbol":"mach_msg_overwrite","symbolLocation":424,"imageIndex":36},{"imageOffset":16500,"symbol":"mach_msg","symbolLocation":24,"imageIndex":36},{"imageOffset":242796,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":136,"imageIndex":29},{"imageOffset":238648,"symbol":"__CFRunLoopRun","symbolLocation":596,"imageIndex":29},{"imageOffset":243700,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":344,"imageIndex":29},{"imageOffset":1054464,"symbol":"_legacyStreamRunLoop_workThread","symbolLocation":300,"imageIndex":29},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553163,"name":"com.apple.CFSocket.private","threadState":{"x":[{"value":4},{"value":0},{"value":4622193984},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":6139834592},{"value":0},{"value":6},{"value":31},{"value":5552768},{"value":4878355952},{"value":72057602699137297,"symbolLocation":72057594037927937,"symbol":"OBJC_CLASS_$___NSCFArray"},{"value":8661209360,"symbolLocation":0,"symbol":"OBJC_CLASS_$___NSCFArray"},{"value":93},{"value":6940683588,"symbolLocation":0,"symbol":"-[__NSCFArray objectAtIndex:]"},{"value":0},{"value":4841465264},{"value":96},{"value":8610997616,"symbolLocation":0,"symbol":"__CFActiveSocketsLock"},{"value":0},{"value":4622193984},{"value":60},{"value":0},{"value":4622194144},{"value":8610996224,"symbolLocation":632,"symbol":"__last_exception_os_log_pack__"},{"value":4840434224}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6941626516},"cpsr":{"value":1610612736},"fp":{"value":6139834304},"sp":{"value":6139800512},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020127624},"far":{"value":0}},"frames":[{"imageOffset":33672,"symbol":"__select","symbolLocation":8,"imageIndex":36},{"imageOffset":1187988,"symbol":"__CFSocketManager","symbolLocation":740,"imageIndex":29},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553168,"name":"Tmcom-Socket","threadState":{"x":[{"value":4},{"value":0},{"value":0},{"value":6141552896},{"value":50},{"value":6141552704},{"value":0},{"value":0},{"value":6141554860},{"value":10963027656,"symbolLocation":0,"symbol":"errno"},{"value":1000000},{"value":4294967293},{"value":0},{"value":0},{"value":0},{"value":0},{"value":363},{"value":6141554688},{"value":0},{"value":50},{"value":6141552896},{"value":6141552856},{"value":0},{"value":4841802952},{"value":4841803096},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":4417964192},"cpsr":{"value":536870912},"fp":{"value":6141552752},"sp":{"value":6141552704},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020124916},"far":{"value":0}},"frames":[{"imageOffset":30964,"symbol":"kevent","symbolLocation":8,"imageIndex":36},{"imageOffset":74303648,"imageIndex":0},{"imageOffset":74297888,"imageIndex":0},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553179,"name":"io.flutter.1.ui","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":369448791834624},{"value":0},{"value":369448791834624},{"value":2},{"value":4294967295},{"value":0},{"value":0},{"value":2},{"value":0},{"value":0},{"value":86019},{"value":1536},{"value":6597069768192},{"value":18446744073709551569},{"value":8692709208},{"value":0},{"value":4294967295},{"value":2},{"value":369448791834624},{"value":0},{"value":369448791834624},{"value":21592279046},{"value":6144843912},{"value":8589934592},{"value":18446744073709550527},{"value":10963025920,"symbolLocation":0,"symbol":"_libkernel_string_functions"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":10020111112},"cpsr":{"value":0},"fp":{"value":6144843760},"sp":{"value":6144843680},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020097236},"far":{"value":0}},"frames":[{"imageOffset":3284,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":36},{"imageOffset":17160,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":36},{"imageOffset":16936,"symbol":"mach_msg_overwrite","symbolLocation":424,"imageIndex":36},{"imageOffset":16500,"symbol":"mach_msg","symbolLocation":24,"imageIndex":36},{"imageOffset":242796,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":136,"imageIndex":29},{"imageOffset":238648,"symbol":"__CFRunLoopRun","symbolLocation":596,"imageIndex":29},{"imageOffset":243700,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":344,"imageIndex":29},{"imageOffset":3074784,"imageIndex":2},{"imageOffset":3073832,"imageIndex":2},{"imageOffset":3073080,"imageIndex":2},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553180,"name":"io.flutter.1.raster","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":363951233695744},{"value":0},{"value":363951233695744},{"value":2},{"value":4294967295},{"value":0},{"value":0},{"value":2},{"value":0},{"value":0},{"value":84739},{"value":0},{"value":0},{"value":18446744073709551569},{"value":8692709208},{"value":0},{"value":4294967295},{"value":2},{"value":363951233695744},{"value":0},{"value":363951233695744},{"value":21592279046},{"value":6146990216},{"value":8589934592},{"value":18446744073709550527},{"value":10963025920,"symbolLocation":0,"symbol":"_libkernel_string_functions"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":10020111112},"cpsr":{"value":0},"fp":{"value":6146990064},"sp":{"value":6146989984},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020097236},"far":{"value":0}},"frames":[{"imageOffset":3284,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":36},{"imageOffset":17160,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":36},{"imageOffset":16936,"symbol":"mach_msg_overwrite","symbolLocation":424,"imageIndex":36},{"imageOffset":16500,"symbol":"mach_msg","symbolLocation":24,"imageIndex":36},{"imageOffset":242796,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":136,"imageIndex":29},{"imageOffset":238648,"symbol":"__CFRunLoopRun","symbolLocation":596,"imageIndex":29},{"imageOffset":243700,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":344,"imageIndex":29},{"imageOffset":3074784,"imageIndex":2},{"imageOffset":3073832,"imageIndex":2},{"imageOffset":3073080,"imageIndex":2},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553181,"name":"io.flutter.1.io","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":297980536029184},{"value":0},{"value":297980536029184},{"value":2},{"value":4294967295},{"value":0},{"value":0},{"value":2},{"value":0},{"value":0},{"value":69379},{"value":256},{"value":1099511628032},{"value":18446744073709551569},{"value":8692709208},{"value":0},{"value":4294967295},{"value":2},{"value":297980536029184},{"value":0},{"value":297980536029184},{"value":21592279046},{"value":6149136520},{"value":8589934592},{"value":18446744073709550527},{"value":10963025920,"symbolLocation":0,"symbol":"_libkernel_string_functions"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":10020111112},"cpsr":{"value":0},"fp":{"value":6149136368},"sp":{"value":6149136288},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020097236},"far":{"value":0}},"frames":[{"imageOffset":3284,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":36},{"imageOffset":17160,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":36},{"imageOffset":16936,"symbol":"mach_msg_overwrite","symbolLocation":424,"imageIndex":36},{"imageOffset":16500,"symbol":"mach_msg","symbolLocation":24,"imageIndex":36},{"imageOffset":242796,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":136,"imageIndex":29},{"imageOffset":238648,"symbol":"__CFRunLoopRun","symbolLocation":596,"imageIndex":29},{"imageOffset":243700,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":344,"imageIndex":29},{"imageOffset":3074784,"imageIndex":2},{"imageOffset":3073832,"imageIndex":2},{"imageOffset":3073080,"imageIndex":2},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553185,"name":"io.worker.1","threadState":{"x":[{"value":4},{"value":0},{"value":1536},{"value":0},{"value":0},{"value":160},{"value":0},{"value":0},{"value":6149713544},{"value":0},{"value":0},{"value":2},{"value":2},{"value":0},{"value":0},{"value":0},{"value":305},{"value":6149713920},{"value":0},{"value":4843141240},{"value":4843141304},{"value":6149714144},{"value":0},{"value":0},{"value":1536},{"value":1537},{"value":1792},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6149713664},"sp":{"value":6149713520},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}},"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":364020,"imageIndex":2},{"imageOffset":3048656,"imageIndex":2},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553186,"name":"io.worker.2","threadState":{"x":[{"value":4},{"value":0},{"value":1536},{"value":0},{"value":0},{"value":160},{"value":0},{"value":0},{"value":6150286984},{"value":0},{"value":0},{"value":2},{"value":2},{"value":0},{"value":0},{"value":0},{"value":305},{"value":6150287360},{"value":0},{"value":4843141240},{"value":4843141304},{"value":6150287584},{"value":0},{"value":0},{"value":1536},{"value":1536},{"value":2816},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6150287104},"sp":{"value":6150286960},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}},"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":364020,"imageIndex":2},{"imageOffset":3048656,"imageIndex":2},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553187,"name":"io.worker.3","threadState":{"x":[{"value":4},{"value":0},{"value":1536},{"value":0},{"value":0},{"value":160},{"value":0},{"value":0},{"value":6150860424},{"value":0},{"value":0},{"value":2},{"value":2},{"value":0},{"value":0},{"value":0},{"value":305},{"value":6150860800},{"value":0},{"value":4843141240},{"value":4843141304},{"value":6150861024},{"value":0},{"value":0},{"value":1536},{"value":1536},{"value":2048},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6150860544},"sp":{"value":6150860400},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}},"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":364020,"imageIndex":2},{"imageOffset":3048656,"imageIndex":2},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553188,"name":"io.worker.4","threadState":{"x":[{"value":4},{"value":0},{"value":1536},{"value":0},{"value":0},{"value":160},{"value":0},{"value":0},{"value":6151433864},{"value":0},{"value":0},{"value":2},{"value":2},{"value":0},{"value":0},{"value":0},{"value":305},{"value":6151434240},{"value":0},{"value":4843141240},{"value":4843141304},{"value":6151434464},{"value":0},{"value":0},{"value":1536},{"value":1536},{"value":3072},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6151433984},"sp":{"value":6151433840},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}},"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":364020,"imageIndex":2},{"imageOffset":3048656,"imageIndex":2},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553189,"name":"io.worker.5","threadState":{"x":[{"value":4},{"value":0},{"value":1536},{"value":0},{"value":0},{"value":160},{"value":0},{"value":0},{"value":6152007304},{"value":0},{"value":0},{"value":2},{"value":2},{"value":0},{"value":0},{"value":0},{"value":305},{"value":6152007680},{"value":0},{"value":4843141240},{"value":4843141304},{"value":6152007904},{"value":0},{"value":0},{"value":1536},{"value":1536},{"value":2304},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6152007424},"sp":{"value":6152007280},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}},"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":364020,"imageIndex":2},{"imageOffset":3048656,"imageIndex":2},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553190,"name":"io.worker.6","threadState":{"x":[{"value":260},{"value":0},{"value":1536},{"value":0},{"value":0},{"value":160},{"value":0},{"value":0},{"value":6152580744},{"value":0},{"value":0},{"value":2},{"value":2},{"value":0},{"value":0},{"value":0},{"value":305},{"value":6152581120},{"value":0},{"value":4843141240},{"value":4843141304},{"value":6152581344},{"value":0},{"value":0},{"value":1536},{"value":1536},{"value":2560},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6152580864},"sp":{"value":6152580720},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}},"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":364020,"imageIndex":2},{"imageOffset":3048656,"imageIndex":2},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553191,"name":"dart:io EventHandler","threadState":{"x":[{"value":4},{"value":0},{"value":0},{"value":6153677072},{"value":16},{"value":0},{"value":97},{"value":0},{"value":67108864},{"value":16},{"value":11},{"value":21},{"value":7497068},{"value":8389754714478112617},{"value":5},{"value":16},{"value":363},{"value":6153678848},{"value":0},{"value":4844309600},{"value":0},{"value":18446744073709551615},{"value":4841647624},{"value":4841647744},{"value":2},{"value":24},{"value":2},{"value":2},{"value":6153677584}],"flavor":"ARM_THREAD_STATE64","lr":{"value":4536360364},"cpsr":{"value":536870912},"fp":{"value":6153678704},"sp":{"value":6153676928},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020124916},"far":{"value":0}},"frames":[{"imageOffset":30964,"symbol":"kevent","symbolLocation":8,"imageIndex":36},{"imageOffset":5758380,"imageIndex":2},{"imageOffset":5935620,"imageIndex":2},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553198,"name":"thread_watchdog","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":322169791840256},{"value":0},{"value":322169791840256},{"value":2},{"value":4294967295},{"value":0},{"value":0},{"value":2},{"value":0},{"value":0},{"value":75011},{"value":0},{"value":0},{"value":18446744073709551569},{"value":8692709208},{"value":0},{"value":4294967295},{"value":2},{"value":322169791840256},{"value":0},{"value":322169791840256},{"value":21592279046},{"value":6156443464},{"value":8589934592},{"value":18446744073709550527},{"value":10963025920,"symbolLocation":0,"symbol":"_libkernel_string_functions"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":10020111112},"cpsr":{"value":0},"fp":{"value":6156443312},"sp":{"value":6156443232},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020097236},"far":{"value":0}},"frames":[{"imageOffset":3284,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":36},{"imageOffset":17160,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":36},{"imageOffset":16936,"symbol":"mach_msg_overwrite","symbolLocation":424,"imageIndex":36},{"imageOffset":16500,"symbol":"mach_msg","symbolLocation":24,"imageIndex":36},{"imageOffset":242796,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":136,"imageIndex":29},{"imageOffset":238648,"symbol":"__CFRunLoopRun","symbolLocation":596,"imageIndex":29},{"imageOffset":243700,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":344,"imageIndex":29},{"imageOffset":95146064,"imageIndex":0},{"imageOffset":95143392,"imageIndex":0},{"imageOffset":95073428,"imageIndex":0},{"imageOffset":95015924,"imageIndex":0},{"imageOffset":95086872,"imageIndex":0},{"imageOffset":95130396,"imageIndex":0},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553199,"name":"liteav_low_priority","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":381543419740160},{"value":0},{"value":381543419740160},{"value":2},{"value":4294967295},{"value":0},{"value":0},{"value":2},{"value":0},{"value":0},{"value":88835},{"value":0},{"value":0},{"value":18446744073709551569},{"value":8692709208},{"value":0},{"value":4294967295},{"value":2},{"value":381543419740160},{"value":0},{"value":381543419740160},{"value":21592279046},{"value":6157016904},{"value":8589934592},{"value":18446744073709550527},{"value":10963025920,"symbolLocation":0,"symbol":"_libkernel_string_functions"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":10020111112},"cpsr":{"value":0},"fp":{"value":6157016752},"sp":{"value":6157016672},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020097236},"far":{"value":0}},"frames":[{"imageOffset":3284,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":36},{"imageOffset":17160,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":36},{"imageOffset":16936,"symbol":"mach_msg_overwrite","symbolLocation":424,"imageIndex":36},{"imageOffset":16500,"symbol":"mach_msg","symbolLocation":24,"imageIndex":36},{"imageOffset":242796,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":136,"imageIndex":29},{"imageOffset":238648,"symbol":"__CFRunLoopRun","symbolLocation":596,"imageIndex":29},{"imageOffset":243700,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":344,"imageIndex":29},{"imageOffset":95146064,"imageIndex":0},{"imageOffset":95143392,"imageIndex":0},{"imageOffset":95073428,"imageIndex":0},{"imageOffset":95015924,"imageIndex":0},{"imageOffset":95086872,"imageIndex":0},{"imageOffset":95130396,"imageIndex":0},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553200,"name":"LiteBase_LoggingThread","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":553067233673216},{"value":0},{"value":553067233673216},{"value":2},{"value":4294967295},{"value":0},{"value":0},{"value":2},{"value":0},{"value":0},{"value":128771},{"value":0},{"value":0},{"value":18446744073709551569},{"value":8692709208},{"value":0},{"value":4294967295},{"value":2},{"value":553067233673216},{"value":0},{"value":553067233673216},{"value":21592279046},{"value":6157590344},{"value":8589934592},{"value":18446744073709550527},{"value":10963025920,"symbolLocation":0,"symbol":"_libkernel_string_functions"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":10020111112},"cpsr":{"value":0},"fp":{"value":6157590192},"sp":{"value":6157590112},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020097236},"far":{"value":0}},"frames":[{"imageOffset":3284,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":36},{"imageOffset":17160,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":36},{"imageOffset":16936,"symbol":"mach_msg_overwrite","symbolLocation":424,"imageIndex":36},{"imageOffset":16500,"symbol":"mach_msg","symbolLocation":24,"imageIndex":36},{"imageOffset":242796,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":136,"imageIndex":29},{"imageOffset":238648,"symbol":"__CFRunLoopRun","symbolLocation":596,"imageIndex":29},{"imageOffset":243700,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":344,"imageIndex":29},{"imageOffset":95146064,"imageIndex":0},{"imageOffset":95143392,"imageIndex":0},{"imageOffset":95073428,"imageIndex":0},{"imageOffset":95015924,"imageIndex":0},{"imageOffset":95086872,"imageIndex":0},{"imageOffset":95130396,"imageIndex":0},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553201,"name":"liteav_common","threadState":{"x":[{"value":4},{"value":0},{"value":0},{"value":4879525680},{"value":1},{"value":0},{"value":0},{"value":18446744072367376383},{"value":48},{"value":9223372036854775807},{"value":0},{"value":2},{"value":0},{"value":0},{"value":0},{"value":2628767388620023230},{"value":369},{"value":4574660096},{"value":0},{"value":4614076160},{"value":6158167592},{"value":0},{"value":1},{"value":0},{"value":1},{"value":48},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":4438796596},"cpsr":{"value":1610612736},"fp":{"value":6158167568},"sp":{"value":6158167120},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020178912},"far":{"value":0}},"frames":[{"imageOffset":84960,"symbol":"kevent64","symbolLocation":8,"imageIndex":36},{"imageOffset":95136052,"imageIndex":0},{"imageOffset":95135756,"imageIndex":0},{"imageOffset":95073428,"imageIndex":0},{"imageOffset":95015924,"imageIndex":0},{"imageOffset":95086872,"imageIndex":0},{"imageOffset":95130396,"imageIndex":0},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553206,"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":43904,"symbol":"std::__1::condition_variable::__do_timed_wait(std::__1::unique_lock<std::__1::mutex>&, std::__1::chrono::time_point<std::__1::chrono::system_clock, std::__1::chrono::duration<long long, std::__1::ratio<1l, 1000000000l>>>)","symbolLocation":104,"imageIndex":41},{"imageOffset":1325020,"imageIndex":19},{"imageOffset":1324512,"imageIndex":19},{"imageOffset":1327196,"imageIndex":19},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}],"threadState":{"x":[{"value":4},{"value":0},{"value":2924544},{"value":0},{"value":0},{"value":160},{"value":9},{"value":999999000},{"value":6158741096},{"value":0},{"value":674560},{"value":2897213139864322},{"value":2897213139864322},{"value":674560},{"value":0},{"value":2897213139864320},{"value":305},{"value":8692709096},{"value":0},{"value":4880734208},{"value":4880734272},{"value":6158741728},{"value":999999000},{"value":9},{"value":2924544},{"value":2924544},{"value":2925056},{"value":9223372026854775808},{"value":18437520701672696841}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6158741216},"sp":{"value":6158741072},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}}},{"id":23553207,"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":43904,"symbol":"std::__1::condition_variable::__do_timed_wait(std::__1::unique_lock<std::__1::mutex>&, std::__1::chrono::time_point<std::__1::chrono::system_clock, std::__1::chrono::duration<long long, std::__1::ratio<1l, 1000000000l>>>)","symbolLocation":104,"imageIndex":41},{"imageOffset":1325020,"imageIndex":19},{"imageOffset":1324512,"imageIndex":19},{"imageOffset":1327196,"imageIndex":19},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}],"threadState":{"x":[{"value":4},{"value":0},{"value":2924032},{"value":0},{"value":0},{"value":160},{"value":10},{"value":0},{"value":6159314536},{"value":0},{"value":674304},{"value":2896113628236290},{"value":2896113628236290},{"value":674304},{"value":0},{"value":2896113628236288},{"value":305},{"value":8692709096},{"value":0},{"value":4880734208},{"value":4880734272},{"value":6159315168},{"value":0},{"value":10},{"value":2924032},{"value":2924032},{"value":2924800},{"value":9223372026854775808},{"value":18437520701672696841}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6159314656},"sp":{"value":6159314512},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}}},{"id":23553212,"frames":[{"imageOffset":3284,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":36},{"imageOffset":17160,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":36},{"imageOffset":16936,"symbol":"mach_msg_overwrite","symbolLocation":424,"imageIndex":36},{"imageOffset":16500,"symbol":"mach_msg","symbolLocation":24,"imageIndex":36},{"imageOffset":73705628,"imageIndex":0},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}],"threadState":{"x":[{"value":268451845},{"value":17179869190},{"value":0},{"value":388398187544576},{"value":0},{"value":388398187544576},{"value":16384},{"value":0},{"value":0},{"value":16384},{"value":0},{"value":0},{"value":0},{"value":90431},{"value":256},{"value":0},{"value":18446744073709551569},{"value":256},{"value":0},{"value":0},{"value":16384},{"value":388398187544576},{"value":0},{"value":388398187544576},{"value":17179869190},{"value":4875288576},{"value":0},{"value":18446744073709550527},{"value":10963025920,"symbolLocation":0,"symbol":"_libkernel_string_functions"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":10020111112},"cpsr":{"value":0},"fp":{"value":6159887296},"sp":{"value":6159887216},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020097236},"far":{"value":0}}},{"id":23553220,"frames":[],"threadState":{"x":[{"value":6161035264},{"value":50203},{"value":6160498688},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6161035264},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6939650312},"far":{"value":0}}},{"id":23553233,"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":43904,"symbol":"std::__1::condition_variable::__do_timed_wait(std::__1::unique_lock<std::__1::mutex>&, std::__1::chrono::time_point<std::__1::chrono::system_clock, std::__1::chrono::duration<long long, std::__1::ratio<1l, 1000000000l>>>)","symbolLocation":104,"imageIndex":41},{"imageOffset":1325020,"imageIndex":19},{"imageOffset":1324512,"imageIndex":19},{"imageOffset":1327196,"imageIndex":19},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}],"threadState":{"x":[{"value":4},{"value":0},{"value":2924544},{"value":0},{"value":0},{"value":160},{"value":9},{"value":999999000},{"value":6162755176},{"value":0},{"value":674560},{"value":2897213139864322},{"value":2897213139864322},{"value":674560},{"value":0},{"value":2897213139864320},{"value":305},{"value":8692709096},{"value":0},{"value":4880734208},{"value":4880734272},{"value":6162755808},{"value":999999000},{"value":9},{"value":2924544},{"value":2924544},{"value":2925824},{"value":9223372026854775808},{"value":18437520701672696841}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6162755296},"sp":{"value":6162755152},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}}},{"id":23553234,"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":43904,"symbol":"std::__1::condition_variable::__do_timed_wait(std::__1::unique_lock<std::__1::mutex>&, std::__1::chrono::time_point<std::__1::chrono::system_clock, std::__1::chrono::duration<long long, std::__1::ratio<1l, 1000000000l>>>)","symbolLocation":104,"imageIndex":41},{"imageOffset":1325020,"imageIndex":19},{"imageOffset":1324512,"imageIndex":19},{"imageOffset":1327196,"imageIndex":19},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}],"threadState":{"x":[{"value":4},{"value":0},{"value":2924544},{"value":0},{"value":0},{"value":160},{"value":9},{"value":999999000},{"value":6163328616},{"value":0},{"value":674560},{"value":2897213139864322},{"value":2897213139864322},{"value":674560},{"value":0},{"value":2897213139864320},{"value":305},{"value":8692709096},{"value":0},{"value":4880734208},{"value":4880734272},{"value":6163329248},{"value":999999000},{"value":9},{"value":2924544},{"value":2924544},{"value":2926080},{"value":9223372026854775808},{"value":18437520701672696841}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6163328736},"sp":{"value":6163328592},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}}},{"id":23553235,"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":43904,"symbol":"std::__1::condition_variable::__do_timed_wait(std::__1::unique_lock<std::__1::mutex>&, std::__1::chrono::time_point<std::__1::chrono::system_clock, std::__1::chrono::duration<long long, std::__1::ratio<1l, 1000000000l>>>)","symbolLocation":104,"imageIndex":41},{"imageOffset":1325020,"imageIndex":19},{"imageOffset":1324512,"imageIndex":19},{"imageOffset":1327196,"imageIndex":19},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}],"threadState":{"x":[{"value":4},{"value":0},{"value":2924544},{"value":0},{"value":0},{"value":160},{"value":9},{"value":999999000},{"value":6163902056},{"value":0},{"value":674560},{"value":2897213139864322},{"value":2897213139864322},{"value":674560},{"value":0},{"value":2897213139864320},{"value":305},{"value":8692709096},{"value":0},{"value":4880734208},{"value":4880734272},{"value":6163902688},{"value":999999000},{"value":9},{"value":2924544},{"value":2924544},{"value":2925312},{"value":9223372026854775808},{"value":18437520701672696841}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6163902176},"sp":{"value":6163902032},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}}},{"id":23553236,"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":43904,"symbol":"std::__1::condition_variable::__do_timed_wait(std::__1::unique_lock<std::__1::mutex>&, std::__1::chrono::time_point<std::__1::chrono::system_clock, std::__1::chrono::duration<long long, std::__1::ratio<1l, 1000000000l>>>)","symbolLocation":104,"imageIndex":41},{"imageOffset":1325020,"imageIndex":19},{"imageOffset":1324512,"imageIndex":19},{"imageOffset":1327196,"imageIndex":19},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}],"threadState":{"x":[{"value":260},{"value":0},{"value":2924544},{"value":0},{"value":0},{"value":160},{"value":9},{"value":999999000},{"value":6164475496},{"value":0},{"value":674560},{"value":2897213139864322},{"value":2897213139864322},{"value":674560},{"value":0},{"value":2897213139864320},{"value":305},{"value":8692709096},{"value":0},{"value":4880734208},{"value":4880734272},{"value":6164476128},{"value":999999000},{"value":9},{"value":2924544},{"value":2924544},{"value":2925568},{"value":9223372026854775808},{"value":18437520701672696841}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6164475616},"sp":{"value":6164475472},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}}},{"id":23553240,"name":"com.apple.CoreMotion.MotionThread","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":87114821664768},{"value":0},{"value":87114821664768},{"value":2},{"value":4294967295},{"value":0},{"value":0},{"value":2},{"value":0},{"value":0},{"value":20283},{"value":0},{"value":0},{"value":18446744073709551569},{"value":8692709208},{"value":0},{"value":4294967295},{"value":2},{"value":87114821664768},{"value":0},{"value":87114821664768},{"value":21592279046},{"value":6165043576},{"value":8589934592},{"value":18446744073709550527},{"value":10963025920,"symbolLocation":0,"symbol":"_libkernel_string_functions"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":10020111112},"cpsr":{"value":0},"fp":{"value":6165043424},"sp":{"value":6165043344},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020097236},"far":{"value":0}},"frames":[{"imageOffset":3284,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":36},{"imageOffset":17160,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":36},{"imageOffset":16936,"symbol":"mach_msg_overwrite","symbolLocation":424,"imageIndex":36},{"imageOffset":16500,"symbol":"mach_msg","symbolLocation":24,"imageIndex":36},{"imageOffset":242796,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":136,"imageIndex":29},{"imageOffset":238648,"symbol":"__CFRunLoopRun","symbolLocation":596,"imageIndex":29},{"imageOffset":243700,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":344,"imageIndex":29},{"imageOffset":908712,"symbol":"CFRunLoopRun","symbolLocation":64,"imageIndex":29},{"imageOffset":141396,"imageIndex":42},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553269,"name":"liteav_main","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":788448621363200},{"value":0},{"value":788448621363200},{"value":2},{"value":4294967295},{"value":0},{"value":0},{"value":2},{"value":0},{"value":0},{"value":183575},{"value":0},{"value":0},{"value":18446744073709551569},{"value":8692709208},{"value":0},{"value":4294967295},{"value":2},{"value":788448621363200},{"value":0},{"value":788448621363200},{"value":21592279046},{"value":6165618504},{"value":8589934592},{"value":18446744073709550527},{"value":10963025920,"symbolLocation":0,"symbol":"_libkernel_string_functions"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":10020111112},"cpsr":{"value":0},"fp":{"value":6165618352},"sp":{"value":6165618272},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020097236},"far":{"value":0}},"frames":[{"imageOffset":3284,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":36},{"imageOffset":17160,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":36},{"imageOffset":16936,"symbol":"mach_msg_overwrite","symbolLocation":424,"imageIndex":36},{"imageOffset":16500,"symbol":"mach_msg","symbolLocation":24,"imageIndex":36},{"imageOffset":242796,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":136,"imageIndex":29},{"imageOffset":238648,"symbol":"__CFRunLoopRun","symbolLocation":596,"imageIndex":29},{"imageOffset":243700,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":344,"imageIndex":29},{"imageOffset":95146064,"imageIndex":0},{"imageOffset":95143392,"imageIndex":0},{"imageOffset":95073428,"imageIndex":0},{"imageOffset":95015924,"imageIndex":0},{"imageOffset":95086872,"imageIndex":0},{"imageOffset":95130396,"imageIndex":0},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553280,"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":46120936,"imageIndex":0},{"imageOffset":46219788,"imageIndex":0},{"imageOffset":46192176,"imageIndex":0},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}],"threadState":{"x":[{"value":260},{"value":0},{"value":17408},{"value":0},{"value":0},{"value":160},{"value":0},{"value":0},{"value":6124350952},{"value":0},{"value":0},{"value":2},{"value":2},{"value":0},{"value":0},{"value":0},{"value":305},{"value":5293187072},{"value":0},{"value":4495665888},{"value":4495665952},{"value":6124351712},{"value":0},{"value":0},{"value":17408},{"value":17408},{"value":17920},{"value":9223372036854775807},{"value":4495663104}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6124351072},"sp":{"value":6124350928},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}}},{"id":23553304,"name":"Log work queue","threadState":{"x":[{"value":14},{"value":0},{"value":131328},{"value":680782381187587},{"value":14684493185024},{"value":680782381187073},{"value":44},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":9005137670438912},{"value":18446744073709551580},{"value":8692700072},{"value":0},{"value":5536711168},{"value":5536711208},{"value":6126645248},{"value":0},{"value":0},{"value":5536712448},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":7415617432},"cpsr":{"value":2147483648},"fp":{"value":6126645072},"sp":{"value":6126645056},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020097104},"far":{"value":0}},"frames":[{"imageOffset":3152,"symbol":"semaphore_wait_trap","symbolLocation":8,"imageIndex":36},{"imageOffset":776088,"symbol":"WTF::Detail::CallableWrapper<IPC::StreamConnectionWorkQueue::startProcessingThread()::$_0, void>::call()","symbolLocation":48,"imageIndex":43},{"imageOffset":1702688,"symbol":"WTF::Thread::entryPoint(WTF::Thread::NewThreadContext*)","symbolLocation":316,"imageIndex":44},{"imageOffset":1703064,"symbol":"WTF::wtfThreadEntryPoint(void*)","symbolLocation":16,"imageIndex":44},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]},{"id":23553507,"frames":[],"threadState":{"x":[{"value":6125498368},{"value":159759},{"value":6124961792},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6125498368},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6939650312},"far":{"value":0}}},{"id":23553509,"frames":[],"threadState":{"x":[{"value":6127218688},{"value":209163},{"value":6126682112},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6127218688},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6939650312},"far":{"value":0}}},{"id":23553510,"frames":[],"threadState":{"x":[{"value":6130085888},{"value":285187},{"value":6129549312},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6130085888},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6939650312},"far":{"value":0}}},{"id":23553639,"name":"JavaScriptCore libpas scavenger","threadState":{"x":[{"value":260},{"value":0},{"value":111104},{"value":0},{"value":0},{"value":160},{"value":9},{"value":999999120},{"value":6131232408},{"value":0},{"value":256},{"value":1099511628034},{"value":1099511628034},{"value":256},{"value":0},{"value":1099511628032},{"value":305},{"value":8692709096},{"value":0},{"value":5387249728},{"value":5387249792},{"value":6131232992},{"value":999999120},{"value":9},{"value":111104},{"value":118529},{"value":118784},{"value":6131232992},{"value":8669954048,"symbolLocation":4718560,"symbol":"pas_mar_global_registry"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6939655584},"cpsr":{"value":1610612736},"fp":{"value":6131232528},"sp":{"value":6131232384},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":10020120056},"far":{"value":0}},"frames":[{"imageOffset":26104,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":36},{"imageOffset":7584,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":38},{"imageOffset":53972,"symbol":"scavenger_thread_main","symbolLocation":1372,"imageIndex":44},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":38},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":38}]}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4343660544,
+    "size" : 128335872,
+    "uuid" : "5011ef41-3065-3a51-9104-c30c54190d58",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Blued",
+    "name" : "Blued"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4520050688,
+    "size" : 10207232,
+    "uuid" : "b1bbdf7c-9527-3112-9eb1-de33dee5c010",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/App.framework\/App",
+    "name" : "App"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4530601984,
+    "size" : 8912896,
+    "uuid" : "4c4c44aa-5555-3144-a1b8-85a3aa65815c",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/Flutter.framework\/Flutter",
+    "name" : "Flutter"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4552441856,
+    "size" : 7897088,
+    "uuid" : "d13d541b-b929-3478-943a-d336fa84e47a",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/GDTMobSDK.framework\/GDTMobSDK",
+    "name" : "GDTMobSDK"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4581031936,
+    "size" : 6733824,
+    "uuid" : "67a47cd4-a3f6-361d-aa4e-809e9570f061",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/KSAdSDK.framework\/KSAdSDK",
+    "name" : "KSAdSDK"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4510269440,
+    "size" : 638976,
+    "uuid" : "ed6bc78d-1209-3ef8-9e3b-8d00acd99c8b",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/NEYDnn.framework\/NEYDnn",
+    "name" : "NEYDnn"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4515463168,
+    "size" : 3031040,
+    "uuid" : "d691956e-6eba-3507-a212-864b489c655f",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/OpenSSL.framework\/OpenSSL",
+    "name" : "OpenSSL"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4540514304,
+    "size" : 3178496,
+    "uuid" : "b9da3ed6-85d8-3529-8e04-93e6948b82fd",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/TXFFmpeg.framework\/TXFFmpeg",
+    "name" : "TXFFmpeg"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4508909568,
+    "size" : 49152,
+    "uuid" : "a4bb76f1-ab43-3a0d-b48c-60037d470c99",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/TXSoundTouch.framework\/TXSoundTouch",
+    "name" : "TXSoundTouch"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4547002368,
+    "size" : 2523136,
+    "uuid" : "34947d04-a82f-3559-b031-1adca9ff55c0",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/Tquic.framework\/Tquic",
+    "name" : "Tquic"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4509777920,
+    "size" : 98304,
+    "uuid" : "bf6432e6-97b4-37e0-8c6b-da0d47545240",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/YZBaseSDK.framework\/YZBaseSDK",
+    "name" : "YZBaseSDK"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4511301632,
+    "size" : 114688,
+    "uuid" : "e8d93027-d7a6-3303-88f4-0799da298707",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/YZSDKCore.framework\/YZSDKCore",
+    "name" : "YZSDKCore"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4510040064,
+    "size" : 65536,
+    "uuid" : "afdea928-da34-35f8-be7c-cfb1da8020b8",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/ZegoImageFilter.framework\/ZegoImageFilter",
+    "name" : "ZegoImageFilter"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4597678080,
+    "size" : 12238848,
+    "uuid" : "828e1a3d-7c61-394d-8ed8-0c23147574fe",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/ZegoLiveRoom.framework\/ZegoLiveRoom",
+    "name" : "ZegoLiveRoom"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4638359552,
+    "size" : 22102016,
+    "uuid" : "a97a6fd5-5bd4-379c-bacc-a97b85c2af8d",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/effect-sdk.framework\/effect-sdk",
+    "name" : "effect-sdk"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4511023104,
+    "size" : 65536,
+    "uuid" : "cb0f7ba1-90ba-3cbe-be83-dff4f09ef22a",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/flutter_boost.framework\/flutter_boost",
+    "name" : "flutter_boost"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4511580160,
+    "size" : 65536,
+    "uuid" : "39b6a4fe-e21d-3f46-9562-a54fcbfceb63",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/image_editor_common.framework\/image_editor_common",
+    "name" : "image_editor_common"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4511776768,
+    "size" : 65536,
+    "uuid" : "54a47649-2ce5-3e8e-a42c-842646d4bc21",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/image_gallery_saver.framework\/image_gallery_saver",
+    "name" : "image_gallery_saver"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4511956992,
+    "size" : 81920,
+    "uuid" : "8d1485b5-c3e5-38ef-b90d-341bfd710fa4",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/image_picker_ios.framework\/image_picker_ios",
+    "name" : "image_picker_ios"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4549754880,
+    "size" : 1966080,
+    "uuid" : "0d5b0a55-3061-38f7-bc99-ac2386f26e47",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/libpag.framework\/libpag",
+    "name" : "libpag"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4512169984,
+    "size" : 49152,
+    "uuid" : "08f2cb8a-5b44-3862-84f2-ddcc02210018",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/path_provider_foundation.framework\/path_provider_foundation",
+    "name" : "path_provider_foundation"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4512677888,
+    "size" : 147456,
+    "uuid" : "7d8155e8-6a22-37ad-836e-17409ac2af11",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/photo_manager.framework\/photo_manager",
+    "name" : "photo_manager"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4512317440,
+    "size" : 81920,
+    "uuid" : "ffd5306c-ff21-37e8-9ddb-61d86afb6c0c",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/shared_preferences_foundation.framework\/shared_preferences_foundation",
+    "name" : "shared_preferences_foundation"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4513038336,
+    "size" : 98304,
+    "uuid" : "5538fbd9-52b6-39f6-985b-4cf8ad94fbf9",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/sqflite.framework\/sqflite",
+    "name" : "sqflite"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4513300480,
+    "size" : 81920,
+    "uuid" : "8c4dd899-c623-39cd-b979-f65cf199101b",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/video_player_avfoundation.framework\/video_player_avfoundation",
+    "name" : "video_player_avfoundation"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4513792000,
+    "size" : 131072,
+    "uuid" : "4c4c446b-5555-3144-a154-b39fe4320580",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/BluedHush.dylib",
+    "name" : "BluedHush.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4509515776,
+    "size" : 98304,
+    "uuid" : "ffa3562c-e21d-3fa1-a2df-98d17214503e",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/CBFD24E8-4AF1-485A-B1B6-70A1573DB29B\/Blued.app\/Frameworks\/libsubstrate.dylib",
+    "name" : "libsubstrate.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4564434944,
+    "size" : 360448,
+    "uuid" : "4a314e60-469e-3989-8864-764736e10215",
+    "path" : "\/private\/preboot\/Cryptexes\/OS\/usr\/lib\/libstdc++.6.0.9.dylib",
+    "name" : "libstdc++.6.0.9.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4514086912,
+    "size" : 49152,
+    "uuid" : "ff574c5a-1c32-369c-8b7a-e4f6eff43026",
+    "path" : "\/private\/preboot\/Cryptexes\/OS\/usr\/lib\/libobjc-trampolines.dylib",
+    "name" : "libobjc-trampolines.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6940438528,
+    "size" : 5121912,
+    "uuid" : "9426fc9a-b36c-3096-b836-d17d6744a75b",
+    "path" : "\/System\/Library\/Frameworks\/CoreFoundation.framework\/CoreFoundation",
+    "name" : "CoreFoundation"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6945562624,
+    "size" : 18047316,
+    "uuid" : "c041f1d0-5ef1-30a3-bf96-830976173b56",
+    "path" : "\/System\/Library\/Frameworks\/Foundation.framework\/Foundation",
+    "name" : "Foundation"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 7010033664,
+    "size" : 33777976,
+    "uuid" : "aac84a00-13ab-3b06-b622-a4e676971eb8",
+    "path" : "\/System\/Library\/PrivateFrameworks\/UIKitCore.framework\/UIKitCore",
+    "name" : "UIKitCore"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 9799892992,
+    "size" : 32420,
+    "uuid" : "d0170165-a973-3dbb-86ea-8eb7d0ea9acb",
+    "path" : "\/System\/Library\/PrivateFrameworks\/GraphicsServices.framework\/GraphicsServices",
+    "name" : "GraphicsServices"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6938894336,
+    "size" : 751416,
+    "uuid" : "d3f59b02-ee07-371b-b091-3f150a078ed8",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 7139127296,
+    "size" : 34432,
+    "uuid" : "39ae6f2b-b6ba-3116-9d5b-f97a6d41ff20",
+    "path" : "\/usr\/lib\/system\/libsystem_platform.dylib",
+    "name" : "libsystem_platform.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 10020093952,
+    "size" : 250396,
+    "uuid" : "5a7dc6be-551b-3b29-a928-a4079a90d4d2",
+    "path" : "\/usr\/lib\/system\/libsystem_kernel.dylib",
+    "name" : "libsystem_kernel.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 7717392384,
+    "size" : 290072,
+    "uuid" : "8cdf4610-f6a5-39cb-94bf-687fe349a4be",
+    "path" : "\/usr\/lib\/system\/libdispatch.dylib",
+    "name" : "libdispatch.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6939648000,
+    "size" : 49736,
+    "uuid" : "694c772a-a9f8-3ac0-9417-7c304043a771",
+    "path" : "\/usr\/lib\/system\/libsystem_pthread.dylib",
+    "name" : "libsystem_pthread.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 7067336704,
+    "size" : 528364,
+    "uuid" : "28af3269-1c11-3e0e-a0de-3c428d05cee6",
+    "path" : "\/usr\/lib\/system\/libsystem_c.dylib",
+    "name" : "libsystem_c.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 7149563904,
+    "size" : 3631412,
+    "uuid" : "0da1f378-7a96-3e21-8f6c-938253ea2ac5",
+    "path" : "\/System\/Library\/Frameworks\/CFNetwork.framework\/CFNetwork",
+    "name" : "CFNetwork"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 7327248384,
+    "size" : 614296,
+    "uuid" : "e550c41e-55f6-358a-98b6-18f51ca72123",
+    "path" : "\/usr\/lib\/libc++.1.dylib",
+    "name" : "libc++.1.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 7609466880,
+    "size" : 4697016,
+    "uuid" : "4da48b94-63f8-365c-9969-9ed54a2f813d",
+    "path" : "\/System\/Library\/Frameworks\/CoreMotion.framework\/CoreMotion",
+    "name" : "CoreMotion"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 7414841344,
+    "size" : 25384788,
+    "uuid" : "d12a79a6-98cb-323c-8f72-613ad0983bbc",
+    "path" : "\/System\/Library\/Frameworks\/WebKit.framework\/WebKit",
+    "name" : "WebKit"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 7374823424,
+    "size" : 40016496,
+    "uuid" : "491b0c39-bd9e-38d5-8e0b-99717ac3531b",
+    "path" : "\/System\/Library\/Frameworks\/JavaScriptCore.framework\/JavaScriptCore",
+    "name" : "JavaScriptCore"
+  }
+],
+  "sharedCache" : {
+  "base" : 6934167552,
+  "size" : 6534742016,
+  "uuid" : "77bc8c63-93da-3e9b-bb9c-0be2af0c0e17"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=2.6G resident=0K(0%) swapped_out_or_unallocated=2.6G(100%)\nWritable regions: Total=2.5G written=1075K(0%) resident=1075K(0%) swapped_out=0K(0%) unallocated=2.5G(100%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nAccelerate Framework               384K        3 \nActivity Tracing                   256K        1 \nAudio                               64K        1 \nCG Image                           176K        8 \nCG Raster Data                    7120K      124 \nCoreAnimation                     17.3M      773 \nCoreUI Image Data                 4784K       31 \nDeferred Reclaim                  64.0M        1 \nDyld Private Memory                 32K        2 \nFoundation                          16K        1 \nGuard                            385.0G        1 \nImage IO                          1152K       60 \nJS VM Reservations (reserved)      2.0G        1         reserved VM address space (unallocated)\nMalloc                           373.5M       47 \nMalloc Guard Page                 3872K        4 \nOS Alloc Once                       32K        1 \nSQLite Page Cache                 2048K       16 \nStack                             32.6M       52 \nStack Guard                        816K       51 \nUntagged                          13.5M      118 \n__AUTH                            8627K      790 \n__AUTH_CONST                     118.1M     1208 \n__CTF                               824        1 \n__DATA                            85.5M     1249 \n__DATA_CONST                      43.4M     1260 \n__DATA_DIRTY                      17.7M     1125 \n__FONT_DATA                        2352        1 \n__GLSLBUILTINS                    1903K        1 \n__LINKEDIT                       670.6M       30 \n__LLVM_COV                         160K        1 \n__LYNX__DATA                        16K        1 \n__OBJC_RO                        130.6M        1 \n__OBJC_RW                         3363K        1 \n__TEXT                             1.9G     1321 \n__TPRO_CONST                       132K        4 \nmapped file                      588.6M       90 \npage table in kernel              1075K        1 \nshared memory                       96K        4 \n===========                     =======  ======= \nTOTAL                            391.1G     8385 \nTOTAL, minus reserved VM space   389.1G     8385 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+    "queue" : "com.apple.main-thread"
+  }
+},
+  "logWritingSignature" : "892ee467acc6c8d5889c388404bc78deb7d711c2",
+  "roots_installed" : 0,
+  "bug_type" : "309",
+  "trmStatus" : 1,
+  "sandboxProfileName" : "container",
+  "spawnFlags" : 17932,
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "6785b622614dbd65bffd025a",
+      "factorPackIds" : [
+
+      ],
+      "deploymentId" : 240000017
+    },
+    {
+      "rolloutId" : "6410af69ed1e1e7ab93ed169",
+      "factorPackIds" : [
+        "65bc2fba99e56d0d1953c5e5"
+      ],
+      "deploymentId" : 240000011
+    }
+  ],
+  "experiments" : [
+
+  ]
+}
+}
