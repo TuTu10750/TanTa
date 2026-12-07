@@ -1,117 +1,239 @@
-# 任务 068 — 面板完全打不开：轨迹窗吃触摸 + 入口球 pan 识别器卡 UIControl（新搭建）
+# 任务 069：去广完善 + 增强分类球 + 轨迹去文字 + 动效打磨
 
-- task_id: 068 · task_revision: 068-PANEL-WONT-OPEN · 类型：bug 修（067 回归：面板打不开）+ 诊断日志补强 + 交付
-- 执行锚点：执行时仓库 commit（任务书推送 commit，见提交报告）；结果引入 commit 见提交报告；结束时间未核实
-- 前置：任务 067 已交付并真机验证（Arue 2026-12-07 10:18 收到三件套，build 067-20261207）。Arue 2026-12-07 10:41 真机反馈（原话）：「面板完全打不开了」。日志文件 `~/workspace/user/files/BHOverlay-e662c1b5.log`（397 行）已由父侧取回并逐行核对——本轮验收必须在真机上重做点球开面板 + 067 三项功能复测。
-- 审查记录：本任务书为新搭建任务的机械指令，父侧直接下发，不经过 GPT 审查（沿用 060/061/062/063/064/065/066/067 的先例）。
-- 证据：067 源码（Ai-TuTu `projects/bluedhush/BHOverlay.m`，父侧 2026-12-07 从 Ai-TuTu main 取回全文核对，内容 SHA-256 `e451963f39b6…`，2135 行，git blob `b66da3b2…`，build 067-20261207；行号引用以该版本为准；GitHub 连接器 get_file_contents 复核 blob SHA 一致）；066 基线（`~/workspace/bluedhush-067/BHOverlay-066.m`，1561 行）；Arue 真机反馈 2026-12-07 10:41（文字消息 + BHOverlay-e662c1b5.log）。
+> 基线 = 068 提交 `11521357` + tag `068-20261207`。
+> 构建 tag：`069-20261207`。结果文件：`bluedhush-exchange/results/task-069-cleanup-enhance.md`（TanTa 仓库）。
+> 只改 `BHOverlay.m` / `BHSettingsKeys.h` / `BHSettings.m` / `Tweak.xm`（按需）。
+> 编译走 GitHub Actions，不走沙箱。不推 IPA / 可执行文件 / 原版 dylib / 老师材料 / 激活码值。
 
-## 0. 基线（执行前逐项核对，任一项不符即停）
+---
 
-1. **不走沙箱**：Altare 沙盒已删（2026-12-07 09:30 控制台核实，0 台应用），Minis 沙盒执行通道已停用。本轮编译走 GitHub：源码推 Ai-TuTu → Actions（`.github/workflows/bluedhush.yml`）编译 → 取回 artifact trio 验后交付。禁止尝试沙箱编译、禁止重建沙盒。
-2. Ai-TuTu 可读可推（`TuTu10750/Ai-TuTu`，分支 main）。
-3. 当前源码基线：Ai-TuTu `projects/bluedhush/`，任务 067 提交 `92fd7611`（BHOverlay.m SHA-256 前 12 `e451963f39b6`，2135 行，blob `b66da3b2…`；`kBHBuildTag = @"067-20261207"`；BHSettingsKeys.h blob `5e720759…`，810 B，16 行；BHSettings.m blob `48b975c2…`，1391 B，45 行；BHOverlay.h `90fa94a7987a`，8 行）；拉取最新 main 核对这 5 个文件在，再动手。核对 Tweak.xm SHA-256 仍为 `5393c47c8f78…` 且 `BHSwitchEnabled` 仍 31 处——067 未动它，本轮也不动。
-4. 日志证据（本任务书 §1.1 就是诊断结论，数字全部写死，不许凭感觉改）。
-5. 绝对禁止的东西（见 §4）：原版 dylib、宿主 IPA、老师的 dylib/deb/zip、任何真实激活码值。
+## §0 基线与先读要求
 
-## 1. 做（只改 BHOverlay.m；不动 Tweak.xm、不动 BHSettingsKeys.h、不动 BHSettings.m、不动 12 个开关 key）
+### 0.1 基线（动手前先对上，错一个就停下来问）
 
-### 1.1 现状核对（每项先读代码核对，再动手修；结论写进结果 §1）
+| 文件 | 基线状态（068 提交 `11521357`） |
+|---|---|
+| `BHOverlay.m` | 2155 行，SHA-256 `4649f242de76…`（注意：068 结果文件曾笔误写成 `4648…`，以实测为准），`kBHBuildTag = @"068-20261207"`（L12） |
+| `Tweak.xm` | 806 行，SHA-256 `5393c47c8f78…`（067 基线，未变） |
+| `BHSettingsKeys.h` | 16 行，13 个 key（12 功能 + `BHKeyTouchTrail @"BHSwitch_touch_trail"`） |
+| `BHSettings.m` | 45 行，`BHAllKeys` 列全部 13 个 key，默认值全 YES |
+| 构建 tag | 本任务改为 `069-20261207`（只改 `kBHBuildTag`；`Tweak.xm` 不动则不动它） |
 
-**① 事一核实：067 两段会话里入口球从未收到触摸（已证实，日志逐行对过）**
+### 0.2 第一要务：先读清楚再动手（工程量大，这条是硬要求）
 
-- 日志文件 397 行。067 会话只有末尾两段：L390–393（2026-12-07 10:39:27）与 L394–397（10:39:59），每段只有 4 行：`trail: window installed level=2001 interaction=NO`、`host chosen: UIWindow root=BluedBaseTabbarController isSelf=0 bounds={{0, 0}, {440, 956}} hidden=0 key=0`、`build=067-20261207`、`log=/var/mobile/Containers/Data/Application/D4C36A10-8498-410E-820A-770E93BBB3EF/Documents/BHOverlay.log`。L389 是上一段 066 会话的收尾（08:37:46 `panel closed, entry restored`）。
-- 全文件 grep `press:` / `trail: type` / `closed:` = **0 命中**。而 066 会话里每次点入口球都有 `tap:` 行（L176、199、213、227、284、320、346），面板开着时每秒都有 `tick#` 行。
-- 日志不是丢了：`BHLogWriteLine`（L29–64）每行都是 NSFileHandle 打开 → seek 到末尾 → 写 → close，无缓冲；`build=` / `log=` 两行能落文件，`press:` 行若写过一定也在文件里。结论：067 两段会话里入口球一次触摸都没收到，`openPanel` 一次都没进，面板一次都没开——不是面板开出来又关了，是压根没开。
-- `tick#` 为 0 是后果不是原因：`tick#` 日志在 BHPanel 的 `tick:`（L834），display link 只在 `presentFromEntry`（L620）里创建——面板没开就没有 tick。
+动手写任何一行代码之前，必须先把下面四样读完、定位清楚：
 
-**② 事二核实：根因第一——轨迹窗 gBHTrailWindow 把全屏触摸都吃了（已证实，代码 + 日志双证据）**
+1. **读新日志** `BHOverlay-6929239d.log`（068 真机实测，671 行，沙盒 UUID `6F7DA6C5-6A57-412E-BCD5-4849757B6A88`）。068 verdict 见附录 A——重点是轨迹坐标异常那 5 条（§3.6 的核查项就从这里来）。
+2. **读沙盒挂载内容**。Minis 上已挂载 app 沙盒文件夹（UUID `6F7DA6C5-6A57-412E-BCD5-4849757B6A88`，与新日志里的沙盒 UUID 一致，即同一份 app）。**挂载内容只读查阅，禁止修改 / 删除沙盒内任何文件。** 查什么：宿主类表、视图层级、相关资源文件、以及每个要去掉的区块到底属于哪个类 / 哪个方法。
+3. **读当前源码 + 参考材料**：Ai-TuTu `projects/bluedhush/` 当前源码；`reference/host-glass-inventory/`（身边 / 我的 / 聊天三页的控制器类名与方法线索，见附录 C）；starter-source 分类材料。
+4. **看录屏 + 截图**：50 秒录屏（身边页 / 我的页 / 操作轨迹实测）与聊天页截图，逐项定位每个要去掉的区块在画面上的位置，再对应到类 / 视图。核查事实见附录 B。
 
-- `installTrailWindow`（L1731–1757）：全屏窗口（`w.frame = [UIScreen mainScreen].bounds`，L1747），`windowLevel = UIWindowLevelAlert + 1.0`（=2001，L1748），只给 root view 设了 `userInteractionEnabled = NO`（L1752），`hidden = NO`（L1753），永不 `makeKeyWindow`。它在 `setup`（L1336）里创建，晚于 gBHWindow（约 L1290）——同为 2001 层，后建的在上，轨迹窗是屏幕上最顶层的窗口。
-- `BHOverlayWindow`（L1213–1216）是空壳 `UIWindow` 子类，全文件无 `hitTest:` / `pointInside:` 重写（066 与 067 两个文件 grep 均为 0 命中），窗口自身也从没设过 `userInteractionEnabled = NO`。
-- UIKit 命中规则：root view 的 `userInteractionEnabled = NO` 只让 root view 自己在 hitTest 里返回 nil；窗口本身 `userInteractionEnabled` 默认 YES、未隐藏、alpha 1、点在 bounds 内、无子视图命中时，`hitTest:` 按 UIView 默认实现返回窗口自身。于是全屏任意一点的触摸都被轨迹窗领走、递给窗口自身、无人处理、就此消失——gBHWindow（球在里面）、宿主窗口、挂在它们上面的轨迹观测器，全都收不到触摸。
-- 067 任务书 §1.4② 的注释（L1723–1724）写反了因果：「轨迹窗 rootView 与全部子视图 userInteractionEnabled=NO，命中测试永远返回 nil」——这句话只对 root view 本身成立，对窗口不成立。这是 067 的错误假设，不是实现笔误。
-- 同一机制本项目早有定论：067 任务书 §1.1① 已证实“全屏、2001 层、可见的窗口留在最上层，宿主窗口的所有触摸都被它吃掉”——当时说的是退路扩大的 gBHWindow，而 067 的轨迹窗是同款形状（全屏 + 2001 + 可见），只是把 56×56 的入口窗设计白白绕过去了。入口窗坚持 56×56 正是为了不挡触摸，轨迹窗全屏等于把这条防线拆了。
-- 日志佐证（全部对得上）：`press: down`（`ballTouchDown:` L1399）是球收到触摸后第一行日志，0 行；`trail: type=…` 行 0 行——轨迹观测器挂在 gBHWindow root view（`installTrailBallObservers` L1776–1786）与宿主窗口（`refreshTrailHostObservers` L1787–1806）上，触摸到不了这两个窗口，观测器当然一次都没触发；`closed:` / `tick#` 0 行——面板从未打开。球本身大概率可见（轨迹窗 `backgroundColor = clearColor`），Arue 点的是看得见的球，只是点按到不了球。
+**找不到类名不许硬编码猜。** 某个要去掉的区块，如果在沙盒 + 日志 + 源码里定位不到所属类 / 方法，就先不动它，把"定位不到、缺什么证据"写进结果文件，不要编一个类名上去凑数。定位到一半拿不准的，同样写进结果文件，不要凭感觉下手。
 
-**③ 事三核实：根因第二——入口球自己的 pan 识别器用默认参数，会延迟 UIControl 的触摸并卡死拖动（已证实，修法见 §1.3）**
+### 0.3 068 真机 verdict（回归基线，见附录 A 全文）
 
-- `setup`（L1326–1327）给球挂的 `UIPanGestureRecognizer`（`handlePan:`）一个参数都没设：`delaysTouchesBegan` 默认 YES（pan 识别器默认值）、`cancelsTouchesInView` 默认 YES、`delegate` 为 nil。
-- (a) `delaysTouchesBegan = YES` 会扣住球的 `touchesBegan`：快速点一下，TouchDown（压下 0.85 的视觉反馈）要等到抬起、pan 失败后才连同 touchesEnded 一起刷出来——压下动画用户根本看不见；按住 1 秒不动，pan 一直不失败，压下态全程不出现。067 事二“按下瞬间缩小变暗”在这种接线下做不出来。
-- (b) `delegate` 为 nil 时 `shouldRecognizeSimultaneously` 默认 NO：一旦轨迹 LP0（`minimumPressDuration = 0.0`，L1764，挂在球的 superview 上）按下瞬间进入 Began，球的 pan 就被迫失败——**067 里入口球拖不动**，即使轨迹窗修好也一样。066 没这个问题：066 的点按是 `UITapGestureRecognizer`（`handleTap:` L1310–1314，066 文件 L1266–1267），识别器直接从窗口拿触摸，不走 view 的 touch 方法延迟；067 换成 UIControl 四事件后，pan 的默认参数才开始咬人。
-- 轨迹识别器本身的参数是对的：`trailMakeRecognizers`（L1759–1775）四个识别器都设了 `cancelsTouchesInView = NO`、`delaysTouchesBegan = NO`（L1769–1772），`delegate = self`（L1773），delegate 方法只返回同时识别 YES（L1813–1818）——核对通过，这一组不许动、不许“顺手改阈值”。LP0/LP05 不是本次打不开的原因，但修完窗之后若 `press:` 仍不出现，它们是下一个怀疑对象（见 §2 第 9 条）。
+068 修复已确认有效：轨迹窗 `interaction=NO windowInteraction=0`，hitTest probe 为 nil，面板能开（`panel verified` ×8）、能收（`closed: ok` ×7，收起后页面恢复可操作），按压 ×7，轨迹 点按 ×56 / 滑动 ×13 / 拖动 ×2 / 按压 ×0（按压本轮没人做 0.5s+ 按住，属未覆盖，不是故障），无报错 / 崩溃。069 不得把这些弄坏（验收 §3.5）。
 
-**④ 事四核实：已排除的三条路（不许再查的方向）**
+### 0.4 录屏核查先说清楚的一件事：「增强」黄色 pill 不存在
 
-- 接线没错：`ballTouchDown:` / `ballTouchUpInside:` / `ballTouchUpOutside:` 三个方法都在 BHOverlay 类里（L1395、L1406、L1436），`addTarget` 目标就是 self（L1329–1332）；新处理函数里没有跨类 ivar 引用（067 修过的 `_closingAll` 跨类引用那一类问题，本轮复查无同类：`ballTouchDown:` 只用 `_panel` / `_ballSpringing` / `_ballPressed` / `_ball` / `_ballCenter`，全是 BHOverlay 自己的 ivar）。触摸是没到球，不是处理函数丢了。
-- 球创建没走到——排除：`setup` 末尾的 `BHLog(@"build=")`（L1349）与 `BHLog(@"log=")`（L1350）都在 067 日志里（L392、L396）；球的创建（L1312–1324）在它们之前，`if (!host) return;` 早退分支若走过，`build=` 行不会出现。球已创建、已加到 gBHWindow root view 上。
-- `openPanel` 的 `if (_panel) return` 守卫（L1582）卡住——排除：新启动时 `_panel` 为 nil；`openPanel` 第一行就是 `logCandidates`（L1583，记 `tap candidates:`），日志里 0 行；且 `press: down`（L1399）在 `openPanel` 之前，同样 0 行——失败点在 `openPanel` 上游。注意：`ballTouchDown:` 的守卫（L1396）在日志行之前，若 `_panel` 真卡住非 nil 也会吞掉 `press:` 行——所以 §1.3 要求把日志移到守卫之前，下次一眼就能区分。
-- 球自己的 `userInteractionEnabled` 链没断：球是 UIControl（默认 YES），superview 是 gBHWindow root view（默认 YES，从未设 NO），gBHWindow（默认 YES）——链本身没问题，断点在轨迹窗挡在前面。`bhHostWindow` 的筛选也已核对通过：跳过 gBHWindow（L1522）、跳过非 Normal 层（L1524，轨迹窗 2001 本来就被排除），宿主选择没错。
+50 秒录屏抽约 22 帧，全程没有出现「增强」二字。黄色 pill 只有三类：轨迹标记 pill（点按 / 滑动）、打开态横条 pill（全关 / 轨迹开 / ✕）、分类球本身。最像「增强」的两个是小漂移态的去广分类球（白底圆，「去广」+ 闪光图标）和打开态横条里的「轨迹开」黄 pill。**结论：068 成品里没有增强分类球，「增强」是 069 新建的第 5 个分类球。** 任务书不写"已有增强 pill"；Minis 真机复核确认无同名元素后再建（§2.2 末）。
 
-### 1.2 事一：轨迹窗放行触摸（根因第一，一行修法）
+---
 
-1. `installTrailWindow`（L1731–1757）里，在 L1752（root view 设 NO）之后，给窗口本身加一行：`w.userInteractionEnabled = NO;`。窗口的 hitTest 第一步就是 `userInteractionEnabled == NO → return nil`，触摸直接漏到下层的 gBHWindow 与宿主窗口；标记子视图本来就全是 `userInteractionEnabled = NO`（L2012、2020、2057、2071），只负责画，不接摸，窗口设 NO 对绘制零影响；轨迹窗上没挂任何识别器，不存在“观测器收不到触摸”的副作用。
-2. 不许用另一条路：不许给 BHOverlayWindow 加 `hitTest:` 重写——BHOverlayWindow 是 gBHWindow 与轨迹窗共用的类，gBHWindow 必须接摸，靠 flag 区分是多余代码；一律用窗口 `userInteractionEnabled = NO` 这一行。
-3. 不许拆轨迹窗、不许把标记改画到宿主窗口、不许关掉轨迹功能——067 的轨迹功能原样保留，只修放行。
-4. 注释改掉：L1723–1724 的错误注释改成正确说法——「窗口本身 userInteractionEnabled=NO，hitTest 直接返回 nil，触摸漏到下层；只给 root view 设 NO 是不够的（窗口自身会接住触摸）」。
-5. 验收见 §2 第 1–2 条。
+## §1 目标清单
 
-### 1.3 事二：入口球 pan 识别器放行 + 诊断日志补强
+### 1.1 身边页去广：全部完全去除 + 去掉占位 + 页面适配（不能留空白）
 
-1. `setup`（L1326–1327）球的 pan 识别器加三行：`pan.cancelsTouchesInView = NO;`、`pan.delaysTouchesBegan = NO;`、`pan.delegate = self;`（BHOverlay 已声明 `<UIGestureRecognizerDelegate>`，L1224，delegate 方法 L1813–1818 返回 YES）。修完后：TouchDown 在按下瞬间到达（压下动画看得见），LP0 与球的 pan 可以同时识别（球拖得动）。
-2. `ballTouchDown:`（L1395–1405）诊断前移：把 `BHLog(@"press: down …")` 移到守卫（L1396）之前，改成 `BHLog(@"press: down? panel=%@ springing=%@", _panel ? @"yes" : @"no", _ballSpringing ? @"yes" : @"no")`，守卫仍保留、行为不变——下次若 `_panel` 卡住非 nil，日志里一眼看得到。
-3. `setup` 末尾（`BHLog(@"log=")` L1350 之前）加两行安装证明日志：① 球的安装状态 `BHLog(@"ball: window=%@ frame=%@ center=%@ hidden=%d interaction=%d superview=%@", …)`（gBHWindow 的类名/frame、_ball.center、_ball.hidden、_ball.userInteractionEnabled、_ball.superview 的类名）；② 轨迹窗命中探针 `UIView *hit = [gBHTrailWindow hitTest:_ballCenter withEvent:nil]; BHLog(@"trail: hitTest probe ballCenter=%@ -> %@", NSStringFromCGPoint(_ballCenter), hit ? NSStringFromClass(hit.class) : @"nil");`（轨迹窗是全屏原点窗口，屏幕坐标可直接当 hitTest 入参；`withEvent:nil` 合法）——探针必须返回 nil，否则即未通过，不许继续往下编。
-4. `installTrailWindow` 的安装日志（L1756）改成 `trail: window installed level=2001 interaction=NO windowInteraction=NO`，把窗口本身的 interaction 状态也写进日志。
-5. 不许改的：`trailMakeRecognizers` 的四个识别器参数（L1769–1773）与阈值（LP0 0.0s / LP05 0.5s，L1764、L1767）一处不许动；UIControl 四事件仍是唯一打开路径，不许把 `UITapGestureRecognizer` 加回来；`openPanel` 的 `if (_panel) return` 守卫保留。
-6. 验收见 §2 第 3–4、9 条。
+- 去掉「等你聊天」那一行（含入口）。注意：录屏 t30 的「此刻等你聊天」子页（219 人正在等你聊、智能排序 / 距离优先、3 列人网格、随机速聊每日 3 次 / 开启呼唤）是从这一行点进去的；入口去掉后该子页即不可达——**核实无其他入口**（例如其他页面是否还有跳转到该子页的入口），有则写进结果文件。
+- 去掉它上面的三个卡片：在线匹配（粉，今日剩 10 次 / 实时缘分速配）/ 语音交友（紫，声音遇见真诚 / 今日剩 5 次）/ 社交测试（黄绿，测测你的 GBTI）。
+- 去掉「深圳」城市页：点顶部「深圳」打开的城市选择页，含入口按钮（顶栏「交友 深圳」里的「深圳」）。入口去掉后城市选择页即不可达——**核实无其他入口**（例如动态页的城市 toast `BDChoseCityToastView`、身边页其他城市入口），有则写进结果文件。
+- 线索类名（先验证再动手，不要直接当结论用）：`BDNearbyBViewController`（389 方法，顶栏 / 城市，`_showTopCityBubbleView`、`p_selectedPlaceMarkNoti:`、`cityChange:`）、`BDNearbyMakeFriendsController`（171，交友列表容器，`_topView @"BDNearbyTopFixView"`、`_callPopView @"BDNearbyCallPopView"`）、`BDNearbyTopFixAtTheMomentView`（32）/ `BDNearbyTopFixAtTheMomentView_V2`（59）/ `BDNearbyTopFixAtTheMomentTipsView`（21）（"AtTheMoment" = 此刻 / 等你聊天一带）、`BDNearbyTopFixView`。
+- fkj starter 里**没有**这些目标的现成 hook（grep 等你 / 在线匹配 / 语音交友 / 社交测试 / 呼唤 / 直播精选 / BLUED X / 创作有光 / 直播频道 / 我的钱包 / 健康服务——零命中），必须从沙盒定位，不能抄 starter。
 
-### 1.4 回归：067 的三项功能原样保留
+### 1.2 我的页：只留最上面个人信息 + 右上角设置按钮，其余全部去掉
 
-1. 收回还触摸：`restoreEntry` 无条件重置 56×56（L1471–1474）、`panelDidCloseAll` 先恢复再清标志（L1694–1695）、收回后宿主窗口重新变 key（L1699–1701）、`closed: ok` 断言（L1708–1716）——全部保留，一处不许动。
-2. 按压回弹爆开：`ballTouchDown:` / `ballTouchUpInside:` / `ballTouchUpOutside:` / `ballCancelPress`（L1395–1455）的时序（压下 0.85 → 回弹 0.85→1.08→0.96→1.0 → 爆开）保留；`handlePan:` Began 时取消按压态（L1365–1367）保留。
-3. 操作轨迹：观测器挂点（球 superview L1776–1786、宿主窗口 L1787–1806）、分类阈值、标记样式、开关 `BHSwitch_touch_trail`（BHSettingsKeys.h 第 13 行、BHSettings.m `BHAllKeys`）全部保留。
-4. 063/064/065 防死局（验证、0.3s recheck、1s 看门狗、终态只许“分类球可见”或“入口球回来”）一处不许动；`_bg` 空白点按关闭保留；`closeAll` 的 0.45s easeIn 飞回 + 1.0s 看门狗保留；066 的 6 项 UI（满屏漂、飞出、Q 弹环、收回弹飞、收回全部、玻璃）不变。
-5. 验收见 §2 第 5–8 条。
+- 保留：顶部个人信息（头像、名字、关注、粉丝、来访）+ 右上角齿轮设置按钮。
+- 去掉（录屏 t02 / t06 / t10 / t14 确认的全部其余区块）：BLUED X 横幅（蓝渐变，开通会员尊享 36 项特权）、呼唤（快速交友聊天）+ 超级曝光（动态上热门）、更多服务（影子特权包…）、我的钱包（弯豆充值）、健康服务（HIV 服务 / 健康商城 / 淡蓝公益 HIV 检测 / 男性健康关爱中心 / HIV 健康科普）、其他服务（彩虹分 74 / 彩虹权益 / 帮助与反馈）、创作有光横幅（Blued 2026 年度十大…；一周 PLOG 为轮播第二项）、直播频道（快速开播 / 开启直播，粉丝团 / 财富等级 LV0）。
+- 线索类名：`BDMineViewController2`（50，实际 Tab，`setupUI` + collectionView + `navView @"BDMineTransNavView"` + `_bgGradientLayer`）、`BDMineViewController`（56，`setText_banners:`、`setOthers:`）、`BDMineHeaderView`（93，头像 / 名字 / 关注 / 粉丝 + VIP 卡 `p_setupVipCardData:`）。
+- 约定：「66% 编辑资料」pill 与来访红点徽章（+30）默认保留（属于个人信息头）；如 Arue 另有说法，以验收反馈为准，下一任务处理，不要在本任务里顺手扩范围。
 
-### 1.5 编译与交付
+### 1.3 聊天页：去掉最上面「开启呼唤」「直播精选」两个卡片
 
-- Minis 执行本任务书；源码推回 Ai-TuTu `projects/bluedhush/`（git，main 分支；只改本项目文件；提交信息 `bluedhush: trail window passthrough + ball pan fix (068)`）。
-- 编译走 GitHub Actions（`.github/workflows/bluedhush.yml`，macos + Theos，`make -j1 package DEBUG=0` release 语义与 067 一致；构建产物不得进 Ai-TuTu）。**禁止用沙箱编译**（沙盒已删，见 §0 第 1 条）。
-- 取回 artifact `bluedhush-beta`（deb/dylib/plist），核实：deb 内 dylib SHA 与独立 dylib 一致、dylib 为 arm64+arm64e 双架构、build tag `068-20261207`、plist 双包名；三件套覆盖放 `~/workspace/your_files/BluedHush.deb` / `BluedHush.dylib` / `BluedHush.plist`（不要带版本号后缀）。本轮 TanTa `builds/` 归档跳过（沿用 067 的 GitHub 路线）。
-- 结果文件推到 TanTa `bluedhush-exchange/results/task-068-panel-wont-open.md`。
-- `kBHBuildTag` 改成本轮 `068-20261207`。
+- 聊天页截图确认：标题 聊天 + 16 未读 badge；两卡片开启呼唤（更多人看到你，一键开启）/ 直播精选（热门帅哥主播，去看直播）；其下聊天列表；悬浮球在右边缘。
+- 线索类名：`BDSessionViewController`（402，`viewWillAppear:` 调 `p_sessionListHeader1IfNeeded` 与 `p_sessionCallLiveHeaderIfNeeded`——很可能是两卡片的构建入口，**先验证再动手**）、`BDSessionPageController`（75）、`BDSessionCell`（173）。
 
-## 2. 验收
+### 1.4 新增「增强」分类球，轨迹开关移入；轨迹文字去掉只留图形
 
-1. 点球能开面板（事一 + 事二，必过）：真机上点入口球：`press: down?` 行出现（panel=no、springing=no），按下瞬间球缩小变暗（0.85），松手回弹带超调，再爆开分出 4 颗分类球；日志里随后出现 `tap candidates:` 与 `render: branch=host glass=UIGlassEffect`；面板开着时 `tick#` 行恢复（每秒）。任一项不行即未通过。
-2. 轨迹窗放行证明（事一，必过）：沙盒日志里 setup 段出现 `trail: window installed level=2001 interaction=NO windowInteraction=NO` 与 `trail: hitTest probe ballCenter=… -> nil`；探针不是 nil 即未通过，不许以“点球能开”代替这条。
-3. 按压反馈与拖动（事二，必过）：按住球 1 秒不松手，球全程保持 0.85 + 变暗（不是抬起才突然变）；松手回弹爆开；拖球到新位置，杀进程重进位置还在（LP0 不再卡 pan）。拖不动或压下态看不见即未通过。
-4. 守卫可诊断（事二，必过）：`ballTouchDown:` 的日志行在守卫之前——结果 §1 贴改动前后行号；若面板仍打不开，日志里必须能直接看到 `press: down? panel=yes/no` 的值。
-5. 收回还触摸（067 事一复测，必过）：打开面板 → 点空白处收回全部 → 在 Blued 身边列表上下滑动、点进一个直播间、点底栏切换到“我的”再切回来，三项都正常；悬浮球仍能点开面板；日志里收回后出现 `closed: ok`，且 `gBHWindow frame` 是 56×56、host key=1。
-6. 操作轨迹四种手势（067 事三复测，必过）：真机上面板关闭状态，在身边列表上逐个做：快速点一下、按住 1 秒、快速划一下、慢慢拖一下；录屏里四种标记 + “点按/按压/滑动/拖动”文字都看得清，类型判得对；日志里四行 `trail:`，时间戳与录屏动作对得上。
-7. 轨迹开关（067 事三复测，必过）：面板里把轨迹关掉 → 再做四种手势，录屏里无标记、日志里无新 `trail:` 行；再打开，轨迹恢复；12 个功能开关的 n/m 计数与 Tweak.xm SHA 不变。
-8. 回归（必过）：066 的 6 项 UI（满屏漂、飞出、Q 弹环、收回弹飞、收回全部、玻璃）不变；063/064/065 防死局全部保留；`render:` 行仍是 `branch=host glass=UIGlassEffect`；12 开关门控未退化（Tweak.xm SHA 未变，`BHSwitchEnabled` 仍 31 处）。
-9. 排查顺序（必过）：若修完第 1–2 条后面板仍打不开，不许猜、不许换修法——先贴 `press: down?` / `trail: hitTest probe` / `ball:` 三行日志，再按顺序查：① 轨迹 LP0/LP05 是否抢触摸（临时只摘 LP0/LP05 重测一次，定位后立即恢复）；② 球的 frame/hidden/alpha；③ gBHWindow 的 key/hidden/frame。查完如实报，不猜。
-10. 日志落文件：沙盒 `Documents/BHOverlay.log` 有新 `ball:` / `trail: hitTest probe` / `press:` / `closed:` 行，build=068-20261207（Arue 翻沙盒核对；没有文件即未通过）。
-11. 未改动 fkj hook 的目标方法签名与替换逻辑；未碰原版 dylib、宿主 IPA、老师材料；未碰 LiveContainer 与其他项目。
-12. 编译无错误（警告可留，列出数量）。
+- 第 5 个分类球「增强」（§2.2）。
+- 操作轨迹开关从各组横条移入增强球（§2.2）。
+- 轨迹标记的文字提示去掉（点按 / 按压 / 滑动 / 拖动四字），只保留标记图形（§2.3）。
 
-## 3. 回（results/task-068-panel-wont-open.md，推到 TanTa 的 bluedhush-exchange/results/）
+### 1.5 悬浮球动效打磨
 
-- §0 基线核对结果（逐项）。
-- §1 修法：① 根因核实结论（轨迹窗 hitTest 机制 + 代码行号证据 + 日志行号证据；须写明“只给 root view 设 NO 为什么不够”）；② 事一改了哪里（文件 + 行号，含改掉的错误注释）；③ 事二改了哪里（文件 + 行号，含 pan 识别器三行与三处新日志行）；④ 日志文件完整路径 + `ball:` / `trail: hitTest probe` / `press:` / `closed:` 行格式 + Arue 怎么翻沙盒找。
-- §2 验收逐项结论（已证实/未证实；未证实的写明原因；全部 UI 项均需真机录屏 + 沙盒日志，静态核对不能算通过）。
-- §3 未闭合项（如有）。
-- §4 三件套 SHA + 大小 + Ai-TuTu 提交 SHA。
-- 每个结论分已证实/未证实；不含任何激活码值。
+- 用缓动曲线、弹簧物理、速度连续完善动态动画逻辑与曲线，减少生硬感、顿感，做到流畅自然（§2.4）。改前录屏留底、改后同场景录屏对照。
 
-## 4. 执行边界
+### 1.6 新去除项不进开关（硬去掉）
 
-- 只做本任务书的两件事（轨迹窗放行触摸 + 入口球 pan 识别器放行与诊断日志 + 保留 067 三项功能）；只改 BHOverlay.m；不动 Tweak.xm；不动 BHSettingsKeys.h、BHSettings.m；不动 12 个开关 key；不做真机测试（真机由 Arue 测，日志由他贴回）。
-- 不许把轨迹窗删掉、不许把标记改画到宿主窗口、不许关掉轨迹功能来“修”打不开；不许把 `UITapGestureRecognizer` 加回来当打开路径；不许改 `trailMakeRecognizers` 的参数与分类阈值。
-- 063/064/065 的防死局（验证、0.3s recheck、1s 看门狗、终态只许“分类球可见”或“入口球回来”、日志落 Documents/BHOverlay.log）不许回退；066 的 6 项 UI 行为不许回退。
-- 原版 dylib（`/root/bluedhush/BluedHush_5.19.4_1031-0011.dylib`）、宿主 IPA、老师的 dylib/deb/zip 绝不复制、绝不推任何公开仓库。
-- 不出现、不使用、不记录任何真实激活码值。
-- 不碰 TanTa 的 builds/ 与 instructions.md 以外的文件；不碰 Ai-TuTu 里 `projects/livecontainer-autopip/` 与其他 AI 的项目文件夹。
-- 新 UI 代码只用公开 UIKit API；不猜宿主私有 API；不 hook 除 Tweak.xm 已有目标外的宿主方法；观测器只读手势，不许拦截触摸。
-- 推送失败即停并如实报告，不得换仓库、换分支、改文件名绕过。
+- §1.1–1.3 的新去除项**不新增开关**，直接去掉。理由：需求原话是"全部完全去除"；去广环现有 7 颗功能球已满，再加约 13 颗放不下（环半径 110，48px 球摆不下 20 颗）。现有 7 个去广开关保持原样。
+- 如 Arue 日后要逐项开关，须另做面板环重排任务，不在本任务里扩。
+
+---
+
+## §2 实现要点
+
+### 2.1 去除手段：两条路线（按顺序选）
+
+**路线 A（首选）：BOOL getter / 数据源返回空。** 复用 `Tweak.xm` 现有模式（806 行，SHA `5393c47c8f78…`）：
+
+| 现有 Hook | 模式 | 复用点 |
+|---|---|---|
+| Hook 4 `BDNearbyDataAdapter` | 数据源返回 nil + 吞 `setAdmsArray:` / `setOriginUserAdsArray:` | 数据层去除的首选范式 |
+| Hook 6 `_TtC5Blued24BDAdPicturesCarouselView` | 吞 `setAdDataArray:`（空数据） | 数据为空即无内容、无占位 |
+| Hook 7 `BDNearbyMakeFriendsSubPageManager` | `%orig` 后过滤数组（去掉 `BDNearbyInsertFloor` 项与 `is_ads != 0` 的项） | 列表混排内容的数据层过滤 |
+
+- 新目标能走数据源的一律走数据源（例如「等你聊天」行若是列表 section / 数据源项，返回空；三卡片若是 header 数据，返回空；聊天页两卡片若是 header 数据，返回空）。
+- 所有新 hook 遵守 hook-discipline：首行入口日志；入口日志为 0 时只查安装、不改函数体；同一方法只装一套钩子；同一修法最多两轮；写 replacement 前先核 `objc_meta.txt`（类型）。
+
+**路线 B（次选）：视图 hide + 强制重新布局消占位。** 复用 Hook 5 `_TtC5Blued22BDDatingListHeaderView` 模式：`view.hidden = YES` + 高度约束 `constant = 0`（或父容器重新布局 / 移除）。
+
+- **禁止只 hidden 不消高度**（会留空白）；禁止只改透明度；禁止把视图移出屏幕外假装去掉。
+- 每处去除后录屏 / 截图对照：同一页面、同一滚动位置，去除前后对比，无空白残留、无错位、无崩溃。
+- 路线 A 走不通才用路线 B；用路线 B 的地方，在结果文件里逐项写明类名、方法、约束处理。
+
+### 2.2 增强球：第 5 个分类球（`BHOverlay.m`）
+
+- `buildGroups`（L530–556）新增第 5 组：title `增强`，full `增强`，icon `"wand.and.stars"`（SF Symbols；iOS 14+ 有；若真机不显示，换 `"slider.horizontal.3"`），items 只有一项：`{BHKeyTouchTrail, short: 轨迹}`。
+- `spotForIndex:`（L557–570）**必须新增第 5 个漂移锚点**。现状只有 4 个锚点，`default:` 分支与 idx 3 同点 `(0.62W, 0.62H)`——idx 4 会与 idx 3 重叠。新增一个点（例如 `(0.50W, 0.85H)` 或 `(0.80W, 0.80H)`，自选），与现有 4 点保持 ≥62px 分离（漂移分离阈值，见 tick: L741）。
+- 顺带审计全文件写死的 "4"：`bhIsRenderable` L629 `count < 4`（5 颗仍通过，不用改，但要确认）；其余均按 `_balls.count` / `_groups.count` 循环，已查无其他按球数写死的逻辑；**L1813 的 `i < 4` 是 4 个轨迹识别器（tap / pan / LP0 / LP05），与球数无关，别碰**。
+- 轨迹 pill 迁移：`buildBarForGroup:`（L975–1048）目前给每个组都建轨迹 pill（L997–1006）——**改为只在增强组（idx 4）建**；其余四组横条不再出现轨迹 pill。`refreshTrailPill`（L1049–1052）与 `trailTapped` 逻辑不变。
+- 增强横条：不显示 n/m（单项无意义），不显示全开 / 全关 pill（单开关，全开 / 全关即开关本身）；横条文字直接显示「操作轨迹 已开」/「操作轨迹 已关」（随开关实时刷新）；轨迹 pill 保留为横条内的开关。
+- 功能球「轨迹」：点按即切换 `BHKeyTouchTrail`（与其他功能球同一处理）；开态黄填（与其他球一致）。
+- 语义不变：`BHKeyTouchTrail` 仍不计入任何 n/m、不参与任何全开 / 全关、不进 `Tweak.xm`；开关默认开（`BHSettings.m` 默认全 YES 已含该 key）。
+- 视觉：分类球 56px 玻璃球 + 2 字名「增强」+ 线条漫画风图标，与其余四球一致；不引入新颜色。
+- 真机复核：验收前确认宿主里不存在已有的「增强」元素（录屏 50s 全程未见「增强」二字，见 §0.4）；若沙盒 / 真机上另有同名入口，先停下来写进结果文件，不要重复造。
+
+### 2.3 轨迹标记去文字，只留图形
+
+- `trailLabelPill:` 的 4 处调用全部去掉：L1979「拖动」/ L2079「点按」/ L2093「按压」/ L2130「滑动」；方法本身删除（避免死代码）。
+- 只留图形（其余代码不动）：
+  - 点按：28px 黄实心圆（L2072–2078）。
+  - 按压：黄圆环 + 0.35s 放大到 44/14 倍（L2086–2097）。
+  - 滑动：黄折线 + 箭头（L2100–2129）。
+  - 拖动：实时白线、完成变黄（L1965–1984，含 live line）。
+- 其余不变：标记最多 8 个（超了删最旧，L2044–2049）、1.0s 后 0.3s 淡出（`trailScheduleFade` L2055–2067）、轨迹开关语义不变。
+- 注意：去掉文字后，四种手势仅靠图形区分——点按（实心圆）vs 按压（圆环 + 放大）vs 滑动（线 + 箭头）vs 拖动（白线 → 黄线），图形本身已有区分，不用补新图形；验收录屏核对四种图形都能认出来。
+
+### 2.4 动效打磨（现状逐段定位 + 具体改法）
+
+现状（`BHOverlay.m`，行号以 068 基线为准）：
+
+- `tick:` L644–830（CADisplayLink 60fps，L620）：漂移速度向 24pt/s 指数衰减 `expf(-dt*1.8)`；每帧 1% 概率随机转向 ±45°；边界硬钳制 + 速度取反（硬反弹）；两球 <62px 硬推开；展开组硬排斥到 170px（每帧直接改 center）；呼吸 `1.0+0.045*sin(now*brSp+brPhase)`；果冻 `1.0+0.1*jelly*sin(jt*14)`；展开球 bob `sin(_bobT*0.9)*6, sin(_bobT*1.25)*9` @1.15×。
+- 飞入：0.55s `BHEaseOutBack`（L635–640，c1=1.70158），0.06s stagger。
+- 功能球环展开：0.52s keyframes，0.045s stagger（L923–944）——**注意：关键帧从 relativeStartTime 0.70 才开始动，前 70% 时间球静止，后 0.15s 内完成移动（顿感来源之一）**。
+- 按压：TouchDown 0.08s 到 0.85 / alpha 0.75（L1416–1421）；松手 CAKeyframeAnimation transform.scale `[0.85,1.08,0.96,1.0]`、keyTimes `[0,0.55,0.8,1.0]`、0.45s、单一 easeOut（L1438–1445）——固定关键帧表，不是真弹簧；且与 0.45s alpha 动画、0.45s 后 dispatch_after 开面板三段串行。
+- 取消按压：0.15s 回 identity（L1462–1468）。
+- `closeAll` L1154–1190：0.45s easeIn，0.05s stagger，飞回入口、缩到 0.35、alpha 0——easeIn 起步慢后段加速，收尾发冲；1.0s watchdog。
+- 拖动：`handlePan` L1377–1405——1:1 跟手，无弹簧滞后，松手速度直接丢弃、无减速滑行、无落点回弹。
+- 呼吸：`BHBallView startBreathing` L269–280——CABasicAnimation transform.scale 1.0→1.06，1.7s，autoreverse，无限循环，easeInEaseOut（与按压 transform 打架，故按压前先 `stopBreathing` L1414）。
+- 轨迹标记淡出：1.0s 后 0.3s UIView 默认曲线淡出（L2055–2067）。
+- 涟漪 `showRippleAt` L955–970：0.55s 放大 2.1× + 淡出（默认曲线）。
+
+改法（逐项可落地，缺一不可，只调数字不改结构不算完成）：
+
+a. **漂移改真弹簧**：每颗球加速度–速度状态（vx, vy），目标速度 24pt/s 方向缓变（用角速度连续转向代替每帧 1% 概率 ±45° 跳变）；边界用软弹簧回弹（进入边界带即施加与侵入深度成正比的回复力，速度不归零、不取反，保留切向速度）；两球分离用弹簧斥力（重叠量成正比的力，平滑分开，不硬推）；展开组 170px 排斥同样改弹簧力，不直接写 center。
+b. **速度连续**：所有位置变化走同一积分器（`tick:` 内 dt 积分），禁止在 `tick:` 外直接改 `ball.center`（除初始化 / 拖动）；弹出 / 收起 / 飞入的动画曲线与漂移速度衔接（动画结束时把末速度交给漂移系统，不从 0 冷启动）。
+c. **环展开关键帧**：去掉 0.70 死区（关键帧从 0 开始，或改用 spring 动画）；duration 按距离定（远球稍长，近球稍短，基准 0.45s ± 0.1s）；stagger 保持 0.045s；iOS 17+ 优先用 UIViewPropertyAnimator + UISpringTimingParameters（dampingRatio ~0.8），低系统回落到现有 keyframes 但补齐前段。
+d. **呼吸缩放**：保持正弦连续相位（现有 `1.0+0.045*sin` 已是连续相位，保留），但呼吸与果冻 / 展开 bob 叠加时用同一相位时钟（now），避免多正弦拍频抖动；按压打断呼吸后恢复时从当前相位续接，不从 1.0 重起。
+e. **拖动跟手**：pan 时球位置用弹簧追踪手指（stiffness ~300，damping ~20，滞后 1–2 帧的跟随感而非死跟）；松手时取 `velocityInView` 速度，带减速滑行（摩擦衰减 `expf(-dt*3)`）直至速度 <5pt/s 再交回漂移；落点 clamp 用软边界。
+f. **按压回弹**：把固定关键帧表 `[0.85,1.08,0.96,1.0]` 换成真弹簧（CASpringAnimation 或 UIView spring，dampingRatio 0.55–0.65，initialVelocity 从按压下压速度继承）；松手瞬间不重置 transform（不从 0.85 硬起跳，用当前 presentation 值续接）。
+g. **收起 closeAll**：easeIn 改 easeInOut 或 spring（起步不再发滞、收尾不再发冲）；stagger 0.05s 保留；收尾 scale 0.35 → 0 的 alpha 与漂移交接平滑。
+h. **标记淡出**：0.3s 默认曲线改 easeOut（或 easeOutCubic），1.0s 停留不变。
+i. **性能**：动画期间不重建 UIVisualEffectView / 不改 blur 参数（blur 只建一次）；`tick:` 内避免重复创建对象（复用 NSValue / CGPoint 计算）；真机验收录屏核对动画期间无掉帧感。
+j. **留底对照**：改动前先用 068 成品录一段基准（身边页漂移 + 开合 + 拖动 + 按压，同一场景、同一时长）；改完后同一场景再录一段，两段并排验收；动效验收以录屏为准，不以模拟器为准。
+- 禁止：只调数字不改结构（比如只把 0.55 改成 0.45 交差）；禁止引入第三方动画库；禁止为"顺滑"牺牲响应（点球开面板仍须在松手后立即有反馈）。
+
+---
+
+## §3 验收（逐项，缺一不可）
+
+### 3.1 去广（每项录屏 / 截图对照，无空白、无错位、无崩溃）
+
+- 身边页：三卡片消失、等你聊天行消失、顶部「深圳」按钮消失；列表顶到导航栏下，无空白条；左右滑动 交友 / 动态 切换正常；「此刻等你聊天」无入口（已核实无其他入口）。
+- 我的页：只剩个人信息头 + 设置按钮；其余区块全部消失，页面不留空白段；设置按钮可点；下拉 / 滚动正常。
+- 聊天页：两卡片消失，聊天列表顶到标题下，无空白；未读 badge 正常。
+- 全量回归：三页来回切换 3 次无崩溃；杀进程重进，去除仍然生效。
+
+### 3.2 增强球
+
+- 5 颗分类球漂移，互不重叠，5 个锚点各不相同；点「增强」展开，环内只有「轨迹」一颗功能球；横条显示「操作轨迹 已开 / 已关」，无 n/m、无全开 / 全关 pill；其余四组横条不再出现轨迹 pill；点「轨迹」功能球切换开关，横条文字同步变；开关默认开；开关语义不变（不计 n/m、不进全开 / 全关）。
+- 真机确认无已有的「增强」元素（与录屏核查一致）。
+
+### 3.3 轨迹去文字
+
+- 四种手势只出图形无文字：点按黄实心圆、按压黄圆环 + 放大、滑动黄线 + 箭头、拖动白线 → 黄线；录屏逐帧核对无「点按 / 按压 / 滑动 / 拖动」四字出现。
+- 按压专项：页面上 0.5s+ 按住不动，出按压圆环（068 实测本轮未覆盖，见附录 A）。
+
+### 3.4 动效
+
+- 改前 / 改后同场景录屏对照：漂移无跳变、边界无硬弹、展开无死区顿挫、拖动有跟手滞后 + 松手滑行、按压回弹自然、收起不发冲；Arue 肉眼验收为准。
+
+### 3.5 068 回归四项
+
+- 点球开面板；按压回弹后爆开；拖动球跟手、松手位置保存；收起后面板消失、页面可点可滑（`closed: ok`）。
+
+### 3.6 坐标核查（附录 A 遗留异常）
+
+- 点球后轨迹黄点落在球心上（±10pt 内）；页内任意点按黄点落在手指点上；日志 `trail: from` 坐标全部落在 440×956 屏内。
+- 核查方法：源码中核对 trail 手势处理里的 `locationInView:` 参数与 `trailNewMarkContainer` 的坐标空间是否同一空间；若确认是坐标空间 bug，写明根因，最小修法随 069 一并提交（只改坐标换算，不动分类逻辑），并在结果文件里单列说明。
+
+### 3.7 日志验收
+
+- 新日志含 `build=069-20261207`；`panel verified` / `entry hidden` / `closed: ok`；无 error / crash / fault；`trail: switch` 开关正常。
+
+---
+
+## §4 交付
+
+- 结果文件 `bluedhush-exchange/results/task-069-cleanup-enhance.md`（TanTa 仓库），内容：改了哪些文件 + 行号、每项去除的类 / 方法与路线（A / B）、增强球实现位置、轨迹去文字位置、动效改动清单（改前 / 改后参数对照表）、验收录屏说明、遗留问题（定位不到的类、坐标异常根因、未覆盖项）。
+- 代码推 Ai-TuTu `projects/bluedhush/`（`BHOverlay.m` / `BHSettingsKeys.h` / `BHSettings.m` / `Tweak.xm` 按需）；构建 tag `069-20261207`；GitHub Actions 编译，不走沙箱；成品三件（deb / dylib / plist）走 Actions artifact。
+- 不推：IPA / 可执行文件 / 原版 dylib / 老师材料 / 激活码值；不改沙盒内文件；不碰 `projects/livecontainer-autopip/` 与其他项目文件夹。
+- 验收不过：同一修法最多两轮（hook-discipline），第二轮仍不过就停下来写进结果文件，不要硬磨第三轮。
+
+---
+
+## 附录 A：068 真机 verdict（新日志 `BHOverlay-6929239d.log`，671 行）
+
+- 会话：068 段自 2026-12-07 11:43:45 起（L398），共 274 行，`build=068-20261207`；沙盒 UUID `6F7DA6C5-6A57-412E-BCD5-4849757B6A88`（与 Minis 挂载一致）；宿主窗口 bounds `{{0, 0}, {440, 956}}`。
+- 轨迹窗修复确认：`trail: window installed level=2001 interaction=NO windowInteraction=0`；`trail: hitTest probe ballCenter=… -> nil`；ball: 安装态行在。
+- 面板能开：`panel verified` ×8 / `entry hidden` ×8（11:45:23、11:45:29 两次打开在可见段）；`closed: ok` ×7（收起后页面恢复）。
+- 按压：`press: down? panel=no springing=no` ×7 + `press: down center={380.48, 402.10}` ×7（同坐标，球未拖动）。
+- 轨迹：点按 ×56、滑动 ×13、拖动 ×2、**按压 ×0**（本轮无人做 0.5s+ 按住，属未覆盖，非故障）；`trail: switch` ×8（11:45:40–41 见 off → on → off 切换）；无 error / crash / fault / exception（0 条）。
+- 遗留异常（待 069 核查，见 §3.6）：5 条点按 trail 坐标超出屏幕（屏宽 440）：11:45:22 `{729.48, 786.77}`、11:45:28 `{732.81, 781.10}` `{733.48, 779.77}` `{735.48, 776.77}` `{738.81, 775.44}`；与同期球心 `{380.48, 402.10}` 小数部分相同，x 差 349.0 / 352.33 / 353.0 / 355.0 / 358.33，y 差 384.67 / 379.0 / 377.67 / 374.67 / 373.33，随时间漂移——疑似球 / 面板上识别器的 `locationInView` 坐标空间取错，或标记容器与触摸来源不在同一空间；069 须在源码中核对，验收加球心落点检查。
+- 旧会话：064（12-06 21:00）、065（21:31）、066（12-07 08:34）、067（10:39:27、10:39:59，各 4 行，零 tap / press / trail / closed——068 根因证据）。
+
+## 附录 B：录屏 / 截图核查事实（50s 录屏 + 聊天页截图）
+
+- 身边页：顶栏「交友 深圳」+ 定位 / 菜单图标；三卡片在线匹配（粉，今日剩 10 次 / 实时缘分速配）/ 语音交友（紫，声音遇见真诚 / 今日剩 5 次）/ 社交测试（黄绿，测测你的 GBTI）；「等你聊天」行（214 人正在等你聊 + 横向头像条，首格为「开启呼唤」闪电入口）；筛选项 距离 / 在线；附近人列表带 Hi 按钮；t26 附近列表与同城动态横滑切换；t30「此刻等你聊天」子页（219 人正在等你聊、智能排序 / 距离优先、3 列人网格、随机速聊每日 3 次 / 开启呼唤）。
+- 我的页：头像 + 0 关注 / 0 粉丝 / 30 来访（+30 徽章）、「66% 编辑资料」pill、BLUED X 横幅（蓝渐变，开通会员尊享 36 项特权）、呼唤（快速交友聊天）+ 超级曝光（动态上热门）、更多服务（影子特权包…）、我的钱包（弯豆充值）、健康服务（HIV 服务 / 健康商城 / 淡蓝公益 HIV 检测 / 男性健康关爱中心 / HIV 健康科普）、其他服务（彩虹分 74 / 彩虹权益 / 帮助与反馈）、创作有光横幅（一周 PLOG 为轮播第二项）、直播频道（快速开播 / 开启直播，粉丝团 / 财富等级 LV0）；右上角齿轮设置按钮在。
+- 聊天页（截图）：标题 聊天 + 16 未读 badge；两卡片开启呼唤（更多人看到你，一键开启）/ 直播精选（热门帅哥主播，去看直播）；其下聊天列表；悬浮球在右边缘。
+- 轨迹标记文字（录屏实测）：点按黄 pill（t02 / t14 / t42 / t47 / t49）、滑动黄 pill + 黄折线箭头（t10 / t34）；代码里四字为点按（L2079）/ 按压（L2093）/ 滑动（L2130）/ 拖动（L1979）——按压、拖动录屏未见但代码在，069 去文字须四处全去。
+- 「增强」黄色 pill 真相：50s 录屏抽约 22 帧，全程无「增强」二字。黄色 pill 只有三类：轨迹标记 pill（点按 / 滑动）、打开态横条 pill（全关 / 轨迹开 / ✕）、分类球本身。最像「增强」的两个：小漂移态的去广分类球（白底圆，「去广」+ 闪光图标，t42 3× 放大确认）与打开态横条里的「轨迹开」黄 pill（t46）。结论：068 成品里没有增强分类球，「增强」是 069 新建的第 5 个分类球；任务书不写"已有增强 pill"，Minis 真机复核无同名元素后再建。
+- 面板打开态（t46）：去广环展开，功能球 访客 / 横幅 / 列表 / 轮播（黄）+ 顶部被切的球（其一「身…」= 去身边广告）；横条「广告净化 7/7 已开」+ 全关 / 轨迹开 / ✕。收起态（t44 / t45 / t47 / t48）：4 颗分类球漂移（去广 / 消息 / 特权 / 相册）。
+- 录屏右侧灰色竖条带「<」为系统 / 录制悬浮，与插件无关。
+
+## 附录 C：源码锚点（068 提交 `11521357`，2026-12-07 核查）
+
+- `BHOverlay.m` 2155 行 SHA `4649f242de76…`（068 结果文件笔误作 `4648…`，以实测为准）；`kBHBuildTag = @"068-20261207"` L12。
+- `buildGroups` L530–556（消息 / 去广 / 特权 / 相册）；`spotForIndex` L557–570；`bhIsRenderable` L629（count<4）；`tick:` L644–830；`BHEaseOutBack` L635–640；飞入 0.55s L~660–690；环展开 keyframes L923–944（0.52s，死区至 0.70）；`buildBarForGroup` L975–1048（含轨迹 pill L997–1006，`refreshTrailPill` L1049–1052）；`closeAll` L1154–1190；`handlePan` L1377–1405；`ballTouchDown` L1407–1422 / `ballTouchUpInside` L1424–1455（关键帧弹簧 L1438–1445）/ `ballCancelPress` L1460–1469；trail 识别器 L1780–1830（`trailMakeRecognizers`，LP0 / LP05）；trail 分类阈值 L1742–1746；`trailLabelPill` 调用 L1979 / L2079 / L2093 / L2130；`trailScheduleFade` L2055–2067；`trailNewMarkContainer` L2036–2053。
+- `BHSettingsKeys.h` 16 行 13 keys；`BHSettings.m` 45 行 `BHAllKeys` 全 13，默认全 YES。
+- `Tweak.xm` 806 行 SHA `5393c47c8f78…`（067 基线未变）；Hook 4 `BDNearbyDataAdapter`（数据源 nil + 吞 `setAdmsArray:` / `setOriginUserAdsArray:`）；Hook 5 `_TtC5Blued22BDDatingListHeaderView`（hidden + 高度约束 0）；Hook 6 `_TtC5Blued24BDAdPicturesCarouselView`（吞 `setAdDataArray:`）；Hook 7 `BDNearbyMakeFriendsSubPageManager`（%orig 后滤 `BDNearbyInsertFloor` / `is_ads!=0`）；其余：`GJIMSessionService` 防撤、`UITableViewCell` 消息标签、`AppDelegateModel` + `BDIndexPageCoversManager` 开屏、`LoginData` / `BDGlobalConfig` 本地 SVIP、`BDPrivilegeService` 特权全开、`BDPhotoBrowserBasicCell` 相册保存、`RecentlyVisitorViewController` 访客广告、`BDTabBarConfig` 底栏净化。
+- fkj starter grep：等你 / 在线匹配 / 语音交友 / 社交测试 / 呼唤 / 直播精选 / BLUED X / 创作有光 / 直播频道 / 我的钱包 / 健康服务——零命中，无现成 hook，新去除须从沙盒定位。
+- host-glass-inventory 线索：身边 `BDNearbyBViewController`（389）/ `BDNearbyMakeFriendsController`（171，`_topView @"BDNearbyTopFixView"`，`_callPopView @"BDNearbyCallPopView"`）/ `BDNearbyTopFixAtTheMomentView`（32）/ `_V2`（59）/ `BDNearbyTopFixAtTheMomentTipsView`（21）；聊天 `BDSessionViewController`（402，`p_sessionListHeader1IfNeeded` / `p_sessionCallLiveHeaderIfNeeded`）/ `BDSessionPageController`（75）/ `BDSessionCell`（173）；我的 `BDMineViewController2`（50）/ `BDMineViewController`（56，`setText_banners:` / `setOthers:`）/ `BDMineHeaderView`（93，`p_setupVipCardData:`）。
+
+## 附录 D：不确定点（推送前由父侧定夺——先记在这里，Minis 见到也知道哪些还没定）
+
+1. 「增强」pill：录屏无此物，书里已按"新建"写；若 Arue 指的其实是某个已见元素（去广球 / 轨迹开 pill），以他的纠正为准，书须改。
+2. 轨迹坐标异常：根因未定，书里只列现象 + 核查要求；若 Minis 查明是坐标空间 bug，最小修法随 069 一并提交（只改坐标换算，不动分类逻辑），结果文件单列说明。
+3. 「深圳」去除范围：入口按钮去掉后城市选择页即不可达；书里要求核实无其他入口（例如动态页的城市 toast `BDChoseCityToastView`、身边页其他城市入口）；若另有入口，是否一并去掉由结果文件说明、父侧定。
+4. 我的页「66% 编辑资料」pill 与来访红点徽章：书里默认保留（属个人信息头）；若 Arue 要一并去掉，下一任务处理。
+5. 新去除项不进开关（硬去掉）：理由是需求原话"全部完全去除" + 去广环 7 颗已满、再加约 13 颗放不下；若 Arue 要逐项开关，须另做面板环重排任务。
