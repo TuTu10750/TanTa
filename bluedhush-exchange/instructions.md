@@ -3,7 +3,8 @@
 - task_id: 070 · build tag `070-20261207`
 - 基线：Ai-TuTu 提交 `42541314`（069R2 版，BHOverlay.m 2115 行，blob `a8823e03…`，tag `069R2-20261207`）
 - 结果文件：TanTa `bluedhush-exchange/results/task-070-drag-fix-view-dump.md`
-- 编译：GitHub Actions（Ai-TuTu），不走沙箱
+- 编译：沙箱（Altare 新沙盒 sg-sgp04，见 §4），不走 GitHub Actions
+- REV1（2026-12-07 14:41，Arue 定）：编译改走沙箱；09:37「沙箱构建停用」规矩自本轮起解除。代码仍推 Ai-TuTu，构建在沙箱里做。
 
 ## §0 前情（必读）
 
@@ -70,5 +71,6 @@ Arue 真机测了 069R2，录了 14.93 秒屏（身边页），两个反馈：
 ## §4 交付
 
 - 代码推 Ai-TuTu `projects/bluedhush/`（只改 BHOverlay.m，预期如此；若必须动别的文件，在结果文件里写清原因）。
-- 结果文件写 TanTa `bluedhush-exchange/results/task-070-drag-fix-view-dump.md`，逐项对照 §3 打勾，附根因分析、Ai-TuTu 提交 SHA 与 Actions run 号、三件套大小与 SHA。
-- 构建走 GitHub Actions，不走沙箱。构建成功后不要自己往 TanTa builds/ 归档成品（三件套由父侧取 artifact）。
+- 构建在沙箱里做：新 Altare 沙盒 sg-sgp04（`altare-run.sh` 已指向它，免密 SSH 通，工具齐：Theos `/root/theos` + iPhoneOS16.5.sdk、clang 18.1.3、JDK 17、fakeroot、dpkg-dev）。沙箱里拉取 Ai-TuTu 最新代码，用 Theos 编（`-j1`，release `DEBUG=0`），打包 .deb。
+- 沙箱真实配额只有 1.25 核 / 4.4 GiB 内存，编之前先看一眼 `cat /sys/fs/cgroup/memory.current`，余量不足先查是谁占着（`ps aux --sort=-%mem | head`），不要同时跑别的重活；磁盘上限 15 GiB（`df -h /` 看到的是宿主机，别信）。
+- 编好后三件套（BluedHush.deb / .dylib / .plist）归档到 TanTa `bluedhush-exchange/builds/`（覆盖旧的），结果文件写 TanTa `bluedhush-exchange/results/task-070-drag-fix-view-dump.md`，逐项对照 §3 打勾，附根因分析、沙箱构建日志关键行、三件套大小与 SHA。
