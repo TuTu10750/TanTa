@@ -1,169 +1,135 @@
-# 任务 066 — 无大圈自由漂浮面板：删 340 圆盘，4 分类球全屏漂 + 弹出/收回全套动画（新搭建）
+# 任务 067 — 收回还触摸 + 入口球按压回弹爆开 + 新功能“操作轨迹”（新搭建）
 
-- task_id: 066 · task_revision: 066-PANEL-FREE · 类型：面板重构（删大圆盘 + 自由漂浮 + 弹出/收回动画）+ 沙盒编译 + 交付
+- task_id: 067 · task_revision: 067-TOUCH-TRAIL · 类型：bug 修（收回后宿主触摸）+ 入口球分裂动画完善 + 新功能操作轨迹 + 沙盒编译 + 交付
 - 执行锚点：执行时仓库 commit（任务书推送 commit，见提交报告）；结果引入 commit 见提交报告；结束时间未核实
-- 前置：任务 065 已交付并真机验证（Arue 2026-12-06 21:31–21:34，46 秒录屏 + 新日志 `BHOverlay-68c94ffa.log`）。Arue 原话三点：①还是没有全透明——065 日志证明宿主窗口修好了（三次点按全是 `branch=host glass=UIGlassEffect`），但大圆盘照样发白，说明盘本身的填充/描边就是白的，不是 blur 的问题；②点开面板后入口小球不要一直显示在上面（065 的 ball stays visible 要改回：面板确认可见后藏球，关面板球回来）；③新想法：「开启面板后我们的悬浮球在这个大圈里面漂浮吗，我想把这个大圈去掉，就是去掉这个区域限制，悬浮球改为整个页面在浮动」——去掉大圈/区域限制，球全屏漂。
-- 审查记录：本任务书为新搭建任务的机械指令，父侧直接下发，不经过 GPT 审查（沿用 060/061/062/063/064/065 的先例）。
-- 证据：065 日志（Arue 亲手上传，build=065-20261206，`host chosen: UIWindow root=BluedBaseTabbarController`，`render: branch=host glass=UIGlassEffect`，三次点按三次都是）；065 录屏（大圆盘仍是白底黑边圆，列表在后透不出来）；互动 mockup（父侧已确认，`~/workspace/bluedhush-design/panel-free.html`，行为以本任务书为准——mockup 是网页，数字全部抄进来了，不用再找原文件）。
-- 补充确认（Arue 2026-12-06 22:46）：「既然悬浮球分成分类球有动画，收回来肯定也要有动画，加上，然后出任务」——收回动画（§1.2⑥）是本轮必做项，不是可选项。
+- 前置：任务 066 已交付并真机验证中（Arue 2026-12-06 23:14 收到三件套，build 066-20261206）。Arue 2026-12-07 09:04 真机反馈三点（原话）：①「分类球在收回到悬浮球，app 页面就滑不了也点不了了，只能点悬浮球功能球这些」；②「悬浮球分成分类球的动画也不够完善，我点击它一个是会有被按压的动态反馈手势一下然后回弹爆开分出分类球」；③「如果你没办法识别到滑动，现在就要在插件里加入一个功能叫操作轨迹，能显示出我是按还是点等等这些」。
+- 审查记录：本任务书为新搭建任务的机械指令，父侧直接下发，不经过 GPT 审查（沿用 060/061/062/063/064/065/066 的先例）。
+- 证据：066 源码（Ai-TuTu `projects/bluedhush/BHOverlay.m`，父侧 2026-12-07 从 Ai-TuTu main 取回全文核对，内容 SHA-256 `08abd8ddad01eb59e34fd401800ddc7619ffaed87f2c2748c450c20a27339178`，1561 行，build 066-20261206；行号引用以该版本为准）；Arue 真机反馈 2026-12-07 09:04（文字消息，无新录屏/日志——本轮验收必须在真机上重做收回后页面操作 + 四种手势）。
 
 ## 0. 基线（执行前逐项核对，任一项不符即停）
 
 1. 沙盒有 Theos + iPhoneOS16.5.sdk，可编译（`make -j1`，禁止 -j2 及以上）。
 2. Ai-TuTu 可读可推（`TuTu10750/Ai-TuTu`，分支 main）；TanTa 可推。
-3. 当前源码基线：Ai-TuTu `projects/bluedhush/`，任务 065 提交 `5cbd00e4`（BHOverlay.m SHA-256 前 12 `e2d1df53d4d9`，1545 行；`kBHBuildTag = @"065-20261206"`）；拉取最新 main 核对这 7 个文件在，再动手。核对 Tweak.xm SHA-256 仍为 `5393c47c8f78…` 且 `BHSwitchEnabled` 仍 31 处——065 未动它，本轮也不动。
-4. 设计稿：本任务书 §1.2 就是设计稿（mockup 全部数字已抄进任务书：位置、速度、半径、缓动、错开毫秒数）。065 的圆盘设计稿 `reference/panel-design/panel-balls.html`（commit 55bfb3dc）已作废，不再参照。
+3. 当前源码基线：Ai-TuTu `projects/bluedhush/`，任务 066 提交 `381584f1`（BHOverlay.m SHA-256 前 12 `08abd8ddad01`，1561 行；`kBHBuildTag = @"066-20261206"`；BHSettingsKeys.h SHA-256 前 12 `0a481a651bbc`，16 行；BHSettings.h `549284b22e46`，17 行；BHSettings.m `2cfcf739a4a2`，45 行；BHOverlay.h `90fa94a7987a`，8 行）；拉取最新 main 核对这 7 个文件在，再动手。核对 Tweak.xm SHA-256 仍为 `5393c47c8f78…` 且 `BHSwitchEnabled` 仍 31 处——066 未动它，本轮也不动（轨迹开关不接 Tweak.xm，见 §1.4⑦）。
+4. 设计稿：本任务书 §1.2/§1.3/§1.4 就是设计稿（数字全部写死，不许凭感觉改）。
 5. 绝对禁止的东西（见 §4）：原版 dylib、宿主 IPA、老师的 dylib/deb/zip、任何真实激活码值。
 
-## 1. 做（只改 BHOverlay.m，及必要的 BHOverlay.h；不动 Tweak.xm、不动 BHSettings.*、不动 12 个开关 key）
+## 1. 做（主改 BHOverlay.m；BHSettingsKeys.h 与 BHSettings.m 只加轨迹开关 1 个 key；不动 Tweak.xm、不动 12 个开关 key）
 
 ### 1.1 现状核对（每项先读代码核对，再动手修；结论写进结果 §1）
 
-**① 065 的面板结构（本轮要拆掉的东西）**
+**① 事一核实：收回后宿主触摸被谁吃了（已证实两条，排除一条）**
 
-- 065 的面板是一块 340 宽的大圆盘（`_field` / `_circleView`，`presentAtPoint:` / `bhMoveFieldToPoint:`）：4 个分类球（`_balls`）装在圆盘里漂，子面板（`_funcPanel`）锚在被点分类球上（`positionFuncPanelForGroup`，圆心夹紧 x [148, 292]、y [148, H−206]，+29y 视图中心差）。
-- 065 日志铁证：三次点按 `host chosen: UIWindow root=BluedBaseTabbarController` + `render: branch=host glass=UIGlassEffect tintAlpha=0.08 dimAlpha=0.05`——宿主窗口与玻璃都对了，但录屏里大圆盘仍是白底黑边圆。结论：**发白的不是 blur，是圆盘本身的填充/描边**；修 blur 修不出透明，只有把圆盘整个拆掉。
-- 对齐铁证：`off={-118.48, 0}` 全程不变（340 宽的盘贴边夹紧，对不上右边缘的小球）；`subOff` 从 {0,0} 涨到 {-89.8,0}（子面板钉在 x=292 夹紧边界）。结论：**圆盘夹紧是结构性错位**，调夹紧数字修不好，只有去掉圆盘、去掉区域限制。
-- 入口球：065 的 `ballTick:` 已删（开面板前不自动漂移，手指拖动保留）；但面板打开后入口球一直显示在上面（063/064 的 "ball stays visible"），本轮改回：面板确认可见后藏球（见 §1.2②）。
+- 已证实 A（定序 bug，根因）：`panelDidCloseAll`（L1551–1558）先清 `_panelFallback = NO`（L1555），再调 `[self restoreEntry]`（L1557）；而 `restoreEntry`（L1330–1347）里把 gBHWindow 帧重置回 56×56 的分支只在 `if (_panelFallback)` 内（L1333–1336）。结论：凡是走退路（fallback）开出来的面板，收回时帧重置分支永远走不到。
+- 已证实 B（退路会把窗口扩成全屏）：`showPanelInHost:fallback:`（L1443–1478）退路分支 L1465 `gBHWindow.frame = [UIScreen mainScreen].bounds;` + L1466 `gBHWindow.hidden = NO;`。gBHWindow 是 `setup`（L1236–1237）建的独立窗口，`windowLevel = UIWindowLevelAlert + 1.0`（=2001），平时 56×56。退路打开时它变成全屏、可见、key 窗口。
+- A+B 合起来 = Arue 症状的完整解释：退路收回后，gBHWindow 以全屏、2001 层、可见、key 的状态留在最上层，宿主窗口的所有触摸都被它吃掉；只有 `_ball`（它的子视图，停在 `_ballCenter`，56×56）还能收到点按——页面滑不了、点不了，悬浮球还能点，完全对得上。
+- 退路可达性（已证实）：`openPanel`（L1435–1442）host 为 nil 时直接走退路；`abortPanelAndMaybeFallback`（L1533–1549）host 分支验证失败时转退路。065 日志三次点按都是 `branch=host`，不等于退路从未发生——验证失败、宿主窗口瞬时不可见都会走退路；且只要发生过一次退路打开，之后每次收回都复现。
+- 已证实 C（次要缺口，无防御）：`restoreEntry` 非退路分支（L1337–1339）只做 `gBHWindow.hidden = NO` + `_ball.hidden = NO`，从不碰 `gBHWindow.frame`，也从不把宿主窗口重新变 key。帧一旦被某次退路扩成全屏，之后所有收回都保持全屏——没有一条代码能把它收回来。
+- 已排除 D（不许再查的方向）：host 分支正常收回时 `panelDidCloseAll`（L1551–1553）确实执行 `[_panel removeFromSuperview]; _panel = nil;`，面板本身会被摘掉；`_bg`（`buildBalls`，约 L572–575）是 BHPanel 内的全屏透明视图 + 点按手势（空白点按关闭），随面板一起摘掉，收回后不在层级里。结论：事一的根因不在“面板没摘掉”，在 gBHWindow 的帧 + key 状态。Minis 不许把修法写成“收回时再 remove 一次 panel”——那是修错地方。
+- 补充核实（已证实）：全文件无 `hitTest:` / `pointInside:` 重写（grep 0 命中），命中走默认 UIKit；`_closingAll` 只在 `closeAll`（L1127）置 YES、永不置 NO——但 BHPanel 每次打开都新建（`showPanelInHost` 约 L1470 `_panel = [[BHPanel alloc] init…]`），状态不跨实例，这不是 bug，不许“修”它。
+- `hideEntry`（L1316–1329）核实：host 分支面板打开期间 `gBHWindow.hidden = YES`（L1323），退路分支只藏球（L1321）；面板打开期间宿主触摸被面板本身吃掉是设计（空白点按关闭），不是 bug。
 
-**② 065 保留下来的好东西（本轮原样沿用，不许回退）**
+**② 事二核实：入口球现在没有按压态（已证实）**
 
-- `bhHostWindow`（065 版）：不认 key，排除自身 gBHWindow、hidden、非 normal level、非全屏，优先 rootViewController 是 `BluedBaseTabbarController`，否则 level 最低、面积最大；一个都没有才 nil 走退路。
-- 玻璃：iOS 26+ 优先 `UIGlassEffect`；tint 亮 0.08 / 暗 0.06、dim 0.05。
-- 063 防死局全套：窗口筛选排除自身、验证后隐藏（verify-before-hide）、0.3 s recheck、1 s 看门狗、退路独立窗口 + 30% white tint、终态只许“面板可见”或“小球回来”。
-- 12 开关接线（060）：`NSUserDefaults` key 前缀 `BHSwitch_`，默认全开；Tweak.xm 31 处门控一处不许动。
-- 日志：`[BHOverlay]` 同时写沙盒 `Documents/BHOverlay.log`（build tag 本轮改 `066-20261206`，超 200KB 截断留后 100KB）。
+- 入口球是 `BHBallView : UIControl`（L197），带 `startBreathing`（L269，1.0↔1.06 循环缩放，1.7s）/ `stopBreathing`（L281）；`setup`（L1264–1267）只给它挂了 `UIPanGestureRecognizer`（`handlePan:`）和 `UITapGestureRecognizer`（`handleTap:`）。
+- `handleTap:`（L1310–1314）只在抬起后触发识别才调 `openPanel`；全文件没有任何 touch-down 处理——按下瞬间球没有任何视觉反馈，066 的爆开是直接从静止态进 `presentFromEntry`（L612–624，easeOutBack 0.55s，逐颗 60ms 错开）。
+- `handlePan:`（L1283–1308）`if (_panel) return;`，拖动时改 `gBHWindow.center` 或 `_ball.center`，松手保存 `BHBallCenterX/Y`——拖动与点按现在靠两个手势识别器共存。
+- `restoreEntry`（L1340–1347）已有回弹关键帧（0.4→1.08→0.96→1.0，0.45s，easeOut）可作回弹参考形状。
 
-**③ 065 的 kick（本轮复用，不用重写）**
+**③ 事三核实：现在没有任何手势观测与轨迹绘制（已证实）**
 
-- `closeSubPanel` 的 kick：`speed = 184 + intensity * 336`（184–520 px/s，随机方向）+ 指数阻尼（`ns = base + (sp−base)·exp(−dt·1.8)`），064/065 日志已证实是设计内行为。本轮收子面板的弹飞（§1.2⑤）沿用同一套数字，只把速度区间放宽到 100–520 px/s（mockup 数字，见 §1.2⑤）。
+- 全文件 grep "trail" 0 命中；无任何覆盖宿主触摸的观测代码；BHPanel 的 `_bg` 手势只在面板打开时存在，且是关闭用的点按识别器，不是观测器。
+- BHSettings.m（45 行，SHA-256 `2cfcf739…`）：`BHAllKeys`（L7–14）12 个 key，registerDefaults 全 YES；`BHSwitchEnabled`（L25–35）对任何 `BHSwitch_` 前缀、无存储值的 key 返回 YES（L31–32）；`BHSetSwitch`（L37–44）拒绝非 `BHSwitch_` 前缀（L38）。结论：新 key `BHSwitch_touch_trail` 不注册也默认 ON，但本轮仍要求显式注册（见 §1.4⑦）。
+- BHSettingsKeys.h（16 行，SHA-256 `0a481a65…`）：12 个 `#define`（L4–15），新 key 加第 13 行，不许改现有 12 行。
+- 开关接线边界（已证实）：轨迹开关只管 overlay 绘制 + 日志，不门控任何 hook——Tweak.xm 的 31 处门控与它无关，本轮不动 Tweak.xm。
 
-### 1.2 重构（按编号做，做完一项在结果 §1 里写一行改了哪里 + 行号）
+### 1.2 事一：收回后把触摸完整还给宿主
 
-本轮把面板从“圆盘里装球”改成“球直接贴在宿主窗口上漂”。所有球（入口球 1 颗 + 分类球 4 颗 + 功能球 N 颗）都是 56px / 48px 的玻璃圆，**屏幕上不再有任何大圆盘、大方块、整屏 dim 层**。动画全部由 CADisplayLink（60fps，每帧 dt 钳制 ≤0.05s）驱动，数字一律按 mockup，不许凭感觉改。
+1. 修定序 bug：`panelDidCloseAll` 里先恢复窗口帧再清标志——把 `restoreEntry` 调到 `_panelFallback = NO` 之前，或把帧重置做成无条件执行。改完后：无论面板是 host 还是退路开出来的，收回结束时 `gBHWindow.frame` 必须等于以 `_ballCenter` 为中心的 56×56（`CGRectMake(_ballCenter.x−28, _ballCenter.y−28, 56, 56)`），`_ball.center` 在用窗口时等于 (28,28)。
+2. `restoreEntry` 加防御性重置：不分退路/host，凡进 `restoreEntry` 都把 `gBHWindow.frame` 重置为 56×56（同上），再 `gBHWindow.hidden = NO`、`_ball.hidden = NO`。以后任何路径（正常收回、看门狗收回、退路失败后恢复）都经过同一道重置，不许再有“某分支漏重置”的可能。
+3. 收回后宿主窗口重新变 key：`panelDidCloseAll` 在 `restoreEntry` 之后，用 `bhHostWindow` 重新解析宿主窗口并调 `[host makeKeyWindow]`；记一行日志 `closed: gBHWindow frame=… hidden=… key=… host key=…`；host 解析为 nil 时记 `closed: host=nil` 并保持现状（球仍可用）。
+4. 收回后校验：`panelDidCloseAll` 末尾加断言式日志——`_panel == nil`、`_panel.superview == nil`、`gBHWindow.frame` 是 56×56，三项同时满足才记 `closed: ok`；任一项不满足记 `closed: INCOMPLETE …` 并把当时帧/层级打出来（不许静默吞掉）。
+5. 不许改的：063/064/065 防死局（验证、0.3s recheck、1s 看门狗、终态只许“分类球可见”或“入口球回来”）一处不许动；`_bg` 空白点按关闭保留；`closeAll` 的 0.45s easeIn 飞回 + 1.0s 看门狗保留。
+6. 验收见 §2 第 1–2 条。
 
-**① 拆大圆盘，分类球全屏自由漂移**
+### 1.3 事二：入口球按压 → 回弹 → 爆开（时序写死）
 
-1. 删除 `_field` / `_circleView` 及其全部相关代码：`presentAtPoint:`、`bhMoveFieldToPoint:`、field 夹紧、field alpha 0/1 切换、`_panelFallback` 里的“退路面板居中”分支。**删干净，不留死代码**——以后 grep `_field` 应只剩历史注释（或零命中）。
-2. 4 个分类球改为容器（host 窗口或退路窗口）的直接子视图，初始落点按屏幕比例（mockup spots，W/H 为屏幕宽高）：消息 (0.18W, 0.22H)、去广 (0.55W, 0.16H)、特权 (0.30W, 0.55H)、相册 (0.62W, 0.62H)。
-3. 漂移物理（每帧 CADisplayLink）：初速度随机方向 20–28 px/s；碰屏幕边弹开（位置钳制 [0, W−56]×[0, H−56]，速度分量取反）；每帧 1% 概率小幅随机转向（旋转 ±0.45 rad）；速度超过 base×1.5 时指数阻尼回 base（`ns = base + (sp−base)·exp(−dt·1.8)`，与 065 kick 同式）。
-4. 两两不重叠：任意两球中心距 < 62px 时各推开一半（push = (62−d)/2×0.5，沿连线方向）。
-5. 球 56×56，玻璃样式沿用 065（UIGlassEffect + 2.5px 黑描边 + 右下 2px 黑影 + 左上高光点）；图标为线条漫画风（消息=聊天气泡、去广=四角星、特权=皇冠、相册=图片），图标下 2 字分类名（消息/去广/特权/相册），不许加颜色。
-6. 验收：录屏里 4 颗球在整页上漂（可漂到屏幕任何位置，不被任何区域框住）；两球靠近时推开不重叠；屏幕上无圆盘、无灰块、无整屏 dim。
+1. 按压态来源：`BHBallView` 已是 `UIControl`（L197），用 `UIControlEventTouchDown` / `TouchUpInside` / `TouchUpOutside` / `TouchCancel` 四个事件驱动，不许再挂新手势识别器。按下（TouchDown）：先 `stopBreathing`（呼吸是 layer 上循环缩放动画，与按压 transform 打架，必须停），0.08s 内动画到缩放 0.85、alpha 0.75（略变暗）；同时记 `press: down` 日志（坐标）。
+2. 松手在球内（TouchUpInside）：弹簧回 1.0 带超调——用 UIView spring（damping 约 0.55）或复用 `restoreEntry` 的关键帧形状（0.4→1.08→0.96→1.0 改成从 0.85 起：0.85→1.08→0.96→1.0，0.45s，easeOut），回弹结束后再调现有的 `openPanel`（爆开沿用 066：`presentFromEntry`，easeOutBack 0.55s，逐颗 60ms 错开）。时序必须是：压下态 → 回弹 → 爆开，三段串行，不许回弹与爆开重叠。
+3. 松手在球外 / 取消（TouchUpOutside / TouchCancel）：0.15s 动画回缩放 1.0、alpha 1.0，`startBreathing` 恢复，不爆开，不调 `openPanel`。
+4. 按下后拖走：手指移动超过约 10pt 即视为拖动——走现有 `handlePan`（拖动球），按压态立即取消（回 1.0 + alpha 1.0 + 恢复呼吸），抬起后不爆开。pan 识别器开始时必须能取消按压态（不许出现“拖完球还留在 0.85”）。
+5. 单一打开路径：`openPanel` 只许从 TouchUpInside 这一条路进；现有的 `UITapGestureRecognizer`（`setup` L1266）必须删掉，不许留两条打开路径。删后核对：点一下球，`openPanel` 只执行一次（`logCandidates` 只出现一次；出现两次即未通过）。
+6. 边界：`_panel` 已存在时按压态不触发（球已隐藏，`handleTap` 原有守卫保留含义）；`_closingAll` 进行中按压不触发；呼吸动画在按压结束（回弹完成或取消）后恢复，收回全部（`closeAll`）结束后的 `restoreEntry` 恢复呼吸逻辑不动。
+7. 验收见 §2 第 3–4 条。
 
-**② 入口球：平时只手指拖动；点开后从它位置弹出分类球；面板确认可见后才藏球**
+### 1.4 事三：新功能“操作轨迹”（BHTouchTrail）
 
-1. 入口球 56×56，平时位置右缘 10px、纵向 42%（中心约 (W−38, 0.42H+28)），保存的 `BHBallCenterX/Y` 优先（用户拖过的位置）。**开面板前不自动漂移**（065 已删，不许加回来）；手指拖动全套保留（handlePan、clampCenter、保存位置）。
-2. 入口球呼吸：静止时轻微缩放 1↔1.06，周期 3.4s（mockup `entryBreathe`）。
-3. 点入口球 → 4 颗分类球从入口球位置飞出：每颗球起始位置 = 入口球左上角（`x = W−10−56, y = 0.42H`），起始缩放 0.35，飞向各自落点（§1.2①第 2 条），缓动 `easeOutBack(t) = 1 + (c+1)(t−1)³ + c(t−1)²`（c=1.70158，超调约 10% 再回弹），时长 0.55s，逐颗错开约 60ms（第 gi 颗延迟 gi×0.06s，延迟期间球停在入口球位置、保持 0.35 缩放）。
-4. **藏球时机（063 防死局，一个都不能丢）**：点入口球后先显示分类球，**验证分类球已可见（在窗口内、alpha>0、已完成至少一帧渲染，0.3s recheck）后才隐藏入口球**；验证失败或 1 秒看门狗超时 → 入口球立即恢复显示，面板不打开。终态只许“分类球可见”或“入口球回来”，绝不许“没球也没面板”。
-5. 退路（无宿主窗口时）：分类球进独立窗口 + 30% white tint（063/065 退路原样），入口球藏/现逻辑与 host 分支一致。
-6. 验收：录屏里点入口球后 4 颗球从右边小球里弹出来（不是从左上角、不是从屏幕中央出现）；入口球在分类球出现后消失；杀一次宿主窗口解析失败（或模拟）验证看门狗能把入口球恢复回来。
+**① 观测（只看、不拦截——这是红线）**
 
-**③ 呼吸 + 速度挤压 + 果冻（球“活着”的细节，三项全做）**
+1. 在宿主窗口（`bhHostWindow` 解析出的窗口）与 `gBHWindow.rootViewController.view` 上各挂一个 `UITapGestureRecognizer` + 一个 `UIPanGestureRecognizer`，专用于观测手势；两个识别器必须设 `cancelsTouchesInView = NO`、`delaysTouchesBegan = NO`，不许设任何会拦截触摸的 delegate 方法。识别器只读手势，不许消费触摸。
+2. 观测器在 `setup` 时挂一次；宿主窗口变化时（`openPanel` 重新解析到不同 host）重新挂，旧窗口上的先摘掉，不许重复挂（重复挂会一次手势记多行）。
+3. 面板打开时观测不断——面板上的点按（分类球、功能球、横条、空白处）也要画轨迹、记日志；面板关闭后（只有悬浮球在）同样观测宿主页面手势。
+4. 结果 §1 必须写明：观测器挂在哪两个视图上、`cancelsTouchesInView` / `delaysTouchesBegan` 的实际值（贴代码行号），以及“不拦截”的证明（验收 §2 第 1 条通过即证明）。
 
-1. 呼吸缩放：每颗分类球 `scale = 1 + 0.045·sin(now·brSp + phase)`，brSp 每球随机 1.2–1.8/s，phase 每球随机。入口球呼吸见 §1.2②第 2 条（1↔1.06，3.4s）。
-2. 速度挤压：球沿速度方向轻微拉长、垂直方向轻微压扁，系数 `k = min(0.22, max(0, sp−base)/2000)`，沿速度角旋转后缩放再转回（mockup 做法：rotate(th) scale(1+k, 1−0.7k) rotate(−th)）。
-3. 果冻抖动：球受冲击（弹出、弹飞、点开）时 `jelly`（0–1）+ `jellyT`，每帧 `jelly *= exp(−dt·2.0)`，缩放附加 `j·sin(jellyT·14)·0.1`，衰减到 <0.01 停止。
-4. 验收：录屏里球的大小一直在微微变化（不是固定尺寸）；高速飞时球沿运动方向拉长；受冲击后抖两下停住。
+**② 绘制（独立轨迹窗，只画、不接摸）**
 
-**④ 点分类球：停住变黄、上下浮动，功能球从它中心 Q 弹出来围成一圈，横条挂下面**
+1. 新建独立全屏轨迹窗口 `gBHTrailWindow`（与 `BHOverlayWindow` 同类，全屏 frame，`windowLevel = UIWindowLevelAlert + 1.0`，`backgroundColor = clear`，install 时一次 `hidden = NO`，之后永不改 hidden，永不调 `makeKeyWindow`）。它的 rootViewController.view 与全部轨迹子视图 `userInteractionEnabled = NO`——轨迹窗只负责画，命中测试永远返回 nil，触摸全部漏到下层窗口。
+2. 轨迹窗必须被 `bhHostWindow` 的筛选排除：现有筛选（约 L1385–1400）按 `windowLevel != UIWindowLevelNormal` 跳过——轨迹窗是 Alert+1，本来就被排除；Minis 必须在结果 §1 写明核对结论（贴筛选行号），并保证不把轨迹窗写进候选日志的选中项。
+3. 标记样式（全部黄色系，与面板一致；线宽、字号写死）：点按——半径 14 实心黄圆 + 2px 黑边 + 下方 11pt 黑字“点按”；按压——圆环从 r14 扩到 r44（0.35s）+ “按压”；滑动——沿路径 2.5pt 黄线 + 末端箭头 + “滑动”；拖动——沿路径 2.5pt 白线 + “拖动”。文字用 11pt 加粗黑字、黄底小 pill（不许直接画在深色背景上看不清）。
+4. 淡出：每种标记在手势结束后 1.0s 内淡出（alpha 1→0，0.3s），淡出后 `removeFromSuperview`；同时存在的标记上限 8 个，超了先清最旧的。轨迹层只用 CAShapeLayer/UILabel，不许用图片、不许用粒子。
 
-1. 点分类球 → 它停在原地（速度清零）、变黄放大 1.15 倍（黄色径向渐变 + 黄色光晕，mockup `.open` 样式）、原地轻轻上下浮动（`bobX = sin(t·0.9)·6`，`bobY = sin(t·1.25)·9`），浮动期间圆环与横条跟着它的实时中心走。
-2. 点开涟漪：以被点球为中心一个黄圈从 1 倍放大到 2.1 倍、550ms 内淡出消失。
-3. 功能球 Q 弹弹出：N 颗功能球（48×48）从被点球中心飞出，起始态同步设好（移到中心、缩放 0.25、透明度 0），再用弹簧动画：72% 处超调到反方向 14%（translate −14% 的 dx/dy、缩放 1.14），落点缩放 1.06（已开）或 1.0（未开）；时长 520ms，逐颗错开 45ms，缓动 `cubic-bezier(.34,1.56,.64,1)`；动画结束清除起始态（不要留 translate 在身上，否则下次布局错位）。
-4. 环形布局：以被点球实时中心为圆心，首颗在正上方（−90°），其余均匀分布；**半径：去广 7 颗用 110，其他组用 100**；功能球位置钳制在 [4, W−52]×[4, H−52] 内。
-5. 功能球样式：外圈 + 内点两层 + 2 字标签（标签文字居中于内点，`label.frame = dot.bounds`，不许压圆圈、不许重叠）；已开 → 内点变黄顶满外圈（inset 2px，黄底）+ 外圈顶一下（bump 动画，缩放 1→1.22→1.06）；点一下切换开关（写 `BHSwitch_`，见 §1.2⑧）。
-6. 横条：挂在被点球下方（中心 x 对齐球心、钳制 [8, W−bw−8]，y = min(cy+78, H−44)），内容 = 分类全名 + “n/m 已开” + 黄色 全开/全关 pill + ✕；滑入动画（透明度 0 + 下移 8px → 归位，0.28s）；计数变化时数字弹一下（缩放 1.3→1，220ms）；点 ✕ 收子面板（§1.2⑤）；点 全开/全关 批量切换本组全部开关（带 bump）。
-7. 别的球继续漂，但不许进圈：以被点球实时中心为圆心，半径 170px 内其他分类球被推开（沿连线推到 170px 外）；点开的球本身不参与推开。
-8. **065 的“子面板打开时主面板 alpha 0”在本轮的等价项**：065 的大圆盘已删，不存在主面板可隐藏；等价验收是——子面板打开时屏幕上除被点球、功能球、横条外**没有任何面板残影、灰块、圆盘边**。谁再加一层半透明遮罩或 dim 层就是错的。
-9. 切到另一颗球：直接在新球上开环；旧球恢复随机方向 20–28px/s 漂移速度（不要冻住）；旧环的功能球直接丢弃（不要留残影）。
-10. 验收：录屏里点球后它变黄放大、上下浮动；功能球从它中心一颗颗弹出来围成圈（去广 7 颗不重叠）；横条在球下方，字不压圈；别的球漂到圈边被推开；切球时旧球恢复漂移。
+**③ 分类（Arue 的定义，阈值写死）**
 
-**⑤ 收子面板：收起瞬间分类球立刻弹飞，功能球追着它缩回去吸进去**
+1. 点按：按下到抬起 <0.25s，且位移 <10pt → 落点画点按标记。
+2. 按压：按下后 0.5s 内未抬起、位移 <10pt → 第 0.5s 时画按压圆环（不等抬起，先画出来）；抬起后标记按 1.0s 淡出。
+3. 滑动：移动中峰值速度 >500pt/s，抬起时画整条路径 + 箭头 + “滑动”。
+4. 拖动：移动持续 >0.25s 且峰值速度 ≤500pt/s → 沿路径实时画连续实线，抬起时补 “拖动” 标签。
+5. 分类用峰值速度判滑动/拖动，不用平均速度；一次手势只判一种类型，不许同时出两个标签。
 
-1. 收起（点被点球 / 点 ✕ / 点空白处）的一瞬间，**分类球立刻受力弹飞，不等功能球收完**：随机方向、速度 100–520px/s（`sp = 100 + intensity·420`，intensity 随机 0.2–1.0）+ 果冻抖动（jelly=intensity，kickPop 0.6s）；球同时变回玻璃色（黄色 class 立即移除）。
-2. 功能球收回：取消它们正在跑的弹出动画，逐帧追向飞走的分类球的**实时**中心（不是收起那一刻的位置）：每帧按 `k = 1 − exp(−dt·14)` 向目标插值；边追边缩小、边追边变淡（缩放 = clamp(距离/110, 0.15, 1)，透明度同值）；距离 < 12px 时移除；全部吸完后隐藏环与横条（用 ringGen 世代号守卫：新环建起来后旧收回流程不许再碰 UI）。
-3. 横条同时淡出（0.28s），不要等功能球收完。
-4. 收回过程中功能球与横条不许再响应点按（pointer-events 关掉 + closing 标志守卫）；点按分类球可立即再打开（新环建起时清空收回队列）。
-5. 验收：录屏里点收起的同一帧分类球就飞出去了（不是等 420ms 后才动）；功能球追着它越变越小吸进去；横条同步淡出；球变回玻璃色。
+**④ 开关（BHSwitch_touch_trail，默认 ON，挂面板里）**
 
-**⑥ 收回全部：点空白处（无子面板时），4 颗球依次加速飞回入口球、缩小吸进去，入口球弹回来**
+1. BHSettingsKeys.h 加一行 `#define BHKeyTouchTrail @"BHSwitch_touch_trail"`（第 13 行）；现有 12 行一字不许动。
+2. BHSettings.m 的 `BHAllKeys` 里加 `BHKeyTouchTrail`（注册默认 YES）；文件头注释“12 个开关”改成“12 个功能开关 + 1 个轨迹开关”。`BHSwitchEnabled` 对未注册 key 也返回 YES（L31–32）是兜底，不是注册的替代。
+3. 面板里能关：横条（`buildBarForGroup`）加一个“轨迹”pill（在 全开/全关 pill 右侧），文字“轨迹开/轨迹关”，点一下切换 `BHSetSwitch(BHKeyTouchTrail, !BHSwitchEnabled(BHKeyTouchTrail))`，状态立即同步；打开任一分类组时 pill 状态与开关一致。
+4. 轨迹开关不是第 13 个功能开关：不许把它塞进 4 个分类组的 items 里，不许计入横条 n/m 已开，不许出现在 全开/全关 的批量切换里，不许在 Tweak.xm 里加门控——它只管 overlay 绘制 + 日志。
+5. 关掉后：不画任何标记、不写任何 `trail:` 日志行；观测器可保留挂载但处理函数入口直接 return（不许摘了重挂来回折腾）。
 
-1. 触发：无子面板打开时点空白处（stage 上除球/环/横条外的区域）。有子面板时点空白处只收子面板（§1.2⑤），不走本条。
-2. 4 颗分类球依次飞回入口球位置（入口球左上角 `x = W−10−56, y = 0.42H`）：每颗延迟 gi×0.05s 依次出发，时长 0.45s，**加速缓动**（easeIn，`ce = ct²`，越飞越快）；边飞边缩小（缩放 = 1 − 0.65·ce，收到 0.35）+ 透明度到 0；到点后球隐藏。
-3. 全部收完 → 入口球弹回来（重新播放入场动画：缩放 0.4→1 + 呼吸恢复），分类球容器隐藏，状态回到“只剩入口球”。
-4. **收回过程点按全部锁住**：收回进行时任何点按（入口球、分类球、空白处）都不响应，直到收完入口球回来。
-5. 验收：录屏里点空白处后 4 颗球一颗接一颗加速飞回右边小球、越飞越小吸进去；收完小球弹回来；收回中途乱点没反应。
+**⑤ 日志（每种手势一行，录屏可对照）**
 
-**⑦ 宿主窗口 + 玻璃 + tint（沿用 065，一字不改）**
+1. 每种已分类手势写一行 BHOverlay.log（BHLog 自带时间戳）：`trail: type=<点按|按压|滑动|拖动> from=<x,y> to=<x,y> dur=<秒> vpeak=<pt/s>`；点按/按压的 from==to（起止同一坐标）。
+2. 开关切换记一行：`trail: switch=<on|off>`。
+3. 轨迹窗创建记一行：`trail: window installed level=2001 interaction=NO`。
 
-1. `bhHostWindow` 沿用 065 修法：不认 key，排除自身 gBHWindow、hidden、非 normal level、非全屏，优先 rootViewController 是 `BluedBaseTabbarController`，否则 level 最低、面积最大；一个都没有才 nil 走退路。
-2. 玻璃沿用 065：iOS 26+ 优先 `UIGlassEffect`；`render:` 行须出现 `branch=host glass=UIGlassEffect` 才是修好。
-3. tint 亮 0.08 / 暗 0.06、dim 0.05，不动（065 已证明灰色不是 tint 的问题）。
-4. 候选日志保留：每次点按记一行全部候选（class/level/frame/key/hidden/root），`host chosen:` 行记选中窗口的 class + root + key（key=0 也要选中并记下来，不要当成失败）。
+**⑥ 验收见 §2 第 5–7 条。**
 
-**⑧ 12 个开关接线（沿用 060，一处不许动）**
-
-| 分类 | 功能 | BHSwitch_ key | 默认 |
-|---|---|---|---|
-| 消息 | 防撤回 · 闪照转正常 | `msg_recall`（门控 `GJIMSessionService -p_handlePushPackage:` type=55 与 type=24 两个分支） | ON |
-| 消息 | 消息小标签 | `msg_label` | ON |
-| 去广 | 去开屏广告 | `no_splash` | ON |
-| 去广 | 去身边广告 | `no_nearby_ad` | ON |
-| 去广 | 去交友横幅 | `no_dating_banner` | ON |
-| 去广 | 去轮播广告 | `no_carousel` | ON |
-| 去广 | 身边列表去广告 | `no_nearby_list_ad` | ON |
-| 去广 | 访客广告过滤 | `no_visitor_ad` | ON |
-| 去广 | 底栏净化 | `clean_tabbar` | ON |
-| 特权 | 本地 SVIP | `local_svip` | ON |
-| 特权 | 特权全开 | `privilege_all` | ON |
-| 相册 | 相册保存解锁 | `album_save` | ON |
-
-1. 开关读写仍走 `BHSettings`（`BHSwitchEnabled` / `BHSetSwitch`）；关 → `%orig`（060 逻辑不动）。
-2. Tweak.xm 的 31 处门控一处不许动（SHA 必须仍为 `5393c47c8f78…`）；本轮只改 BHOverlay.m（及必要的 BHOverlay.h）。
-3. 功能球点按切换开关后，横条计数（n/m）与 全开/全关 pill 立即同步更新。
-
-**⑨ 文字与布局红线**
-
-1. 功能标签始终居中于内点（`label.frame = dot.bounds`），不许压圆圈、不许两两重叠（去广 7 颗环半径 110，相邻弧距约 98.7px，48px 球 + 8px 间隔，满足）。
-2. 横条文字（分类全名 + n/m 已开）不许溢出 pill、不许被 ✕ 盖住。
-3. 分类球的 2 字名与图标上下居中，不许顶出圆圈。
-
-**⑩ 日志（[BHOverlay] 写文件 + 屏幕坐标统一）**
-
-1. 日志同时写沙盒 `Documents/BHOverlay.log`（路径见 §1.2⑩第 4 条），build tag 改 `066-20261206`。
-2. `render:` 行保留 065 格式：`render: branch=host|fallback glass=UIGlassEffect|UIBlurEffect|none tintAlpha=… dimAlpha=… host=…`；三次点按都应为 `branch=host glass=UIGlassEffect`。
-3. tick 行（面板打开期间每 60 帧一记，全部屏幕坐标）：`tick# ball=<入口球中心|hidden> balls={<4 球中心>} open=<gi|none> ring=<环中心|none> off=<环中心−被点球心|none> subOff=<横条中心−被点球心|none>`；夹紧范围内 off/subOff 应 ≈0，球到边上时等于夹紧距离；**off/subOff 字段保留，不许删**；无子面板时 ring/off/subOff 记 `none`（不许再出现 064 以前的 `panel=nil` 式含糊字段）。
-4. 日志完整路径：`/var/mobile/Containers/Data/Application/<Blued UUID>/Documents/BHOverlay.log`（Filza / 巨魔沙盒浏览器直接看）。
-
-### 1.3 编译与交付
+### 1.5 编译与交付
 
 - 沙盒 Theos：`make -j1 package DEBUG=0`（release）。产物 deb/dylib/plist。
 - 编译失败：读日志修，同一错误最多修两轮；修不好如实报，不猜。构建产物不得进 Ai-TuTu。
 - 三件套推到 TanTa `bluedhush-exchange/builds/`，覆盖写 `BluedHush.deb` / `BluedHush.dylib` / `BluedHush.plist`（不要带版本号后缀）。
-- 改动的源码推回 Ai-TuTu `projects/bluedhush/`（git，main 分支；只改本项目文件；提交信息 `bluedhush: free-floating panel, no disc (066)`）。
-- 结果文件推到 TanTa `bluedhush-exchange/results/task-066-panel-free.md`。
-- `kBHBuildTag` 改成本轮 `066-20261206`。
+- 改动的源码推回 Ai-TuTu `projects/bluedhush/`（git，main 分支；只改本项目文件；提交信息 `bluedhush: touch trail + closeAll restores touches + press spring (067)`）。
+- 结果文件推到 TanTa `bluedhush-exchange/results/task-067-touch-trail.md`。
+- `kBHBuildTag` 改成本轮 `067-20261207`。
 
 ## 2. 验收
 
-1. 无大圆盘：录屏里屏幕上没有任何圆盘、方块、整屏 dim；4 颗球在整页自由漂（可到屏幕任何位置）；两球靠近推开不重叠（录屏核对）。
-2. 弹出动画：录屏里点入口球后 4 颗球从右边小球里带回弹飞出来（逐颗错开），不是从左上角、不是凭空出现；入口球在分类球出现后消失（录屏核对）。
-3. 点开子面板：被点球变黄放大 1.15 倍、上下浮动；功能球从它中心一颗颗 Q 弹出来围成圈（去广 7 颗半径 110、不重叠）；横条在球下方，字不压圈；别的球漂到圈边被推开 170px（录屏核对）。
-4. 收子面板：录屏里点收起的同一帧分类球就弹飞（随机方向 100–520px/s）；功能球追着它越变越小吸进去；横条同步淡出；球变回玻璃色（录屏核对）。
-5. 收回全部：录屏里点空白处后 4 颗球一颗接一颗加速飞回右边小球、越飞越小吸进去；收完小球弹回来；收回中途点按无反应（录屏核对）。
-6. 真玻璃：沙盒日志 render: 行三次点按三次都是 `branch=host glass=UIGlassEffect`；录屏里球是玻璃质感、列表字迹透出来、球外无灰块（录屏 + 日志核对；仍是 fallback/glass=none 即未通过）。
-7. 防死局不退化（063/064/065 硬性验收仍在）：验证、0.3s recheck、1s 看门狗、一次点按终态只许“分类球可见”或“入口球回来”——录屏里绝不许再出现“没球也没面板”的状态；宿主窗口解析失败仍走退路 + 30% tint。
-8. 回归：12 开关门控未退化（Tweak.xm SHA 未变，BHSwitchEnabled 仍 31 处）；入口球开面板前静止、手指拖动正常。
-9. 日志落文件：沙盒 `Documents/BHOverlay.log` 有新 render 行 + 新 tick 行（off/subOff 字段在），build=066-20261206（Arue 翻沙盒核对；没有文件即未通过）。
-10. 未改动 fkj hook 的目标方法签名与替换逻辑；未碰原版 dylib、宿主 IPA、老师材料；未碰 LiveContainer 与其他项目。
-11. 编译无错误（警告可留，列出数量）。
+1. 收回还触摸（事一，必过）：真机上打开面板 → 点空白处收回全部 → 在 Blued 身边列表上下滑动、点进一个直播间、点底栏切换到“我的”再切回来，三项都正常；悬浮球仍能点开面板。任一项不行即未通过。
+2. 收回日志（事一，必过）：沙盒日志里收回后出现 `closed: ok`（或等价的三项全满足行），且 `gBHWindow frame` 是 56×56、host key=1；再做一次退路复现：杀一次宿主窗口解析（或在日志里确认一次 `branch=fallback` 的打开），收回后同样 `closed: ok`、页面可操作。
+3. 按压回弹爆开（事二，必过）：录屏里点入口球：按下瞬间球缩小变暗（0.85），松手回弹带超调，再爆开分出 4 颗分类球（easeOutBack，逐颗错开）；按下后拖走不松手，球跟着手指走、抬起后不爆开；`logCandidates` 一次点按只出现一次。
+4. 回归（事二，必过）：入口球拖动仍正常（拖到新位置、杀进程重进位置还在）；呼吸动画按压后恢复；066 的弹出/收回/漂移/推开/横条全部行为不变。
+5. 操作轨迹四种手势（事三，必过）：真机上面板关闭状态，在身边列表上逐个做：快速点一下、按住 1 秒、快速划一下、慢慢拖一下；录屏里四种标记 + “点按/按压/滑动/拖动”文字都看得清，类型判得对；日志里四行 `trail:`，时间戳与录屏动作对得上。
+6. 轨迹开关（事三，必过）：面板里把轨迹关掉 → 再做四种手势，录屏里无标记、日志里无新 `trail:` 行；再打开，轨迹恢复；12 个功能开关的 n/m 计数与 Tweak.xm SHA 不变。
+7. 轨迹不挡触摸（事三，必过）：轨迹开着的状态下重复第 1 条的三项页面操作，全部正常；轨迹窗的 rootView 与子视图 userInteractionEnabled 全是 NO（结果 §1 贴核对行号）。
+8. 真玻璃 + 防死局不退化：`render:` 行仍是 `branch=host glass=UIGlassEffect`；063/064/065 防死局（验证、0.3s recheck、1s 看门狗、终态只许“分类球可见”或“入口球回来”）全部保留。
+9. 回归：12 开关门控未退化（Tweak.xm SHA 未变，`BHSwitchEnabled` 仍 31 处）；066 的 6 项 UI（满屏漂、飞出、Q 弹环、收回弹飞、收回全部、玻璃）不变。
+10. 日志落文件：沙盒 `Documents/BHOverlay.log` 有新 `closed:` 行 + 新 `trail:` 行，build=067-20261207（Arue 翻沙盒核对；没有文件即未通过）。
+11. 未改动 fkj hook 的目标方法签名与替换逻辑；未碰原版 dylib、宿主 IPA、老师材料；未碰 LiveContainer 与其他项目。
+12. 编译无错误（警告可留，列出数量）。
 
-## 3. 回（results/task-066-panel-free.md，推到 TanTa 的 bluedhush-exchange/results/）
+## 3. 回（results/task-067-touch-trail.md，推到 TanTa 的 bluedhush-exchange/results/）
 
 - §0 基线核对结果（逐项）。
-- §1 修法：① 065 现状核对结论（代码行号证据 + 065 日志逐行引用）；② 每项改了哪里（文件 + 行号），按 §1.2 的 10 个编号逐项写；③ 日志文件完整路径 + render 行格式 + 新 tick 行格式 + Arue 怎么翻沙盒找。
+- §1 修法：① 事一核对结论（代码行号证据 + 定序 bug 的 before/after 行号）；② 事二改了哪里（文件 + 行号，含删掉的 tap 识别器）；③ 事三观测器挂点 + `cancelsTouchesInView` / `delaysTouchesBegan` 实际值 + 轨迹窗核对 + 开关接线（BHSettingsKeys.h 行号 + BHAllKeys 行号）；④ 日志文件完整路径 + `closed:` / `trail:` 行格式 + Arue 怎么翻沙盒找。
 - §2 验收逐项结论（已证实/未证实；未证实的写明原因；全部 UI 项均需真机录屏 + 沙盒日志，静态核对不能算通过）。
 - §3 未闭合项（如有）。
 - §4 三件套 SHA + 大小 + Ai-TuTu 提交 SHA。
@@ -171,10 +137,10 @@
 
 ## 4. 执行边界
 
-- 只做本任务书的事（拆圆盘 + 自由漂浮 + 弹出/收回动画 + 沿用 065 的宿主窗口/玻璃/防死局）；不动 BHSettings.* 与 Tweak.xm 的门控；不做真机测试（真机由 Arue 测，日志由他贴回）。
-- 063/064/065 的防死局（验证、0.3s recheck、1s 看门狗、终态只许“分类球可见”或“入口球回来”、日志落 Documents/BHOverlay.log）不许回退。
+- 只做本任务书的三件事（收回还触摸 + 按压回弹爆开 + 操作轨迹 + 沿用 066 的面板/玻璃/防死局）；BHSettingsKeys.h 与 BHSettings.m 只加轨迹开关 1 个 key，不动 12 个开关；不动 Tweak.xm；不做真机测试（真机由 Arue 测，日志由他贴回）。
+- 063/064/065 的防死局（验证、0.3s recheck、1s 看门狗、终态只许“分类球可见”或“入口球回来”、日志落 Documents/BHOverlay.log）不许回退；066 的 6 项 UI 行为不许回退。
 - 原版 dylib（`/root/bluedhush/BluedHush_5.19.4_1031-0011.dylib`）、宿主 IPA、老师的 dylib/deb/zip 绝不复制、绝不推任何公开仓库。
 - 不出现、不使用、不记录任何真实激活码值。
 - 不碰 TanTa 的 builds/ 与 instructions.md 以外的文件；不碰 Ai-TuTu 里 `projects/livecontainer-autopip/` 与其他 AI 的项目文件夹。
-- 新 UI 代码只用公开 UIKit API；不猜宿主私有 API；不 hook 除 Tweak.xm 已有目标外的宿主方法。
+- 新 UI 代码只用公开 UIKit API；不猜宿主私有 API；不 hook 除 Tweak.xm 已有目标外的宿主方法；观测器只读手势，不许拦截触摸。
 - 推送失败即停并如实报告，不得换仓库、换分支、改文件名绕过。
