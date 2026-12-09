@@ -1,7 +1,8 @@
 # 完整探针版任务书（PROBE-BUNDLE-20261210，探针一次性补齐轮）
 
+- **REV1 修订（2026-12-10 00:32，Arue 拍板）：基线 REV20 `c3851e2` → REV22 `a7102a2`；恢复目标 REV20 → REV22；探针与插件共存一版，测完不用回退。其余 21 条探针内容不变。初版推送 commit `471e94df`（265 行，SHA `7ee40a75…`）作废，以本 REV1 为准。**
 - task_id: 完整探针版 · build tag `074R21P2-20261210`
-- 基线：Ai-TuTu 提交 `c3851e289eb9ba4b4f2ae74f469917caaf9b87ad`（074 REV20 代码提交，P-1 探针原基线；起草前已核对父子关系与 REV20 验收记录一致）
+- 基线：Ai-TuTu 提交 `a7102a2eafaecf884b633080772cf9ff2047cf5c`（074 REV22 代码提交，面板重组提交，父 `f22777a`，main 合并 `05992cf`；REV1 修订时用 GitHub API 实测 rev22 分支 HEAD 为 `f95210e7`，其历史含该提交）
 - 结果文件：TanTa `bluedhush-exchange/results/task-probe-bundle.md` + 构建日志 `bluedhush-exchange/results/task-probe-bundle-build.log`
 - 编译：沙箱（Altare sg-sgp04，`make -j1 package DEBUG=0 MODULESFLAGS= ARCHS=arm64`），不走 GitHub Actions；三件套归档 TanTa `bluedhush-exchange/probe-bundle/`（探针版单独目录，见 §4）
 - **本轮只写探针 + 日志可靠性修法，不写任何修法。** 21 条探针采完、判定写死之后，下一轮才写修法任务书。**不许在本轮顺手把 P-1b（heightForRow 返 0.0）、P-2 试探（p_shouldShowRecommendModule 返 NO）、P-3 换数组（传 `@[]`）、同城方案 A/C、聊天卡片闪修法中的任何一条做了**——做一条即验收不过。
@@ -14,6 +15,7 @@
 - 2026-12-09 23:03 立规：「探针什么什么的要一次性补齐，不要后面老是时不时补探针下一版本删探针，麻烦死，要做就做齐，功能全做好了完善了，再去去除这些乱七八糟的。」即：探针只出一个完整版，一次补齐所有待探问题；去除只做一次，等功能全做好完善之后。
 - 2026-12-10 00:06 纠正（日志缺陷是我们的错）：Arue 发来的 BHOverlay 日志是整份文件原样发、不是复制粘贴——文件只有 15 秒内容、首行半截、启动行全缺，是我们插件日志没写好，不是他发少了。探针版开工前先修日志可靠性（见 §1）。
 - 2026-12-10 00:08 Arue 亲口：「继续执行」——即本清单（21 条）开工。
+- 2026-12-10 00:32 Arue 拍板（REV1 基线改 REV22）：「改成 REV22 基线，探针和插件一起。」理由：探针是编进插件里的（不是独立 dylib），REV20 基线没有 6 球面板和 FLEX 融合，测完还得回 REV20；改 REV22 后探针版 = 完整插件（6 球面板 + FLEX 都在）+ 21 条探针，测完不用回退。
 
 ### 0.2 P-1 未证实（A 组全部问题输入）
 
@@ -31,7 +33,7 @@
 
 - 清单全文 `probe-bundle-requirements.md`（228 行，SHA `e4449dec…`）：21 条（A 组 10 条 + B 组 5 条 + C 组 4 条 + D 组 2 条），每条写清探什么、为什么、形式、判定标准、探完解锁哪个修法、证据现状。**本任务书 §2 以该清单为准，缺一条即验收不过。**
 - §5 已闭合、不用新探针的 5 项（完整版只需复核，不必新立探针）：① 约束清单 109/101 均不在内；② dump 行网格（嵌套表 5 行、卡片行 row 2 视图顺序、hidden=1）；③ 我的页蓝卡 3/3 hidden=1、聊天卡片全 hidden=1、SuperCall 0 实例；④ 同城页完整层级已钉死、FLEX 四次点选逐项对上 dump；⑤ 白块 277 = 109+101+67，所谓“白块”实为 `BDNearbyHeaderView` 自身淡黄底，切换器可见性随滚动/数据态变化（U-6 已闭合）。
-- 当前现状（2026-12-10 00:03）：面板重组已真机通过（去广 6 个页面球，无重叠）；白块仍 277；同城仍在；REV20 三件套磁盘上已无副本（恢复用 REV20 需从 TanTa 历史取回或重编，见 §4）。
+- 当前现状（2026-12-10 00:33，REV1 修订时）：面板重组已真机通过（去广 6 个页面球，无重叠，rev22 提交 `a7102a2`）；白块仍 277；同城仍在；恢复目标是 REV22 三件套（在 `~/workspace/your_files/`，deb `d5f0ca8d…`、dylib `793031ff…`），不再是 REV20；REV20 三件套磁盘上已无副本（见 §3.4）。
 
 ### 0.6 076 类表基线（写探针前先查表，行号以表原文为准）
 
@@ -65,8 +67,8 @@
 
 ### 1.2 修法要求（只动日志写盘与导出路径）
 
-1. 先读 REV20 代码里的日志实现（`BHLog` 定义与声明、日志文件路径、写盘方式、取证球导出路径），定位三处缺陷各自的根因并写进结果文件：① 文件为什么只剩十几秒内容（轮转？截断重建？只导出尾巴？）；② 首行为什么是半截行；③ 启动时为什么没有启动行。根因没定位就动手，等于再猜一次。
-2. 启动时写启动头（`%ctor` 或首次日志写入时，写一次，不许每行重复）：至少含 `probe log boot build=074R21P2-20261210 base=c3851e2` + 注入成功标记 + 启动时间戳。启动头必须是导出文件的第 1 行。
+1. 先读 REV22 代码里的日志实现（`BHLog` 定义与声明、日志文件路径、写盘方式、取证球导出路径），定位三处缺陷各自的根因并写进结果文件：① 文件为什么只剩十几秒内容（轮转？截断重建？只导出尾巴？）；② 首行为什么是半截行；③ 启动时为什么没有启动行。根因没定位就动手，等于再猜一次。
+2. 启动时写启动头（`%ctor` 或首次日志写入时，写一次，不许每行重复）：至少含 `probe log boot build=074R21P2-20261210 base=a7102a2` + 注入成功标记 + 启动时间戳。启动头必须是导出文件的第 1 行。
 3. 日志文件不截断、不丢头：写盘用追加模式，不许每次启动截断重建、不许轮转丢头；每行一次写完（单次 `fwrite` + `fflush`，不许一行分两次写）；取证球导出必须从文件第 1 字节起整份导出，按行边界切分，不许只导尾巴切片、不许从中间截断。
 4. 每条探针的 `installed=1` 行必须在同一次启动的日志里出现（见 §2 各条）；安装失败记 `installed=0 reason=…`，同样不许丢。
 5. 修完先自验（沙箱侧，见 §5）：模拟一次启动，导出日志，首行必须是启动头、末行必须是完整行、无半截行、5 条方法探针 `installed=1` 行齐全。自验不过不许交真机。
@@ -81,7 +83,7 @@
 
 **总原则：只记录，不改值。** 每个探针替换的语义都是：先调原实现（保存的 orig IMP，不调方法名），取到原返回值后记一行日志，再把原返回值原样返回（void 方法调完原实现再记日志）。**开关全关状态也跑**——探针不读任何开关（本轮不新建 `BHSwitch_no_scene_match`，不许读一个不存在的开关），开关状态不影响探针记录。
 
-**探针代码组织（定死）：** P-1 的 7 条探针（A3–A8）从 main 历史原样取回 `BHProbeP1.h/.m`（删除提交 `00922291` / `8253183e` 的父提交 `3c71d36` 上存在；执行时用 git 核对该提交上两文件存在、内容与 P-1 验收报告一致——7 条探针全在、日志格式逐字一致；取回失败就停下来报，**不许凭记忆重写探针代码**）。新增探针（A9、A10、B4、C4、D1、D2）新建隔离文件 `BHProbeBundle.h/.m`，Tweak.xm 安装表接线。**REV20 的 sweep / 三态目标 / #5 改写 / y109 修法 / M-4 / M-3 / P-A 取样器，一字不动**，唯一允许的既有代码改动是 P-1e 约束清单的那一行只读调用点（沿用 P-1 任务书 §1.5.2，已在取回的代码里；不许再加第二处）。
+**探针代码组织（定死）：** P-1 的 7 条探针（A3–A8）从 main 历史原样取回 `BHProbeP1.h/.m`（删除提交 `00922291` / `8253183e` 的父提交 `3c71d36` 上存在；执行时用 git 核对该提交上两文件存在、内容与 P-1 验收报告一致——7 条探针全在、日志格式逐字一致；取回失败就停下来报，**不许凭记忆重写探针代码**）。新增探针（A9、A10、B4、C4、D1、D2）新建隔离文件 `BHProbeBundle.h/.m`，Tweak.xm 安装表接线。**REV22 的 sweep / 三态目标 / #5 改写 / y109 修法 / M-4 / M-3 / P-A 取样器，一字不动**，唯一允许的既有代码改动是 P-1e 约束清单的那一行只读调用点（沿用 P-1 任务书 §1.5.2，已在取回的代码里；不许再加第二处）。
 
 ### 2.1 A 组：白块 P-1（10 条，A1–A10）
 
@@ -107,11 +109,11 @@
 
 ### 2.2 B 组：同城分页（5 条，B1–B5）
 
-**B1：分页器 owner——`BDNearbyScrollView` 的 `delegate` 是谁、父 VC 是哪一个类（FLEX 现场查，不进探针版代码）。** 探什么：`BDNearbyScrollView.delegate` 的类名 + 持有该 scroll view 的父 VC 类名。为什么：方案 A 的 hook 点未定。表内没有 `BD nearbyViewController` 类；`BD nearbyScrollView` 本身只有 5 个方法（L10112–10116），无建页、`setContentSize:`、`setPagingEnabled:`。形式：FLEX 现场查（只读探针）——点选 `BD nearbyScrollView` 后看对象详情（delegate 属性、所属 VC）；或 FLEX 视图层级树里找持有该 scroll view 的 VC 类名。**在当前已装的 REV22（含 FLEX）上另做，见 §3.2 决策 (a) 与 §5 取证脚本第一段。** 判定标准：delegate 类名 + 父 VC 类名明确写出；写不出 = 方案 A 仍不能动手。探完解锁：方案 A 数据层摘页（让分页器只有 1 页）的 hook 点。证据现状：必须新探针（FLEX 现场查，Arue 真机操作）。表内找不到，不要猜。
+**B1：分页器 owner——`BDNearbyScrollView` 的 `delegate` 是谁、父 VC 是哪一个类（FLEX 现场查，不进探针版代码）。** 探什么：`BDNearbyScrollView.delegate` 的类名 + 持有该 scroll view 的父 VC 类名。为什么：方案 A 的 hook 点未定。表内没有 `BD nearbyViewController` 类；`BD nearbyScrollView` 本身只有 5 个方法（L10112–10116），无建页、`setContentSize:`、`setPagingEnabled:`。形式：FLEX 现场查（只读探针）——点选 `BD nearbyScrollView` 后看对象详情（delegate 属性、所属 VC）；或 FLEX 视图层级树里找持有该 scroll view 的 VC 类名。**直接在探针版上做（探针版已含 FLEX 融合），见 §3.2 与 §5 取证脚本第一段。** 判定标准：delegate 类名 + 父 VC 类名明确写出；写不出 = 方案 A 仍不能动手。探完解锁：方案 A 数据层摘页（让分页器只有 1 页）的 hook 点。证据现状：必须新探针（FLEX 现场查，Arue 真机操作）。表内找不到，不要猜。
 
-**B2：建页方法——第二页容器由哪个方法创建并加入（FLEX 现场查，不进探针版代码）。** 探什么：第二页容器（`UIView @440,0`）由哪个方法创建并加入分页内容容器；建页调用栈。为什么：方案 A 要在建页处拦住；建页方法不明，hook 点就是猜的。形式：FLEX 现场查（只读探针）+ 调用栈记录。**同样在当前已装的 REV22 上另做，见 §5 第一段。** 判定标准：方法名 + 所属类明确写出。探完解锁：同 B1。证据现状：必须新探针。表内无建页方法。
+**B2：建页方法——第二页容器由哪个方法创建并加入（FLEX 现场查，不进探针版代码）。** 探什么：第二页容器（`UIView @440,0`）由哪个方法创建并加入分页内容容器；建页调用栈。为什么：方案 A 要在建页处拦住；建页方法不明，hook 点就是猜的。形式：FLEX 现场查（只读探针）+ 调用栈记录。**同样直接在探针版上做，见 §5 第一段。** 判定标准：方法名 + 所属类明确写出。探完解锁：同 B1。证据现状：必须新探针。表内无建页方法。
 
-**B3：`BDDiscoveryViewController` 的双重身份验证（FLEX 现场查，不进探针版代码）。** 探什么：它既是同城表数据源，又是分页 delegate 吗？为什么：表内方法全对得上（`tableView:numberOfRowsInSection:` L52761、`tableView:cellForRowAtIndexPath:`、`tableView:heightForRowAtIndexPath:`、`p_updateAdvertisementBannerWithCompletion:`、`loadDynamicIfNeed` / `p_fetchDynamicWithCompletion:`、`insertExtraDynamic`；分页相关 `scrollViewWillEndDragging:withVelocity:targetContentOffset:` L52745、`scrollViewDidEndDecelerating:` L52741、`scrollStop`、`didScrollToIndex:`），但“数据源 = 该 VC”尚未经运行时验证；且它是数据源兼分页 delegate 还是仅同城表 VC，表里无法区分。形式：FLEX 对象检查（只读探针）——核对 `BD nearbyScrollView.delegate` 的类；或运行时看 `scrollViewWillEndDragging:` 被调时 `scrollView` 参数是不是 `BD nearbyScrollView`。**同样在当前已装的 REV22 上另做，见 §5 第一段。** 判定标准：是 / 否写死。探完解锁：方案 C 钳制逻辑的过滤条件（必须先判 `scrollView` 是不是 `BD nearbyScrollView` 再钳制，否则会把同城表上下滑也锁死）。证据现状：必须新探针。表内方法全对得上 ≠ 运行时身份证实。
+**B3：`BDDiscoveryViewController` 的双重身份验证（FLEX 现场查，不进探针版代码）。** 探什么：它既是同城表数据源，又是分页 delegate 吗？为什么：表内方法全对得上（`tableView:numberOfRowsInSection:` L52761、`tableView:cellForRowAtIndexPath:`、`tableView:heightForRowAtIndexPath:`、`p_updateAdvertisementBannerWithCompletion:`、`loadDynamicIfNeed` / `p_fetchDynamicWithCompletion:`、`insertExtraDynamic`；分页相关 `scrollViewWillEndDragging:withVelocity:targetContentOffset:` L52745、`scrollViewDidEndDecelerating:` L52741、`scrollStop`、`didScrollToIndex:`），但“数据源 = 该 VC”尚未经运行时验证；且它是数据源兼分页 delegate 还是仅同城表 VC，表里无法区分。形式：FLEX 对象检查（只读探针）——核对 `BD nearbyScrollView.delegate` 的类；或运行时看 `scrollViewWillEndDragging:` 被调时 `scrollView` 参数是不是 `BD nearbyScrollView`。**同样直接在探针版上做，见 §5 第一段。** 判定标准：是 / 否写死。探完解锁：方案 C 钳制逻辑的过滤条件（必须先判 `scrollView` 是不是 `BD nearbyScrollView` 再钳制，否则会把同城表上下滑也锁死）。证据现状：必须新探针。表内方法全对得上 ≠ 运行时身份证实。
 
 **B4：建页是否走 xib（新代码探针，进探针版）。** 探什么：`BD nearbyScrollView` / `BDDynamicADTopView` / `BDNewPartSliderView` 都有 `awakeFromNib`——页是否由 xib 拼出。为什么：若走 xib，方法级 hook 可能根本拦不住建页，方案 A 要换手段。形式：只读代码探针——对三个类 hook `initWithCoder:` 只记调用（先调原实现、记一行 `probe nibInit cls=%@ called=1`，装前先查 076 表核编码；`awakeFromNib` 只记不钩）。判定标准：任一类 `initWithCoder:` 被调 = 该类走 xib（`awakeFromNib` 只作旁证）；三类全程 0 次 = 不走 xib，方法级 hook 可行。探完解锁：方案 A 的实现手段选择。证据现状：必须新探针。三个关键类都有 `awakeFromNib` 只是嫌疑，不是证据。
 
@@ -135,23 +137,23 @@
 
 ## §3 基线与组织（定死，不许留给 Minis 猜）
 
-### 3.1 代码基线：REV20 `c3851e2`
+### 3.1 代码基线：REV22 `a7102a2`（REV1 修订）
 
-- 代码基线：rev20 分支提交 **`c3851e2`**（完整 hash `c3851e289eb9ba4b4f2ae74f469917caaf9b87ad`，P-1 探针原基线）。diff 相对 `c3851e2`，只改本任务书要求改的部分（§1 日志修法 + §2 探针），其余文件逐字节一致。
-- P-1 的 7 条探针代码从 main 历史原样取回（见 §2 开头）；新增探针进新建的 `BHProbeBundle.h/.m`。**REV20 的 sweep / 三态目标 / #5 改写 / y109 修法 / M-4 / M-3 / P-A 取样器，一字不动。**
-- 面板重组（去广 6 个页面球，rev22 `a7102a2`）与 FLEX 融合**不在本探针版里**——探针版是 REV20 代码 + 探针 + 日志修法，不含面板重组、不含 FLEX 开关。不要把 rev22 的改动合进来。
+- 代码基线：rev22 提交 **`a7102a2`**（完整 hash `a7102a2eafaecf884b633080772cf9ff2047cf5c`，面板重组提交，父 `f22777a`，main 合并 `05992cf`；REV1 修订时用 GitHub API 实测 rev22 分支 HEAD 为 `f95210e7`，其历史含该提交）。diff 相对 `a7102a2`，只改本任务书要求改的部分（§1 日志修法 + §2 探针），其余文件逐字节一致。
+- P-1 的 7 条探针代码仍从 main 历史原样取回（见 §2 开头，提交 `3c71d36`）；取回后对照 REV22 代码适配：REV20→REV22 之间，去广逻辑、白块相关代码未动，变的只有 FLEX 融合（`BHFlex.m` 等，随 `f22777a` 进来）与面板重组（`BHOverlay.m` +30/−18、仓库内 DESIGN.md 摘要版，随 `a7102a2` 进来）。**适配只许动探针接线，不许动 REV22 业务逻辑；取回失败或适配对不上就停下来报，不许凭记忆重写探针代码。**新增探针进新建的 `BHProbeBundle.h/.m`。**REV22 的 sweep / 三态目标 / #5 改写 / y109 修法 / M-4 / M-3 / P-A 取样器，一字不动。**
+- 面板重组（去广 6 个页面球）与 FLEX 融合**在本探针版里**——探针版 = REV22 完整插件 + 21 条探针 + 日志修法。探针与插件共存一版，测完不用回退（见 §3.4）。
 
-### 3.2 FLEX 现场查与基线取 REV20 的矛盾——决策 (a)（写死）
+### 3.2 FLEX 现场查直接在探针版上做（REV1 修订，初版决策 (a) 作废）
 
-- 矛盾：B1–B3 的 FLEX 现场查要在有 FLEX 的环境里做，但探针版基线 REV20 没有 FLEX 融合。
-- **决策 (a)（默认，执行）：FLEX 现场查（B1–B3）在当前已装的 REV22（含 FLEX）上另做，探针版只跑代码探针。** 理由：① B1–B3 不需要任何代码，纯 FLEX 只读查看，Arue 在现有机子上就能做；② 探针版基线 REV20 是 P-1 探针原基线，功能基线干净，P-1 探针代码就是按它写的，换基线要重验全部 7 条探针；③ FLEX 现场查的结果（delegate 类名、父 VC、建页方法）与基线版本无关，写进同一份结果文件即可。
-- 顺序写死（见 §5）：**先做 FLEX 现场查（REV22 在机上），再装探针版跑代码探针**——不要装了探针版（REV20，无 FLEX）才发现 B1–B3 没法做。
-- 决策 (b)（基线改 REV22）**不选**：除非执行中发现硬理由（例如 P-1 探针代码在 REV20 上无法编译通过且原因是 REV20 本身缺失某依赖），选了就要在结果文件里写清理由、并写明 FLEX 开关状态与回滚基线。没有硬理由不许擅自改基线。
+- 初版决策 (a)（FLEX 现场查在当前已装的 REV22 上另做、探针版只跑代码探针）**作废**，作废原因：Arue 2026-12-10 00:32 拍板基线改 REV22，探针版已含 FLEX 融合，B1–B3 不再需要另找一台 REV22。
+- **新决策（写死）：FLEX 现场查（B1–B3）直接在探针版上做。** 探针版 = REV22 完整插件（含 FLEX 融合，开关默认关、点选可用）+ 21 条探针；FLEX 现场查的结果（delegate 类名、父 VC、建页方法）与代码探针写进同一份结果文件。
+- 顺序写死（见 §5）：**装探针版 → FLEX 现场查 + 代码探针取证 → 闪取证，一版走完**——不再分“先 FLEX 后装探针版”两段。
+- 探针版里的 FLEX 开关状态：默认关（`BHSwitch_flex_debug` 默认关，沿用 REV22 行为）；现场查时由 Arue 手动打开，查完关掉。开关行为不许改。
 
 ### 3.3 main 同步基线（开工前先核对，基线不对就停）
 
-- main 同步基线：**必须是当前 main HEAD `f95210e7`**（完整 hash `f95210e771ae47a6408bd4265f635abf036c496a`，`bluedhush: build log [skip ci]`，2026-12-09 15:20:25Z；起草时用 GitHub API 实测，rev22 分支 HEAD 同为该提交）。
-  - 同步前先核对：main HEAD 仍是 `f95210e7`；`BHProbeP1.h/.m` 在 main 上不存在（404，起草时已核对）。
+- main 同步基线：**必须是当前 main HEAD `f95210e7`**（完整 hash `f95210e771ae47a6408bd4265f635abf036c496a`，`bluedhush: build log [skip ci]`，2026-12-09 15:20:25Z；REV1 修订时（2026-12-10 00:33）用 GitHub API 实测，rev22 分支 HEAD 同为该提交）。
+  - 同步前先核对：main HEAD 仍是 `f95210e7`；`BHProbeP1.h/.m` 在 main 上不存在（404，REV1 修订时已核对）。
   - 基线不对（main HEAD 已变、或两个死文件又回来了）就**停下来报**，不许用旧提交当同步父提交，不许树替换式提交把旧树写回 main。
   - 同步方式：以当前 main HEAD 为父提交做正常合并 / 追加提交，禁止单父提交的树替换；同步描述须把真正的同步合并（含冲突）写全。
 - 探针版分支：沿用 rev22 分支工作流（探针版提交先上工作分支再合并进 main，合并基线以 `f95210e7` 核实）；结果文件里写清工作分支名、提交 hash、合并提交 hash。
@@ -159,8 +161,8 @@
 ### 3.4 探针版三件套与恢复（见 §4）
 
 - 探针版三件套归档 TanTa `bluedhush-exchange/probe-bundle/`（单独目录，`BluedHush.deb` / `BluedHush.dylib` / `BluedHush.plist`，覆盖式不带版本号），**不覆盖** `builds/` 里的 REV22 面板重组三件套（deb `d5f0ca8d…`、dylib `793031ff…`），也不覆盖 `~/workspace/your_files/` 里的基线三件套。
-- 测完重装 REV20 恢复。**后果写明**：恢复 REV20 后，面板重组（6 页面球）与 FLEX 融合暂不在机上，等后续修法轮以 REV22 为基线合入。恢复用 REV20 三件套从 TanTa 历史取回或按 `c3851e2` 重编——Minis 在结果文件里写清取回方法（TanTa `builds/` 历史提交 hash 或重编口径），不许只写“重装 REV20”四个字。
-- 探针版若闪退，立即回滚 REV20；REV20 若也有问题，再回滚 REV17。**REV19 / REV18 / REV16 / REV14 / REV12 / REV10 / REV9 全部禁装。**
+- 测完重装 REV22 恢复。**后果写明**：恢复 REV22 后，面板重组（6 页面球）与 FLEX 融合都在机上，探针版与插件共存一版，测完不用回退。恢复用 REV22 三件套（`~/workspace/your_files/` 里的面板重组三件套，deb `d5f0ca8d…`、dylib `793031ff…`；装探针版前父侧已备份当前三件套，见 §6 安装指引），不许只写“重装 REV22”四个字，须写清三件套 SHA。
+- 探针版若闪退，立即回滚 REV22（当前面板三件套，deb `d5f0ca8d…`、dylib `793031ff…`）；REV22 若也有问题，再回滚 REV17。**REV19 / REV18 / REV16 / REV14 / REV12 / REV10 / REV9 全部禁装。**
 
 ## §4 铁律（P-1 探针铁律继承 + 本轮新增）
 
@@ -179,7 +181,7 @@
 - **新铁律 ⑱：嵌套表必须唯一识别。**
 
 本轮探针铁律（继承 P-1 任务书新铁律 ⑲–㉒ + 本轮新增 2 条，违反即不可交付）：
-- **新铁律 ⑲：探针只记录，不改值。** 每个探针替换必须先调原实现、原样返回原返回值（void 方法调完原实现再记日志）；`+cellHeight` 不许返回 0.0、`heightForRow` 不许返回 0.0、`p_shouldShowRecommendModule` 不许返回 NO、`setNearbySceneMatchingModelArray:` 不许换空数组、`#5` 不许改 constant、嵌套表 y 不许动、开关不许新建不许读写。**探针版 header 必须仍是 277**（与 REV20 一致）；若探针版 header 变成 176 / 67 / 其他值，说明探针改了行为——立即停下，先查哪条探针改了行为，不许庆祝“白块没了”。
+- **新铁律 ⑲：探针只记录，不改值。** 每个探针替换必须先调原实现、原样返回原返回值（void 方法调完原实现再记日志）；`+cellHeight` 不许返回 0.0、`heightForRow` 不许返回 0.0、`p_shouldShowRecommendModule` 不许返回 NO、`setNearbySceneMatchingModelArray:` 不许换空数组、`#5` 不许改 constant、嵌套表 y 不许动、开关不许新建不许读写。**探针版 header 必须仍是 277**（与 REV22 一致）；若探针版 header 变成 176 / 67 / 其他值，说明探针改了行为——立即停下，先查哪条探针改了行为，不许庆祝“白块没了”。
 - **新铁律 ⑳：heightForRow 探针体内禁止调 `cellForRowAtIndexPath:` / `visibleCells` / 任何建 cell 的方法。** 这是 REV10（`heightForRow` 调 `cellForRow` → 无限递归栈溢出）与 REV18（`visibleCells` 在建 cell 栈里重入建 cell → SIGABRT）两条闪退根因的红线。行识别只许用方法自带的 `indexPath` 参数 + `nearbySceneMatchingModelArray.count`（只读计数），不许用 `p_rowForData:` 以外的方法猜行号；行号与卡片行的对应关系事后用 dump 行网格三角定位，**不要猜 row=2**。
 - **新铁律 ㉑：调用栈只读前三帧，不许为“确认调用者”调任何 UIKit 方法。** 调用者判定只许用 `[NSThread callStackSymbols]` 返回的字符串做子串匹配（`tableView:heightForRowAtIndexPath:` + `TopFixView`）；栈里没有就记 `callerMatch=0`，不许补调其他方法去追调用者。
 - **新铁律 ㉒：P-1b / P-2 试探 / P-3 换数组 / 同城方案 A/C / 聊天卡片闪修法不在本轮。** P-1 不通过时的 fallback（直接钩 TopFix `heightForRow` 返 0.0）、P-2 试返回 NO、P-3 传空数组、同城数据层摘页与钳制掏空、聊天卡片闪的三条修法方向，全部留给下一轮；本轮结果文件只写“下一步建议”，不许在本轮代码里出现这些替换的影子（连注释掉的代码也不许留）。
@@ -191,19 +193,19 @@
 ### 5.1 沙箱验收（代码侧，不上真机也能验；缺一项即不可交付）
 
 - **探针 21 条全在**：A1–A10 / B4 / B5（基线）/ C4 / D1 / D2 各自的安装函数、替换函数、安装确认行、汇总行全部存在（grep 证实，逐项列出行号）；B1–B3 是 FLEX 现场查、无代码，见 §5.3。
-- **只读性**：每个探针替换体内先调 orig、原样返回原返回值（逐项读代码核对，写进结果文件）；`+cellHeight` 替换体内无 `return 0.0`、`heightForRow` 替换体内无 `return 0.0`、`p_shouldShowRecommendModule` 替换体内无 `return NO`、`setNearbySceneMatchingModelArray:` 替换体内无 `@[]` / `nil` 替换传入参数；`BHSwitch_no_scene_match` 全仓 0 命中（本轮不新建开关）；`#5` 改写逻辑与 REV20 diff 为空（除取回代码里已有的那一行只读调用点外，`BHRemoveSweep.m` 其余 diff 为空）。
+- **只读性**：每个探针替换体内先调 orig、原样返回原返回值（逐项读代码核对，写进结果文件）；`+cellHeight` 替换体内无 `return 0.0`、`heightForRow` 替换体内无 `return 0.0`、`p_shouldShowRecommendModule` 替换体内无 `return NO`、`setNearbySceneMatchingModelArray:` 替换体内无 `@[]` / `nil` 替换传入参数；`BHSwitch_no_scene_match` 全仓 0 命中（本轮不新建开关）；`#5` 改写逻辑与 REV22 diff 为空（除取回代码里已有的那一行只读调用点外，`BHRemoveSweep.m` 其余 diff 为空）。
 - **红线**：`heightForRow` 探针体内 `cellForRowAtIndexPath:` / `visibleCells` 0 命中（grep 证实，注释提及也不许有）；`BHProbeP1.m` 与 `BHProbeBundle.m` 内 `cellForRowAtIndexPath:` 0 命中。
 - **编码**：全部探针的安装前编码核对全部在代码里（结构化比对 + 运行时二次核），不匹配拒绝安装并记日志（代码里有拒绝分支，grep 证实）。
 - **BHLog**：本轮新增的每一处 `BHLog` 调用占位符数 == 实参数（逐项列出对照表，含约束清单行——8 对 8）；编译 0 warning（`NS_FORMAT_FUNCTION` 已启用）。
-- **安装唯一性**：每个方法只装一套钩子（`synchronizeTopHeaderWithHeight:` 只有 REV20 的 r18 一套，grep 证实无第二套）；`+cellHeight` 装在元类上（`class_getClassMethod` / `object_getClass`，代码里写明）。
-- **日志修法自验**：模拟一次启动，导出日志，首行必须是启动头（`probe log boot build=074R21P2-20261210 base=c3851e2`）、末行必须是完整行、无半截行、5 条方法探针 `installed=1` 行齐全。自验不过不许交真机。
+- **安装唯一性**：每个方法只装一套钩子（`synchronizeTopHeaderWithHeight:` 只有 r18 一套，grep 证实无第二套）；`+cellHeight` 装在元类上（`class_getClassMethod` / `object_getClass`，代码里写明）。
+- **日志修法自验**：模拟一次启动，导出日志，首行必须是启动头（`probe log boot build=074R21P2-20261210 base=a7102a2`）、末行必须是完整行、无半截行、5 条方法探针 `installed=1` 行齐全。自验不过不许交真机。
 - 构建：干净检出，`make -j1 package DEBUG=0 MODULESFLAGS= ARCHS=arm64`，0 error；三件套 SHA 重核并记录；构建日志全文归档。
 - main 同步核对：同步提交的父提交链须以 `f95210e7` 为基线（merge_base 核实）；同步后 `BHProbeP1.h/.m` 在 main 上的状态写清（探针版分支上有、新 main HEAD 上仍不存在——探针代码只进探针版分支，不许借同步把探针文件带进 main）；main 与工作分支的树比对（排除 `.theos` 与 `BUILD-LOG.md`）除同步提交本身外全部一致。
 - 结果文件数字逐项实测复核，错的记下来；行号须按新文件实测重算。
 
 ### 5.2 第一关（真机，崩溃门控；不过不许往下做）
 
-启动 10 秒不崩 + 进聊天列表 3 次不崩 + **身边页连续刷新 5 次不崩**（REV20 同款最低门槛；刷新次数以 §5.3 的取证脚本计数为准，不许只写口头「没闪退」）。第一关不过，后面的项都不用再算「通过」。探针版 header 必须仍是 277（新铁律 ⑲）；变成其他值即探针污染，停下查原因。
+启动 10 秒不崩 + 进聊天列表 3 次不崩 + **身边页连续刷新 5 次不崩**（REV22 同款最低门槛；刷新次数以 §5.3 的取证脚本计数为准，不许只写口头「没闪退」）。第一关不过，后面的项都不用再算「通过」。探针版 header 必须仍是 277（新铁律 ⑲）；变成其他值即探针污染，停下查原因。
 
 ### 5.3 P-1 判定（写死，三种结果只取其一）
 
@@ -215,7 +217,7 @@
 
 - U-2：宿主算 header 的那个 101 来自哪条路——① 若 P-1 通过：来自 `+cellHeight`（TopFix `heightForRow` 问它），写清调用链并附日志行号；② 若 P-1 不通过：写清 101 不来自 `+cellHeight`，并列出 A9 逐个探过的候选方法及结果；③ 若答不出：写「U-2 未解」，列出已排除的路（附日志行号）与未排除的路，不许编一个机理。
 - U-6：切换器 `BDTabSwitchView` 可见性的三路证据（dump hidden 状态与父链 + 截图可见性与屏幕 y + 屏幕 y 计算过程）缺一不可，缺一件写「未证实」；结论只取其一：可见 / 被挡住 / 未证实。
-- U-3：约束清单（A7）里指明 277 状态下 109 对应哪一条约束（`idx=N`，constant 值、active 状态），或写明「109 未在约束清单里定位」（附完整清单）。**不许直接拿 REV20 的 092540（109+101+67）去套新状态的几何。**
+- U-3：约束清单（A7）里指明 277 状态下 109 对应哪一条约束（`idx=N`，constant 值、active 状态），或写明「109 未在约束清单里定位」（附完整清单）。**不许直接拿旧的 092540（109+101+67）去套新状态的几何。**
 
 ### 5.5 判定
 
@@ -228,21 +230,21 @@ P-1 三种结果（通过 / 不通过 / 未证实）只取其一，U-2 / U-6 / U
 - 构建日志：TanTa `bluedhush-exchange/results/task-probe-bundle-build.log`（全文，含 `EXIT=0`）。
 - 三件套：TanTa `bluedhush-exchange/probe-bundle/`（探针版单独目录，不覆盖 `builds/` 里的 REV22 三件套）。
 - 代码推 Ai-TuTu `projects/bluedhush/`，记提交 hash 与时间；同步基线 `f95210e7`（见 §3.3）。
-- 安装指引：**先做 FLEX 现场查（REV22 在机上），再装探针版（从当前 REV22 覆盖安装；装前父侧备份当前三件套）；测完重装 REV20 恢复（恢复用 REV20 三件套的取回方法写清，见 §3.4）；闪退回滚 REV20（再往下 REV17）；REV19 / REV18 / REV16 / REV14 / REV12 / REV10 / REV9 全部禁装。** 安装指引里如实写：探针版不修白块，header 仍是 277，不许写“白块已修复”；恢复 REV20 后面板重组与 FLEX 融合暂不在机上，等后续轮次以 REV22 为基线合入。
+- 安装指引：**装探针版（从当前 REV22 覆盖安装；装前父侧备份当前三件套）；FLEX 现场查与代码探针取证都在探针版上做，一版走完；测完重装 REV22 恢复（恢复用三件套 SHA 写清，见 §3.4）；闪退回滚 REV22（再往下 REV17）；REV19 / REV18 / REV16 / REV14 / REV12 / REV10 / REV9 全部禁装。** 安装指引里如实写：探针版不修白块，header 仍是 277，不许写“白块已修复”；恢复 REV22 后面板重组与 FLEX 融合都在机上，探针版与插件共存一版，测完不用回退。
 
 ### 真机取证脚本（给 Arue 的步骤，Minis 写进结果文件 §6，不许只写“请测试”）
 
-**第一段：FLEX 现场查 B1–B3（在当前已装的 REV22 上做，装探针版之前做完）。**
+**第一段：装探针版 + FLEX 现场查 B1–B3（都在探针版上做，一版走完）。**
 
 FLEX 操作步骤一律用 Arue 屏幕上的中文词写（菜单 / 视图 / 点选 / 移动 / 关闭），英文术语第一次出现时括号备注中文；Select = 点选（点屏幕上的东西选中它看类名）。
 
-1. 进身边页，点增强球里的调试开关，打开 FLEX（点选 = 点屏幕上的东西选中它看类名）。点工具栏「视图」，打开视图层级树，找到 `BD nearbyScrollView`。
+1. 先装探针版（从当前 REV22 覆盖安装；装前父侧备份当前三件套）。进身边页，点增强球里的调试开关，打开 FLEX（点选 = 点屏幕上的东西选中它看类名）。点工具栏「视图」，打开视图层级树，找到 `BD nearbyScrollView`。
 2. 点选 `BD nearbyScrollView`，看对象详情：记下 `delegate` 的类名、持有它的父 VC 类名（B1）。在层级树里看第二页容器（`UIView @440,0`）是由哪个方法创建并加入的、建页调用栈（B2）。核对 `BD nearbyScrollView.delegate` 的类是不是 `BDDiscoveryViewController`（B3：它既是同城表数据源，又是分页 delegate 吗？是 / 否写死）。
 3. 发回：B1–B3 结论 + FLEX 对象详情截图 + 层级树截图。
 
 **第二段：代码探针取证（装探针版之后，启动起完整日志）。**
 
-1. 装探针版（从当前 REV22 覆盖安装）。**先导出日志再操作**：BHOverlay 日志必须从启动那一刻开始导，首行必须是启动头（`probe log boot build=074R21P2-20261210 base=c3851e2`），不要只导尾巴——REV20 的 12 秒尾巴日志与 P-1 轮的 27 秒尾巴日志就是反面教材（安装行、启动行全在窗外）。
+1. **先导出日志再操作**：BHOverlay 日志必须从启动那一刻开始导，首行必须是启动头（`probe log boot build=074R21P2-20261210 base=a7102a2`），不要只导尾巴——旧的 12 秒尾巴日志与 P-1 轮的 27 秒尾巴日志就是反面教材（安装行、启动行全在窗外）。
 2. 进身边页 4 次（每次进入后等 3 秒、离开后停 3 秒以上再进；第 4 次把第 3 次的汇总行冲出来）：4 次进入里至少做 5 次下拉刷新（刷新次数自己数，录屏或口头报数——P-1 轮 0 次刷新的教训）。
 3. 取证（每份 dump 都要配同一时刻的截图，截图要拍到白区 + 距离/在线切换器位置）：
    - 身边页 dump ×3（每次进入各 1 份；用副球「取证」单点导出，不要用主球三击）；
@@ -256,7 +258,7 @@ FLEX 操作步骤一律用 Arue 屏幕上的中文词写（菜单 / 视图 / 点
 1. 杀进程重进（冷启动），立刻进聊天列表页：启动后 1 秒内连续抓 2–3 份聊天页 dump（或录屏），看 header 是否有一份是 hidden=0（C2）。
 2. 闪的瞬间截图一张（C3）：卡片文案 / 颜色，与 dump 里的双卡结构（左 @15,12、右 @223,12）对上。
 3. C1 的日志就是第二段那份启动起完整日志——看首帧呈现与 M-5 / M-4 首次命中谁先谁后；M-5 首次命中晚于首帧 = 候选 A 证实。
-4. 测完**重装 REV20 恢复**（探针版只用于采数据；回滚仍是 REV20，再往下 REV17）。
+4. 测完**重装 REV22 恢复**（探针版只用于采数据；回滚仍是 REV22，再往下 REV17）。
 
 ## §7 止损
 
