@@ -125,7 +125,7 @@ clang: error: linker command failed with exit code 1 (use -v to see invocation)
 
 ### 1.5 归档
 
-**跳过**（未编出 dylib）。`bluedhush-exchange/builds-flex/` 保持空目录；FLEX LICENSE 与 5 个第三方 LICENSE 未归档（§1.5 只在编出时执行），但已实测存在，下一轮可直接取：
+**跳过**（未编出 dylib）。**实测 `bluedhush-exchange/builds-flex/` 目录并不存在**（任务书 §0.4 写「目前是空的」，实测 `ls -d` 报不存在；因空目录不入 git，本轮按 §1.5「编出才归档」未创建）；FLEX LICENSE 与 5 个第三方 LICENSE 未归档（§1.5 只在编出时执行），但已实测存在，下一轮可直接取：
 
 - `LICENSE`（仓库根，BSD 3-clause）
 - `Classes/Network/PonyDebugger/LICENSE`
@@ -241,5 +241,5 @@ clang++: error: linker command failed with exit code 1 (use -v to see invocation
 
 ## §6 TanTa 推送提交
 
-- 首次推送：`__PUSH1__`
-- 回填：`__PUSH2__`
+- 首次推送：**`f6ea82c`**（TanTa `main`，推送时间 2026-12-09 13:22 CST，含本文件）。
+- 回填/修正：见本条之后的 `backfill` 提交（内容：本段提交号 + §1.5 目录事实修正）。
