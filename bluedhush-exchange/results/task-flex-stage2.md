@@ -145,5 +145,5 @@
 
 ## §7 TanTa 推送提交
 
-- 首次推送：`__PUSH1__`
-- 回填：`__PUSH2__`
+- 首次推送：**`c0ec86d`**（TanTa `main`，GitHub API 实测 **2026-12-09 18:10:00 CST**（UTC 10:10:00）；含结果、构建日志、`builds/` 覆盖与 `builds-flex/stage2/` 镜像）
+- 回填：`__PUSH2__`（内容：本段推送信息）
