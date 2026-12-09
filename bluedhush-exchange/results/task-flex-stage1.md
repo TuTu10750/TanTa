@@ -141,4 +141,4 @@
 ## §7 TanTa 推送提交
 
 - 首次推送：**`dd9595a`**（TanTa `main`，GitHub API 实测提交时间 **2026-12-09 14:57:55 CST**（UTC 06:57:55）；含 `results/task-flex-stage1.md`、`results/task-flex-stage1-build.log`、`builds-flex/stage1/*`）
-- 回填：`__PUSH2__`（内容：本段推送信息）
+- 回填：`ead0f4a`（内容：本段推送信息）
