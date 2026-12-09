@@ -178,5 +178,5 @@ FLEX_LDFLAGS = -L/root/theos/vendor/lib/darwin -lclang_rt.ios
 
 ## §6 TanTa 推送提交
 
-- 首次推送：`__PUSH1__`
-- 回填：`__PUSH2__`
+- 首次推送：**`d08f364`**（TanTa `main`，GitHub API 实测提交时间 **2026-12-09 14:18:48 CST**（UTC 06:18:48），含本文件 + `builds-flex/*` + `results/task-flex-stage0-retry-build.log`）
+- 回填：`__PUSH2__`（内容：本段推送信息，时间同样以 GitHub API 为准）
