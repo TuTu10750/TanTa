@@ -484,4 +484,4 @@ menu ✅ / views ✅ / select ✅ / move ✅ / close ✅ / View Hierarchy Tree �
 ## §7 TanTa 推送提交
 
 - 首次推送：**`531cd82`**（TanTa `main`，GitHub API 实测提交时间 **2026-12-09 17:06:38 CST**（UTC 09:06:38）；含 `results/task-flex-stage1-i18n.md`、`results/task-flex-stage1-i18n-build.log`、`builds-flex/stage1/FLEXTest-i18n.{deb,dylib}`）
-- 回填：`__PUSH2__`（内容：本段推送信息）
+- 回填：`04014ce`（内容：本段推送信息）
