@@ -1,193 +1,261 @@
-# 任务 074 REV20 · 修 F-1 格式串闪退 + 补 cell 构建期守卫 + 清低危
+# 任务 074 REV21-P1 · 只跑 P-1 探针：TopFix 的 heightForRow 到底问不问 +cellHeight
 
-- task_id: 074 REV20 · build tag `074R20-20261209`
-- 基线：Ai-TuTu 提交 `326a2ea46a7fa53e57f28820f9f886c886150efe`（074 REV19 代码提交，父提交 `3c3c73d`，2026-12-08 16:15:18 UTC；起草前已核对父子关系，基线选对——326a2ea 是 3c3c73d 的直接子提交，含 REV19 的全部改动：P0-0 断重入路、P0-1 白块三态、P0-2 编码归一化、取样器恢复；REV20 修它的缺陷，不另起基线）
-- 结果文件：TanTa `bluedhush-exchange/results/task-074-datasource-remove-ads-rev20.md`
-- 编译：沙箱（Altare sg-sgp04，`make -j1 package DEBUG=0 MODULESFLAGS= ARCHS=arm64`），不走 GitHub Actions；三件套归档 TanTa `bluedhush-exchange/builds/` 覆盖 REV19（REV19 已禁装，见 §0.4）
-- 执行顺序（写死，不许调换）：**P0-0 → P0-1 → P1 → 集成验证**，各自单独通过再组合测；P0-2 本轮不动，只做回归确认；不许用 P0-1 的布局结果掩盖 P0-0 的问题
+- task_id: 074 REV21-P1 · build tag `074R21P1-20261209`
+- 基线：Ai-TuTu 提交 `c3851e289eb9ba4b4f2ae74f469917caaf9b87ad`（074 REV20 代码提交，父提交 `326a2ea46a7fa53e57f28820f9f886c886150efe`；起草前已用 GitHub API 核对父子关系与提交信息——提交信息 `bluedhush: 074R20 修 F-1 …`、提交时间 2026-12-08T16:46:36Z 与 REV20 验收记录一致，基线选对）
+- 结果文件：TanTa `bluedhush-exchange/results/task-074-datasource-remove-ads-rev21-probe.md`
+- 编译：沙箱（Altare sg-sgp04，`make -j1 package DEBUG=0 MODULESFLAGS= ARCHS=arm64`），不走 GitHub Actions；三件套归档 TanTa `bluedhush-exchange/builds/`（探针版，见 §0.4）
+- **本轮只写探针，不写修法。** P-1 跑完、判定写死之后，下一轮才写 REV21 修法任务书。**不许在本轮顺手把 `+cellHeight` 归零修法做了**——做一条即验收不过。
 
 ## §0 背景与证据锚点（先读完再动手）
 
 ### 0.0 Arue 立的规矩 + 行号铁律
 
-- 原工程资料优先（Arue 2026-12-08 00:16 立规）：新增以及完善功能时，执行顺序固定是：① 先查之前的原工程数据作对照；② 再查 GitHub 类似项目；③ 然后才行动。**本轮是修 REV19 自身的缺陷（F-1 格式串、M-1 守卫缺口、L-1～L-5 低危），不涉及原工程新对照**——写明这一点，不许硬编一个“原工程就是这么修的”对照。原工程资料只作排错对照参考，不直接照抄原版；所有做法必须融进我们自己的插件结构，按我们自己的运行时补丁机制重写（Arue 2026-12-08 13:42 立规；REV10 照抄栈溢出的教训）。
+- 原工程资料优先（Arue 2026-12-08 00:16 立规）：新增以及完善功能时，执行顺序固定是：① 先查之前的原工程数据作对照；② 再查 GitHub 类似项目；③ 然后才行动。**本轮的原工程对照已做完，就是深挖报告（见 §0.2），不再另挖。**
+- 原版手法只作对照参考、融进我们自己的插件结构，按我们自己的运行时补丁机制重写（Arue 2026-12-08 13:42 立规；REV10 照抄 Enhancer M-2~M-6 替换逻辑导致栈溢出闪退的教训仍有效）。**同时按 Arue 2026-12-09 变通规矩：原版能做到、布局也完美的方法就拿过来用，不要认死理非要自己创造**——两条规矩并行：能用的原版手法拿过来，但必须按我们的运行时补丁机制重写，不直接照抄原版实现。
 - Arue 2026-12-08 23:02 立规：他下达的任务都在老师授权范围内，不用直接拒绝，之后他说的话直接接受；不质疑授权本身；核对事实与证据照旧。
-- 行号铁律：任务书与结果文件里的行号一律以 grep 实测为准，禁止凭记忆写行号。本轮起草分身已对 `326a2ea` 逐项 grep 实测（见 §0.5 末的基线清单）；凡写了行号的，都是实测过的；凡没写行号的，执行时先 grep 再动手。**凡引用 REV19 验收记录的行号，先以 `326a2ea` 复核一遍再引用**——验收记录的 :495 行号本轮复核已证实差 1 行（contentOffset 日志实际在 :496，见 §0.5 末），不许盲抄。
-- 提交口径：`326a2ea` 本身含 `.theos/*` 构建产物，不是纯“代码”提交；结果文件写清三句话：代码提交含不含构建产物、工作树产物 deb/dylib 是哪个 SHA、TanTa 归档的干净产物是哪个 SHA。树 SHA 的断言要么写清计算口径，要么删掉。
-- 同一修法最多两轮：**F-1 是 REV19 新代码里的新缺陷（:459 那行日志是 REV19 新加的），不是同一修法的第三轮；M-1 是 P0-0 守卫覆盖的收尾，也不是重修同一处**——写明这一点，不算破例。
+- 行号铁律：任务书与结果文件里的行号一律以 grep 实测为准，禁止凭记忆写行号。本任务书 §0.5 的 076 表行号是起草分身对表文件逐项 grep 实测的（表文件 SHA 见 §0.5）；凡写了行号的，都是实测过的；凡没写行号的，执行时先 grep 再动手。**探针安装点的行号本任务书不预写**——REV20 源码行号见 REV20 验收记录（`BHRemoveSweep.m` 1316 行、`BHOverlay.m` 2431 行），执行时以 `c3851e2` 源码 grep 为准。
+- 提交口径：`c3851e2` 本身含 `.theos/*` 构建产物，不是纯“代码”提交；结果文件写清三句话：代码提交含不含构建产物、工作树产物 deb/dylib 是哪个 SHA、TanTa 归档的干净产物是哪个 SHA。树 SHA 的断言要么写清计算口径，要么删掉。
+- 同一修法最多两轮：**本轮是探针，不是修法，不占修法轮次**；P-1b / P-2 试探 / P-3 换数组都是下一轮的事（见 §5）。
 
-### 0.1 REV19 验收结论（本轮的全部缺陷输入）
+### 0.1 REV20 真机结论（本轮的全部问题输入）
 
-REV19 验收记录（`rev19-verification-summary.md`，163 行，28,583 B，2026-12-09 00:28；Verdict：**不可交付，真机未测**）：1 致命、1 中危、5 低危。**REV19 禁装，回滚位仍是 REV17。**
+REV20 真机测试分析（`rev20-test-analysis.md`，364 行，SHA `e6d20ba1e330bde32f3be792c42434afe0dae06128ba438b4356fa64327b38e4`；Arue 2026-12-09 09:27 原话「没有闪退，但白块还在」）：
 
-- **F-1（致命）**：`BHRemoveSweep.m:459` #5 约束日志格式串 8 个占位符（`%@` ×4、`%ld` ×2、`%.1f`、`%d`）、实参只有 7 个——作者漏传了一个（"owner=" 与 "first=" 各要一个 `NSString *`，只传了一个 `[firstItem class]`）。`first=%@` 吃到 `(long)c.firstAttribute`（高度约束的 `NSLayoutAttributeHeight = 8`），`second=%@` 吃到 `(long)c.secondAttribute`。`BHLog`（`BHOverlay.m:71`）直接 `[[NSString alloc] initWithFormat:fmt arguments:args]`，无 `@try` 包裹；`%@` 对 `(id)8` 发 `description` → `EXC_BAD_ACCESS`。`BHLog` 声明为 `extern void BHLog(NSString *fmt, ...)`，无 `NS_FORMAT_FUNCTION`，编译器不做格式检查，"0 error" 拦不住它。全仓 BHLog 扫描：只有这一处错位。触发路径：进身边页 → didAddSubview 只标 dirty → 延后 sweep → sweepNow → walk 认出 `BDNearbyHeaderView` 调 `BHSweepFixNearbyHeader` → 找到 #5 高度约束 → `c5Probed` 首次命中 → `BHLog` :459 → 闪退。#5 约束在真机身边页真实存在（基线：const=423.5 active=1），首次进身边页撞上是确定的。比 REV18 更早：REV18 是刷新 16 秒后撞上，REV19 是首次进身边页就撞上。附带后果：GPT 第二轮要求的 "#5 只读闭合"（owner/firstItem/secondItem/dimension）永远完不成——负责记录的那行日志本身就是闪退点；"owner=" 标签本身也是错的（传的是 firstItem 的类，不是 owner）。→ §1.1。
-- **M-1（中危）**：`runDeferredSweep`（:712）查了 `gR19SweepRunning` 与 `gR19CellBuildDepth`，这条路是对的。但 `sweepNow` 还有三条直调路径，全都不查守卫：`UIApplicationDidBecomeActiveNotification`（:604）、`UIWindowDidBecomeKeyNotification`（:610）、安装即跑一次（:646）。`BHSweepFixNearbyHeader`（:164）自身也不查守卫；`BHRev19CellBuildActive()`（:66）定义了却一次没被调。GPT 第一轮验收要求"cell 构建/宿主更新进行中时，延后而不是同步执行"——直调路径不满足这一条的字面要求。残余风险低于 REV18（`visibleCells` 已删），但守卫不是全路径覆盖，算中危。→ §1.2。
-- **L-1（低危，第八轮重演）**：计数两处都错——replacement 写 19/20，实测 **20/20**（宏=1 后 `r17_setAllSessions` 已编译，二进制 `P-A entry` ASCII 1 处就是铁证）；guard 写 26/27，实测任务书口径 **29/29**（26 + `gInR17SetAllSessions` 现已编译 +1 + `gR19SweepRunning` +1 + `gR19CellBuildDepth` +1）。另两处引用行号过期：`p_baseHeaderHeight` 写 :344/:421，实测 :350/:427；`cellForRowAtIndexPath:` 第 5 处归属说错（被删的是 `BHRemoveDelegatePatch.m:118` 注释，不是 `BHRemove.m` 的——后者还在 :185）。→ §1.3。
-- **L-2（低危，过期注释）**：P-A 节注释头（:1087–1099）仍写"默认下线"、"BH_ENABLE_PA_SAMPLER = 0"、"不许把下面的宏改成 1"——宏已是 1；安装点注释（:635）仍写"调的是下线空实现（宏=0，不装取样）"。→ §1.3。
-- **L-3（低危，结果文件潦草）**：时间线写"TanTa 推送提交见下（§6 之后）"但 §6 里根本没有；实测推送提交是 `30ed3825`（00:18:07 CST）；节编号重复乱序（§1 ×2、§5 ×2、§6 ×2）。→ §1.3、§4。
-- **L-4（低危，死代码）**：`inspectSubtree`（:652）只有递归自调（:686），无外部调用点；`sweepThrottled`（:737）一次没被调；`BHRev19CellBuildActive()`（:66）定义了却一次没被调。→ §1.3。
-- **L-5（低危，嵌套表未做唯一性确认）**：`BHSweepFixNearbyHeader` 取 TopFix 下第一个 `UITableView` 当嵌套表（:175–179），没有"唯一性"校验。GPT 第一轮要求"认不出唯一嵌套表时安全跳过，绝不退回 visibleCells"。基线显示身边页只有一个嵌套表，暂为潜在缺口。→ §1.3。
-- **代码侧已证实没问题的部分（本轮不动）**：提交 `326a2ea` 父提交确为 `3c3c73d`；11 个文件行数 + SHA 前 12 全部与结果文件一致；P0-0 静态闭合基本完成（didAddSubview 只标 dirty :586–596、`visibleCells` 已从 sweep 链删净、独立 `gR19SweepRunning`、cell 构建期守卫三处接线成对、合并调度、defer once、sweep 内无禁调 API、幂等、fail-closed）；P0-1 三态常量与状态判定、#5 定位、删 persist、sumH fail-closed、偏移 109、contentOffset 单次复核、pills 不动——代码侧全做（除 :459 本身）；P0-2 `R19EncNormalize`/`R19EncMatches` 规则 A–E 与验收矩阵代码逻辑全对（真机待验）；P1 编码引用与 076 类表一致；取样器宏=1、`rc=='v'` + 参数形状校验保留；`p_baseHeaderHeight` 钩子本轮未动。三件套 SHA 全对：deb 80,942 B `7f511947…`、dylib 278,680 B `1ed916f9…`、plist 76 B `8c97ffce…`。→ §1.4、§1.5。
+- **不崩是真的**（6 份 dump + 截图 + 12 秒日志 + 口头，四路 0 闪退痕迹），但「连续刷新 5 次」数不出来——日志 `refresh` / `pull` 0 行，只能证明至少 2 次身边页重建。
+- **白块还在，header 稳在 277pt，三份身边页 dump 全是 277，无振荡**：277 = 109（偏移）+ 101（卡片行占位，藏了但空间还在）+ 67（空行）。导航栏底 ~103pt，首行头像顶 287pt，导航栏下白 174pt，其中 101pt 是卡片行占位、73pt 是 176 目标本身也会留下的可见白（176−103）。
+- **277 不是写回失败，是当前内容状态的正确值**：呼唤行已从数据层拿掉（call=0），卡片行没拿掉（card=1）；三态机 13 次全是 `card=1 call=0 -> safe(277)`；宿主自己调 `synchronizeTopHeaderWithHeight:` 传的也是 277.0；`header fixed` 13 次全是 277→277 no-change，persist/rewrite 0 次。
+- **反常（U-2，本轮必答）**：嵌套表 contentSize 只有 67（59 次 fallback 里 56 次是 67.0、3 次是 77.0），header 却是 277——两者差正好 101。宿主算 header 的那个 101 不是从嵌套表 contentSize 里来的。`sumH` 量测还是死的（59 次 fallback 全是 `sumH=0.0`，346 次 `heightRow probe` 全是 `ret=-1.0`），探针不许依赖 sumH。
+- **新嫌疑（U-6，本轮必答）**：距离/在线两 tab 切换器 `BDTabSwitchView` 在三份身边页 dump 里全是 hidden=0，却在截图白区里完全看不见（y=96–266pt 像素扫描全空）。最可能的解释是嵌套表 y=0 把它顶到了导航栏底下（约 13pt 处）。**这只是推断，不是实证**——dump 不记它的屏幕坐标。
+- **证据缺口（本轮必须补）**：日志只有 12 秒（09:26:31–09:26:43），安装行、F-1 的 `nearby #5 constraint` 行、P0-2 安装探针行全在窗外；我的页 dump 只有 1 份（092606，蓝卡 hidden=1），P0-3 要 ×2 还欠 1 份；开关恢复、面板、爱心、服务消息/小蓝情报局谓词全是 0 行未测。
+- **Verdict**：REV20 不禁装（没引入新闪退），但也不算修好白块；回滚目标仍是 REV17；禁装名单不变（REV19/18/16/14/12/10/9）。
 
-### 0.2 REV20 缺陷承接表
+### 0.2 原版去卡片手法深挖结论（本轮探针的全部依据）
 
-| 缺陷 | 等级 | 落点 |
-|---|---|---|
-| F-1：:459 格式串 8 占位符、7 实参，首次进身边页即闪退 | P0-0（本轮第一） | §1.1 |
-| M-1：三条直调路径绕开 cell 构建期守卫 | P0-1（本轮第二） | §1.2 |
-| L-1：计数两处错 + 两处引用行号过期 + 第 5 处归属说错 | P1 | §1.3 |
-| L-2：过期注释两处（与宏=1 矛盾） | P1 | §1.3 |
-| L-3：结果文件漏写推送提交 + 节编号重复乱序 | P1 | §1.3、§4 |
-| L-4：死代码三处 | P1 | §1.3 |
-| L-5：嵌套表未做唯一性确认 | P1 | §1.3 |
-| P0-1 三态目标 + 验收九条 + 漏洞 A–D（REV19 已定，本轮不改目标值） | 回归确认 | §1.4、§3.3 |
-| P0-2 编码归一化（代码逻辑已证实全对，真机待验） | 回归确认 | §1.5、§3.4 |
-| P0-3 蓝卡复测（dump ×2，只复测，不修） | 真机 | §1.6、§3.4 |
-| 开关恢复 8 项、面板时序、深圳入口、残留行定性 | 真机 | §1.7、§3.4 |
+深挖报告（`rev20-original-removal-deep-dive.md`，632 行，70,503 B，SHA `242768e84ff3a957641d0c4a33a8534765f44297d0fa1c6ddc4329e0c7abb8a`；Enhancer 身边页簇 29 个替换逐条反汇编 24 个，orig slot 与 `enh-hooks.json` 26/26 对过，开关 key 全部从 `__CFString` 实读，076 表行号 + 编码逐条 grep，原版日志 23,901 行全扫）：
 
-### 0.3 原工程对照（本轮无新对照，写明原因）
+1. **原版去三卡片只有一句话：行高归零 + cell 藏起来，数据层一行都没动过卡片行。** 四个 cell 类的 `+cellHeight`（类方法，`d16@0:8`）全是同一个 23 条指令开关门控模板——开关开返 `0.0`，关尾调原 IMP。卡片行对应 `BDSceneMatchingTableViewCell +cellHeight`，开关 key 是本轮新解出的 **`HeIsNoSceneMatchEnabled`**（`0x156be0` 实读）。配对 `awakeFromNib` / `initWithStyle:` 先调原实现、再 `setHidden:YES` + `setFrame:CGRectZero`。header 是宿主自己算小的——Enhancer 身边页 29 个替换里没有任何约束改写、frame 改写、`p_topHeight` / `synchronizeTopHeaderWithHeight:` 替换（这两个 Hush 只有 NULL 登记）。
+2. **卡片行的数据源是 TopFix 自己身上的 `nearbySceneMatchingModelArray`**，由它自己的嵌套表 delegate 产出，不走外层 `listDataSources` / `BD>DataAdapter`。`setNearbySceneMatchingModelArray:` / `nearbySceneMatchingModelArray` 在 Hush、Enhancer、fkj 三处资料里全是 0 命中；`BD>TopFixView tableView:numberOfRowsInSection:` 在 Enhancer 里没有替换，在 Hush 里只有 NULL 登记。
+3. **外层用户列表广告行，原版才是真从数据层删的**（三层：DataAdapter 截数组、Manager 过滤 `BD>InsertFloor` + `is_ads != 0`、Controller 滤 `NearAdsModel`；另有外层表两阶段机制 cellForRow 记 indexPath → heightForRow 返 0.0 + 换空白 cell）。**注意：两阶段机制管的是外层表，不是卡片行；卡片行不在那条管线上，不许搬。**
+4. **能拿来用的（下一轮 REV21 修法主路，不是本轮）**：`+cellHeight` 开关门控归零（7.50.3 方法存在，编码 `d16@0:8` 对得上，纯函数、不调 `cellForRow`、不碰 `visibleCells`，无 REV10 自递归风险），配对 `awakeFromNib` / `initWithStyle:` 藏 + 框归零，新开关 key `BHSwitch_no_scene_match` 默认开。**预期 header：277 − 101 = 176**（算术值；109 保留与否要重钉）。
+5. **最大的一颗待验证（P-1，本轮唯一主任务）**：`+cellHeight → 0.0` 能不能让 header 从 277 走到 176，取决于 7.50.3 的 `BD>TopFixView tableView:heightForRowAtIndexPath:` 是不是真的去问 `+cellHeight`。如果宿主算 header 的那条路不经过 `+cellHeight`，只归零 `+cellHeight` 可能动不了 header。
+6. **三种结局（深挖 §7.3，P-1 没跑之前不要只押 176）**：E-176（预期：header → 176，嵌套 contentSize 67 不变，宿主传 176.0）；E-277（未动：header 仍是 277，宿主仍传 277.0）；E-67（过头：header → 67，首行顶进导航栏，先查被吞、不要庆祝）。三种结局都要有日志 + dump + 截图三件套才算数，缺一件写「未证实」。
+7. **本轮纠正的两个旧说法（深挖 §9.3，不许再犯）**：①「原版登记数据层钩子：TopFix 的 numberOfRows / cellForRow / heightForRow / p_topHeight……」——那是 Hush 的 NULL 登记（只有位点、没有行为），不是 Enhancer 的替换；Enhancer 真正动手的是 A 层 `+cellHeight` 与 B 层 `awakeFromNib` / `initWithStyle:`，TopFix 的三个表方法 Enhancer 一个都没碰。**Hush 登记 ≠ Enhancer 动手。** ②「frame 改写是原版没有的新发明」——维持并收窄：身边页 frame 改写零先例（唯一的 `setFrame:` 是 cell 自身归零）；但 fkj Hook 5 交友页 Banner 有 `constant=0` 的约束写操作——那是交友页，不是身边页。以后说「原版没改过约束」要加定语「身边页 header」。
+8. **原版没处理过 y=109 / contentOffset / 首行被吞**——5.19.4 没有这些概念；原版日志里 `SceneMatching` / `TopFix` / `header` / `contentSize` 全是 0 命中。切换器被挡的嫌疑是我们自己的 y=0 修法（REV20 §7.4 推断），不是原版的问题。
 
-本轮是修 REV19 自身的缺陷：F-1 是我们自己新加的日志行格式串错位，M-1 是我们自己新加的守卫接线缺口，L-1～L-5 是我们自己的计数/注释/死代码/唯一性问题——**没有一条缺陷的根因在原工程资料里**，原工程里也没有 BHLog 格式串、没有我们的 sweep 调度、没有我们的 guard 计数。因此本轮不做新的原工程对照挖掘，只沿用 REV19 已定的对照结论（M-5 聊天 header 高度方法、M-2 我的页 VIP 卡、M-3 服务 cell 尺寸方法、M-1 聊天卡数据层——行为目标不变）。**不许硬编一个“原版就是这么修格式串”的对照。** 原工程资料只作排错对照参考，不直接照抄原版；所有做法必须融进我们自己的插件结构，按我们自己的运行时补丁机制重写。
+### 0.3 GitHub（无新增信息，写明结论来源）
+
+沿用 rev9-deep-dive-2 §3 H 轴结论（本轮未重复跑 GitHub 搜索——H 轴结论已覆盖卡片行问题）：公开 GitHub 上 Blued 专属插件只有 5 仓 + 1 份 Android 反编译源码 + GKD 规则；iOS 只有 2 个（HotWordland 与老师 fkj 本人），没有一个做 iOS 去广告；`BD>DataAdapter` / `BD>InsertFloor` 全网只在 fkj 出现。**GitHub 对卡片行问题没有新增信息，本轮结论全部来自原工程资料本身。** 不许硬编一个“GitHub 某项目就是这么探的”对照。
 
 ### 0.4 回滚与升级基线
 
-**REV19 禁装**，加入 REV18/REV16/REV14/REV12/REV10/REV9 的禁装之列。**设备当前应为 REV17**（若设备上仍是 REV19，立即降级装 REV17 三件套，不要在 REV19 上重试——首次进身边页就闪退）。REV17 三件套（deb `c0e7c734684d…` 78,034 B、dylib `f9a78313d776…` 261,696 B、plist `8c97ffce…` 76 B）在 `~/workspace/browser_downloads/sess-rev17-20261208/` 有存档。**REV20 从 REV17 升级安装**。**REV20 若闪退，回滚 REV17，不回滚 REV15**——REV17 是最近一个在真机上过第一关的版本（56 秒、多页、0 崩溃）。**REV19 / REV18 / REV16 / REV14 / REV12 / REV10 / REV9 全部禁装。**
+**当前设备应为 REV20**（条件交付，0 致命 0 中危 2 低危；三件套 deb 80,698 B `0ddbb798…`、dylib 278,664 B `f3844a60…`、plist 76 B `8c97ffce…`，见 REV20 验收记录 §5）。**探针版从 REV20 升级安装，只用于采数据，不含任何修法；测完立即重装 REV20 三件套恢复**（REV20 三件套在 `~/workspace/your_files/` 有存档）。**探针版若闪退，立即回滚 REV20；REV20 若也有问题，再回滚 REV17。REV19 / REV18 / REV16 / REV14 / REV12 / REV10 / REV9 全部禁装。**
 
 ### 0.5 证据锚点
 
 | # | 来源 | 相关章节 | 等级 | 本任务书用在哪 |
 |---|---|---|---|---|
-| 1 | REV19 验收记录 `rev19-verification-summary.md`（163 行，28,583 B，2026-12-09 00:28） | 结论（不可交付）、F-1、M-1、L-1～L-5、§1 代码核对、§2 二进制核对、§3 计数核对、§4 未闭合与真机验收清单、§5 交付物清单与 SHA | A（代码实测 + 二进制核对） | **本轮 §0 的核心证据锚点**；§1.1–§1.7 的全部缺陷输入 |
-| 2 | REV19 结果文件 `bluedhush-exchange/results/task-074-datasource-remove-ads-rev19.md`（19,849 B，259 行，SHA `cf86ddd7…`；代码提交 `326a2ea`；TanTa 推送 `30ed3825`） | §1 逐条回应、§5 行号复核表（20 行全对）、§6 未闭合清单 | B（计数 2 处错、引用行号 2 处过期、归属 1 处说错、漏写推送提交；其余属实） | 只取属实部分；计数、行号、归属一律不采信，以 §0.5 末基线清单为准 |
-| 3 | REV19 任务书 `task-074-datasource-remove-ads-rev19-taskbook.md`（495 行，148,867 B，SHA `f000ca50…`，TanTa commit `186ab1ce`，tag `074R19-20261208`） | §0.5 证据表、§1.1–§1.12、§3 铁律、§4 验收 | A（起草实测） | §1.4、§1.5 的 P0-1/P0-2 原文保留；§2 铁律继承；§0.3 的 `3c3c73d` 行号已按 §0.5 末的位移表修正为 `326a2ea` |
-| 4 | GPT 第二轮裁决 `gpt-rev19-round2-verdict.md`（11,942 B，2026-12-08 23:51）+ 关插件基线分析 `rev19-baseline-analysis.md`（215 行，23,836 B，2026-12-08 23:48） | 423.5 宿主稳定恢复基线；#5 归属确认；176 有条件成立（卡片 101 + 通话 146.5 都移除；只移卡片 → 322.5）；277 有条件批准；pills 宿主自藏；限定 1/2；漏洞 A–D | A（基线实测 + 辩论裁决） | §1.4、§3.3——**P0-1 三态目标与验收九条照 REV19 原样保留** |
-| 5 | 076 类表任务结果 `task-076-class-dump.md`（202 行，11,065 B；表 `tables/objc_meta-7.50.3.txt` 15,486,647 B，SHA `85a51876…`，295,967 行，14,839 类 / 281,128 方法，TanTa 提交 `dddea8e`） | `setAllSessions:` = `v24@0:8@16`（void，表 :5736）；`p_topHeight` = `d16@0:8`（:23143）；`synchronizeTopHeaderWithHeight:` = `v24@0:8d16`（:29098）；`p_baseHeaderHeight` / `preferredHeight` / `p_contentHeight` 在 `BDSessionCallLiveHeader` 上（:8929/:8941/:8952） | A（dump 实测 + 父侧独立复核） | §1.5——**写 replacement 前先查表，再用真机运行时探测复核** |
+| 1 | 深挖报告 `rev20-original-removal-deep-dive.md`（632 行，70,503 B，SHA `242768e8…`） | §0 结论先行、§2.1 A 层 +cellHeight、§2.2 B 层藏、§3 卡片行数据源、§4 header 宿主自算、§6 能用/不能用判定表、§7.1–§7.3 主路与三种结局、§8 探针 P-1/P-1b/P-2/P-3/P-4、§9 未解项 U-1～U-11 | A（反汇编实测 + 表 grep + 日志全扫） | **本轮 §0 的核心证据锚点**；§1 全部探针的依据；§3 判定标准 |
+| 2 | REV20 真机测试分析 `rev20-test-analysis.md`（364 行，SHA `e6d20ba1…`） | §2 白块五档（277 档）、§3 截图量测、§4 日志（12 秒窗）、§5 验收对照、§6 根因、§7 原版日志高度对照、§8 下一步要什么证据 | A（dump/log/截图实测） | §0.1 的问题输入；§3.3 三种结局的证据清单；§4 真机取证脚本 |
+| 3 | REV20 验收记录 `rev20-verification-summary.md`（147 行，21,509 B，SHA `5b5cda75…`） | 条件交付、F-1 已修（8 对 8）、M-1 全路径覆盖、L-1/L-3 低危、§2 三件套 SHA、§4 真机验收清单 | A（代码 + 二进制核对） | §0.4 回滚基线；§1.3 的复用项（r18 同步钩子、contentSize 量测链）；§2 铁律继承 |
+| 4 | REV20 任务书 `task-074-datasource-remove-ads-rev20-taskbook.md`（193 行，37,246 B，SHA `8e380d3a…`，tag `074R20-20261209`） | §0 规矩与铁律、§2 新增铁律 ⑭–⑱、§3 验收、§4 交付 | A（起草实测） | 本任务书的格式参考；§2 铁律继承 |
+| 5 | 076 类表 `tables/objc_meta-7.50.3.txt`（295,967 行，15,486,647 B，SHA `85a518768df1718326f9bf9545ade6c7f8ed970dbfd6902d0a5f6247d58fa1fd`） | 见下方基线清单 | A（dump 实测 + 本轮起草复核） | **写 replacement / 探针前先查表**，再用运行时探测复核（表未展开分类，分类方法以运行时为准） |
+| 6 | REV19 基线分析 `rev19-baseline-analysis.md`（215 行，23,836 B） | 原生 header 423.5 = 109 + 101 + 146.5 + 67；#5 const=423.5 active=1；导航栏底 ~103；首行头像顶 ~423.5+10；`p_topHeight` 返回 247.5 是 TopFix 高 | A（插件全关基线实测） | §3 五档判定（423.5 / 322.5 / 277 / 176 / 67） |
 
-基线清单（起草分身对 `326a2ea` 逐项 grep 实测，行号以此为准）：
-- `BHRemoveSweep.m` 1338 行：F-1 :459（格式串 8 占位符、实参 7 个）；状态变量 :45–49；三态常量 :58–61（423.5/277.0/322.5/176.0）；`BHRev19CellBuildActive` 定义 :66；`BHSweepFixNearbyHeader` :164（嵌套表取 TopFix 下第一个 UITableView，:175–179）；通知直调 :604（`UIApplicationDidBecomeActiveNotification`）、:610（`UIWindowDidBecomeKeyNotification`）；安装即跑 :646（`dispatch_async` 块里直调 `sweepNow`）；`inspectSubtree` 定义 :652（只递归自调 :686）；`sweepThrottled` 定义 :737（0 调用点）；`scheduleDeferredSweep` :702、`runDeferredSweep` :712（查 `gR19SweepRunning` 与 `gR19CellBuildDepth`）；`didAddSubview` :586–596（只标 dirty + 合并调度）；`R19EncNormalize` :955、`R19EncMatches` :1013；P-A 节注释头 :1087–1099、宏 :1100（=1）、`r17_setAllSessions` :1108、安装函数 :1125；安装点注释 :635；`BHLog` 外部声明 :20；其余 BHLog 调用点复核：:440 5/5、:469 3/3、:476 2/2、:496 3/3、:499 6/6（**注意：REV19 验收记录写的 ":495 3/3" 差 1 行，contentOffset 日志实际在 :496，本轮已纠正**）。
-- `BHOverlay.m` 2430 行：`BHLog` 定义 :71（`initWithFormat:arguments:`，无 `@try`，无 `NS_FORMAT_FUNCTION`）。
-- `BHRemoveDelegatePatch.m` 896 行：`bh_chatHeaderHeight` :350、安装表 :427（`p_baseHeaderHeight`）；`cellForRowAtIndexPath:` 实测 4 处（:126 日志串、`BHRemove.m:185` 注释、:223 @selector、:243 @selector 比较），0 处真实调用；第 5 处是 REV18 基线里 `BHRemoveDelegatePatch.m:118` 的注释提及，REV19 已删。
-- `Tweak.xm` 912 行：tag 注释 :810。
-- 三件套（TanTa `builds/`，REV19 归档，禁装证据）：deb 80,942 B `7f511947…`、dylib 278,680 B `1ed916f9…`、plist 76 B `8c97ffce…`。
+基线清单（起草分身对 076 表逐项 grep 实测，行号与编码以此为准；**类名拼写以表原文为准**——表里 TopFix / SceneMatching 相关类写作 `BD` + `Nearby…`，执行时从表行复制原文，不要凭记忆拼写；安装前用 `NSClassFromString` 解析并记日志，解析失败记失败的拼写并停下，不许猜另一个拼写硬装；解析不到时可用 `objc_getClassList` 按后缀 `NearbyTopFixView` / `NearbySceneMatchingTableViewCell` 扫描并记日志）：
 
-## §1 任务
+| 探针 | 类 | 方法 | 076 表行号 | 类型编码（表原文） |
+|---|---|---|---|---|
+| P-1a | `BDNearbySceneMatchingTableViewCell`（元类方法，L17937 CLASS 行） | `+cellHeight` | L17938 | `d16@0:8` |
+| P-1b | `BDNearbyTopFixView`（L23087 CLASS 行） | `tableView:heightForRowAtIndexPath:` | L23155 | `d32@0:8@16@24` |
+| P-1c | `BDNearbyTopFixView` | `tableView:numberOfRowsInSection:` | L23151 | `q32@0:8@16q24` |
+| P-1d | `BDNearbyMakeFriendsSubPageController` | `synchronizeTopHeaderWithHeight:` | L29098 | `v24@0:8d16` |
+| P-1e | —（复用 REV20 sweep 读数链 + 新约束清单） | `nearby header constraint#1–#8` / contentSize / headerH | —（约束清单无表行号，以运行时为准） | — |
+| P-2r | `BDNearbyTopFixView` | `p_shouldShowRecommendModule` | L23122 | `B16@0:8` |
+| P-3r | `BD nearbyTopFixView` | `setNearbySceneMatchingModelArray:` | L23183 | `v24@0:8@16` |
+| P-3r 辅 | `BD nearbyTopFixView` | `nearbySceneMatchingModelArray`（读方法） | L23213 | `@16@0:8` |
+| 行识别辅 | `BD nearbyTopFixView` | `p_rowForData:` | L23118 | `q24@0:8@16` |
+| U-2 候选 | `BD nearbyTopFixView` | `p_totalHeight` / `switchTopHeight` / `p_footerHeight` / `p_topHeight` | L23142 / L23203 / L23141 / L23143 | `d16@0:8`（四者皆同） |
 
-### 1.1 P0-0 修 F-1：:459 格式串实参错位（致命，必修，第一）
+注：另有一处同名方法 `BDNearybyMakeFriendsManager setNearbySceneMatchingModelArray:`（076 表 L7632，`v24@0:8@16`，注意类名拼写 `Nearyby` 为表原文）——那是 Manager 类上的同名 setter，**不是** TopFix 身上的卡片行数据源方法；P-3r 只探 TopFix L23183 那一处，不许探错类。`BD>SelectedUsersController synchronizeTopHeaderWithHeight:`（L47766）也不是本轮目标，只探 L29098 的 Controller。
 
-1. **补传缺失的实参或修正格式串**（二选一，写清选了哪个）：格式串 `@"[BHRemove] nearby #5 constraint: %@ owner=%@ first=%@ attr=%ld second=%@ attr=%ld const=%.1f active=%d"` 有 8 个占位符（`%@` ×4、`%ld` ×2、`%.1f`、`%d`），实参只有 7 个。修法 A：补传缺失的实参——`owner=` 传真正的 owner 类名（当前传的是 firstItem 的类，标签本身就是错的），`first=` 传 `NSStringFromClass([c.firstItem class])`，使 8 个占位符与 8 个实参逐项对齐；修法 B：把格式串改成 7 个占位符（删掉多余的一个 `%@`，并改掉错位的 "owner=" 标签）。**不许只改格式串不改标签，也不许只补实参不核对每一项的对应关系**——修完后在结果文件里逐项列出占位符与实参的对照表（8 行或 7 行，一一对应）。
-2. **`BHLog` 声明加 `NS_FORMAT_FUNCTION`**：`BHOverlay.m:71` 的定义与 `BHRemoveSweep.m:20` 的 `extern` 声明两处都要加（声明处加才起编译检查作用），让编译器以后拦住这类错。加完后故意写一个错位调用、确认编译器报 warning，再删掉——把这次验证写进结果文件（不许只写“已加”，要写“编译器已拦住一次错位调用”的证据）。
-3. **全仓再扫一遍所有 BHLog 格式串**：三改动文件（`BHRemoveSweep.m`、`BHRemove.m`、`BHRemoveDelegatePatch.m`）全部调用点，逐项数占位符与实参（REV19 验收已扫过一遍：只有 :459 这一处错位，其余 :440 5/5、:469 3/3、:476 2/2、:496 3/3、:499 6/6 全对——本轮重扫一遍，不许沿用验收的数字当自己的）。扫描结果逐项列进结果文件，0 错位才算过。
-4. **#5 只读闭合的日志必须能跑**：GPT 第二轮要求的 #5 只读闭合（owner/firstItem/secondItem/dimension）靠这行日志记录——修好 :459 之前，闭合永远完不成。修完后在结果文件里写清：这行日志在什么条件下会打印（`c5Probed` 首次命中 #5 高度约束时），打印内容是否逐项正确（owner 是真正的 owner 类、firstItem/secondItem 是约束两端的类、attr 是 `NSLayoutAttributeHeight` 的数值、const 与 active 与基线一致）。
+## §1 任务（只做探针，7 条，缺一不可）
 
-### 1.2 P0-1 补 M-1：三条直调路径接上 cell 构建期守卫（中危，必修，第二）
+**总原则：只记录，不改值。** 每个探针替换的语义都是：先调原实现（保存的 orig IMP，不调方法名），取到原返回值后记一行日志，再把原返回值原样返回（void 方法调完原实现再记日志）。**开关全关状态也跑**——探针不读任何开关（本轮不新建 `BHSwitch_no_scene_match`，不许读一个不存在的开关），开关状态不影响探针记录。
 
-1. **三条直调路径全部接上守卫**：`UIApplicationDidBecomeActiveNotification`（:604）、`UIWindowDidBecomeKeyNotification`（:610）、安装即跑（:646，`dispatch_async` 块里直调 `sweepNow`）——三条路改成走 `runDeferredSweep`（它查 `gR19SweepRunning` 与 `gR19CellBuildDepth`），或在调 `sweepNow` 之前查 `BHRev19CellBuildActive()`（cell 构建期返回，不许同步执行）。**不许只改其中一条**，三条全改，缺一条即验收不过。
-2. **`BHSweepFixNearbyHeader`（:164）自身也查守卫**：函数入口查 `BHRev19CellBuildActive()`（或 `gR19CellBuildDepth > 0`），构建期直接返回（记一行 `sweep skip` 日志，不许静默）。`BHSweepFixNearbyHeader` 是 `sweepNow` 调的最终执行点，只在入口守不住、执行点不守，等于没守。
-3. **`BHRev19CellBuildActive()`（:66）必须被实际调用**：定义了却一次没被调是本轮缺陷——M-1 修完后，grep 必须数出 ≥1 处调用点（通知路径或 `BHSweepFixNearbyHeader` 入口，二选一以上）。调用点行号写进结果文件。
-4. **验收用 grep 证实**：结果文件里列出所有进 `sweepNow` 的调用点（`runDeferredSweep`、:604、:610、:646，以及其他任何新增的调用点），逐项写清每条路查不查守卫；或论证为何某条直调安全——论证必须有证据（例如该通知只在 cell 构建期之外触发，且有日志/文档支撑），不许只写“直调安全”四个字当结论。
+### 1.1 P-1a（主探针）：`+cellHeight` 只记录不改值
 
-### 1.3 P1 清低危 L-1～L-5（必清，第三）
+1. 装在 `BD nearbySceneMatchingTableViewCell` 的**元类**上（类方法，`+cellHeight`，076 L17938，`d16@0:8`）。装前核编码：结构化比对（P0-2 规则：只剥顶层 ABI 偏移数字，返回类型 double、参数个数 0、无显式参数要逐项对上；未知编码拒绝安装并记日志，禁止强制转换 IMP）。
+2. 每次调用记一行，格式（前缀固定，可 grep）：
+   `probe cellHeight ret=%.1f caller0=%@ caller1=%@ caller2=%@`
+   - `ret`：原实现返回的高度值（**不许改成 0.0**，原样记录）。
+   - `caller0/1/2`：`[NSThread callStackSymbols]` 的第 1、2、3 帧（跳过探针自身第 0 帧），原样记字符串；不许再往深取（3 帧够判定调用者），不许调任何会建 cell 的方法去“确认”调用者。
+   - 另记一行判定：`probe cellHeight callerMatch=%d`（`caller0/1/2` 任一帧含子串 `tableView:heightForRowAtIndexPath:` 且含 `TopFixView` 即为 1，否则为 0；判定规则写死在代码里，结果文件里只数 1/0，不许事后改口径）。
+3. 每进一次身边页、退出时记一行汇总：`probe cellHeight summary entry=%d calls=%d matchTopFix=%d ret101=%d retOther=%d`（`ret101` = ret == 101.0 的次数；`retOther` = 其余次数）。汇总行是判定 P-1 的主证据，缺汇总行即验收不过。
+4. 安装确认行（只在安装时记一次）：`probe cellHeight installed=1 enc=d16@0:8`；编码不匹配则记 `probe cellHeight installed=0 reason=<expected=%@ actual=%@>` 并拒绝安装。
 
-1. **L-1 重算计数（任务书口径，写死）**：replacement **20/20**、guard **29/29**（算式：replacement 12 个 `r12_` + 6 个 `BHR14_` + `r18_syncTopHeaderWithHeight` + `r17_setAllSessions`——宏=1 后 r17 已编译；guard 26（REV18 基数）+ `gInR17SetAllSessions` 现已编译（+1）+ `gR19SweepRunning`（+1）+ `gR19CellBuildDepth`（+1）= 29；`gR19SweepDirty`/`gR19SweepScheduled`/`gR19DeferOnceUsed` 是调度状态，不计入守卫）。**计数必须当天重算加进去，不许沿用 26/27**——沿用 REV18 的 19/20、26/27 是第八轮重演。结果文件里逐项列出 20 个 replacement 与 29 个 guard（每个写清名字与行号），不许只写总数。`p_baseHeaderHeight` 引用行号按新基线重写（`bh_chatHeaderHeight` :350、安装表 :427）；`cellForRowAtIndexPath:` 第 5 处归属改成"REV18 基线里 `BHRemoveDelegatePatch.m:118` 的注释提及，REV19 已删；当前实测 4 处（:126 日志串、BHRemove.m:185 注释、:223 @selector、:243 @selector 比较），0 处真实调用"。
-2. **L-2 清过期注释**：P-A 节注释头（:1087–1099）里的"默认下线"、"BH_ENABLE_PA_SAMPLER = 0"、"取样器稳定运行之前不许把下面的宏改成 1"全部改写成与宏=1 一致的表述（取样器已编译、已安装，编码已确认 `v24@0:8@16`）；安装点注释（:635）"调的是下线空实现（宏=0，不装取样）"改写成"调的是真取样器（宏=1）"。改完后 grep "默认下线" / "宏=0" / "下线空实现" 在 P-A 节 0 命中。
-3. **L-3 结果文件必须写 TanTa 推送提交**：时间线里写"推送提交见下"就必须真的写在下面（写清完整提交 hash 与推送时间）；节编号不许重复乱序（§1、§5、§6 各只出现一次，全篇顺序 1→2→3→4→5→6）。提交含 `.theos/*` 构建产物要明说（与 REV18/REV19 同款，不是纯代码提交）。
-4. **L-4 删死代码**：`inspectSubtree`（:652，定义 + 递归自调 :686，无外部调用点）与 `sweepThrottled`（:737，0 调用点）删掉（REV18 的旧入口函数，不许留着）；`BHRev19CellBuildActive`（:66）在 M-1 接线后被调用，**不再是死代码，不许删**。删完后 grep 两函数名 0 定义（注释提及除外，但注释里提及也要改写，不许留"这里同步调 inspectSubtree"的过期注释——:592 的注释说的是 REV18 闪退根因，删函数时同步改写注释）。
-5. **L-5 嵌套表唯一性确认**：`BHSweepFixNearbyHeader`（:164）里取 TopFix 下第一个 `UITableView` 当嵌套表（:175–179）改成按类型 + 父子关系 + 结构特征唯一识别（参考 GPT 第一轮：按类型、父子关系、已验证的结构特征定位嵌套表/Header）；认不出唯一嵌套表时安全跳过并记日志，**绝不退回 visibleCells**。验收：代码里写清唯一性判据（是哪几项结构特征），结果文件里写清"多表时跳过"的分支是否真实存在（grep 证实）。
+### 1.2 P-1b（主探针）：TopFix `heightForRowAtIndexPath:` 只记录不改值
 
-### 1.4 P0-1 三态目标（REV19 已定，本轮不改目标值，只做回归确认）
+1. 装在 `BD nearbyTopFixView` 上（实例方法，076 L23155，`d32@0:8@16@24`）。装前核编码（同 P-1a 的结构化比对规则）。
+2. 每次调用记一行，格式：
+   `probe heightForRow sec=%ld row=%ld ret=%.1f modelCount=%ld`
+   - `sec` / `row`：方法自带 `indexPath` 参数的 section / row（**行识别只用这个 indexPath，不许调 `cellForRowAtIndexPath:`，不许调 `visibleCells`，不许猜 row=2**——REV20 dump 里卡片行是 row 2，但不同数据状态下行号会变，行号与卡片行的对应关系事后用 dump 行网格 + modelCount 三角定位，见 §3.2）。
+   - `ret`：原实现返回的行高（原样记录，不许改）。
+   - `modelCount`：`self.nearbySceneMatchingModelArray.count`（读方法 076 L23213，`@16@0:8`；先判 `respondsToSelector`，数组为 nil 记 -1；**只读计数，不读元素、不改数组**）。
+3. 每进一次身边页、退出时记一行汇总：`probe heightForRow summary entry=%d calls=%d ret101rows=%@ retOtherRows=%@`（`ret101rows` = ret == 101.0 的行号列表，如 `2` 或 `2,5`；`retOtherRows` = 其余行号与 ret 值的列表，如 `0:0.0,1:0.0,3:67.0`——格式写死，缺汇总行即验收不过）。
+4. 安装确认行（一次）：`probe heightForRow installed=1 enc=d32@0:8@16@24`；不匹配记 `installed=0 reason=…` 并拒绝安装。
 
-三态常量（:58–61：`kR19HeaderTargetFull 423.5`、`kR19HeaderTargetSafe 277.0`、`kR19HeaderTargetMid 322.5`、`kR19HeaderTargetFinal 176.0`）、状态判定（:418–438，`cardRowPresent` 保守按存在——卡片行数据层来源未知）、改 #5 约束 constant（:447–475，:469 `constantFIX`、:476 `frameFallback`）、删 persist 重写（0 处）、sumH fail-closed、偏移保持 109（不动修法 (a)）、contentOffset 单次复核（:490–497）、pills 不动——**本轮一个字不改**，只做回归确认（diff 为空，见 §3.1）。目标高度按内容状态写死三态：目标态 176（卡片行 101 已移除 + 通话行 146.5 已移除 + 顶部 109 保留 + 空行 67 保留）；中间态 322.5（只移除卡片行、通话行仍存在）；安全 fallback 277（卡片路径找不到、但通话行已移除，如实标白块未完全消除）；保守 fallback 423.5（卡片或通话状态无法确认，不强制写入不匹配的高度）；67 不采用（67+10=77，103−77=26，当前几何下必然吞约 26pt）。卡片行 SceneMatching 数据层来源仍未知——真机大概率落 277/423.5，以 dump 为准，不误报已修。
+### 1.3 P-1c（辅探针）：TopFix `numberOfRowsInSection:` 只记录不改值
 
-### 1.5 P0-2 编码归一化（本轮不动，只做回归确认）
+1. 装在 `BD nearbyTopFixView` 上（实例方法，076 L23151，`q32@0:8@16q24`）。装前核编码（同上）。
+2. 每次调用记一行：`probe numberOfRows sec=%ld ret=%ld`（`ret` 为原实现返回的行数，原样记录）。
+3. 汇总行（每进一次身边页、退出时）：`probe numberOfRows summary entry=%d sec0=%ld sec1=%ld`（只记 section 0 / 1 的最后一次返回值；其余 section 有调用也逐行记在 §1.3.2 的行里，汇总行不展开）。
+4. 安装确认行（一次）：`probe numberOfRows installed=1 enc=q32@0:8@16q24`；不匹配拒绝安装并记原因。
 
-`R19EncNormalize`（:955）与 `R19EncMatches`（:1013）规则 A–E 与验收矩阵代码逻辑已证实全对（REV19 验收 §1.3 逐行读过），**本轮不动**，只做回归确认（diff 为空）。真机验证仍待做：`synchronizeTopHeaderWithHeight:` 在 `v24@0:8d16` 下通过且只装一次（日志认 `probe syncTopHeader: encoding normalized and matched`），见 §3.4。
+### 1.4 P-1d（复用项）：`synchronizeTopHeaderWithHeight:` 透传探针——不新增替换
 
-### 1.6 P0-3 蓝卡复测（只复测，不修）
+1. **不许再装一套钩子。** REV20 的 `r18_syncTopHeaderWithHeight` 替换已在（`BHRemoveDelegatePatch.m`，安装表见 REV20 验收记录 §1.9；同一方法只装一套钩子，违反即不可交付）。本轮只做两件事：① 确认安装时那行 `probe syncTopHeader: encoding normalized and matched` 在**全窗日志**里出现（REV20 验收 §4 的判定行）；② 确认每次调用那行 `nearby syncTopHeader h=%.1f` 在日志里出现（REV20 真机 6 行，宿主传 277.0）。
+2. 结果文件里数三项：安装行出现次数（应为 1）、调用行总次数、h 值的直方图（277.0 几次、其他值几次、各是多少）。安装行 0 次或调用行 0 次，写「本轮未见」，不写「没装」。
+3. 若 REV20 的 r18 替换在 `c3851e2` 里缺失（grep 不到），记 `probe syncTopHeader missing=1` 并停下——不许在本轮顺手补装一个替换（那是修法，不是探针）。
 
-判定规则已备（两次都 hidden=1 → 时序结案；都 hidden=0 → 退化；一次 0 一次 1 → 时序）；本轮没拿到真机 dump 之前不做定性。真机复测见 §3.4。
+### 1.5 P-1e（读数链）：contentSize + headerH + 约束清单 + 切换器 frame——只读
 
-### 1.7 其他 P1（真机验证项，本轮不改代码）
+1. **contentSize / headerH 复用 REV20 量测链**，不新增测量方法：sweep 每次判定时已记 `headerH` 与 contentSize（REV20 真机 39 次 `headerH=277.0`、59 次 `nearby ch fallback` 里 contentSize 67.0 ×56、77.0 ×3）。本轮要求：每次判定另记一行 `probe contentSize h=%.1f headerH=%.1f`（与判定行同一 sweep 周期内，数值一一对应，事后可逐行对账）。
+2. **约束清单（新代码，只读）**：每次进入身边页时（进入事件触发一次，不是每次 sweep），把 `BD nearbyHeaderView` 的全部约束逐条记下来，格式每条一行：
+   `probe constraint idx=%d cls=%@ first=%@ attr=%ld second=%@ attr=%ld const=%.1f active=%d`
+   - 字段含义与 REV19 F-1 修好的那行日志一致（`%@` 皆 `NSString *` 或 `@"nil"`，`%ld` 皆 long，`%.1f` 为 constant，`%d` 为 active——**占位符与实参逐项对齐，8 对 8 的铁律（新铁律 ⑭）同样适用；写错一处即不可交付**）。
+   - 约束来源只许用 `header.constraints`（读属性，不建对象）；条数不限，`idx` 从 0 起按数组顺序编号；`#5` 是其中高度约束的那一条（firstItem 是 header 本身、attr 是 `NSLayoutAttributeHeight`），结果文件里指明 `#5` 是 `idx=N`。
+   - 约束清单的入口：新函数 `BHProbeP1 dumpNearbyHeaderConstraints`（只读），由 `BHSweepFixNearbyHeader` 在每次身边页进入时调一次——**只许加这一行调用点**，不许改 sweep 的任何判定、目标值、写回逻辑。调用点行号执行时 grep 实测，写进结果文件。
+3. **切换器 frame（同一次约束清单调用里顺带记，只读）**：用 REV20 sweep 同款只读视图层级遍历（**不许调 `visibleCells`**）找到 `BDTabSwitchView`，记一行：
+   `probe tabSwitch found=%d frame={{%.1f, %.1f}, {%.1f, %.1f}} hidden=%d parentChain=%@`
+   - `frame` 是切换器自身的 frame；`parentChain` 是从 header 到切换器的父链类名（用 `>` 连接，如 `BD nearbyHeaderView>BD nearbyTopFixView>…`），供事后算屏幕 y（切换器 frame 原点 y + 父链各原点 y 之和）。
+   - 找不到记 `found=0 frame={{0,0},{0,0}} hidden=-1 parentChain=nil`——**找不到就写找不到，不许编一个 y**；父链算不出屏幕 y 时记 `switcherY=unknown`，不许猜 13pt。
+4. 安装确认行（一次）：`probe constraint installed=1`（函数存在且被调用点调到）；若进入身边页 3 次、约束清单 0 行，记 `probe constraint missing=1` 并写明调用点是否真的被执行到。
 
-开关恢复 8 项、面板时序（只做真机测量、不改代码）、F-1 回归（进身边页不闪退）、深圳入口、残留行定性、嵌套表空 cell、我的页三假说——全部留给真机，见 §3.4。服务消息 / 小蓝情报局本版仍在（谓词未定，不写过滤器）。
+### 1.6 P-2r（附带只读）：`p_shouldShowRecommendModule` 只记返回值
 
-## §2 铁律（REV19 铁律继承 + 本轮新增 5 条）
+1. 装在 `BD nearbyTopFixView` 上（实例方法，076 L23122，`B16@0:8`）。装前核编码（结构化比对；BOOL 返回、无显式参数）。
+2. 每次调用记一行：`probe recommendModule ret=%d`（原实现返回值，原样记录，**不许试返回 NO**——试返回 NO 是下一轮 P-2 试探的内容，本轮只读）。
+3. 汇总行（每进一次身边页、退出时）：`probe recommendModule summary entry=%d calls=%d ret1=%d ret0=%d`。
+4. 安装确认行（一次）：`probe recommendModule installed=1 enc=B16@0:8`；不匹配拒绝安装并记原因。
+5. **原版零先例，写明出处**：`p_shouldShowRecommendModule` 在 Hush、Enhancer、fkj 三处原版资料里全是 0 命中（深挖 §6 #15）——它是**我们自己的新探针，不是「拿来用」的原版手法**。名字像管「推荐模块」而不像管卡片行，不要望文生义，探针结果说了算。
 
-继承（REV19 铁律逐条仍有效，执行时先读一遍再动手）：
-- 同一方法只装一套钩子；两个方法不许共用同一 replacement / 同一 flag；`BHStoreOrig` 已存在不覆盖 + NULL 不占槽；新钩子首行先记入口日志；入口日志为 0 时只查安装、不准改函数体；同一修法最多两轮（F-1/M-1 是新缺陷的首次修，不算破例，见 §0.0）；**写 replacement 前先查 076 类表**（TanTa `tables/objc_meta-7.50.3.txt`，SHA `85a51876…`，295,967 行；本地副本 `hidden_files/tables/objc_meta-7.50.3.txt`）：存在性、所属类、实例/类方法性质、类型编码原文先查表（贴表行号），再用真机运行时探测复核（表未展开分类，分类方法以运行时为准）。
-- **新 replacement 写之前先核类型编码**：用 `method_getTypeEncoding` 核对原方法返回类型与参数类型，替换签名必须与之一致；类型对不上就不装并记日志；编码比较必须比真实 ABI 类型结构，不许全局删数字。
+### 1.7 P-3r（附带只读）：`setNearbySceneMatchingModelArray:` 只记不换
+
+1. 装在 `BD nearbyTopFixView` 上（实例方法，076 L23183，`v24@0:8@16`）。装前核编码（结构化比对；void 返回、一个对象参数）。
+2. 每次调用记一行：`probe sceneMatchArray inCount=%ld storedCount=%ld`（`inCount` = 传入数组的 count，传入 nil 记 -1，传入非数组对象记 -2；先调原实现，再读 `nearbySceneMatchingModelArray.count` 记 `storedCount`，读不到记 -1）。**不许把传入数组换成空数组**——换成 `@[]` 是下一轮 P-3 试探的内容，本轮只读；传入 nil 也不要拦截，照原样传给原实现。
+3. 汇总行（每进一次身边页、退出时）：`probe sceneMatchArray summary entry=%d calls=%d`。
+4. 安装确认行（一次）：`probe sceneMatchArray installed=1 enc=v24@0:8@16`；不匹配拒绝安装并记原因。
+5. 注意：Manager 类上同名 setter（076 L7632，`BDNearybyMakeFriendsManager setNearbySceneMatchingModelArray:`）**不是**本轮目标，不许探错类；探针安装前先核对类名（TopFix L23183），类名对不上就停下。
+
+### 1.8 探针代码组织（新文件隔离，REV20 逻辑一字不动）
+
+1. 新建 `BHProbeP1.h` / `BHProbeP1.m`（探针专用文件；P-1a/P-1b/P-1c/P-1e 约束清单/P-2r/P-3r 的替换与安装函数全放这里面），在 Tweak.xm 安装表里接线（安装函数位置执行时 grep 实测，写进结果文件）。
+2. **REV20 的 sweep / 三态目标 / #5 改写 / y109 修法 / M-4 / M-3 / P-A 取样器，一字不动。** 唯一允许的既有代码改动是 §1.5.2 的那一行约束清单调用点（`BHSweepFixNearbyHeader` 内，加一行只读调用，不改任何判定与写回）。其余任何对既有文件的改动（哪怕一行注释）都要在结果文件里逐项列出并说明理由；无理由的改动即验收不过。
+3. 新 `BHLog` 调用全部要过格式检查：`BHLog` 已带 `NS_FORMAT_FUNCTION`（REV20 F-1 修法，`BHOverlay.m:71` 定义、`BHRemoveSweep.m:20` 声明），编译器会拦错位调用；结果文件里逐项列出本轮新增的每一处 `BHLog` 调用的占位符/实参对照表（7 条探针 + 汇总行 + 安装行，缺一处即不可交付）。
+
+## §2 铁律（REV19/REV20 铁律继承 + 本轮探针新增 4 条）
+
+继承（REV20 任务书 §2 逐条仍有效，执行时先读一遍再动手）：
+- 同一方法只装一套钩子；两个方法不许共用同一 replacement / 同一 flag；`BHStoreOrig` 已存在不覆盖 + NULL 不占槽；新钩子首行先记入口日志；入口日志为 0 时只查安装、不准改函数体；同一修法最多两轮（本轮是探针，不占轮次）；**写 replacement / 探针前先查 076 类表**（存在性、所属类、实例/类方法性质、类型编码原文先查表，贴表行号，再用真机运行时探测复核；表未展开分类，分类方法以运行时为准）。
+- **新 replacement / 探针写之前先核类型编码**：用 `method_getTypeEncoding` 核对原方法返回类型与参数类型，替换签名必须与之一致；类型对不上就不装并记日志；编码比较必须比真实 ABI 类型结构，不许全局删数字（P0-2 规则 A–E；二次核 `method_getNumberOfArguments` / `method_copyReturnType` / `method_copyArgumentType`）。
 - **继承来的方法不许钩**：安装前查 `definesSelf`，继承来的方法只探不钩。
 - 新 key 必须先有 `#define` 再引用；开关关必须调 orig 恢复；`@try/@finally` 必须成对，置标志的函数必须清标志；推送源码树必须从干净检出可编译，二进制字符串必须与源码一致。
-- M-3 的 `reloadData` 是唯一例外（一处、主队列 async、只在命中隐藏类 cell 后触发），其余任何地方不许写 reloadData；不许返 CGSizeZero；height/cell/willDisplay/size/number 回调里不许调 `cellForRowAtIndexPath:`；不存在的方法不许补实现（只补纯通知型 willDisplay）。
+- M-3 的 `reloadData` 是唯一例外，其余任何地方不许写 reloadData；不许返 CGSizeZero；height/cell/willDisplay/size/number 回调里不许调 `cellForRowAtIndexPath:`；不存在的方法不许补实现。
 - 不许藏所有 BDPagView；不许在身份确认前扩大隐藏范围；不许动 072 与面板结构；不许碰 LiveContainer。
-- **两条藏匿路径必须用同一个开关 key**；**防抖必须覆盖全部关闭入口**；**y=109 不许只改 frame 就声称修好**；**白块验收以 dump 为准**；**崩溃验收第一关不过不许往下做**（启动 10 秒不崩 + 进聊天列表 3 次不崩先过，再谈白块与取样；**本轮第一关加刷新：身边页连续刷新 5 次不崩为最低门槛**）；**目标值算坏时用 contentSize 兜底**（本轮升级：contentSize/sumH/fallback 一律不许再推导目标高度，目标只认内容状态对应的三态值）；**header 高度修法先定位再选**；**写回后 +5s 的 header 高必须仍是目标值**；**Sweep 不得在 UIKit 的 cell 构建或更新调用栈中执行**（didAddSubview 只标 dirty + 合并调度异步 sweep；删 sweep 调用链里一切 `-visibleCells`；独立 sweepRunning 守卫；Sweep 内禁调会触发同步 cell 创建的 API；只读视图层级遍历定位嵌套表，认不出就安全跳过；幂等；defer once 不许变无限重试）；**Header 高度必须有唯一、可验证的权威来源**（删所有由 contentSize / sumH / fallback 动态推导目标高度的逻辑；sumH 量测与写入分离，sumH==0 或测量失败时 fail-closed；目标连续 3 次刷新稳定、无振荡；目标高度按内容状态写死三态；禁止在数据状态不匹配时强制修改 #5；删多组 persist 重写；frame-only 写回不许再当修法）；**类型编码检查必须比较真实 ABI 类型结构**（只剥顶层 ABI 偏移数字，嵌套类型内数字保留、限定符保留、对象与 block 区分、未知编码 fail-closed；用 `method_getNumberOfArguments` / `method_copyReturnType` / `method_copyArgumentType` 做二次验证；不匹配安全跳过并记 expected / actual / mismatch reason；日志区分五种状态）。
+- **两条藏匿路径必须用同一个开关 key**；**防抖必须覆盖全部关闭入口**；**y=109 不许只改 frame 就声称修好**；**白块验收以 dump 为准**；**崩溃验收第一关不过不许往下做**；**目标值算坏时用 contentSize 兜底**（升级版：contentSize/sumH/fallback 一律不许再推导目标高度，目标只认内容状态对应的三态值）；**header 高度修法先定位再选**；**写回后 +5s 的 header 高必须仍是目标值**；**Sweep 不得在 UIKit 的 cell 构建或更新调用栈中执行**（didAddSubview 只标 dirty + 合并调度异步 sweep；删 sweep 调用链里一切 `-visibleCells`；独立 sweepRunning 守卫；Sweep 内禁调会触发同步 cell 创建的 API；只读视图层级遍历定位嵌套表，认不出就安全跳过；幂等；defer once 不许变无限重试）；**Header 高度必须有唯一、可验证的权威来源**；**类型编码检查必须比较真实 ABI 类型结构**。
+- **新铁律 ⑭：BHLog 格式串实参错位按致命计**（REV20 新增；本轮新增的每一处 `BHLog` 调用都要在结果文件里列占位符/实参对照表）。
+- **新铁律 ⑮：计数必须当天重算，不许沿用旧算式。**
+- **新铁律 ⑯：结果文件必须写 TanTa 推送提交。**
+- **新铁律 ⑰：所有进 sweepNow 的路径必须查 cell 构建期守卫。**
+- **新铁律 ⑱：嵌套表必须唯一识别。**
 
-本轮新增（5 条，违反即不可交付）：
-- **新铁律 ⑭：BHLog 格式串实参错位按致命计。** `BHLog` 无 `NS_FORMAT_FUNCTION`，编译器不做格式检查，"0 error" 拦不住；每处 BHLog 调用必须逐项对占位符数与实参数；新 BHLog 调用加入时必须在结果文件里列出占位符/实参对照表；`BHLog` 声明（`BHOverlay.m:71` 定义与 `BHRemoveSweep.m:20` 外部声明）必须带 `NS_FORMAT_FUNCTION`。
-- **新铁律 ⑮：计数必须当天重算，不许沿用旧算式。** replacement/guard 计数以当天基线 grep 实测为准，逐项列出名字与行号；沿用 REV18 的 19/20、26/27 是第八轮重演，本轮再犯即不可交付。
-- **新铁律 ⑯：结果文件必须写 TanTa 推送提交。** 时间线里写"推送提交见下"就必须真的写在下面（完整提交 hash 与推送时间）；节编号不许重复乱序。
-- **新铁律 ⑰：所有进 sweepNow 的路径必须查 cell 构建期守卫。** 通知、安装即跑、延后调度三条路全覆盖；`BHSweepFixNearbyHeader` 自身也查；`BHRev19CellBuildActive()` 必须有调用点。
-- **新铁律 ⑱：嵌套表必须唯一识别。** 取 TopFix 下第一个 `UITableView` 当嵌套表不许再当定位方法；按类型 + 父子关系 + 结构特征唯一识别；认不出唯一嵌套表时安全跳过，绝不退回 `visibleCells`。
+本轮探针新增（4 条，违反即不可交付）：
+- **新铁律 ⑲：探针只记录，不改值。** 每个探针替换必须先调原实现、原样返回原返回值（void 方法调完原实现再记日志）；`+cellHeight` 不许返回 0.0、`heightForRow` 不许返回 0.0、`p_shouldShowRecommendModule` 不许返回 NO、`setNearbySceneMatchingModelArray:` 不许换空数组、`#5` 不许改 constant、嵌套表 y 不许动、开关不许新建不许读写。**探针版 header 必须仍是 277**（与 REV20 一致）；若探针版 header 变成 176 / 67 / 其他值，说明探针改了行为——立即停下，先查哪条探针改了行为，不许庆祝“白块没了”。
+- **新铁律 ⑳：heightForRow 探针体内禁止调 `cellForRowAtIndexPath:` / `visibleCells` / 任何建 cell 的方法。** 这是 REV10（`heightForRow` 调 `cellForRow` → 无限递归栈溢出，`Blued-2026-12-08-134059.ips`）与 REV18（`visibleCells` 在建 cell 栈里重入建 cell → SIGABRT，`Blued-2026-12-08-225432.ips`）两条闪退根因的红线。行识别只许用方法自带的 `indexPath` 参数 + `nearbySceneMatchingModelArray.count`（只读计数），不许用 `p_rowForData:` 以外的方法猜行号；行号与卡片行的对应关系事后用 dump 行网格三角定位，**不要猜 row=2**。
+- **新铁律 ㉑：调用栈只读前三帧，不许为“确认调用者”调任何 UIKit 方法。** 调用者判定只许用 `[NSThread callStackSymbols]` 返回的字符串做子串匹配（`tableView:heightForRowAtIndexPath:` + `TopFixView`）；栈里没有就记 `callerMatch=0`，不许补调其他方法去追调用者。
+- **新铁律 ㉒：P-1b / P-2 试探 / P-3 换数组不在本轮。** P-1 不通过时的 fallback（直接钩 TopFix `heightForRow` 返 0.0）、P-2 试返回 NO、P-3 传空数组，全部留给下一轮；本轮结果文件只写“下一步建议”，不许在本轮代码里出现这些替换的影子（连注释掉的代码也不许留）。
 
 ## §3 验收
 
 ### 3.1 静态检查（代码侧，不上真机也能验；缺一项即不可交付）
 
-- **F-1**：:459 格式串占位符数 == 实参数（逐项列出对照表，8 对 8 或 7 对 7）；"owner=" 标签传的是真正的 owner 类名（或标签已改名）；`BHLog` 声明带 `NS_FORMAT_FUNCTION`（定义与外部声明两处）；编译器已拦住一次故意写错的错位调用（证据写进结果文件）；全仓 BHLog 扫描 0 错位（逐项列出每处调用的占位符/实参数，:440、:469、:476、:496、:499 及 P-A 安装日志全部重扫，不许沿用 REV19 验收的数字当自己的）。
-- **M-1**：grep 证实所有进 `sweepNow` 的调用点都查守卫（`runDeferredSweep`、:604、:610、:646，以及其他任何新增的调用点，逐项列出）；`BHSweepFixNearbyHeader` 入口查守卫；`BHRev19CellBuildActive()` 调用点 ≥1 处（写清行号）。
-- **L-1**：replacement 20/20、guard 29/29，逐项列出名字与行号（不许只写总数）；`p_baseHeaderHeight` 引用行号与新基线一致（:350/:427）；`cellForRowAtIndexPath:` 第 5 处归属已更正（REV18 基线 `BHRemoveDelegatePatch.m:118` 注释，REV19 已删；当前 4 处）。
-- **L-2**：P-A 节注释与宏=1 一致；grep "默认下线" / "宏=0" / "下线空实现" 在 P-A 节 0 命中。
-- **L-3**：结果文件含 TanTa 推送提交（完整 hash + 推送时间）；节编号唯一且顺序 1→2→3→4→5→6。
-- **L-4**：`inspectSubtree` / `sweepThrottled` 定义 0 处（grep 证实）；:592 的过期注释已同步改写；`BHRev19CellBuildActive` 有调用点，不许删。
-- **L-5**：嵌套表唯一性判据写进代码（是哪几项结构特征）；"多表时跳过"的分支真实存在（grep 证实）；识别路径里无 `visibleCells` fallback。
-- **P0-1 回归**：三态常量、状态判定、#5 改 constant、sumH fail-closed、偏移 109、pills 不动——diff 为空（`326a2ea` 对照，只改 §1.1–§1.3 相关处）。
-- **P0-2 回归**：`R19EncNormalize` / `R19EncMatches` diff 为空。
+- **探针 7 条全在**：P-1a / P-1b / P-1c / P-1d（复用 r18，无新增替换）/ P-1e / P-2r / P-3r 各自的安装函数、替换函数、安装确认行、汇总行全部存在（grep 证实，逐项列出行号）。
+- **只读性**：每个探针替换体内先调 orig、原样返回原返回值（逐项读代码核对，写进结果文件）；`+cellHeight` 替换体内无 `return 0.0`、`heightForRow` 替换体内无 `return 0.0`、`p_shouldShowRecommendModule` 替换体内无 `return NO`、`setNearbySceneMatchingModelArray:` 替换体内无 `@[]` / `nil` 替换传入参数；`BHSwitch_no_scene_match` 全仓 0 命中（本轮不新建开关）；`#5` 改写逻辑与 REV20 diff 为空（除 §1.5.2 的一行只读调用点外，`BHRemoveSweep.m` 其余 diff 为空）。
+- **红线**：`heightForRow` 探针体内 `cellForRowAtIndexPath:` / `visibleCells` 0 命中（grep 证实，注释提及也不许有）；`BHProbeP1.m` 内 `cellForRowAtIndexPath:` 0 命中。
+- **编码**：7 条探针的安装前编码核对全部在代码里（结构化比对 + 运行时二次核），不匹配拒绝安装并记日志（代码里有拒绝分支，grep 证实）。
+- **BHLog**：本轮新增的每一处 `BHLog` 调用占位符数 == 实参数（逐项列出对照表，含 §1.5.2 的约束清单行——8 对 8）；编译 0 warning（`NS_FORMAT_FUNCTION` 已启用）。
+- **安装唯一性**：每个方法只装一套钩子（`synchronizeTopHeaderWithHeight:` 只有 REV20 的 r18 一套，grep 证实无第二套）；`+cellHeight` 装在元类上（`class_getClassMethod` / `object_getClass`，代码里写明）。
 
 ### 3.2 第一关（真机，崩溃门控；不过不许往下做）
 
-启动 10 秒不崩 + 进聊天列表 3 次不崩 + **身边页连续刷新 5 次不崩**（REV19 的闪退触发动作是身边页刷新，5 次是最低门槛）。第一关不过，后面的项都不用再算「通过」。F-1 回归：进身边页一次，日志里出现 `nearby #5 constraint` 行且不闪退（这行日志本身就是修好的证据）。
+启动 10 秒不崩 + 进聊天列表 3 次不崩 + **身边页连续刷新 5 次不崩**（REV20 同款最低门槛；刷新次数以 §4 的取证脚本计数为准，不许只写口头「没闪退」）。第一关不过，后面的项都不用再算「通过」。探针版 header 必须仍是 277（新铁律 ⑲）；变成其他值即探针污染，停下查原因。
 
-### 3.3 P0-1 真机验收九条 + 漏洞 A–D（照 REV19 原样保留）
+### 3.3 P-1 判定（写死，三种结果只取其一）
 
-1. 连续刷新 3 次，Header 高度保持目标值；
-2. 离开并重新进入附近页，目标高度保持；
-3. 刷新后 #5 不被宿主重新覆盖；
-4. 嵌套表 y、空行高度和 Header 实际底边与目标分解一致（嵌套表 y 仍为 109、67pt 空行仍存在、Header 实际底边为目标值）；
-5. 首行头像顶边不低于 103pt（目标 176 时约 186pt）；
-6. 不出现 277→67→77 或 67↔77 振荡；
-7. 无需多组 persist 重写维持目标；
-8. 插件关闭后恢复宿主稳定几何；
-9. 若采用 277 fallback，报告必须明确白块仍存在，不得标记为完全修复。
-- 漏洞 A：写入 176 前确认两数据行都已从有效内容状态消失；
-- 漏洞 B：刷新持久性——刷新后仍为 176、再次进入附近页仍为 176、连续三次刷新后不恢复 423.5、无需多组 persist 维持；若宿主会重设 #5，必须在宿主完成数据更新后、约束最终布局前选正确时机，不靠延迟重写追逐；
-- 漏洞 C：嵌套表 y 仍为 109、67pt 空行仍存在、实际 Header 底边为 176、首行头像位于 186pt 左右；
-- 漏洞 D：剩余内容确实只包含预期的 109 + 67 两部分，没有误删其他宿主内容。
-- 卡片行数据层来源仍未知——真机大概率落 277/423.5，以 dump 为准，不误报已修。
+| 判定 | 条件（全部满足才算） | 含义 | 下一步 |
+|---|---|---|---|
+| **P-1 通过（主路成立）** | ① 3 次身边页进入里，`+cellHeight` 每次进入至少被调 1 次；② 至少 1 次 `callerMatch=1`（栈里有 TopFix `heightForRow`）；③ 该次对应的 `heightForRow` 调用里，卡片行（行号由 §3.2 下款三角定位确定）`ret == 101.0`；④ `+cellHeight` 的 `ret` 与该行 `ret` 一致（同为 101.0） | TopFix 的 `heightForRow` 问 `+cellHeight`，宿主跟着算小；下一轮 REV21 修法主路（`+cellHeight` 归零 + 藏配对）成立，预期 E-176 | 下一轮写 REV21 修法任务书（主路 §7.1），探针结论原样引用 |
+| **P-1 不通过（主路不成立）** | ① 3 次进入里 `+cellHeight` 0 次被调；**或** ② 有调用但 `callerMatch=1` 0 次；**或** ③ `heightForRow` 返回 101.0 的行，其调用栈里没有 `+cellHeight`（`callerMatch=0` 且 `heightForRow` 仍返 101.0） | 宿主算 header 的 101 不经过 `+cellHeight`；只归零 `+cellHeight` 动不了 header | 下一轮先做 P-1b（直接钩 TopFix `heightForRow` 返 0.0，行识别用模型数组，禁调建 cell 方法）或 P-3（传空数组试探）；结果文件写清建议，不许在本轮实现 |
+| **P-1 未证实** | 全窗日志缺失 / 不完整（不是从启动开始）；或 `+cellHeight` 调用存在但栈字符串读不到（`caller0/1/2` 全是空或不可解析）；或身边页 dump 不足 3 份、无法三角定位行号；或 `callerMatch` 口径与 §1.1.2 不一致 | 证据不够判 | 重跑探针（补全窗日志 + 3 份 dump），不许猜一个结论交差 |
 
-### 3.4 P0-2 / P0-3 / 其他真机验收
+行号三角定位（卡片行是嵌套表第几行，不许猜 row=2）：① P-1b 的 `heightForRow` 汇总行给出 `ret==101.0` 的行号集合；② 同一次进入的身边页 dump 行网格给出卡片 cell（`BD nearbySceneMatchingTableViewCell`，hidden=1，3 个 ItemView）在嵌套表里的行号；③ P-1c 的 `numberOfRows` 给出总行数；三者一致（同一行号）才算定位成功；不一致写「行映射未闭合」，并把三份证据的行号并列写进结果文件，不许挑其中一份当结论。
 
-- P0-2：`synchronizeTopHeaderWithHeight:` 在 `v24@0:8d16` 下通过且只装一次（日志认 `probe syncTopHeader: encoding normalized and matched`）。
-- P0-3：蓝卡 dump ×2（两次都 hidden=1 → 时序结案；都 hidden=0 → 退化；一次 0 一次 1 → 时序）。
-- 其余：开关恢复 8 项、面板时序、深圳入口、残留行定性、嵌套表空 cell、我的页三假说。
-- P0-0 补充：连续刷新 20 次、刷新后立即滚动、刷新中快速进出身边页、子视图反复添加不爆任务、认不出嵌套表安全跳过；`sweep skip: in cell creation` 日志出现即证明 defer once 生效。
+### 3.4 U-2 回答标准（67 与 277 差 101 的机理）
 
-### 3.5 判定
+结果文件必须写明：宿主算 header 的那个 101 来自哪条路——① 若 P-1 通过：来自 `+cellHeight`（TopFix `heightForRow` 问它），写清调用链（`+cellHeight` → `heightForRow` → 嵌套 contentSize / 宿主 `synchronizeTopHeaderWithHeight:` 传值），并附日志行号；② 若 P-1 不通过：写清 101 不来自 `+cellHeight`，并列出仍待查的候选方法（`p_totalHeight` L23142 / `switchTopHeight` L23203 / `p_footerHeight` L23141 / `heightForFooterInSection:` L23157 / `heightForHeaderInSection:` L23156，按 P-4 顺序逐个只读探）；③ 若答不出：写「U-2 未解」，列出已排除的路（附日志行号）与未排除的路，不许编一个机理。
 
-0 致命、0 中危方可条件交付（真机未测）或交付；F-1 回归（进身边页闪退）或 M-1 未全路径覆盖即不可交付。计数/行号错（L-1 重演）按低危计，但"行号全对"这一否决项仍未达成时，结果文件必须如实写，不许谎报全对。
+### 3.5 U-6 回答标准（切换器 BDTabSwitchView 是不是被挡住）
+
+结果文件必须写明（三者缺一不可，缺一件写「未证实」）：① dump 里切换器的 hidden 状态与父链（P-1e 的 `probe tabSwitch` 行）；② 截图里切换器是否可见、屏幕 y 是多少（像素量测，REV20 §3 同款方法：@3x 除以 3，中心列复核）；③ 切换器屏幕 y 的计算过程（自身 frame 原点 y + 父链各原点 y 之和，或写 `switcherY=unknown` + 原因）。结论只取其一：**可见**（y = ___pt，附截图量测方法）/ **被挡住**（y 约 ___pt、在导航栏底 ~103pt 之上或之下，附 dump + 截图两路证据）/ **未证实**（写清缺哪一路证据）。
+
+### 3.6 U-3 回答标准（109 在卡片行拿掉后还在不在——本轮只能答一半）
+
+本轮不拿掉卡片行，所以 109 的最终答案要等下一轮；但本轮必须交出重钉的底数：约束清单（P-1e）里指明 277 状态下 109 对应哪一条约束（`idx=N`，constant 值、active 状态），或写明「109 未在约束清单里定位」（附完整清单，说明 109 可能长在 TopFix 内部布局而非 header 约束上）。**不许直接拿 REV20 的 092540（109+101+67）去套新状态的几何。**
+
+### 3.7 P-2r / P-3r 回答标准（只读，不许下因果结论）
+
+- P-2r：`p_shouldShowRecommendModule` 的 ret 直方图（`ret1` / `ret0` 次数，3 次进入分别列出）；只写“返回值是什么”，**不许写“它管不管卡片行”**（只读探针看不出因果关系）。
+- P-3r：`setNearbySceneMatchingModelArray:` 的调用次数、每次 `inCount` / `storedCount`；若 3 次进入里 0 次调用，写「本轮未见调用」，不写「宿主不用这个方法」。
+- P-1c：`numberOfRows` 各 section 行数（3 次进入分别列出）；卡片行在不在行数里，由 §3.3 的三角定位回答，不许只看总数下结论。
+
+### 3.8 三种结局的证据清单（供下一轮修法验收用，本轮只交输入）
+
+| 结局 | 下一轮验收要的证据（本轮探针必须把输入采齐） |
+|---|---|
+| E-176（预期） | P-1 通过（§3.3）+ U-2 机理已答（§3.4）+ 约束清单已定位 109（§3.6）+ 切换器可见或已定位（§3.5） |
+| E-277（未动） | P-1 不通过（§3.3）+ U-2 机理已答（101 不经过 `+cellHeight`，§3.4）+ P-1b 或 P-3 的下一步建议（§5） |
+| E-67（过头） | 首行头像顶 y（dump 行网格 + 截图量测）+ 切换器位置（§3.5）+ 约束清单（109 是否被丢，§3.6）；**不要庆祝，先按深挖 §5.3 查切换器与首行位置** |
+
+### 3.9 判定
+
+P-1 三种结果（通过 / 不通过 / 未证实）只取其一，U-2 / U-6 / U-3 各有回答，7 条探针安装确认行齐全，全窗日志完整，dump 与截图齐全，方可算探针完成。探针版 header 仍是 277（新铁律 ⑲）是前置条件——header 变了，本轮结论全部作废，先查污染。
 
 ## §4 结果文件与交付
 
-- 结果文件：TanTa `bluedhush-exchange/results/task-074-datasource-remove-ads-rev20.md`，Minis 执行完立即推（不等父侧审查；审不过就补新文件）。
-- 内容必须有：§1 逐条回应（F-1/M-1/L-1～L-5 各自的修法、行号、验证方法）；文件 SHA + 行号复核表（行号一律 grep 实测，不许凭记忆）；三句话提交口径（代码提交含不含构建产物、工作树产物 deb/dylib 是哪个 SHA、TanTa 归档的干净产物是哪个 SHA）；**TanTa 推送提交（完整 hash + 推送时间，必须写）**；时间线（执行/提交/干净编译/推送四段时间自洽）；计数逐项列出（replacement 20/20、guard 29/29 的算式与清单）；BHLog 全仓扫描表（每处调用的占位符/实参数）；节编号唯一且顺序正确。
-- 编译：干净检出 `/root/clean20`（`git clone --depth 1 file:///root/base20`），`make -j1 package DEBUG=0 MODULESFLAGS= ARCHS=arm64`，0 error；三件套归档 TanTa `bluedhush-exchange/builds/` 覆盖 REV19。
-- 安装指引：从 REV17 升级装 REV20；闪退回滚 REV17；**REV19 / REV18 / REV16 / REV14 / REV12 / REV10 / REV9 全部禁装**。安装指引里如实写白块落点（大概率 277/423.5，不是 176），不误报"白块已修复"。
+- 结果文件：TanTa `bluedhush-exchange/results/task-074-datasource-remove-ads-rev21-probe.md`，Minis 执行完立即推（不等父侧审查；审不过就补新文件）。
+- 内容必须有：§1 逐条回应（7 条探针各自的安装、编码核对、日志行格式、调用次数统计）；文件 SHA + 行号复核表（行号一律 grep 实测，不许凭记忆）；三句话提交口径（代码提交含不含构建产物、工作树产物 deb/dylib 是哪个 SHA、TanTa 归档的干净产物是哪个 SHA）；**TanTa 推送提交（完整 hash + 推送时间，必须写）**；时间线（执行/提交/干净编译/推送四段时间自洽）；BHLog 全仓扫描表（本轮新增的每一处调用的占位符/实参数）；P-1 判定表（§3.3 三种结果只取其一，附 grep 计数）；U-2 / U-6 / U-3 回答（各按 §3.4–§3.6 的标准写）；节编号唯一且顺序正确。
+- 编译：干净检出 `/root/clean21p1`（`git clone --depth 1 file:///root/base21p1`），`make -j1 package DEBUG=0 MODULESFLAGS= ARCHS=arm64`，0 error；三件套归档 TanTa `bluedhush-exchange/builds/`（探针版，覆盖 REV20——**覆盖前在结果文件里写清：这是探针版，只用于采数据，测完重装 REV20**）。
+- 安装指引：从 REV20 升级装探针版；闪退回滚 REV20（再往下 REV17）；**REV19 / REV18 / REV16 / REV14 / REV12 / REV10 / REV9 全部禁装**。安装指引里如实写：探针版不修白块，header 仍是 277，不许写“白块已修复”。
 
-## §5 未闭合
+### 真机取证脚本（给 Arue 的步骤，Minis 写进结果文件 §6，不许只写“请测试”）
 
-- 卡片行 SceneMatching 数据层来源仍未知（P0-1 第一步；delegate 是 `BDNearbyTopFixView`，具体方法未知，不许猜；真机大概率落 277/423.5）。
-- 全卸载最小对照仍待做（四项：Header 外层高度、#5 constant/active、嵌套表 y 偏移和 content extent、pills hidden 状态；全卸载后仍为 423.5 则现有基线可升级为真正原生基线）。
-- 233841 是日志窗口外的独立 view dump，不参与日志事件关联。
-- 干净检出未独立复现（与 REV16/REV17/REV18/REV19 同款，记一笔）。
-- `p_baseHeaderHeight` 归属核对（076 表显示它在 `BDSessionCallLiveHeader`，我们钩子在 `BHRemoveDelegatePatch.m:350`）。
-- 服务消息 / 小蓝情报局仍在（谓词未定，不写过滤器）。
-- GPT 对账：第一轮三条原则（Sweep 不得出在 UIKit 调用栈、Header 唯一权威来源、编码比真实 ABI 结构）与第二轮补正（176 三态、#5 只读闭合、验收九条、漏洞 A–D）本轮逐条保留，对账见 §1.4、§3.3；F-1/M-1 修完后不需再辩论，下一轮再议。
-- 任务书版本：REV20 起草 2026-12-09，基线 `326a2ea`，tag `074R20-20261209`。
+1. 装探针版（从 REV20 升级）。**先导出日志再操作**：BHOverlay 日志必须从启动那一刻开始导，不要只导尾巴——REV20 的 12 秒尾巴日志就是反面教材（安装行、F-1 行、P0-2 安装行全在窗外）。
+2. 进身边页 3 次（每次离开再进，算 3 次进入）：每次进入后等 3 秒（等 sweep 跑完、约束清单打完），再做下一步；3 次进入里至少做 5 次下拉刷新（刷新次数自己数，录屏或口头报数——REV20 数不出刷新次数的教训）。
+3. 取证（每份 dump 都要配同一时刻的截图，截图要拍到白区 + 距离/在线切换器位置）：
+   - 身边页 dump ×3（每次进入各 1 份；用副球「取证」单点导出，不要用主球三击）；
+   - 我的页 dump ×2（间隔 5 秒——补 P0-3 欠的那份；蓝卡 hidden 状态两次都要记）；
+   - 聊天列表 dump ×2；
+   - 身边页截图 ×2（白区 + 切换器位置各 1 张以上，状态栏时间可见）。
+4. 导出完整日志（从启动到最后一次 dump，全窗，不要截断首行），连同 7 份 dump + 截图一起上传。日志首行截断、只有尾巴 12 秒、dump 不足数，验收一律写「未证实」，不补测不判。
+
+## §5 未闭合（本轮不做，留给下一轮）
+
+- **P-1b**：P-1 不通过时的 fallback——直接钩 TopFix `heightForRowAtIndexPath:` 返 0.0（行识别用模型数组，禁调建 cell 方法；`p_rowForData:` L23118 需先核存在性与语义；行号映射对不上就停下，不要猜 row=2）。**本轮不许实现。**
+- **P-2 试探**：`p_shouldShowRecommendModule` 试返回 NO，看卡片行消不消失、嵌套表行数变不变、header 变不变、开关恢复后回不回来。**本轮只读，不许试。**
+- **P-3 换数组**：`setNearbySceneMatchingModelArray:` 传空数组（`@[]`，不是 nil）再调原实现，看行数、卡片 cell、开关恢复。**本轮只读，不许换。**
+- **P-4**：若 P-1 / P-1b / P-2 / P-3 全不通过——承认卡片行在 7.50.3 的 header 计算链路上没有干净的落点；下一步读 TopFix 完整方法表（076 表 L23100–23220 一带）找行高来源方法（`p_rowForData:` / `switchTopHeight` / `refresh_recommend_UI` / `refresh_ad_midway_UI` 逐个只读探）；#5 约束改写继续当「跟随器」（REV20 已证实能稳住 277），但目标值要从实测重钉，不能硬写 176。**不要硬说能做。**
+- U-3 最终答案（109 在卡片行拿掉后还在不在）等下一轮修法实测；U-7（RC / BC `initWithStyle:` 未逐条反汇编）与 U-11（Manager `updateExcludedCallUIDSet:` 未逐条反汇编）与本轮无关，不影响结论。
+- `sumH` 量测还是死的（REV20：59 次 fallback 全是 `sumH=0.0`）——探针不依赖它，修法轮再议。
+- 全卸载最小对照仍待做（四项：Header 外层高度、#5 constant/active、嵌套表 y 偏移和 content extent、pills hidden 状态）。
+- 干净检出未独立复现（与 REV16/REV17/REV18/REV19/REV20 同款，记一笔）。
+- 任务书版本：REV21-P1 起草 2026-12-09，基线 `c3851e2`，tag `074R21P1-20261209`。**P-1 跑完之前不写 REV21 任务书的修法部分。**
