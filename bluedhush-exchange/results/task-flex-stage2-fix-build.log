@@ -1,0 +1,158 @@
+### BluedHush REV22 S2F1 build — make -j1 package DEBUG=0 MODULESFLAGS= ARCHS=arm64 PACKAGE_VERSION=1.0.0-1
+
+### 实际构建输出
+real start 2026-12-09 18:48:57
+[1;31m> [1;3;39mMaking all for tweak BluedHush…[m
+[0;31m==> [1;39mPreprocessing Tweak.xm…[m
+[0;32m==> [1;39mCompiling Tweak.xm (arm64)…[m
+[0;32m==> [1;39mCompiling BHSettings.m (arm64)…[m
+[0;32m==> [1;39mCompiling BHOverlay.m (arm64)…[m
+[0;32m==> [1;39mCompiling BHRemove.m (arm64)…[m
+[0;32m==> [1;39mCompiling BHRemoveDelegatePatch.m (arm64)…[m
+[0;32m==> [1;39mCompiling BHRemoveSweep.m (arm64)…[m
+[0;32m==> [1;39mCompiling BHRev14Soulmate.m (arm64)…[m
+[0;32m==> [1;39mCompiling BHFlex.m (arm64)…[m
+[0;32m==> [1;39mCompiling FLEXI18N.m (arm64)…[m
+[0;33m==> [1;39mLinking tweak BluedHush (arm64)…[m
+ld64.lld: warning: Option `-ios_version_min' is not yet implemented. Stay tuned...
+ld64.lld: warning: Option `-multiply_defined' is obsolete. Please modernize your usage.
+[0;34m==> [1;39mStripping BluedHush (arm64)…[m
+[0;34m==> [1;39mSigning BluedHush…[m
+[1;31m> [1;3;39mMaking stage for tweak BluedHush…[m
+mkdir -p "/root/base22/projects/bluedhush/.theos/_/Library/MobileSubstrate/DynamicLibraries"
+cp vendor/libFLEX.dylib "/root/base22/projects/bluedhush/.theos/_/Library/MobileSubstrate/DynamicLibraries/libFLEX.dylib"
+mkdir -p "/root/base22/projects/bluedhush/.theos/_/usr/share/doc/com.aitu.bluedhush"
+cp vendor/licenses/* "/root/base22/projects/bluedhush/.theos/_/usr/share/doc/com.aitu.bluedhush/"
+dm.pl: building package `com.aitu.bluedhush:iphoneos-arm64' in `rootless/com.aitu.bluedhush_1.0.0-1_iphoneos-arm64.deb'
+EXIT=0
+real end 2026-12-09 18:49:25
+
+### make -n 展开（真实命令，未执行）
+:
+mkdir -p /root/base22/projects/bluedhush/.theos
+touch /root/base22/projects/bluedhush/.theos/build_session
+(rm -rf /root/base22/projects/bluedhush/.theos/swift)
+(mkdir -p /root/base22/projects/bluedhush/.theos/swift /root/base22/projects/bluedhush/.theos/swift/markers)
+\
+abs_build_dir=.; \
+if [[ "" != "" ]]; then \
+  printf "\e[1;31m> \e[1;3;39m%s…\e[m\n" "Making all in subprojects of tweak BluedHush"; \
+  for d in ; do \
+    d="${d%:*}"; \
+    if [[ "${abs_build_dir}" = "." ]]; then \
+      lbuilddir="."; \
+    else \
+      lbuilddir="${abs_build_dir}/$d"; \
+    fi; \
+    if make -C $d -f Makefile --no-keep-going COLOR=1 --no-print-directory all \
+        THEOS_BUILD_DIR="$lbuilddir" \
+       ; then\
+       :; \
+    else exit $?; \
+    fi; \
+  done; \
+ fi; \
+printf "\e[1;31m> \e[1;3;39m%s…\e[m\n" "Making all for tweak BluedHush"; \
+make -f Makefile --no-keep-going COLOR=1 --no-print-directory \
+internal-tweak-all \
+_THEOS_CURRENT_TYPE="tweak" \
+THEOS_CURRENT_INSTANCE="BluedHush" \
+_THEOS_CURRENT_OPERATION="all" \
+THEOS_BUILD_DIR="."
+[1;31m> [1;3;39mMaking all for tweak BluedHush…[m
+for i in Tweak.xm BHSettings.m BHOverlay.m BHRemove.m BHRemoveDelegatePatch.m BHRemoveSweep.m BHRev14Soulmate.m BHFlex.m FLEXI18N.m      ; do \
+	if [[ ! -f "$i" ]]; then \
+		printf "\e[0;31m==> \e[1;31mError:\e[m %s\n" "File $i does not exist."  >&2; exit 1; \
+	fi; \
+done
+mkdir -p /root/base22/projects/bluedhush/.theos/obj
+mkdir -p /root/base22/projects/bluedhush/.theos/obj/; touch /root/base22/projects/bluedhush/.theos/obj/.stamp
+make -f Makefile --no-keep-going COLOR=1 --no-print-directory \
+	internal-library-compile \
+	_THEOS_CURRENT_TYPE=tweak THEOS_CURRENT_INSTANCE=BluedHush _THEOS_CURRENT_OPERATION=compile \
+	THEOS_BUILD_DIR="." _THEOS_MAKE_PARALLEL=yes
+mkdir -p /root/base22/projects/bluedhush/.theos/obj/arm64
+make -f Makefile --no-print-directory --no-keep-going internal-tweak-compile _THEOS_CURRENT_TYPE="tweak" THEOS_CURRENT_INSTANCE="BluedHush" _THEOS_CURRENT_OPERATION="compile" THEOS_BUILD_DIR="." THEOS_CURRENT_ARCH="arm64"
+(mkdir -p /root/base22/projects/bluedhush/.theos/obj/arm64/)
+(printf "\e[0;3%im==> \e[1;39m%s…\e[m\n" 1 "Preprocessing Tweak.xm"); set -o pipefail; (/root/theos/bin/logos.pl -c warnings=error -c generator=MobileSubstrate    Tweak.xm > /root/base22/projects/bluedhush/.theos/obj/arm64/Tweak.xm.mm)
+(mkdir -p /root/base22/projects/bluedhush/.theos/obj/arm64/)
+(printf "\e[0;3%im==> \e[1;39m%s…\e[m\n" 2 "Compiling Tweak.xm (arm64)"); set -o pipefail; (/root/theos/toolchain/linux/iphone/bin/clang++ -x objective-c++ -c -I"/root/base22/projects/bluedhush" -I/root/theos/include/iphone -I/root/theos/include -I/root/theos/vendor/include -I/root/theos/include/_fallback -include /root/theos/Prefix.pch -iquote /root/base22/projects/bluedhush -MT /root/base22/projects/bluedhush/.theos/obj/arm64/Tweak.xm.65ecc1f4.o -MMD -MP -MF "/root/base22/projects/bluedhush/.theos/obj/arm64/Tweak.xm.65ecc1f4.Td" -fcolor-diagnostics -DTARGET_IPHONE=1 -Os -Wall -ggdb -Wno-unused-command-line-argument -Qunused-arguments -F/root/theos/sdks/iPhoneOS16.5.sdk/System/Library/PrivateFrameworks -F/root/theos/vendor/lib/iphone/rootless -F/root/theos/lib/iphone/rootless -Werror -D THEOS_PACKAGE_INSTALL_PREFIX="\"/var/jb\""  -isysroot "/root/theos/sdks/iPhoneOS16.5.sdk" -target arm64-apple-ios7.0   -fobjc-arc -Wno-unguarded-availability-new -Wno-deprecated-declarations   -DTHEOS_INSTANCE_NAME="\"BluedHush\""   -arch arm64       -stdlib=libc++        /root/base22/projects/bluedhush/.theos/obj/arm64/Tweak.xm.mm -o /root/base22/projects/bluedhush/.theos/obj/arm64/Tweak.xm.65ecc1f4.o)
+(rm /root/base22/projects/bluedhush/.theos/obj/arm64/Tweak.xm.mm)
+(mkdir -p /root/base22/projects/bluedhush/.theos/obj/arm64/)
+(printf "\e[0;3%im==> \e[1;39m%s…\e[m\n" 2 "Compiling BHSettings.m (arm64)"); set -o pipefail; (/root/theos/toolchain/linux/iphone/bin/clang -x objective-c -c -I/root/theos/include/iphone -I/root/theos/include -I/root/theos/vendor/include -I/root/theos/include/_fallback -include /root/theos/Prefix.pch -iquote /root/base22/projects/bluedhush -MT /root/base22/projects/bluedhush/.theos/obj/arm64/BHSettings.m.65ecc1f4.o -MMD -MP -MF "/root/base22/projects/bluedhush/.theos/obj/arm64/BHSettings.m.65ecc1f4.Td" -fcolor-diagnostics -DTARGET_IPHONE=1 -Os -Wall -ggdb -Wno-unused-command-line-argument -Qunused-arguments -F/root/theos/sdks/iPhoneOS16.5.sdk/System/Library/PrivateFrameworks -F/root/theos/vendor/lib/iphone/rootless -F/root/theos/lib/iphone/rootless -Werror -D THEOS_PACKAGE_INSTALL_PREFIX="\"/var/jb\""  -isysroot "/root/theos/sdks/iPhoneOS16.5.sdk" -target arm64-apple-ios7.0   -fobjc-arc -Wno-unguarded-availability-new -Wno-deprecated-declarations   -DTHEOS_INSTANCE_NAME="\"BluedHush\""   -arch arm64      BHSettings.m -o /root/base22/projects/bluedhush/.theos/obj/arm64/BHSettings.m.65ecc1f4.o)
+(mkdir -p /root/base22/projects/bluedhush/.theos/obj/arm64/)
+(printf "\e[0;3%im==> \e[1;39m%s…\e[m\n" 2 "Compiling BHOverlay.m (arm64)"); set -o pipefail; (/root/theos/toolchain/linux/iphone/bin/clang -x objective-c -c -I/root/theos/include/iphone -I/root/theos/include -I/root/theos/vendor/include -I/root/theos/include/_fallback -include /root/theos/Prefix.pch -iquote /root/base22/projects/bluedhush -MT /root/base22/projects/bluedhush/.theos/obj/arm64/BHOverlay.m.65ecc1f4.o -MMD -MP -MF "/root/base22/projects/bluedhush/.theos/obj/arm64/BHOverlay.m.65ecc1f4.Td" -fcolor-diagnostics -DTARGET_IPHONE=1 -Os -Wall -ggdb -Wno-unused-command-line-argument -Qunused-arguments -F/root/theos/sdks/iPhoneOS16.5.sdk/System/Library/PrivateFrameworks -F/root/theos/vendor/lib/iphone/rootless -F/root/theos/lib/iphone/rootless -Werror -D THEOS_PACKAGE_INSTALL_PREFIX="\"/var/jb\""  -isysroot "/root/theos/sdks/iPhoneOS16.5.sdk" -target arm64-apple-ios7.0   -fobjc-arc -Wno-unguarded-availability-new -Wno-deprecated-declarations   -DTHEOS_INSTANCE_NAME="\"BluedHush\""   -arch arm64      BHOverlay.m -o /root/base22/projects/bluedhush/.theos/obj/arm64/BHOverlay.m.65ecc1f4.o)
+(mkdir -p /root/base22/projects/bluedhush/.theos/obj/arm64/)
+(printf "\e[0;3%im==> \e[1;39m%s…\e[m\n" 2 "Compiling BHRemove.m (arm64)"); set -o pipefail; (/root/theos/toolchain/linux/iphone/bin/clang -x objective-c -c -I/root/theos/include/iphone -I/root/theos/include -I/root/theos/vendor/include -I/root/theos/include/_fallback -include /root/theos/Prefix.pch -iquote /root/base22/projects/bluedhush -MT /root/base22/projects/bluedhush/.theos/obj/arm64/BHRemove.m.65ecc1f4.o -MMD -MP -MF "/root/base22/projects/bluedhush/.theos/obj/arm64/BHRemove.m.65ecc1f4.Td" -fcolor-diagnostics -DTARGET_IPHONE=1 -Os -Wall -ggdb -Wno-unused-command-line-argument -Qunused-arguments -F/root/theos/sdks/iPhoneOS16.5.sdk/System/Library/PrivateFrameworks -F/root/theos/vendor/lib/iphone/rootless -F/root/theos/lib/iphone/rootless -Werror -D THEOS_PACKAGE_INSTALL_PREFIX="\"/var/jb\""  -isysroot "/root/theos/sdks/iPhoneOS16.5.sdk" -target arm64-apple-ios7.0   -fobjc-arc -Wno-unguarded-availability-new -Wno-deprecated-declarations   -DTHEOS_INSTANCE_NAME="\"BluedHush\""   -arch arm64      BHRemove.m -o /root/base22/projects/bluedhush/.theos/obj/arm64/BHRemove.m.65ecc1f4.o)
+(mkdir -p /root/base22/projects/bluedhush/.theos/obj/arm64/)
+(printf "\e[0;3%im==> \e[1;39m%s…\e[m\n" 2 "Compiling BHRemoveDelegatePatch.m (arm64)"); set -o pipefail; (/root/theos/toolchain/linux/iphone/bin/clang -x objective-c -c -I/root/theos/include/iphone -I/root/theos/include -I/root/theos/vendor/include -I/root/theos/include/_fallback -include /root/theos/Prefix.pch -iquote /root/base22/projects/bluedhush -MT /root/base22/projects/bluedhush/.theos/obj/arm64/BHRemoveDelegatePatch.m.65ecc1f4.o -MMD -MP -MF "/root/base22/projects/bluedhush/.theos/obj/arm64/BHRemoveDelegatePatch.m.65ecc1f4.Td" -fcolor-diagnostics -DTARGET_IPHONE=1 -Os -Wall -ggdb -Wno-unused-command-line-argument -Qunused-arguments -F/root/theos/sdks/iPhoneOS16.5.sdk/System/Library/PrivateFrameworks -F/root/theos/vendor/lib/iphone/rootless -F/root/theos/lib/iphone/rootless -Werror -D THEOS_PACKAGE_INSTALL_PREFIX="\"/var/jb\""  -isysroot "/root/theos/sdks/iPhoneOS16.5.sdk" -target arm64-apple-ios7.0   -fobjc-arc -Wno-unguarded-availability-new -Wno-deprecated-declarations   -DTHEOS_INSTANCE_NAME="\"BluedHush\""   -arch arm64      BHRemoveDelegatePatch.m -o /root/base22/projects/bluedhush/.theos/obj/arm64/BHRemoveDelegatePatch.m.65ecc1f4.o)
+(mkdir -p /root/base22/projects/bluedhush/.theos/obj/arm64/)
+(printf "\e[0;3%im==> \e[1;39m%s…\e[m\n" 2 "Compiling BHRemoveSweep.m (arm64)"); set -o pipefail; (/root/theos/toolchain/linux/iphone/bin/clang -x objective-c -c -I/root/theos/include/iphone -I/root/theos/include -I/root/theos/vendor/include -I/root/theos/include/_fallback -include /root/theos/Prefix.pch -iquote /root/base22/projects/bluedhush -MT /root/base22/projects/bluedhush/.theos/obj/arm64/BHRemoveSweep.m.65ecc1f4.o -MMD -MP -MF "/root/base22/projects/bluedhush/.theos/obj/arm64/BHRemoveSweep.m.65ecc1f4.Td" -fcolor-diagnostics -DTARGET_IPHONE=1 -Os -Wall -ggdb -Wno-unused-command-line-argument -Qunused-arguments -F/root/theos/sdks/iPhoneOS16.5.sdk/System/Library/PrivateFrameworks -F/root/theos/vendor/lib/iphone/rootless -F/root/theos/lib/iphone/rootless -Werror -D THEOS_PACKAGE_INSTALL_PREFIX="\"/var/jb\""  -isysroot "/root/theos/sdks/iPhoneOS16.5.sdk" -target arm64-apple-ios7.0   -fobjc-arc -Wno-unguarded-availability-new -Wno-deprecated-declarations   -DTHEOS_INSTANCE_NAME="\"BluedHush\""   -arch arm64      BHRemoveSweep.m -o /root/base22/projects/bluedhush/.theos/obj/arm64/BHRemoveSweep.m.65ecc1f4.o)
+(mkdir -p /root/base22/projects/bluedhush/.theos/obj/arm64/)
+(printf "\e[0;3%im==> \e[1;39m%s…\e[m\n" 2 "Compiling BHRev14Soulmate.m (arm64)"); set -o pipefail; (/root/theos/toolchain/linux/iphone/bin/clang -x objective-c -c -I/root/theos/include/iphone -I/root/theos/include -I/root/theos/vendor/include -I/root/theos/include/_fallback -include /root/theos/Prefix.pch -iquote /root/base22/projects/bluedhush -MT /root/base22/projects/bluedhush/.theos/obj/arm64/BHRev14Soulmate.m.65ecc1f4.o -MMD -MP -MF "/root/base22/projects/bluedhush/.theos/obj/arm64/BHRev14Soulmate.m.65ecc1f4.Td" -fcolor-diagnostics -DTARGET_IPHONE=1 -Os -Wall -ggdb -Wno-unused-command-line-argument -Qunused-arguments -F/root/theos/sdks/iPhoneOS16.5.sdk/System/Library/PrivateFrameworks -F/root/theos/vendor/lib/iphone/rootless -F/root/theos/lib/iphone/rootless -Werror -D THEOS_PACKAGE_INSTALL_PREFIX="\"/var/jb\""  -isysroot "/root/theos/sdks/iPhoneOS16.5.sdk" -target arm64-apple-ios7.0   -fobjc-arc -Wno-unguarded-availability-new -Wno-deprecated-declarations   -DTHEOS_INSTANCE_NAME="\"BluedHush\""   -arch arm64      BHRev14Soulmate.m -o /root/base22/projects/bluedhush/.theos/obj/arm64/BHRev14Soulmate.m.65ecc1f4.o)
+(mkdir -p /root/base22/projects/bluedhush/.theos/obj/arm64/)
+(printf "\e[0;3%im==> \e[1;39m%s…\e[m\n" 2 "Compiling BHFlex.m (arm64)"); set -o pipefail; (/root/theos/toolchain/linux/iphone/bin/clang -x objective-c -c -I/root/theos/include/iphone -I/root/theos/include -I/root/theos/vendor/include -I/root/theos/include/_fallback -include /root/theos/Prefix.pch -iquote /root/base22/projects/bluedhush -MT /root/base22/projects/bluedhush/.theos/obj/arm64/BHFlex.m.65ecc1f4.o -MMD -MP -MF "/root/base22/projects/bluedhush/.theos/obj/arm64/BHFlex.m.65ecc1f4.Td" -fcolor-diagnostics -DTARGET_IPHONE=1 -Os -Wall -ggdb -Wno-unused-command-line-argument -Qunused-arguments -F/root/theos/sdks/iPhoneOS16.5.sdk/System/Library/PrivateFrameworks -F/root/theos/vendor/lib/iphone/rootless -F/root/theos/lib/iphone/rootless -Werror -D THEOS_PACKAGE_INSTALL_PREFIX="\"/var/jb\""  -isysroot "/root/theos/sdks/iPhoneOS16.5.sdk" -target arm64-apple-ios7.0   -fobjc-arc -Wno-unguarded-availability-new -Wno-deprecated-declarations   -DTHEOS_INSTANCE_NAME="\"BluedHush\""   -arch arm64      BHFlex.m -o /root/base22/projects/bluedhush/.theos/obj/arm64/BHFlex.m.65ecc1f4.o)
+(mkdir -p /root/base22/projects/bluedhush/.theos/obj/arm64/)
+(printf "\e[0;3%im==> \e[1;39m%s…\e[m\n" 2 "Compiling FLEXI18N.m (arm64)"); set -o pipefail; (/root/theos/toolchain/linux/iphone/bin/clang -x objective-c -c -I/root/theos/include/iphone -I/root/theos/include -I/root/theos/vendor/include -I/root/theos/include/_fallback -include /root/theos/Prefix.pch -iquote /root/base22/projects/bluedhush -MT /root/base22/projects/bluedhush/.theos/obj/arm64/FLEXI18N.m.65ecc1f4.o -MMD -MP -MF "/root/base22/projects/bluedhush/.theos/obj/arm64/FLEXI18N.m.65ecc1f4.Td" -fcolor-diagnostics -DTARGET_IPHONE=1 -Os -Wall -ggdb -Wno-unused-command-line-argument -Qunused-arguments -F/root/theos/sdks/iPhoneOS16.5.sdk/System/Library/PrivateFrameworks -F/root/theos/vendor/lib/iphone/rootless -F/root/theos/lib/iphone/rootless -Werror -D THEOS_PACKAGE_INSTALL_PREFIX="\"/var/jb\""  -isysroot "/root/theos/sdks/iPhoneOS16.5.sdk" -target arm64-apple-ios7.0   -fobjc-arc -Wno-unguarded-availability-new -Wno-deprecated-declarations   -DTHEOS_INSTANCE_NAME="\"BluedHush\""   -arch arm64      FLEXI18N.m -o /root/base22/projects/bluedhush/.theos/obj/arm64/FLEXI18N.m.65ecc1f4.o)
+(mkdir -p /root/base22/projects/bluedhush/.theos/obj/arm64)
+(printf "\e[0;3%im==> \e[1;39m%s…\e[m\n" 3 "Linking tweak BluedHush (arm64)"); set -o pipefail; (/root/theos/toolchain/linux/iphone/bin/clang++ -fcolor-diagnostics -L/root/theos/sdks/iPhoneOS16.5.sdk/System/Library/PrivateFrameworks -F/root/theos/sdks/iPhoneOS16.5.sdk/System/Library/PrivateFrameworks -L/root/theos/vendor/lib/iphone/rootless -F/root/theos/vendor/lib/iphone/rootless -L/root/theos/lib/iphone/rootless -F/root/theos/lib/iphone/rootless -ggdb -lobjc -framework Foundation -framework CoreFoundation -ObjC++ -fobjc-exceptions -fobjc-call-cxx-cdtors  -framework UIKit -framework QuartzCore -framework CoreGraphics -framework Foundation           -lroot_oldabi  -rpath /var/jb/Library/Frameworks -rpath /var/jb/usr/lib  -rpath '@loader_path/.jbroot/Library/Frameworks' -rpath '@loader_path/.jbroot/usr/lib'  -dynamiclib -install_name "/Library/MobileSubstrate/DynamicLibraries/BluedHush.dylib" -install_name "@rpath/BluedHush.dylib"  -isysroot "/root/theos/sdks/iPhoneOS16.5.sdk" -target arm64-apple-ios7.0  -multiply_defined suppress  -stdlib=libc++ -arch arm64   -o "/root/base22/projects/bluedhush/.theos/obj/arm64/BluedHush.dylib" /root/base22/projects/bluedhush/.theos/obj/arm64/Tweak.xm.65ecc1f4.o /root/base22/projects/bluedhush/.theos/obj/arm64/BHSettings.m.65ecc1f4.o /root/base22/projects/bluedhush/.theos/obj/arm64/BHOverlay.m.65ecc1f4.o /root/base22/projects/bluedhush/.theos/obj/arm64/BHRemove.m.65ecc1f4.o /root/base22/projects/bluedhush/.theos/obj/arm64/BHRemoveDelegatePatch.m.65ecc1f4.o /root/base22/projects/bluedhush/.theos/obj/arm64/BHRemoveSweep.m.65ecc1f4.o /root/base22/projects/bluedhush/.theos/obj/arm64/BHRev14Soulmate.m.65ecc1f4.o /root/base22/projects/bluedhush/.theos/obj/arm64/BHFlex.m.65ecc1f4.o /root/base22/projects/bluedhush/.theos/obj/arm64/FLEXI18N.m.65ecc1f4.o)
+(printf "\e[0;3%im==> \e[1;39m%s…\e[m\n" 4 "Stripping BluedHush (arm64)"); set -o pipefail; (/root/theos/toolchain/linux/iphone/bin/strip -x "/root/base22/projects/bluedhush/.theos/obj/arm64/BluedHush.dylib")
+rm /root/base22/projects/bluedhush/.theos/obj/arm64/Tweak.xm.mm
+(cp -a /root/base22/projects/bluedhush/.theos/obj/arm64/BluedHush.dylib "/root/base22/projects/bluedhush/.theos/obj/BluedHush.dylib.0d2efd6b.unsigned")
+(printf "\e[0;3%im==> \e[1;39m%s…\e[m\n" 4 "Signing BluedHush"); set -o pipefail; (CODESIGN_ALLOCATE=/root/theos/toolchain/linux/iphone/bin/codesign_allocate  ldid -S "/root/base22/projects/bluedhush/.theos/obj/BluedHush.dylib.0d2efd6b.unsigned" && mv "/root/base22/projects/bluedhush/.theos/obj/BluedHush.dylib.0d2efd6b.unsigned" "/root/base22/projects/bluedhush/.theos/obj/BluedHush.dylib")
+rm /root/base22/projects/bluedhush/.theos/obj/BluedHush.dylib.0d2efd6b.unsigned
+:
+:
+(rm -rf "/root/base22/projects/bluedhush/.theos/_" "/root/base22/projects/bluedhush/.theos/_tmp/var/jb")
+(/root/theos/bin/fakeroot.sh -p "/root/base22/projects/bluedhush/.theos/fakeroot" -c)
+(mkdir -p "/root/base22/projects/bluedhush/.theos/_" "/root/base22/projects/bluedhush/.theos/_tmp/var/jb")
+([ -d layout ] && rsync -a "layout/" "/root/base22/projects/bluedhush/.theos/_" --exclude "DEBIAN" --exclude "_MTN" --exclude ".git" --exclude ".svn" --exclude ".DS_Store" --exclude "._*" || true)
+\
+abs_build_dir=.; \
+if [[ "" != "" ]]; then \
+  printf "\e[1;31m> \e[1;3;39m%s…\e[m\n" "Making stage in subprojects of tweak BluedHush"; \
+  for d in ; do \
+    d="${d%:*}"; \
+    if [[ "${abs_build_dir}" = "." ]]; then \
+      lbuilddir="."; \
+    else \
+      lbuilddir="${abs_build_dir}/$d"; \
+    fi; \
+    if make -C $d -f Makefile --no-keep-going COLOR=1 --no-print-directory stage \
+        THEOS_BUILD_DIR="$lbuilddir" \
+       ; then\
+       :; \
+    else exit $?; \
+    fi; \
+  done; \
+ fi; \
+printf "\e[1;31m> \e[1;3;39m%s…\e[m\n" "Making stage for tweak BluedHush"; \
+make -f Makefile --no-keep-going COLOR=1 --no-print-directory \
+internal-tweak-stage \
+_THEOS_CURRENT_TYPE="tweak" \
+THEOS_CURRENT_INSTANCE="BluedHush" \
+_THEOS_CURRENT_OPERATION="stage" \
+THEOS_BUILD_DIR="."
+[1;31m> [1;3;39mMaking stage for tweak BluedHush…[m
+:
+(mkdir -p "/root/base22/projects/bluedhush/.theos/_/Library/MobileSubstrate/DynamicLibraries/")
+(cp /root/base22/projects/bluedhush/.theos/obj/BluedHush.dylib "/root/base22/projects/bluedhush/.theos/_/Library/MobileSubstrate/DynamicLibraries/")
+(cp "BluedHush.plist" "/root/base22/projects/bluedhush/.theos/_/Library/MobileSubstrate/DynamicLibraries/BluedHush.plist")
+:
+:
+:
+mkdir -p rootless
+(mkdir -p "/root/base22/projects/bluedhush/.theos/_/DEBIAN")
+du: cannot access '/root/base22/projects/bluedhush/.theos/_': No such file or directory
+(sed -e 's/\${LIBSWIFT}/com.modmyi.libswift4 (>= )/g; s/\${LIBSWIFT_VERSION}//g; s/\${ORION}/dev.theos.orion (>= 1.0.0)/g; /^[Vv]ersion:/d; /^[Aa]rchitecture:/d; /^$/d; $G; P; D' "/root/base22/projects/bluedhush/control" > "/root/base22/projects/bluedhush/.theos/_/DEBIAN/control")
+(echo "Architecture: iphoneos-arm64" >> "/root/base22/projects/bluedhush/.theos/_/DEBIAN/control")
+(echo "Version: 1.0.0-1" >> "/root/base22/projects/bluedhush/.theos/_/DEBIAN/control")
+(echo "Installed-Size: " >> "/root/base22/projects/bluedhush/.theos/_/DEBIAN/control")
+mkdir -p "/root/base22/projects/bluedhush/.theos/_/Library/MobileSubstrate/DynamicLibraries"
+cp vendor/libFLEX.dylib "/root/base22/projects/bluedhush/.theos/_/Library/MobileSubstrate/DynamicLibraries/libFLEX.dylib"
+mkdir -p "/root/base22/projects/bluedhush/.theos/_/usr/share/doc/com.aitu.bluedhush"
+cp vendor/licenses/* "/root/base22/projects/bluedhush/.theos/_/usr/share/doc/com.aitu.bluedhush/"
+mv: missing destination file operand after '/root/base22/projects/bluedhush/.theos/_'
+Try 'mv --help' for more information.
+(COPYFILE_DISABLE=1 /root/theos/bin/fakeroot.sh -p "/root/base22/projects/bluedhush/.theos/fakeroot" -r dm.pl -Zlzma -z1 -b "/root/base22/projects/bluedhush/.theos/_" "rootless/com.aitu.bluedhush_1.0.0-1_iphoneos-arm64.deb")
+echo "rootless/com.aitu.bluedhush_1.0.0-1_iphoneos-arm64.deb" > "/root/base22/projects/bluedhush/.theos/last_package"
