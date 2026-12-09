@@ -129,5 +129,5 @@ if (btn.keys.count > 0) {
 
 ## §7 TanTa 推送提交
 
-- 首次推送：`__PUSH1__`
-- 回填：`__PUSH2__`
+- 首次推送：**`bcd0ae5`**（TanTa `main`，GitHub API **2026-12-09 23:14:45 CST**（UTC 15:14:45）；含结果、构建日志、`builds/` 与 `builds-flex/stage2/` 新三件套）
+- 回填：`__PUSH2__`（内容：本段推送信息）
