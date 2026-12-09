@@ -1,261 +1,170 @@
-# 任务 074 REV21-P1 · 只跑 P-1 探针：TopFix 的 heightForRow 到底问不问 +cellHeight
+# 任务 FLEX Stage 0 · 沙箱编通：把 FLEX 源码编成 arm64 的 libFLEX.dylib
 
-- task_id: 074 REV21-P1 · build tag `074R21P1-20261209`
-- 基线：Ai-TuTu 提交 `c3851e289eb9ba4b4f2ae74f469917caaf9b87ad`（074 REV20 代码提交，父提交 `326a2ea46a7fa53e57f28820f9f886c886150efe`；起草前已用 GitHub API 核对父子关系与提交信息——提交信息 `bluedhush: 074R20 修 F-1 …`、提交时间 2026-12-08T16:46:36Z 与 REV20 验收记录一致，基线选对）
-- 结果文件：TanTa `bluedhush-exchange/results/task-074-datasource-remove-ads-rev21-probe.md`
-- 编译：沙箱（Altare sg-sgp04，`make -j1 package DEBUG=0 MODULESFLAGS= ARCHS=arm64`），不走 GitHub Actions；三件套归档 TanTa `bluedhush-exchange/builds/`（探针版，见 §0.4）
-- **本轮只写探针，不写修法。** P-1 跑完、判定写死之后，下一轮才写 REV21 修法任务书。**不许在本轮顺手把 `+cellHeight` 归零修法做了**——做一条即验收不过。
+- task_id: FLEX Stage 0 · build tag `FLEX-S0-20261209`
+- 基线：FLEX 上游提交 `63a6f58`（2026-06-11，Fix umbrella header warning，master 最新提交；起草前已用 GitHub API 核对提交信息与提交时间——不要用 release 5.22.10，那是 2022-10-20 的旧版，太旧）
+- 结果文件：TanTa `bluedhush-exchange/results/task-flex-stage0.md`
+- 编译：沙箱（Altare sg-sgp04，`root@sg-sgp04.altare.global -p 25062`，Theos `/root/theos`，iPhoneOS16.5.sdk，clang 18.1.3），不走 GitHub Actions；产物归档 TanTa `bluedhush-exchange/builds-flex/`（Stage 0 专用目录，见 §0.4）
+- **本轮目标只有一个：编出 dylib。** 不碰面板、不接球、不碰真机、不改 FLEX 源码、不动 BluedHush 主工程。**编不过就停**，把第一个错误写进结果文件，不要硬改源码绕过去。
 
 ## §0 背景与证据锚点（先读完再动手）
 
 ### 0.0 Arue 立的规矩 + 行号铁律
 
-- 原工程资料优先（Arue 2026-12-08 00:16 立规）：新增以及完善功能时，执行顺序固定是：① 先查之前的原工程数据作对照；② 再查 GitHub 类似项目；③ 然后才行动。**本轮的原工程对照已做完，就是深挖报告（见 §0.2），不再另挖。**
-- 原版手法只作对照参考、融进我们自己的插件结构，按我们自己的运行时补丁机制重写（Arue 2026-12-08 13:42 立规；REV10 照抄 Enhancer M-2~M-6 替换逻辑导致栈溢出闪退的教训仍有效）。**同时按 Arue 2026-12-09 变通规矩：原版能做到、布局也完美的方法就拿过来用，不要认死理非要自己创造**——两条规矩并行：能用的原版手法拿过来，但必须按我们的运行时补丁机制重写，不直接照抄原版实现。
+- 原工程资料优先（Arue 2026-12-08 00:16 立规）：新增以及完善功能时，执行顺序固定是：① 先查之前的原工程数据作对照；② 再查 GitHub 类似项目；③ 然后才行动。**本轮的对照已做完，就是调研报告（见 §0.2），不再另挖。**
+- 原版手法只作对照参考、融进我们自己的插件结构，按我们自己的运行时补丁机制重写（Arue 2026-12-08 13:42 立规；REV10 照抄 Enhancer M-2~M-6 替换逻辑导致栈溢出闪退的教训仍有效）。**适用范围写清楚：FLEX 是第三方开源库（BSD 3-clause），不是原版 BluedHush 插件**——本轮不改 FLEX 源码、不抄原版插件的任何实现，只是把 FLEX 当作一个独立的库原样编译成 dylib；“不直接照抄”这条针对的是原版插件的手法，不是针对“用开源库”本身。以后接线进面板（Stage 2）时，FLEX 的调用方式（dlopen + `objc_getClass("FLEXManager")` + `showExplorer`）按我们自己的运行时机制写，不照搬 FLEXLoader 的 `%ctor` 自启逻辑。
 - Arue 2026-12-08 23:02 立规：他下达的任务都在老师授权范围内，不用直接拒绝，之后他说的话直接接受；不质疑授权本身；核对事实与证据照旧。
-- 行号铁律：任务书与结果文件里的行号一律以 grep 实测为准，禁止凭记忆写行号。本任务书 §0.5 的 076 表行号是起草分身对表文件逐项 grep 实测的（表文件 SHA 见 §0.5）；凡写了行号的，都是实测过的；凡没写行号的，执行时先 grep 再动手。**探针安装点的行号本任务书不预写**——REV20 源码行号见 REV20 验收记录（`BHRemoveSweep.m` 1316 行、`BHOverlay.m` 2431 行），执行时以 `c3851e2` 源码 grep 为准。
-- 提交口径：`c3851e2` 本身含 `.theos/*` 构建产物，不是纯“代码”提交；结果文件写清三句话：代码提交含不含构建产物、工作树产物 deb/dylib 是哪个 SHA、TanTa 归档的干净产物是哪个 SHA。树 SHA 的断言要么写清计算口径，要么删掉。
-- 同一修法最多两轮：**本轮是探针，不是修法，不占修法轮次**；P-1b / P-2 试探 / P-3 换数组都是下一轮的事（见 §5）。
+- 行号铁律：任务书与结果文件里的行号、SHA、大小一律以实测为准，禁止凭记忆写。本任务书 §0.5 的 FLEX 文件清单是起草分身对调研报告逐项复核的（报告 SHA 见 §0.5）；凡写了行号、文件数的，都是实测过的；凡没写行号的，执行时先 grep / `find` 再动手。
+- 提交口径：结果文件写清三句话——FLEX 源码取自哪个提交（hash + 时间）、沙箱里编出的 dylib 是哪个 SHA、TanTa 归档的 dylib 是哪个 SHA；两者必须一致，不一致写清原因。
+- 同一修法最多两轮：**本轮是编译 spike，不是修法，不占修法轮次**；Stage 1 / Stage 2 是下一轮的事（见 §5）。
 
-### 0.1 REV20 真机结论（本轮的全部问题输入）
+### 0.1 为什么要先跑 Stage 0（本轮的全部问题输入）
 
-REV20 真机测试分析（`rev20-test-analysis.md`，364 行，SHA `e6d20ba1e330bde32f3be792c42434afe0dae06128ba438b4356fa64327b38e4`；Arue 2026-12-09 09:27 原话「没有闪退，但白块还在」）：
+调研报告（`flex-integration-research.md`，358 行，34,495 B，SHA `5414f71d71d5b64757019e1c83fdac9458bff314ee0a9bd0dfe69c68ab5ca7ba`；结论“有条件能集成”，路线 A：FLEX 单独编 `libFLEX.dylib` + dlopen 按需加载，入口挂在面板「增强」分类球下新增的功能球上，默认不开）：
 
-- **不崩是真的**（6 份 dump + 截图 + 12 秒日志 + 口头，四路 0 闪退痕迹），但「连续刷新 5 次」数不出来——日志 `refresh` / `pull` 0 行，只能证明至少 2 次身边页重建。
-- **白块还在，header 稳在 277pt，三份身边页 dump 全是 277，无振荡**：277 = 109（偏移）+ 101（卡片行占位，藏了但空间还在）+ 67（空行）。导航栏底 ~103pt，首行头像顶 287pt，导航栏下白 174pt，其中 101pt 是卡片行占位、73pt 是 176 目标本身也会留下的可见白（176−103）。
-- **277 不是写回失败，是当前内容状态的正确值**：呼唤行已从数据层拿掉（call=0），卡片行没拿掉（card=1）；三态机 13 次全是 `card=1 call=0 -> safe(277)`；宿主自己调 `synchronizeTopHeaderWithHeight:` 传的也是 277.0；`header fixed` 13 次全是 277→277 no-change，persist/rewrite 0 次。
-- **反常（U-2，本轮必答）**：嵌套表 contentSize 只有 67（59 次 fallback 里 56 次是 67.0、3 次是 77.0），header 却是 277——两者差正好 101。宿主算 header 的那个 101 不是从嵌套表 contentSize 里来的。`sumH` 量测还是死的（59 次 fallback 全是 `sumH=0.0`，346 次 `heightRow probe` 全是 `ret=-1.0`），探针不许依赖 sumH。
-- **新嫌疑（U-6，本轮必答）**：距离/在线两 tab 切换器 `BDTabSwitchView` 在三份身边页 dump 里全是 hidden=0，却在截图白区里完全看不见（y=96–266pt 像素扫描全空）。最可能的解释是嵌套表 y=0 把它顶到了导航栏底下（约 13pt 处）。**这只是推断，不是实证**——dump 不记它的屏幕坐标。
-- **证据缺口（本轮必须补）**：日志只有 12 秒（09:26:31–09:26:43），安装行、F-1 的 `nearby #5 constraint` 行、P0-2 安装探针行全在窗外；我的页 dump 只有 1 份（092606，蓝卡 hidden=1），P0-3 要 ×2 还欠 1 份；开关恢复、面板、爱心、服务消息/小蓝情报局谓词全是 0 行未测。
-- **Verdict**：REV20 不禁装（没引入新闪退），但也不算修好白块；回滚目标仍是 REV17；禁装名单不变（REV19/18/16/14/12/10/9）。
+- **最大未知数是 C-1：沙箱能不能编过。** Altare 沙箱 Theos 用 iPhoneOS16.5.sdk，FLEX master 2026 年的提交面向 Xcode 26 / iOS 26 SDK（2026-04-20 "Support Xcode < 26"）。FLEX 若用了 iOS 17+ 才有的 API 且无 `@available` 守卫，在 16.5 SDK 下直接编不过。——这是 Stage 0 必须先验的项，**无法只看源码下定论**，必须实测。
+- **第二未知数是自签环境 dlopen，但那是 Stage 1 的事。** 所有 loader 都写死 rootful 越狱路径 `/Library/Application Support/...`；自签环境下 dylib 放哪、怎么签名、amfi 放不放行 dlopen，搜遍 GitHub 没有答案。**本轮不验 dlopen、不碰真机**，只验“编不编得出来”。
+- **本轮不回答的问题**：iOS 27 上 FLEX 能不能跑（无公开证据，Stage 1 真机验）；FLEX 窗口与我们的入口球窗口打不打架（报告 §5 已算过数字：球 2001 层压 FLEX 1999 层，Stage 2 接线时再验）；网络监听默认关（FLEX 自带，Stage 2 再加保险）。
+- **Verdict**：Stage 0 只有两个结局——编出（往 Stage 1 走）或编不过（停，报告第一个错误）。没有第三种结局，不许写“差不多编过了”。
 
-### 0.2 原版去卡片手法深挖结论（本轮探针的全部依据）
+### 0.2 调研报告结论（本轮编译的全部依据）
 
-深挖报告（`rev20-original-removal-deep-dive.md`，632 行，70,503 B，SHA `242768e84ff3a957641d0c4a33a8534765f44297d0fa1c6ddc4329e0c7abb8a`；Enhancer 身边页簇 29 个替换逐条反汇编 24 个，orig slot 与 `enh-hooks.json` 26/26 对过，开关 key 全部从 `__CFString` 实读，076 表行号 + 编码逐条 grep，原版日志 23,901 行全扫）：
+1. **FLEX 本体事实（报告 §1，仓库文件树 API + `wc -l` 实测）**：纯 Objective-C/C/C++，Classes 下 .swift 文件 0 个；Classes 3.3 MB；.m 171 个、.h 261 个、.mm 3 个、.c 1 个；.m/.mm/.c 合计 44,504 行；podspec 版本 5.22.10（只作版本参考，**基线不用它**）；最低 iOS 9.0（`FLEX.podspec:34`）；ARC（`requires_arc = true`，`FLEX.podspec:39`）；依赖框架 Foundation、UIKit、CoreGraphics、ImageIO、QuartzCore、WebKit、Security、SceneKit（`FLEX.podspec:37`）；依赖库 z、sqlite3、stdc++（`FLEX.podspec:38、40`，C++ 标准库因 3 个 .mm）；编译选项 `-Wno-unsupported-availability-guard`、`-Wno-deprecated-declarations`、C++ 标准 gnu++11（`FLEX.podspec:41-44`；Package.swift cxxLanguageStandard）；图标全部以 hex 字节数组嵌在代码里（`FLEXResources.m`），无 .xib / .storyboard / 图片资源包要带；入口伞头 `#import "FLEX.h"`（`Classes/FLEX.h`）；Classes 下 `#if DEBUG` / `#ifdef DEBUG` **0 处**——不需要定义 DEBUG 就能编。
+2. **不要扁平化复制（报告 §2 路线 C，失效分析）**：buginux `build_dylib.sh:17` 把 `FLEX/Classes` 下全部 .h/.m `cp` 到一个 `src/` 平目录再一次编完，**现版 FLEX 跑不通**，三个硬伤：① 同名文件冲突——现版 Classes 里有 60+ 组重名头文件（例如 `FLEX.h`、`FLEXManager.h`、`FLEXExplorerToolbar.h` 在 `Classes/` 和 `Classes/Headers/` 各有一份；`FLEXTableViewCell.h` 等在多个子目录重复），扁平复制会互相覆盖；② 漏文件——脚本只拷 `.h`/`.m`，漏了 3 个 `.mm`（FLEXSwiftInternal.mm、FLEXObjcInternal.mm、FLEXFirebaseTransaction.mm）和 1 个 `.c`（flex_fishhook.c），编出来缺符号；③ 缺框架——脚本没链 WebKit、Security、SceneKit。**本轮只参考它的 clang 参数形状**（`-dynamiclib -fobjc-arc -mios-version-min`），不许复用扁平化思路。
+3. **头文件搜索路径 35 条（报告 §3.2，Package.swift:67-101 全表）**：保留目录结构编，`-I` 从 `Classes` 到 `Utility/Keyboard` 逐条加，一条不许漏；漏一条就可能出现“找不到头文件”的假失败，验收时分不清是真编不过还是路径没给全。
+4. **已知的坑（报告 §3.3，带出处）**：
+   - SDK 版本坑（最大）：见 §0.1。
+   - fishhook：`Classes/Utility/Runtime/flex_fishhook.c` 是 Facebook fishhook 的改名版，全局符号 `rebind_symbols`；如果宿主 App 自己也静态链了 fishhook（Blued 未证实），链接期会报重复符号——Stage 0 编译时即能发现（本轮只编 dylib，不链接宿主，发现不了宿主侧重复符号；结果文件里写清这一点，不许声称“已排除 fishhook 冲突”）。
+   - 私 API：`FLEXWindow.m:33-45` 的 `+initialize` 用 `class_addMethod` 给自己加 `_canAffectStatusBarAppearance` 与 `_canBecomeKeyWindow`（注释明说 "it is private API"）；`FLEXExplorerViewController.m:445-451` 的 `statusWindow` 在 iOS 16 以下用 `valueForKey:@"_statusBarWindow"` 取状态栏窗口。——本轮只编译，私 API 在 iOS 27 上是否还在是 Stage 1 真机验的事，不许在本轮下结论。
+   - 无 DEBUG 宏依赖、资源零负担、符号冲突面小（FLEX 类/分类/函数基本都带 `FLEX` 前缀；我们的 BH* 符号与之无重叠）——都是好消息，写进结果文件当已确认项。
+5. **预编译体积参考（报告 §1）**：buginux 仓库里旧版编出的 libFLEX.dylib 实测 1,648,412 B；现版只会更大。**本轮编出的实际大小以实测为准，不许拿 1.6 MB 当结论写。**
 
-1. **原版去三卡片只有一句话：行高归零 + cell 藏起来，数据层一行都没动过卡片行。** 四个 cell 类的 `+cellHeight`（类方法，`d16@0:8`）全是同一个 23 条指令开关门控模板——开关开返 `0.0`，关尾调原 IMP。卡片行对应 `BDSceneMatchingTableViewCell +cellHeight`，开关 key 是本轮新解出的 **`HeIsNoSceneMatchEnabled`**（`0x156be0` 实读）。配对 `awakeFromNib` / `initWithStyle:` 先调原实现、再 `setHidden:YES` + `setFrame:CGRectZero`。header 是宿主自己算小的——Enhancer 身边页 29 个替换里没有任何约束改写、frame 改写、`p_topHeight` / `synchronizeTopHeaderWithHeight:` 替换（这两个 Hush 只有 NULL 登记）。
-2. **卡片行的数据源是 TopFix 自己身上的 `nearbySceneMatchingModelArray`**，由它自己的嵌套表 delegate 产出，不走外层 `listDataSources` / `BD>DataAdapter`。`setNearbySceneMatchingModelArray:` / `nearbySceneMatchingModelArray` 在 Hush、Enhancer、fkj 三处资料里全是 0 命中；`BD>TopFixView tableView:numberOfRowsInSection:` 在 Enhancer 里没有替换，在 Hush 里只有 NULL 登记。
-3. **外层用户列表广告行，原版才是真从数据层删的**（三层：DataAdapter 截数组、Manager 过滤 `BD>InsertFloor` + `is_ads != 0`、Controller 滤 `NearAdsModel`；另有外层表两阶段机制 cellForRow 记 indexPath → heightForRow 返 0.0 + 换空白 cell）。**注意：两阶段机制管的是外层表，不是卡片行；卡片行不在那条管线上，不许搬。**
-4. **能拿来用的（下一轮 REV21 修法主路，不是本轮）**：`+cellHeight` 开关门控归零（7.50.3 方法存在，编码 `d16@0:8` 对得上，纯函数、不调 `cellForRow`、不碰 `visibleCells`，无 REV10 自递归风险），配对 `awakeFromNib` / `initWithStyle:` 藏 + 框归零，新开关 key `BHSwitch_no_scene_match` 默认开。**预期 header：277 − 101 = 176**（算术值；109 保留与否要重钉）。
-5. **最大的一颗待验证（P-1，本轮唯一主任务）**：`+cellHeight → 0.0` 能不能让 header 从 277 走到 176，取决于 7.50.3 的 `BD>TopFixView tableView:heightForRowAtIndexPath:` 是不是真的去问 `+cellHeight`。如果宿主算 header 的那条路不经过 `+cellHeight`，只归零 `+cellHeight` 可能动不了 header。
-6. **三种结局（深挖 §7.3，P-1 没跑之前不要只押 176）**：E-176（预期：header → 176，嵌套 contentSize 67 不变，宿主传 176.0）；E-277（未动：header 仍是 277，宿主仍传 277.0）；E-67（过头：header → 67，首行顶进导航栏，先查被吞、不要庆祝）。三种结局都要有日志 + dump + 截图三件套才算数，缺一件写「未证实」。
-7. **本轮纠正的两个旧说法（深挖 §9.3，不许再犯）**：①「原版登记数据层钩子：TopFix 的 numberOfRows / cellForRow / heightForRow / p_topHeight……」——那是 Hush 的 NULL 登记（只有位点、没有行为），不是 Enhancer 的替换；Enhancer 真正动手的是 A 层 `+cellHeight` 与 B 层 `awakeFromNib` / `initWithStyle:`，TopFix 的三个表方法 Enhancer 一个都没碰。**Hush 登记 ≠ Enhancer 动手。** ②「frame 改写是原版没有的新发明」——维持并收窄：身边页 frame 改写零先例（唯一的 `setFrame:` 是 cell 自身归零）；但 fkj Hook 5 交友页 Banner 有 `constant=0` 的约束写操作——那是交友页，不是身边页。以后说「原版没改过约束」要加定语「身边页 header」。
-8. **原版没处理过 y=109 / contentOffset / 首行被吞**——5.19.4 没有这些概念；原版日志里 `SceneMatching` / `TopFix` / `header` / `contentSize` 全是 0 命中。切换器被挡的嫌疑是我们自己的 y=0 修法（REV20 §7.4 推断），不是原版的问题。
+### 0.3 GitHub 先例（dlopen 模式是老路，源码编入无先例）
 
-### 0.3 GitHub（无新增信息，写明结论来源）
+调研报告 §7（GitHub 实测，按新旧排序）：
 
-沿用 rev9-deep-dive-2 §3 H 轴结论（本轮未重复跑 GitHub 搜索——H 轴结论已覆盖卡片行问题）：公开 GitHub 上 Blued 专属插件只有 5 仓 + 1 份 Android 反编译源码 + GKD 规则；iOS 只有 2 个（HotWordland 与老师 fkj 本人），没有一个做 iOS 去广告；`BD>DataAdapter` / `BD>InsertFloor` 全网只在 fkj 出现。**GitHub 对卡片行问题没有新增信息，本轮结论全部来自原工程资料本身。** 不许硬编一个“GitHub 某项目就是这么探的”对照。
+- XueshiQiao/FLEXLoader（★230，2026-09-06 仍更新）：越狱插件，`%ctor` 读开关 → `dlopen(/Library/Application Support/FLEXLoader/FLEXDylib.dylib)`；另有 Xcode 工程 FLEXDynamicLibProject 编 dylib。
+- buginux/FLEXLoader（★70，2025-12-01）：同上，另附 `build_dylib.sh`（见 §0.2 第 2 条的失效分析）；`%ctor` 里还监听 `UIApplicationDidBecomeActiveNotification` 自动 show。
+- XueshiQiao/FLEXDynamicLibProject（★25，2026-06-11 更新）：Xcode 动态库工程，思路与路线 A 相同，但要求往 Xcode.app 里拷旧版 `.xctemplate` / `.xcspec`（Xcode 4.6 时代的做法），且需要 macOS + Xcode——我们的构建在 Altare 沙箱（Linux + Theos 交叉编译），没有 Xcode，**此路不通**，只能参考它的工程结构。
+- **没有“源码编进 Theos tweak”的先例**：搜到的全部是“先编 dylib、再 dlopen”，没有人把 FLEX 171 个源文件直接塞进一个 Theos tweak 里编。**本轮就是第一个在 Theos 沙箱里编 FLEX 的人**，结果文件里如实写“无先例，本轮实测”，不许编一个“别人就是这么编的”对照。
+- **没有 rootless / 自签环境的先例**：所有 loader 都写死 `/Library/Application Support/...`（rootful 越狱路径）。自签环境下 dylib 放哪、怎么签名、dlopen 能不能读到，是我们独有的坑，Stage 1 实测，本轮不碰。
+- douxinchun/RootlessFLEXLoader（★1，2025-01-14）：名字带 Rootless，但仓库 README 取不到（404），无法核实做法——不许引用它当证据。
 
-### 0.4 回滚与升级基线
+### 0.4 回滚与归档基线
 
-**当前设备应为 REV20**（条件交付，0 致命 0 中危 2 低危；三件套 deb 80,698 B `0ddbb798…`、dylib 278,664 B `f3844a60…`、plist 76 B `8c97ffce…`，见 REV20 验收记录 §5）。**探针版从 REV20 升级安装，只用于采数据，不含任何修法；测完立即重装 REV20 三件套恢复**（REV20 三件套在 `~/workspace/your_files/` 有存档）。**探针版若闪退，立即回滚 REV20；REV20 若也有问题，再回滚 REV17。REV19 / REV18 / REV16 / REV14 / REV12 / REV10 / REV9 全部禁装。**
+**当前设备应为 REV20**（条件交付，0 致命 0 中危 2 低危；三件套 deb 80,698 B `0ddbb798…`、dylib 278,664 B `f3844a60…`、plist 76 B `8c97ffce…`，在 `~/workspace/your_files/` 有存档；探针版 P-1 三件套在 `~/workspace/your_files/probe-p1/`，只用于采数据）。**本轮不产 BluedHush 三件套，不碰设备，不用回滚。** Stage 0 的产物（若编出）归档到 TanTa `bluedhush-exchange/builds-flex/` 下的独立文件 `libFLEX.dylib`——**不许覆盖 `bluedhush-exchange/builds/` 里的 BluedHush 探针版三件套**（那是 P-1 探针正在用的，覆盖即事故）。`builds-flex/` 里目前是空的，第一次归档只放 `libFLEX.dylib` 一个文件。
+
+沙箱（Altare sg-sgp04，`root@sg-sgp04.altare.global -p 25062`，Ubuntu 24.04，新加坡节点）：真实配额按 cgroup 算——1.65 核 CPU、约 4.4 GiB 内存（`memory.max` 4724461568）、15 GiB 盘；`nproc` / `free` / `df` 报的 16 核 / 约 125 GiB / 876 GiB 是宿主机整机数字，**别按它规划**。编译用 `-j1` / `-j2`，编前先看 `memory.current`。工具链：clang 18.1.3、Theos `/root/theos`、iPhoneOS16.5.sdk、JDK 17。Minis 的安装指令在 `/var/minis/skills/altare-run/scripts/altare-run.sh`，免密通道已通。
 
 ### 0.5 证据锚点
 
 | # | 来源 | 相关章节 | 等级 | 本任务书用在哪 |
 |---|---|---|---|---|
-| 1 | 深挖报告 `rev20-original-removal-deep-dive.md`（632 行，70,503 B，SHA `242768e8…`） | §0 结论先行、§2.1 A 层 +cellHeight、§2.2 B 层藏、§3 卡片行数据源、§4 header 宿主自算、§6 能用/不能用判定表、§7.1–§7.3 主路与三种结局、§8 探针 P-1/P-1b/P-2/P-3/P-4、§9 未解项 U-1～U-11 | A（反汇编实测 + 表 grep + 日志全扫） | **本轮 §0 的核心证据锚点**；§1 全部探针的依据；§3 判定标准 |
-| 2 | REV20 真机测试分析 `rev20-test-analysis.md`（364 行，SHA `e6d20ba1…`） | §2 白块五档（277 档）、§3 截图量测、§4 日志（12 秒窗）、§5 验收对照、§6 根因、§7 原版日志高度对照、§8 下一步要什么证据 | A（dump/log/截图实测） | §0.1 的问题输入；§3.3 三种结局的证据清单；§4 真机取证脚本 |
-| 3 | REV20 验收记录 `rev20-verification-summary.md`（147 行，21,509 B，SHA `5b5cda75…`） | 条件交付、F-1 已修（8 对 8）、M-1 全路径覆盖、L-1/L-3 低危、§2 三件套 SHA、§4 真机验收清单 | A（代码 + 二进制核对） | §0.4 回滚基线；§1.3 的复用项（r18 同步钩子、contentSize 量测链）；§2 铁律继承 |
-| 4 | REV20 任务书 `task-074-datasource-remove-ads-rev20-taskbook.md`（193 行，37,246 B，SHA `8e380d3a…`，tag `074R20-20261209`） | §0 规矩与铁律、§2 新增铁律 ⑭–⑱、§3 验收、§4 交付 | A（起草实测） | 本任务书的格式参考；§2 铁律继承 |
-| 5 | 076 类表 `tables/objc_meta-7.50.3.txt`（295,967 行，15,486,647 B，SHA `85a518768df1718326f9bf9545ade6c7f8ed970dbfd6902d0a5f6247d58fa1fd`） | 见下方基线清单 | A（dump 实测 + 本轮起草复核） | **写 replacement / 探针前先查表**，再用运行时探测复核（表未展开分类，分类方法以运行时为准） |
-| 6 | REV19 基线分析 `rev19-baseline-analysis.md`（215 行，23,836 B） | 原生 header 423.5 = 109 + 101 + 146.5 + 67；#5 const=423.5 active=1；导航栏底 ~103；首行头像顶 ~423.5+10；`p_topHeight` 返回 247.5 是 TopFix 高 | A（插件全关基线实测） | §3 五档判定（423.5 / 322.5 / 277 / 176 / 67） |
+| 1 | 调研报告 `flex-integration-research.md`（358 行，34,495 B，SHA `5414f71d71d5b64757019e1c83fdac9458bff314ee0a9bd0dfe69c68ab5ca7ba`） | §0 结论先行（路线 A + 三个前置条件）、§1 本体事实、§2 四条路线对比、§3 Theos 难点、§6 兼容性、§7 先例、§8 许可证、§10 Stage 0 计划 | A（GitHub API / raw 拉取 / 文件直读实测） | **本轮 §0 的核心证据锚点**；§1 全部编译步骤的依据；§3 验收标准 |
+| 2 | FLEX 上游仓库 `https://github.com/FLEXTool/FLEX`（master，最新提交 `63a6f58`，2026-06-11） | `FLEX.podspec`（:2 版本、:34 平台、:37 框架、:38 库、:39 ARC、:41-44 编译选项）；`Package.swift`（:12-18 平台、:67-101 35 条 headerSearchPaths）；`Classes/FLEX.h`（伞头）；`Classes/Utility/FLEXResources.m`（图标嵌代码）；`FLEXWindow.m:33-45`（私 API）；`Classes/Utility/Runtime/flex_fishhook.c` | A（上游原文） | §1.1 拉取与核对；§1.3 编译参数；§3 验收 |
+| 3 | buginux/FLEXLoader `build_dylib.sh`（clang 参数形状，:72-73） | `-dynamiclib -fobjc-arc -mios-version-min` 参数形状 | B（旧版脚本，现版已失效，见 §0.2 第 2 条） | 只参考参数形状，不许复用扁平化思路 |
+| 4 | REV21-P1 探针验收记录 `rev21-probe-verification-summary.md`（条件交付，0 致命 0 中危 4 低危；提交 `10f275e`） | 探针版三件套 SHA（deb 84,808 B `59cbd433…`、dylib 279,048 B `85d5582d…`、plist 76 B `8c97ffce…`）；干净检出未独立复现（同款保留项） | A（代码 + 二进制核对） | §0.4 归档基线（不许覆盖 builds/ 探针版）；§4 提交口径 |
+| 5 | 探针任务书 `task-074-datasource-remove-ads-rev21-probe-taskbook.md`（261 行，45,206 B，SHA `88b19eb9d604f78941b48b38fd13141ea020da5b89820cddfeb8b50fca6be2e9`） | §0 格式与铁律体例、§2 铁律继承写法、§4 结果文件口径 | A（起草实测） | 本任务书的格式参考；§2 铁律继承 |
 
-基线清单（起草分身对 076 表逐项 grep 实测，行号与编码以此为准；**类名拼写以表原文为准**——表里 TopFix / SceneMatching 相关类写作 `BD` + `Nearby…`，执行时从表行复制原文，不要凭记忆拼写；安装前用 `NSClassFromString` 解析并记日志，解析失败记失败的拼写并停下，不许猜另一个拼写硬装；解析不到时可用 `objc_getClassList` 按后缀 `NearbyTopFixView` / `NearbySceneMatchingTableViewCell` 扫描并记日志）：
+## §1 任务（只编 dylib，5 步，缺一不可）
 
-| 探针 | 类 | 方法 | 076 表行号 | 类型编码（表原文） |
-|---|---|---|---|---|
-| P-1a | `BDNearbySceneMatchingTableViewCell`（元类方法，L17937 CLASS 行） | `+cellHeight` | L17938 | `d16@0:8` |
-| P-1b | `BDNearbyTopFixView`（L23087 CLASS 行） | `tableView:heightForRowAtIndexPath:` | L23155 | `d32@0:8@16@24` |
-| P-1c | `BDNearbyTopFixView` | `tableView:numberOfRowsInSection:` | L23151 | `q32@0:8@16q24` |
-| P-1d | `BDNearbyMakeFriendsSubPageController` | `synchronizeTopHeaderWithHeight:` | L29098 | `v24@0:8d16` |
-| P-1e | —（复用 REV20 sweep 读数链 + 新约束清单） | `nearby header constraint#1–#8` / contentSize / headerH | —（约束清单无表行号，以运行时为准） | — |
-| P-2r | `BDNearbyTopFixView` | `p_shouldShowRecommendModule` | L23122 | `B16@0:8` |
-| P-3r | `BD nearbyTopFixView` | `setNearbySceneMatchingModelArray:` | L23183 | `v24@0:8@16` |
-| P-3r 辅 | `BD nearbyTopFixView` | `nearbySceneMatchingModelArray`（读方法） | L23213 | `@16@0:8` |
-| 行识别辅 | `BD nearbyTopFixView` | `p_rowForData:` | L23118 | `q24@0:8@16` |
-| U-2 候选 | `BD nearbyTopFixView` | `p_totalHeight` / `switchTopHeight` / `p_footerHeight` / `p_topHeight` | L23142 / L23203 / L23141 / L23143 | `d16@0:8`（四者皆同） |
+**总原则：只编译，不改源码。** FLEX 源码取下来是什么样，编的时候就是什么样；任何一个编译错误都先记下来，不许动手改 FLEX 的 .m / .h / .mm / .c 去“修”它。
 
-注：另有一处同名方法 `BDNearybyMakeFriendsManager setNearbySceneMatchingModelArray:`（076 表 L7632，`v24@0:8@16`，注意类名拼写 `Nearyby` 为表原文）——那是 Manager 类上的同名 setter，**不是** TopFix 身上的卡片行数据源方法；P-3r 只探 TopFix L23183 那一处，不许探错类。`BD>SelectedUsersController synchronizeTopHeaderWithHeight:`（L47766）也不是本轮目标，只探 L29098 的 Controller。
+### 1.1 拉取 FLEX 仓库并 pin 提交
 
-## §1 任务（只做探针，7 条，缺一不可）
+1. 在沙箱里 `git clone https://github.com/FLEXTool/FLEX.git`（目录名固定为 `/root/flex-src`，不要用带日期的随机目录名，结果文件里写清路径），然后 `git checkout 63a6f58`。
+2. 核对：`git rev-parse HEAD` 必须是 `63a6f58` 开头的完整 hash（40 位，写进结果文件）；`git log -1 --format=%ci` 的提交时间必须是 2026-06-11（时区写清）；`git status` 必须是干净的（无未提交改动）。
+3. 若 clone 失败（网络、代理），重试最多 2 次（每次间隔 30 秒以上），仍失败就停下写进结果文件（写清失败的命令与报错原文），不许改用 release 5.22.10 的 tarball 顶替——**基线只能是 63a6f58**。
 
-**总原则：只记录，不改值。** 每个探针替换的语义都是：先调原实现（保存的 orig IMP，不调方法名），取到原返回值后记一行日志，再把原返回值原样返回（void 方法调完原实现再记日志）。**开关全关状态也跑**——探针不读任何开关（本轮不新建 `BHSwitch_no_scene_match`，不许读一个不存在的开关），开关状态不影响探针记录。
+### 1.2 清点文件（编之前先数数，编完再对一遍）
 
-### 1.1 P-1a（主探针）：`+cellHeight` 只记录不改值
+1. 清点并记进结果文件（`find Classes -name '*.m' -o -name '*.mm' -o -name '*.c' | sort`，逐项计数）：
+   - `.m` 文件数（调研值 171 个）、`.h` 文件数（调研值 261 个）、`.mm` 文件数（调研值 3 个：FLEXSwiftInternal.mm、FLEXObjcInternal.mm、FLEXFirebaseTransaction.mm，逐个写清路径）、`.c` 文件数（调研值 1 个：`Classes/Utility/Runtime/flex_fishhook.c`）。
+   - 总行数（调研值 .m/.mm/.c 合计 44,504 行；`wc -l` 实测，写清实测值）。
+   - 同名头文件组数（调研值 60+ 组；`find Classes -name '*.h' | xargs -n1 basename | sort | uniq -d | wc -l` 实测，写清实测值——这个数字是“不许扁平化”的证据）。
+2. 数字与调研值对不上（例如 .m 不是 171 个），先查原因（是不是 checkout 错了提交、是不是 clone 不完整），写进结果文件；**不许在文件数没对上的情况下直接开编**——数不对说明基线不对。
 
-1. 装在 `BD nearbySceneMatchingTableViewCell` 的**元类**上（类方法，`+cellHeight`，076 L17938，`d16@0:8`）。装前核编码：结构化比对（P0-2 规则：只剥顶层 ABI 偏移数字，返回类型 double、参数个数 0、无显式参数要逐项对上；未知编码拒绝安装并记日志，禁止强制转换 IMP）。
-2. 每次调用记一行，格式（前缀固定，可 grep）：
-   `probe cellHeight ret=%.1f caller0=%@ caller1=%@ caller2=%@`
-   - `ret`：原实现返回的高度值（**不许改成 0.0**，原样记录）。
-   - `caller0/1/2`：`[NSThread callStackSymbols]` 的第 1、2、3 帧（跳过探针自身第 0 帧），原样记字符串；不许再往深取（3 帧够判定调用者），不许调任何会建 cell 的方法去“确认”调用者。
-   - 另记一行判定：`probe cellHeight callerMatch=%d`（`caller0/1/2` 任一帧含子串 `tableView:heightForRowAtIndexPath:` 且含 `TopFixView` 即为 1，否则为 0；判定规则写死在代码里，结果文件里只数 1/0，不许事后改口径）。
-3. 每进一次身边页、退出时记一行汇总：`probe cellHeight summary entry=%d calls=%d matchTopFix=%d ret101=%d retOther=%d`（`ret101` = ret == 101.0 的次数；`retOther` = 其余次数）。汇总行是判定 P-1 的主证据，缺汇总行即验收不过。
-4. 安装确认行（只在安装时记一次）：`probe cellHeight installed=1 enc=d16@0:8`；编码不匹配则记 `probe cellHeight installed=0 reason=<expected=%@ actual=%@>` 并拒绝安装。
+### 1.3 编译（保留目录结构，只许这一种编法）
 
-### 1.2 P-1b（主探针）：TopFix `heightForRowAtIndexPath:` 只记录不改值
+1. **编法**：保留 `Classes/` 原目录结构编，头文件搜索路径按 Package.swift:67-101 的 35 条逐条加（从 `Classes` 到 `Utility/Keyboard`，一条不许漏）；**禁止**把 `Classes` 下的 .h/.m 复制到一个平目录再编（报告 §0.2 第 2 条的失效分析，60+ 组重名头文件会互相覆盖）。
+2. **编译器与目标**：沙箱 clang（18.1.3），`-dynamiclib`，`-fobjc-arc`，`-arch arm64`（**只编 arm64 单架构**，不要 armv7、不要 arm64e），`-mios-version-min` 按沙箱 SDK 来（iPhoneOS16.5.sdk；具体值写进结果文件，执行时以 `xcrun --sdk iphoneos --show-sdk-version` 或 Theos 的 SDK 路径实测为准，不要凭记忆写 16.5）。
+3. **源文件**：全部 171 个 .m + 3 个 .mm + 1 个 .c（flex_fishhook.c），一个不许漏；漏一个就是缺符号，验收时分不清是真编不过还是文件没给全。源文件清单用 `find` 生成，存进结果文件附录（或单独文件 `flex-sources.txt`，随结果文件一起说明路径）。
+4. **框架**：Foundation、UIKit、CoreGraphics、ImageIO、QuartzCore、WebKit、Security、SceneKit（8 个，`FLEX.podspec:37`，一个不许少——buginux 旧脚本漏了 WebKit / Security / SceneKit，本轮不许重蹈）。
+5. **库**：z、sqlite3、stdc++（`FLEX.podspec:38、40`；C++ 标准 gnu++11，3 个 .mm 走 ObjC++）。
+6. **编译选项**：`-Wno-unsupported-availability-guard`、`-Wno-deprecated-declarations`（`FLEX.podspec:41-44`）；不要加 `-w`（全关警告会把真正有用的警告也藏起来）；不要定义 DEBUG（Classes 下 0 处 `#if DEBUG`，不需要）。
+7. **两种编法，二选一，先试 A 再试 B（都记进结果文件，写清走了哪条）**：
+   - **A（首选）**：Theos 的 `iphone/library` 模板另起一个库目标（目标名 `FLEX`，产物 `libFLEX.dylib`），`FLEX_FILES` / `FLEX_CFLAGS` / `FLEX_FRAMEWORKS` / `FLEX_LIBRARIES` 按上面 5 条填；`ARCHS=arm64`，`TARGET := iphone:clang:latest:7.0`（与 BluedHush 主工程同口径）。
+   - **B（备选）**：沙箱里直接用 clang 编（参数照抄 `build_dylib.sh:72-73` 的形状再补齐框架与 .mm/.c：`-dynamiclib -fobjc-arc -arch arm64 -mios-version-min=… -isysroot <iPhoneOS16.5.sdk 路径> -I<35 条路径> <全部源文件> -framework <8 个框架> -lz -lsqlite3 -lstdc++ -o libFLEX.dylib`）。
+   - A 编不过再试 B，B 也编不过就停（见 §1.6）；**不许在 A 没跑完的情况下直接跳 B**，两种编法的完整命令与完整输出都要记下来。
+8. **完整记录**：编译命令原文 + 全部 stdout/stderr 原文（不许只截尾巴 20 行），存进结果文件附录或单独日志文件（路径写进结果文件）；编译耗时、沙箱编前 `memory.current` 各记一行。
 
-1. 装在 `BD nearbyTopFixView` 上（实例方法，076 L23155，`d32@0:8@16@24`）。装前核编码（同 P-1a 的结构化比对规则）。
-2. 每次调用记一行，格式：
-   `probe heightForRow sec=%ld row=%ld ret=%.1f modelCount=%ld`
-   - `sec` / `row`：方法自带 `indexPath` 参数的 section / row（**行识别只用这个 indexPath，不许调 `cellForRowAtIndexPath:`，不许调 `visibleCells`，不许猜 row=2**——REV20 dump 里卡片行是 row 2，但不同数据状态下行号会变，行号与卡片行的对应关系事后用 dump 行网格 + modelCount 三角定位，见 §3.2）。
-   - `ret`：原实现返回的行高（原样记录，不许改）。
-   - `modelCount`：`self.nearbySceneMatchingModelArray.count`（读方法 076 L23213，`@16@0:8`；先判 `respondsToSelector`，数组为 nil 记 -1；**只读计数，不读元素、不改数组**）。
-3. 每进一次身边页、退出时记一行汇总：`probe heightForRow summary entry=%d calls=%d ret101rows=%@ retOtherRows=%@`（`ret101rows` = ret == 101.0 的行号列表，如 `2` 或 `2,5`；`retOtherRows` = 其余行号与 ret 值的列表，如 `0:0.0,1:0.0,3:67.0`——格式写死，缺汇总行即验收不过）。
-4. 安装确认行（一次）：`probe heightForRow installed=1 enc=d32@0:8@16@24`；不匹配记 `installed=0 reason=…` 并拒绝安装。
+### 1.4 核验产物（编出来才验，编不出跳过本节、走 §1.6）
 
-### 1.3 P-1c（辅探针）：TopFix `numberOfRowsInSection:` 只记录不改值
+1. `file libFLEX.dylib` 必须显示 `Mach-O 64-bit dynamically linked shared library arm64`（只含 arm64，不许含 armv7 / arm64e / x86_64）。
+2. `nm -gU libFLEX.dylib | grep -i FLEXManager` 必须能看到 `FLEXManager` 相关符号（至少 `_OBJC_CLASS_$_FLEXManager` 与 `_OBJC_METACLASS_$_FLEXManager`；符号名以实测为准，写进结果文件）。
+3. `otool -L libFLEX.dylib` 列出的依赖框架必须与 §1.3 第 4 条的 8 个框架一致（多一个、少一个都要写清并说明原因；系统库 `libSystem` / `libc++` / `libobjc` 是 clang 默认带的，不计在内）。
+4. 大小与 SHA：`ls -l` 字节数 + `sha256sum` 完整 hash 写进结果文件（调研参考值 1,648,412 B 是旧版编出的，**现版实测值以本轮为准**，不许拿旧值当结论写）。
+5. `otool -l libFLEX.dylib | grep -A2 LC_ID_DYLIB` 记 install name（写进结果文件；Stage 1 的 dlopen 路径要用到它）。
 
-1. 装在 `BD nearbyTopFixView` 上（实例方法，076 L23151，`q32@0:8@16q24`）。装前核编码（同上）。
-2. 每次调用记一行：`probe numberOfRows sec=%ld ret=%ld`（`ret` 为原实现返回的行数，原样记录）。
-3. 汇总行（每进一次身边页、退出时）：`probe numberOfRows summary entry=%d sec0=%ld sec1=%ld`（只记 section 0 / 1 的最后一次返回值；其余 section 有调用也逐行记在 §1.3.2 的行里，汇总行不展开）。
-4. 安装确认行（一次）：`probe numberOfRows installed=1 enc=q32@0:8@16q24`；不匹配拒绝安装并记原因。
+### 1.5 归档（编出来才归档，编不出跳过本节）
 
-### 1.4 P-1d（复用项）：`synchronizeTopHeaderWithHeight:` 透传探针——不新增替换
+1. 把编出的 `libFLEX.dylib` 归档到 TanTa `bluedhush-exchange/builds-flex/libFLEX.dylib`（**新目录 builds-flex/，不要放进 builds/**——builds/ 里是 BluedHush 探针版三件套，覆盖即事故）。
+2. 归档前核对：归档文件的 SHA 必须与 §1.4 第 4 条的 SHA 一致（不一致就停下，先查是不是传错了文件）。
+3. 同时把 FLEX 的 LICENSE 文本（仓库根 LICENSE，BSD 3-clause）与仓库里夹带的第三方 LICENSE（`Classes/Network/PonyDebugger/LICENSE`、OSCache、DatabaseBrowser、Keychain 的 SSKeychain、SystemLog 的 LLVM——以实测为准，逐个列出路径）一并归档到 `bluedhush-exchange/builds-flex/`（文件名与原路径对应，写进结果文件；Stage 4 打包 deb 时要附这些 LICENSE，本轮先归档备着）。
 
-1. **不许再装一套钩子。** REV20 的 `r18_syncTopHeaderWithHeight` 替换已在（`BHRemoveDelegatePatch.m`，安装表见 REV20 验收记录 §1.9；同一方法只装一套钩子，违反即不可交付）。本轮只做两件事：① 确认安装时那行 `probe syncTopHeader: encoding normalized and matched` 在**全窗日志**里出现（REV20 验收 §4 的判定行）；② 确认每次调用那行 `nearby syncTopHeader h=%.1f` 在日志里出现（REV20 真机 6 行，宿主传 277.0）。
-2. 结果文件里数三项：安装行出现次数（应为 1）、调用行总次数、h 值的直方图（277.0 几次、其他值几次、各是多少）。安装行 0 次或调用行 0 次，写「本轮未见」，不写「没装」。
-3. 若 REV20 的 r18 替换在 `c3851e2` 里缺失（grep 不到），记 `probe syncTopHeader missing=1` 并停下——不许在本轮顺手补装一个替换（那是修法，不是探针）。
+### 1.6 编不过的失败路径（编不过就走这条，不要硬改源码绕过去）
 
-### 1.5 P-1e（读数链）：contentSize + headerH + 约束清单 + 切换器 frame——只读
+1. **立即停下**，不要试第三种编法、不要改 FLEX 源码、不要降 SDK 版本、不要删文件、不要加 `-w` 掩盖警告、不要把报错的文件从源文件清单里踢出去。
+2. 结果文件里写清：① 第一个编不过的错误原文（完整一行 + 上下各 5 行上下文）；② 触发文件（完整路径）+ 行号；③ 完整的编译命令原文；④ 沙箱环境（clang 版本、`xcrun --sdk iphoneos --show-sdk-version` 实测值、Theos 版本）；⑤ 已排除的可能原因（例如“已确认 35 条 -I 全给了”、“已确认 3 个 .mm + 1 个 .c 全在清单里”——每条排除都要有实测依据，不许写“应该不是这个问题”）。
+3. **改源码等于分叉，以后没法跟上游**——这是调研报告 §10 Stage 0 的失败出口原话，本轮照搬：哪怕改一行 FLEX 源码就能编过，也**不许改**，写进结果文件等父侧定夺。
 
-1. **contentSize / headerH 复用 REV20 量测链**，不新增测量方法：sweep 每次判定时已记 `headerH` 与 contentSize（REV20 真机 39 次 `headerH=277.0`、59 次 `nearby ch fallback` 里 contentSize 67.0 ×56、77.0 ×3）。本轮要求：每次判定另记一行 `probe contentSize h=%.1f headerH=%.1f`（与判定行同一 sweep 周期内，数值一一对应，事后可逐行对账）。
-2. **约束清单（新代码，只读）**：每次进入身边页时（进入事件触发一次，不是每次 sweep），把 `BD nearbyHeaderView` 的全部约束逐条记下来，格式每条一行：
-   `probe constraint idx=%d cls=%@ first=%@ attr=%ld second=%@ attr=%ld const=%.1f active=%d`
-   - 字段含义与 REV19 F-1 修好的那行日志一致（`%@` 皆 `NSString *` 或 `@"nil"`，`%ld` 皆 long，`%.1f` 为 constant，`%d` 为 active——**占位符与实参逐项对齐，8 对 8 的铁律（新铁律 ⑭）同样适用；写错一处即不可交付**）。
-   - 约束来源只许用 `header.constraints`（读属性，不建对象）；条数不限，`idx` 从 0 起按数组顺序编号；`#5` 是其中高度约束的那一条（firstItem 是 header 本身、attr 是 `NSLayoutAttributeHeight`），结果文件里指明 `#5` 是 `idx=N`。
-   - 约束清单的入口：新函数 `BHProbeP1 dumpNearbyHeaderConstraints`（只读），由 `BHSweepFixNearbyHeader` 在每次身边页进入时调一次——**只许加这一行调用点**，不许改 sweep 的任何判定、目标值、写回逻辑。调用点行号执行时 grep 实测，写进结果文件。
-3. **切换器 frame（同一次约束清单调用里顺带记，只读）**：用 REV20 sweep 同款只读视图层级遍历（**不许调 `visibleCells`**）找到 `BDTabSwitchView`，记一行：
-   `probe tabSwitch found=%d frame={{%.1f, %.1f}, {%.1f, %.1f}} hidden=%d parentChain=%@`
-   - `frame` 是切换器自身的 frame；`parentChain` 是从 header 到切换器的父链类名（用 `>` 连接，如 `BD nearbyHeaderView>BD nearbyTopFixView>…`），供事后算屏幕 y（切换器 frame 原点 y + 父链各原点 y 之和）。
-   - 找不到记 `found=0 frame={{0,0},{0,0}} hidden=-1 parentChain=nil`——**找不到就写找不到，不许编一个 y**；父链算不出屏幕 y 时记 `switcherY=unknown`，不许猜 13pt。
-4. 安装确认行（一次）：`probe constraint installed=1`（函数存在且被调用点调到）；若进入身边页 3 次、约束清单 0 行，记 `probe constraint missing=1` 并写明调用点是否真的被执行到。
+## §2 铁律（REV19/REV20 铁律继承 + 本轮新增 4 条）
 
-### 1.6 P-2r（附带只读）：`p_shouldShowRecommendModule` 只记返回值
+继承（REV20 任务书 §2 逐条仍有效，执行时先读一遍再动手；与本轮无关的条目——例如 BHLog 格式串、sweep 守卫、height 回调禁调 `cellForRowAtIndexPath:`——本轮不写 BluedHush 代码，不触发，但铁律本身仍有效）：
+- 原工程资料只作排错对照，不直接照抄；所有做法必须融进我们自己的插件结构，按我们自己的运行时补丁机制重写（Arue 2026-12-08 13:42 立规）。**本轮适用范围见 §0.0**：FLEX 是第三方开源库，不是原版插件；本轮不改 FLEX 源码、不抄原版插件实现。
+- 同一修法最多两轮（本轮是编译 spike，不占轮次）；写 replacement 前先查 076 表（本轮不写 replacement，不触发）；计数必须当天重算，不许沿用旧算式；**结果文件必须写 TanTa 推送提交**。
+- 不许碰 LiveContainer（Ai-TuTu `projects/livecontainer-autopip/`，Arue 2026-12-05 说过不汇报也不碰）；不许碰 Ai-TuTu 里其他项目的文件夹与仓库根目录外的配置；Minis 结果文件执行完立即推，不等审过。
 
-1. 装在 `BD nearbyTopFixView` 上（实例方法，076 L23122，`B16@0:8`）。装前核编码（结构化比对；BOOL 返回、无显式参数）。
-2. 每次调用记一行：`probe recommendModule ret=%d`（原实现返回值，原样记录，**不许试返回 NO**——试返回 NO 是下一轮 P-2 试探的内容，本轮只读）。
-3. 汇总行（每进一次身边页、退出时）：`probe recommendModule summary entry=%d calls=%d ret1=%d ret0=%d`。
-4. 安装确认行（一次）：`probe recommendModule installed=1 enc=B16@0:8`；不匹配拒绝安装并记原因。
-5. **原版零先例，写明出处**：`p_shouldShowRecommendModule` 在 Hush、Enhancer、fkj 三处原版资料里全是 0 命中（深挖 §6 #15）——它是**我们自己的新探针，不是「拿来用」的原版手法**。名字像管「推荐模块」而不像管卡片行，不要望文生义，探针结果说了算。
-
-### 1.7 P-3r（附带只读）：`setNearbySceneMatchingModelArray:` 只记不换
-
-1. 装在 `BD nearbyTopFixView` 上（实例方法，076 L23183，`v24@0:8@16`）。装前核编码（结构化比对；void 返回、一个对象参数）。
-2. 每次调用记一行：`probe sceneMatchArray inCount=%ld storedCount=%ld`（`inCount` = 传入数组的 count，传入 nil 记 -1，传入非数组对象记 -2；先调原实现，再读 `nearbySceneMatchingModelArray.count` 记 `storedCount`，读不到记 -1）。**不许把传入数组换成空数组**——换成 `@[]` 是下一轮 P-3 试探的内容，本轮只读；传入 nil 也不要拦截，照原样传给原实现。
-3. 汇总行（每进一次身边页、退出时）：`probe sceneMatchArray summary entry=%d calls=%d`。
-4. 安装确认行（一次）：`probe sceneMatchArray installed=1 enc=v24@0:8@16`；不匹配拒绝安装并记原因。
-5. 注意：Manager 类上同名 setter（076 L7632，`BDNearybyMakeFriendsManager setNearbySceneMatchingModelArray:`）**不是**本轮目标，不许探错类；探针安装前先核对类名（TopFix L23183），类名对不上就停下。
-
-### 1.8 探针代码组织（新文件隔离，REV20 逻辑一字不动）
-
-1. 新建 `BHProbeP1.h` / `BHProbeP1.m`（探针专用文件；P-1a/P-1b/P-1c/P-1e 约束清单/P-2r/P-3r 的替换与安装函数全放这里面），在 Tweak.xm 安装表里接线（安装函数位置执行时 grep 实测，写进结果文件）。
-2. **REV20 的 sweep / 三态目标 / #5 改写 / y109 修法 / M-4 / M-3 / P-A 取样器，一字不动。** 唯一允许的既有代码改动是 §1.5.2 的那一行约束清单调用点（`BHSweepFixNearbyHeader` 内，加一行只读调用，不改任何判定与写回）。其余任何对既有文件的改动（哪怕一行注释）都要在结果文件里逐项列出并说明理由；无理由的改动即验收不过。
-3. 新 `BHLog` 调用全部要过格式检查：`BHLog` 已带 `NS_FORMAT_FUNCTION`（REV20 F-1 修法，`BHOverlay.m:71` 定义、`BHRemoveSweep.m:20` 声明），编译器会拦错位调用；结果文件里逐项列出本轮新增的每一处 `BHLog` 调用的占位符/实参对照表（7 条探针 + 汇总行 + 安装行，缺一处即不可交付）。
-
-## §2 铁律（REV19/REV20 铁律继承 + 本轮探针新增 4 条）
-
-继承（REV20 任务书 §2 逐条仍有效，执行时先读一遍再动手）：
-- 同一方法只装一套钩子；两个方法不许共用同一 replacement / 同一 flag；`BHStoreOrig` 已存在不覆盖 + NULL 不占槽；新钩子首行先记入口日志；入口日志为 0 时只查安装、不准改函数体；同一修法最多两轮（本轮是探针，不占轮次）；**写 replacement / 探针前先查 076 类表**（存在性、所属类、实例/类方法性质、类型编码原文先查表，贴表行号，再用真机运行时探测复核；表未展开分类，分类方法以运行时为准）。
-- **新 replacement / 探针写之前先核类型编码**：用 `method_getTypeEncoding` 核对原方法返回类型与参数类型，替换签名必须与之一致；类型对不上就不装并记日志；编码比较必须比真实 ABI 类型结构，不许全局删数字（P0-2 规则 A–E；二次核 `method_getNumberOfArguments` / `method_copyReturnType` / `method_copyArgumentType`）。
-- **继承来的方法不许钩**：安装前查 `definesSelf`，继承来的方法只探不钩。
-- 新 key 必须先有 `#define` 再引用；开关关必须调 orig 恢复；`@try/@finally` 必须成对，置标志的函数必须清标志；推送源码树必须从干净检出可编译，二进制字符串必须与源码一致。
-- M-3 的 `reloadData` 是唯一例外，其余任何地方不许写 reloadData；不许返 CGSizeZero；height/cell/willDisplay/size/number 回调里不许调 `cellForRowAtIndexPath:`；不存在的方法不许补实现。
-- 不许藏所有 BDPagView；不许在身份确认前扩大隐藏范围；不许动 072 与面板结构；不许碰 LiveContainer。
-- **两条藏匿路径必须用同一个开关 key**；**防抖必须覆盖全部关闭入口**；**y=109 不许只改 frame 就声称修好**；**白块验收以 dump 为准**；**崩溃验收第一关不过不许往下做**；**目标值算坏时用 contentSize 兜底**（升级版：contentSize/sumH/fallback 一律不许再推导目标高度，目标只认内容状态对应的三态值）；**header 高度修法先定位再选**；**写回后 +5s 的 header 高必须仍是目标值**；**Sweep 不得在 UIKit 的 cell 构建或更新调用栈中执行**（didAddSubview 只标 dirty + 合并调度异步 sweep；删 sweep 调用链里一切 `-visibleCells`；独立 sweepRunning 守卫；Sweep 内禁调会触发同步 cell 创建的 API；只读视图层级遍历定位嵌套表，认不出就安全跳过；幂等；defer once 不许变无限重试）；**Header 高度必须有唯一、可验证的权威来源**；**类型编码检查必须比较真实 ABI 类型结构**。
-- **新铁律 ⑭：BHLog 格式串实参错位按致命计**（REV20 新增；本轮新增的每一处 `BHLog` 调用都要在结果文件里列占位符/实参对照表）。
-- **新铁律 ⑮：计数必须当天重算，不许沿用旧算式。**
-- **新铁律 ⑯：结果文件必须写 TanTa 推送提交。**
-- **新铁律 ⑰：所有进 sweepNow 的路径必须查 cell 构建期守卫。**
-- **新铁律 ⑱：嵌套表必须唯一识别。**
-
-本轮探针新增（4 条，违反即不可交付）：
-- **新铁律 ⑲：探针只记录，不改值。** 每个探针替换必须先调原实现、原样返回原返回值（void 方法调完原实现再记日志）；`+cellHeight` 不许返回 0.0、`heightForRow` 不许返回 0.0、`p_shouldShowRecommendModule` 不许返回 NO、`setNearbySceneMatchingModelArray:` 不许换空数组、`#5` 不许改 constant、嵌套表 y 不许动、开关不许新建不许读写。**探针版 header 必须仍是 277**（与 REV20 一致）；若探针版 header 变成 176 / 67 / 其他值，说明探针改了行为——立即停下，先查哪条探针改了行为，不许庆祝“白块没了”。
-- **新铁律 ⑳：heightForRow 探针体内禁止调 `cellForRowAtIndexPath:` / `visibleCells` / 任何建 cell 的方法。** 这是 REV10（`heightForRow` 调 `cellForRow` → 无限递归栈溢出，`Blued-2026-12-08-134059.ips`）与 REV18（`visibleCells` 在建 cell 栈里重入建 cell → SIGABRT，`Blued-2026-12-08-225432.ips`）两条闪退根因的红线。行识别只许用方法自带的 `indexPath` 参数 + `nearbySceneMatchingModelArray.count`（只读计数），不许用 `p_rowForData:` 以外的方法猜行号；行号与卡片行的对应关系事后用 dump 行网格三角定位，**不要猜 row=2**。
-- **新铁律 ㉑：调用栈只读前三帧，不许为“确认调用者”调任何 UIKit 方法。** 调用者判定只许用 `[NSThread callStackSymbols]` 返回的字符串做子串匹配（`tableView:heightForRowAtIndexPath:` + `TopFixView`）；栈里没有就记 `callerMatch=0`，不许补调其他方法去追调用者。
-- **新铁律 ㉒：P-1b / P-2 试探 / P-3 换数组不在本轮。** P-1 不通过时的 fallback（直接钩 TopFix `heightForRow` 返 0.0）、P-2 试返回 NO、P-3 传空数组，全部留给下一轮；本轮结果文件只写“下一步建议”，不许在本轮代码里出现这些替换的影子（连注释掉的代码也不许留）。
+本轮新增（4 条，违反即不可交付）：
+- **新铁律 ㉓：不改 FLEX 源码。** 任何一个 .m / .h / .mm / .c 都不许改（改一行即分叉，以后没法跟上游）；编译错误只记不改；需要改源码才能编过时，停下写进结果文件等父侧定夺。
+- **新铁律 ㉔：不碰 BluedHush 主工程。** Ai-TuTu `projects/bluedhush/` 下的任何文件（`Tweak.xm`、`BHOverlay.m`、`Makefile`、开关定义、面板代码）一律不动；本轮不产生 BluedHush 代码提交、不产生 BluedHush 三件套；`builds/` 里的探针版三件套不许覆盖。
+- **新铁律 ㉕：不碰 instructions.md 以外的 TanTa 路径。** 本轮只写两处：结果文件 `bluedhush-exchange/results/task-flex-stage0.md` 与产物目录 `bluedhush-exchange/builds-flex/`；`instructions.md`、`README.md`、其他 `results/` 文件、`builds/` 一律不碰。
+- **新铁律 ㉖：行号、SHA、大小全部实测。** 结果文件里的每一个数字（文件数、行数、字节数、SHA-256、SDK 版本、clang 版本、编译耗时）都要有实测命令与输出作依据；凭记忆写的数字一律按错算。
 
 ## §3 验收
 
 ### 3.1 静态检查（代码侧，不上真机也能验；缺一项即不可交付）
 
-- **探针 7 条全在**：P-1a / P-1b / P-1c / P-1d（复用 r18，无新增替换）/ P-1e / P-2r / P-3r 各自的安装函数、替换函数、安装确认行、汇总行全部存在（grep 证实，逐项列出行号）。
-- **只读性**：每个探针替换体内先调 orig、原样返回原返回值（逐项读代码核对，写进结果文件）；`+cellHeight` 替换体内无 `return 0.0`、`heightForRow` 替换体内无 `return 0.0`、`p_shouldShowRecommendModule` 替换体内无 `return NO`、`setNearbySceneMatchingModelArray:` 替换体内无 `@[]` / `nil` 替换传入参数；`BHSwitch_no_scene_match` 全仓 0 命中（本轮不新建开关）；`#5` 改写逻辑与 REV20 diff 为空（除 §1.5.2 的一行只读调用点外，`BHRemoveSweep.m` 其余 diff 为空）。
-- **红线**：`heightForRow` 探针体内 `cellForRowAtIndexPath:` / `visibleCells` 0 命中（grep 证实，注释提及也不许有）；`BHProbeP1.m` 内 `cellForRowAtIndexPath:` 0 命中。
-- **编码**：7 条探针的安装前编码核对全部在代码里（结构化比对 + 运行时二次核），不匹配拒绝安装并记日志（代码里有拒绝分支，grep 证实）。
-- **BHLog**：本轮新增的每一处 `BHLog` 调用占位符数 == 实参数（逐项列出对照表，含 §1.5.2 的约束清单行——8 对 8）；编译 0 warning（`NS_FORMAT_FUNCTION` 已启用）。
-- **安装唯一性**：每个方法只装一套钩子（`synchronizeTopHeaderWithHeight:` 只有 REV20 的 r18 一套，grep 证实无第二套）；`+cellHeight` 装在元类上（`class_getClassMethod` / `object_getClass`，代码里写明）。
+- **基线对**：`git rev-parse HEAD` 是 `63a6f58` 开头的 40 位 hash，提交时间 2026-06-11，`git status` 干净（§1.1）。
+- **文件数对**：.m / .h / .mm / .c 的实测数与 §1.2 的清单一致；3 个 .mm 与 1 个 .c 的路径逐个写清；同名头文件组数实测值已写（§1.2）。
+- **编法对**：保留目录结构编（§1.3 第 1 条）；35 条 `-I` 全给了（编译命令里逐条可见）；8 个框架 + 3 个库全给了；只编 arm64 单架构；源文件清单与 §1.2 的清点一致（171 + 3 + 1，一个不许漏）。
+- **源码未改**：`git status` 干净 + `git diff HEAD` 为空（编译产物不算——产物放构建目录，不许进源码树；若构建产物进了源码树，先清掉再验）。
+- **结果文件口径**：三句话提交口径齐全（FLEX 提交 hash + 时间、沙箱产物 SHA、TanTa 归档 SHA，三者一致或写清差异原因）；**TanTa 推送提交（完整 hash + 推送时间，必须写）**；节编号唯一且顺序正确。
 
-### 3.2 第一关（真机，崩溃门控；不过不许往下做）
+### 3.2 两种结局（只取其一，写死）
 
-启动 10 秒不崩 + 进聊天列表 3 次不崩 + **身边页连续刷新 5 次不崩**（REV20 同款最低门槛；刷新次数以 §4 的取证脚本计数为准，不许只写口头「没闪退」）。第一关不过，后面的项都不用再算「通过」。探针版 header 必须仍是 277（新铁律 ⑲）；变成其他值即探针污染，停下查原因。
-
-### 3.3 P-1 判定（写死，三种结果只取其一）
-
-| 判定 | 条件（全部满足才算） | 含义 | 下一步 |
+| 结局 | 条件（全部满足才算） | 含义 | 下一步 |
 |---|---|---|---|
-| **P-1 通过（主路成立）** | ① 3 次身边页进入里，`+cellHeight` 每次进入至少被调 1 次；② 至少 1 次 `callerMatch=1`（栈里有 TopFix `heightForRow`）；③ 该次对应的 `heightForRow` 调用里，卡片行（行号由 §3.2 下款三角定位确定）`ret == 101.0`；④ `+cellHeight` 的 `ret` 与该行 `ret` 一致（同为 101.0） | TopFix 的 `heightForRow` 问 `+cellHeight`，宿主跟着算小；下一轮 REV21 修法主路（`+cellHeight` 归零 + 藏配对）成立，预期 E-176 | 下一轮写 REV21 修法任务书（主路 §7.1），探针结论原样引用 |
-| **P-1 不通过（主路不成立）** | ① 3 次进入里 `+cellHeight` 0 次被调；**或** ② 有调用但 `callerMatch=1` 0 次；**或** ③ `heightForRow` 返回 101.0 的行，其调用栈里没有 `+cellHeight`（`callerMatch=0` 且 `heightForRow` 仍返 101.0） | 宿主算 header 的 101 不经过 `+cellHeight`；只归零 `+cellHeight` 动不了 header | 下一轮先做 P-1b（直接钩 TopFix `heightForRow` 返 0.0，行识别用模型数组，禁调建 cell 方法）或 P-3（传空数组试探）；结果文件写清建议，不许在本轮实现 |
-| **P-1 未证实** | 全窗日志缺失 / 不完整（不是从启动开始）；或 `+cellHeight` 调用存在但栈字符串读不到（`caller0/1/2` 全是空或不可解析）；或身边页 dump 不足 3 份、无法三角定位行号；或 `callerMatch` 口径与 §1.1.2 不一致 | 证据不够判 | 重跑探针（补全窗日志 + 3 份 dump），不许猜一个结论交差 |
+| **Stage 0 通过（编出）** | ① dylib 编出；② `file` 显示 arm64 单架构；③ `nm` 能看到 `FLEXManager` 符号；④ `otool -L` 依赖框架与 §1.3 第 4 条一致；⑤ 归档 SHA 与沙箱产物 SHA 一致；⑥ LICENSE 已归档 | 沙箱能编过 2026 年的 FLEX 源码，前置条件 C-1 满足；下一轮 Stage 1 最小 tweak 真机跑通 | 下一轮写 Stage 1 任务书（最小 tweak + dlopen + showExplorer 真机验，iOS 27、私 API、amfi 三项未证实留给 Stage 1） |
+| **Stage 0 不通过（编不过）** | ① 两种编法（A 与 B）都跑过，完整命令与完整输出都记了；② 第一个错误原文 + 触发文件 + 行号已写进结果文件（§1.6）；③ FLEX 源码 0 改动（`git status` 干净） | 沙箱 SDK 太旧编不过 2026 年的 FLEX，或有其他硬伤；前置条件 C-1 不满足，集成降级为「不建议集成」，除非父侧另定方案（例如换旧版 FLEX 提交、或升级沙箱 SDK——**本轮不许擅自换基线、擅自升级 SDK**） | 停，不要往面板接线；结果文件写清第一个错误，等父侧定夺 |
 
-行号三角定位（卡片行是嵌套表第几行，不许猜 row=2）：① P-1b 的 `heightForRow` 汇总行给出 `ret==101.0` 的行号集合；② 同一次进入的身边页 dump 行网格给出卡片 cell（`BD nearbySceneMatchingTableViewCell`，hidden=1，3 个 ItemView）在嵌套表里的行号；③ P-1c 的 `numberOfRows` 给出总行数；三者一致（同一行号）才算定位成功；不一致写「行映射未闭合」，并把三份证据的行号并列写进结果文件，不许挑其中一份当结论。
+### 3.3 判定
 
-### 3.4 U-2 回答标准（67 与 277 差 101 的机理）
-
-结果文件必须写明：宿主算 header 的那个 101 来自哪条路——① 若 P-1 通过：来自 `+cellHeight`（TopFix `heightForRow` 问它），写清调用链（`+cellHeight` → `heightForRow` → 嵌套 contentSize / 宿主 `synchronizeTopHeaderWithHeight:` 传值），并附日志行号；② 若 P-1 不通过：写清 101 不来自 `+cellHeight`，并列出仍待查的候选方法（`p_totalHeight` L23142 / `switchTopHeight` L23203 / `p_footerHeight` L23141 / `heightForFooterInSection:` L23157 / `heightForHeaderInSection:` L23156，按 P-4 顺序逐个只读探）；③ 若答不出：写「U-2 未解」，列出已排除的路（附日志行号）与未排除的路，不许编一个机理。
-
-### 3.5 U-6 回答标准（切换器 BDTabSwitchView 是不是被挡住）
-
-结果文件必须写明（三者缺一不可，缺一件写「未证实」）：① dump 里切换器的 hidden 状态与父链（P-1e 的 `probe tabSwitch` 行）；② 截图里切换器是否可见、屏幕 y 是多少（像素量测，REV20 §3 同款方法：@3x 除以 3，中心列复核）；③ 切换器屏幕 y 的计算过程（自身 frame 原点 y + 父链各原点 y 之和，或写 `switcherY=unknown` + 原因）。结论只取其一：**可见**（y = ___pt，附截图量测方法）/ **被挡住**（y 约 ___pt、在导航栏底 ~103pt 之上或之下，附 dump + 截图两路证据）/ **未证实**（写清缺哪一路证据）。
-
-### 3.6 U-3 回答标准（109 在卡片行拿掉后还在不在——本轮只能答一半）
-
-本轮不拿掉卡片行，所以 109 的最终答案要等下一轮；但本轮必须交出重钉的底数：约束清单（P-1e）里指明 277 状态下 109 对应哪一条约束（`idx=N`，constant 值、active 状态），或写明「109 未在约束清单里定位」（附完整清单，说明 109 可能长在 TopFix 内部布局而非 header 约束上）。**不许直接拿 REV20 的 092540（109+101+67）去套新状态的几何。**
-
-### 3.7 P-2r / P-3r 回答标准（只读，不许下因果结论）
-
-- P-2r：`p_shouldShowRecommendModule` 的 ret 直方图（`ret1` / `ret0` 次数，3 次进入分别列出）；只写“返回值是什么”，**不许写“它管不管卡片行”**（只读探针看不出因果关系）。
-- P-3r：`setNearbySceneMatchingModelArray:` 的调用次数、每次 `inCount` / `storedCount`；若 3 次进入里 0 次调用，写「本轮未见调用」，不写「宿主不用这个方法」。
-- P-1c：`numberOfRows` 各 section 行数（3 次进入分别列出）；卡片行在不在行数里，由 §3.3 的三角定位回答，不许只看总数下结论。
-
-### 3.8 三种结局的证据清单（供下一轮修法验收用，本轮只交输入）
-
-| 结局 | 下一轮验收要的证据（本轮探针必须把输入采齐） |
-|---|---|
-| E-176（预期） | P-1 通过（§3.3）+ U-2 机理已答（§3.4）+ 约束清单已定位 109（§3.6）+ 切换器可见或已定位（§3.5） |
-| E-277（未动） | P-1 不通过（§3.3）+ U-2 机理已答（101 不经过 `+cellHeight`，§3.4）+ P-1b 或 P-3 的下一步建议（§5） |
-| E-67（过头） | 首行头像顶 y（dump 行网格 + 截图量测）+ 切换器位置（§3.5）+ 约束清单（109 是否被丢，§3.6）；**不要庆祝，先按深挖 §5.3 查切换器与首行位置** |
-
-### 3.9 判定
-
-P-1 三种结果（通过 / 不通过 / 未证实）只取其一，U-2 / U-6 / U-3 各有回答，7 条探针安装确认行齐全，全窗日志完整，dump 与截图齐全，方可算探针完成。探针版 header 仍是 277（新铁律 ⑲）是前置条件——header 变了，本轮结论全部作废，先查污染。
+Stage 0 两种结局（通过 / 不通过）只取其一，§3.1 的静态检查齐全，方可算 Stage 0 完成。**编不过不是失败，是结论**——把第一个错误写清楚就是本轮的交付物，不许为了“编过”去改源码、删文件、降 SDK。
 
 ## §4 结果文件与交付
 
-- 结果文件：TanTa `bluedhush-exchange/results/task-074-datasource-remove-ads-rev21-probe.md`，Minis 执行完立即推（不等父侧审查；审不过就补新文件）。
-- 内容必须有：§1 逐条回应（7 条探针各自的安装、编码核对、日志行格式、调用次数统计）；文件 SHA + 行号复核表（行号一律 grep 实测，不许凭记忆）；三句话提交口径（代码提交含不含构建产物、工作树产物 deb/dylib 是哪个 SHA、TanTa 归档的干净产物是哪个 SHA）；**TanTa 推送提交（完整 hash + 推送时间，必须写）**；时间线（执行/提交/干净编译/推送四段时间自洽）；BHLog 全仓扫描表（本轮新增的每一处调用的占位符/实参数）；P-1 判定表（§3.3 三种结果只取其一，附 grep 计数）；U-2 / U-6 / U-3 回答（各按 §3.4–§3.6 的标准写）；节编号唯一且顺序正确。
-- 编译：干净检出 `/root/clean21p1`（`git clone --depth 1 file:///root/base21p1`），`make -j1 package DEBUG=0 MODULESFLAGS= ARCHS=arm64`，0 error；三件套归档 TanTa `bluedhush-exchange/builds/`（探针版，覆盖 REV20——**覆盖前在结果文件里写清：这是探针版，只用于采数据，测完重装 REV20**）。
-- 安装指引：从 REV20 升级装探针版；闪退回滚 REV20（再往下 REV17）；**REV19 / REV18 / REV16 / REV14 / REV12 / REV10 / REV9 全部禁装**。安装指引里如实写：探针版不修白块，header 仍是 277，不许写“白块已修复”。
-
-### 真机取证脚本（给 Arue 的步骤，Minis 写进结果文件 §6，不许只写“请测试”）
-
-1. 装探针版（从 REV20 升级）。**先导出日志再操作**：BHOverlay 日志必须从启动那一刻开始导，不要只导尾巴——REV20 的 12 秒尾巴日志就是反面教材（安装行、F-1 行、P0-2 安装行全在窗外）。
-2. 进身边页 3 次（每次离开再进，算 3 次进入）：每次进入后等 3 秒（等 sweep 跑完、约束清单打完），再做下一步；3 次进入里至少做 5 次下拉刷新（刷新次数自己数，录屏或口头报数——REV20 数不出刷新次数的教训）。
-3. 取证（每份 dump 都要配同一时刻的截图，截图要拍到白区 + 距离/在线切换器位置）：
-   - 身边页 dump ×3（每次进入各 1 份；用副球「取证」单点导出，不要用主球三击）；
-   - 我的页 dump ×2（间隔 5 秒——补 P0-3 欠的那份；蓝卡 hidden 状态两次都要记）；
-   - 聊天列表 dump ×2；
-   - 身边页截图 ×2（白区 + 切换器位置各 1 张以上，状态栏时间可见）。
-4. 导出完整日志（从启动到最后一次 dump，全窗，不要截断首行），连同 7 份 dump + 截图一起上传。日志首行截断、只有尾巴 12 秒、dump 不足数，验收一律写「未证实」，不补测不判。
+- 结果文件：TanTa `bluedhush-exchange/results/task-flex-stage0.md`，Minis 执行完立即推（不等父侧审查；审不过就补新文件）。
+- 内容必须有：§1 逐条回应（拉取核对、文件清点、编译命令与完整输出、产物核验、归档 SHA、或失败路径的第一个错误）；文件 SHA + 字节数复核表（实测，不许凭记忆）；三句话提交口径（FLEX 提交 hash + 时间、沙箱产物 SHA、TanTa 归档 SHA）；**TanTa 推送提交（完整 hash + 推送时间，必须写）**；时间线（拉取/编译/归档/推送四段时间自洽）；节编号唯一且顺序正确。
+- 编译：沙箱 Altare sg-sgp04（`make` 或 clang 直编，见 §1.3 第 7 条），`-j1` / `-j2`（编前先看 `memory.current`；沙箱真实配额 1.65 核 / 约 4.4 GiB，别按 `nproc` 的 16 核规划）；0 error 方为通过（warning 逐条列出，不许用 `-w` 藏起来）。
+- 产物归档：编出则归档 TanTa `bluedhush-exchange/builds-flex/libFLEX.dylib` + LICENSE 文本（§1.5）；编不出则不归档，结果文件里写清失败路径（§1.6）。
+- **不产 BluedHush 三件套，不碰设备，不用回滚。** 结果文件里如实写：本轮不涉及 BluedHush 主工程，不涉及真机安装。
 
 ## §5 未闭合（本轮不做，留给下一轮）
 
-- **P-1b**：P-1 不通过时的 fallback——直接钩 TopFix `heightForRowAtIndexPath:` 返 0.0（行识别用模型数组，禁调建 cell 方法；`p_rowForData:` L23118 需先核存在性与语义；行号映射对不上就停下，不要猜 row=2）。**本轮不许实现。**
-- **P-2 试探**：`p_shouldShowRecommendModule` 试返回 NO，看卡片行消不消失、嵌套表行数变不变、header 变不变、开关恢复后回不回来。**本轮只读，不许试。**
-- **P-3 换数组**：`setNearbySceneMatchingModelArray:` 传空数组（`@[]`，不是 nil）再调原实现，看行数、卡片 cell、开关恢复。**本轮只读，不许换。**
-- **P-4**：若 P-1 / P-1b / P-2 / P-3 全不通过——承认卡片行在 7.50.3 的 header 计算链路上没有干净的落点；下一步读 TopFix 完整方法表（076 表 L23100–23220 一带）找行高来源方法（`p_rowForData:` / `switchTopHeight` / `refresh_recommend_UI` / `refresh_ad_midway_UI` 逐个只读探）；#5 约束改写继续当「跟随器」（REV20 已证实能稳住 277），但目标值要从实测重钉，不能硬写 176。**不要硬说能做。**
-- U-3 最终答案（109 在卡片行拿掉后还在不在）等下一轮修法实测；U-7（RC / BC `initWithStyle:` 未逐条反汇编）与 U-11（Manager `updateExcludedCallUIDSet:` 未逐条反汇编）与本轮无关，不影响结论。
-- `sumH` 量测还是死的（REV20：59 次 fallback 全是 `sumH=0.0`）——探针不依赖它，修法轮再议。
-- 全卸载最小对照仍待做（四项：Header 外层高度、#5 constant/active、嵌套表 y 偏移和 content extent、pills hidden 状态）。
-- 干净检出未独立复现（与 REV16/REV17/REV18/REV19/REV20 同款，记一笔）。
-- 任务书版本：REV21-P1 起草 2026-12-09，基线 `c3851e2`，tag `074R21P1-20261209`。**P-1 跑完之前不写 REV21 任务书的修法部分。**
+- **Stage 1**：最小 tweak 真机跑通（`%ctor` + `dlopen` + `showExplorer`，照抄 buginux Tweak.xm:55-104 的结构，路径改成 rootless 可读位置；自签装上，进 Blued 后触发一次 FLEX；验收：工具条出现、Views 打开视图层级、关闭恢复正常、全程无闪退）。未证实项：iOS 27 私 API 是否还在、自签环境 dlopen 非系统路径 dylib 是否被 amfi 放行、FLEX 窗口与 Blued 场景的交互。**本轮不做。**
+- **Stage 2**：接面板「增强」球 + 开关（增强分类球下加第 2 个功能球「调试」，2 字；独立开关 `BHSwitch_flex_debug` 默认关；`setSkippedViewPredicate` 排除 BH* 视图；启动时强制 `networkDebuggingEnabled = NO`；入口日志按 hook-discipline 规则 1）。**本轮不做。**
+- **Stage 3**：直达视图层级 + 取证联动（`presentEmbeddedTool:[FLEXHierarchyViewController delegate:...]`；选中的 view 类名/frame 回写 BHOverlay.log）。**本轮不做。**
+- **Stage 4**：验收与收尾（完整回归、deb 里附 FLEX LICENSE 与第三方 LICENSE、安装包体积增量写进报告）。**本轮不做。**
+- fishhook 与宿主 App 的重复符号问题（Blued 是否静态链了 fishhook 未证实）：本轮只编 dylib，发现不了宿主侧重复符号，Stage 1 链接/加载时再验。
+- FLEX 现版编出的 dylib 实际大小：以本轮实测为准（调研参考值 1,648,412 B 是旧版）。
+- 任务书版本：FLEX-S0 起草 2026-12-09，基线 FLEX 上游 `63a6f58`，tag `FLEX-S0-20261209`。**Stage 0 跑完之前不写 Stage 1 任务书。**
