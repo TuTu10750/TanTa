@@ -1,0 +1,240 @@
+start 2026-12-09 14:07:11
+[1;31m> [1;3;39mMaking all for library FLEX…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Core/Controllers/FLEXFilteringTableViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Core/Controllers/FLEXNavigationController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Core/Controllers/FLEXTableViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Core/FLEXSingleRowSection.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Core/FLEXTableViewSection.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Core/Views/Carousel/FLEXCarouselCell.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Core/Views/Carousel/FLEXScopeCarousel.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Core/Views/Cells/FLEXCodeFontCell.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Core/Views/Cells/FLEXKeyValueTableViewCell.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Core/Views/Cells/FLEXMultilineTableViewCell.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Core/Views/Cells/FLEXSubtitleTableViewCell.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Core/Views/Cells/FLEXTableViewCell.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Core/Views/FLEXTableView.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Editing/ArgumentInputViews/FLEXArgumentInputColorView.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Editing/ArgumentInputViews/FLEXArgumentInputDateView.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Editing/ArgumentInputViews/FLEXArgumentInputFontView.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Editing/ArgumentInputViews/FLEXArgumentInputFontsPickerView.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Editing/ArgumentInputViews/FLEXArgumentInputNotSupportedView.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Editing/ArgumentInputViews/FLEXArgumentInputNumberView.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Editing/ArgumentInputViews/FLEXArgumentInputObjectView.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Editing/ArgumentInputViews/FLEXArgumentInputStringView.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Editing/ArgumentInputViews/FLEXArgumentInputStructView.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Editing/ArgumentInputViews/FLEXArgumentInputSwitchView.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Editing/ArgumentInputViews/FLEXArgumentInputTextView.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Editing/ArgumentInputViews/FLEXArgumentInputView.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Editing/FLEXArgumentInputViewFactory.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Editing/FLEXDefaultEditorViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Editing/FLEXFieldEditorView.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Editing/FLEXFieldEditorViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Editing/FLEXMethodCallingViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Editing/FLEXVariableEditorViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ExplorerInterface/Bookmarks/FLEXBookmarkManager.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ExplorerInterface/Bookmarks/FLEXBookmarksViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ExplorerInterface/FLEXExplorerViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ExplorerInterface/FLEXViewControllersViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ExplorerInterface/FLEXWindow.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ExplorerInterface/FLEXWindowManagerController.m (arm64)…[m
+[1m/root/flex-src/Classes/ExplorerInterface/FLEXWindowManagerController.m:168:15: [0m[0;1;35mwarning: [0m[1mvariable 'subtitle' set but not used [-Wunused-but-set-variable][0m
+  168 |     NSString *subtitle = nil;[0m
+      | [0;1;32m              ^
+[0m1 warning generated.
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ExplorerInterface/Tabs/FLEXTabList.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ExplorerInterface/Tabs/FLEXTabsViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/DatabaseBrowser/FLEXDBQueryRowCell.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/DatabaseBrowser/FLEXMultiColumnTableView.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/DatabaseBrowser/FLEXRealmDatabaseManager.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/DatabaseBrowser/FLEXSQLResult.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/DatabaseBrowser/FLEXSQLiteDatabaseManager.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/DatabaseBrowser/FLEXTableColumnHeader.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/DatabaseBrowser/FLEXTableContentViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/DatabaseBrowser/FLEXTableLeftCell.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/DatabaseBrowser/FLEXTableListViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/DatabaseBrowser/FLEXTableRowDataViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/FLEXAPNSViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/FLEXAddressExplorerCoordinator.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/FLEXCookiesViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/FLEXLiveObjectsController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/FLEXObjectListViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/FLEXObjectRef.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/FLEXWebViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/FileBrowser/FLEXActivityViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/FileBrowser/FLEXFileBrowserController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/FileBrowser/FLEXFileBrowserSearchOperation.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/Globals/FLEXGlobalsEntry.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/Globals/FLEXGlobalsSection.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/Globals/FLEXGlobalsViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/Keychain/FLEXKeychain.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/Keychain/FLEXKeychainQuery.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/Keychain/FLEXKeychainViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/RuntimeBrowser/DataSources/FLEXRuntimeClient.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/RuntimeBrowser/DataSources/FLEXRuntimeController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/RuntimeBrowser/DataSources/FLEXRuntimeExporter.m (arm64)…[m
+[1m/root/flex-src/Classes/GlobalStateExplorers/RuntimeBrowser/DataSources/FLEXRuntimeExporter.m:350:27: [0m[0;1;35mwarning: [0m[1mincompatible pointer types sending 'NSNull * _Nonnull' to parameter of type 'NSString<NSCopying> * _Nonnull' [-Wincompatible-pointer-types][0m
+  350 |         _bundlePathsToIDs[NSNull.null] = (id)NSNull.null;[0m
+      | [0;1;32m                          ^~~~~~~~~~~
+[0m[1m/root/theos/sdks/iPhoneOS16.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSDictionary.h:115:83: [0m[0;1;36mnote: [0mpassing argument to parameter 'key' here[0m
+  115 | - (void)setObject:(nullable ObjectType)obj forKeyedSubscript:(KeyType <NSCopying>)key API_AVAILABLE(macos(10.8), ios(6.0), watchos(2.0), tvos(9.0));[0m
+      | [0;1;32m                                                                                  ^
+[0m1 warning generated.
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/RuntimeBrowser/FLEXKBToolbarButton.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/RuntimeBrowser/FLEXKeyPathSearchController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/RuntimeBrowser/FLEXKeyboardToolbar.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/RuntimeBrowser/FLEXObjcRuntimeViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/RuntimeBrowser/FLEXRuntimeBrowserToolbar.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/RuntimeBrowser/FLEXRuntimeKeyPath.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/RuntimeBrowser/FLEXRuntimeKeyPathTokenizer.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/RuntimeBrowser/FLEXSearchToken.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/SystemLog/FLEXASLLogController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/SystemLog/FLEXOSLogController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/SystemLog/FLEXSystemLogCell.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/SystemLog/FLEXSystemLogMessage.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/GlobalStateExplorers/SystemLog/FLEXSystemLogViewController.m (arm64)…[m
+[1m/root/flex-src/Classes/GlobalStateExplorers/SystemLog/FLEXSystemLogViewController.m:127:32: [0m[0;1;35mwarning: [0m[1m'systemImageNamed:' is only available on iOS 13.0 or newer [-Wunguarded-availability-new][0m
+  127 |         initWithImage:[UIImage systemImageNamed:@"pause.fill"][0m
+      | [0;1;32m                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[0m[1m/root/theos/sdks/iPhoneOS16.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIImage.h:89:1: [0m[0;1;36mnote: [0m'systemImageNamed:' has been marked as being introduced in iOS 13.0 here, but the deployment target is iOS 7.0.0[0m
+   89 | + (nullable UIImage *)systemImageNamed:(NSString *)name API_AVAILABLE(ios(13.0),tvos(13.0),watchos(6.0));[0m
+      | [0;1;32m^
+[0m[1m/root/flex-src/Classes/GlobalStateExplorers/SystemLog/FLEXSystemLogViewController.m:127:32: [0m[0;1;36mnote: [0menclose 'systemImageNamed:' in an @available check to silence this warning[0m
+  126 |     self.pauseButton = [[UIBarButtonItem alloc][0m
+  127 |         initWithImage:[UIImage systemImageNamed:@"pause.fill"][0m
+      | [0;1;32m                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[0m  128 |         style:UIBarButtonItemStylePlain[0m
+  129 |         target:self[0m
+  130 |         action:@selector(togglePause)[0m
+  131 |     ];[0m
+      | [0;1;32m      
+[0m[1m/root/flex-src/Classes/GlobalStateExplorers/SystemLog/FLEXSystemLogViewController.m:215:49: [0m[0;1;35mwarning: [0m[1m'systemImageNamed:' is only available on iOS 13.0 or newer [-Wunguarded-availability-new][0m
+  215 |     UIImage *newIcon = self.isPaused ? [UIImage systemImageNamed:@"play.fill"] : [UIImage systemImageNamed:@"pause.fill"];[0m
+      | [0;1;32m                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[0m[1m/root/theos/sdks/iPhoneOS16.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIImage.h:89:1: [0m[0;1;36mnote: [0m'systemImageNamed:' has been marked as being introduced in iOS 13.0 here, but the deployment target is iOS 7.0.0[0m
+   89 | + (nullable UIImage *)systemImageNamed:(NSString *)name API_AVAILABLE(ios(13.0),tvos(13.0),watchos(6.0));[0m
+      | [0;1;32m^
+[0m[1m/root/flex-src/Classes/GlobalStateExplorers/SystemLog/FLEXSystemLogViewController.m:215:49: [0m[0;1;36mnote: [0menclose 'systemImageNamed:' in an @available check to silence this warning[0m
+  215 |     UIImage *newIcon = self.isPaused ? [UIImage systemImageNamed:@"play.fill"] : [UIImage systemImageNamed:@"pause.fill"];[0m
+      | [0;1;32m                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[0m  216 |     self.pauseButton.image = newIcon;[0m
+      | [0;1;32m                                     
+[0m[1m/root/flex-src/Classes/GlobalStateExplorers/SystemLog/FLEXSystemLogViewController.m:215:91: [0m[0;1;35mwarning: [0m[1m'systemImageNamed:' is only available on iOS 13.0 or newer [-Wunguarded-availability-new][0m
+  215 |     UIImage *newIcon = self.isPaused ? [UIImage systemImageNamed:@"play.fill"] : [UIImage systemImageNamed:@"pause.fill"];[0m
+      | [0;1;32m                                                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[0m[1m/root/theos/sdks/iPhoneOS16.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIImage.h:89:1: [0m[0;1;36mnote: [0m'systemImageNamed:' has been marked as being introduced in iOS 13.0 here, but the deployment target is iOS 7.0.0[0m
+   89 | + (nullable UIImage *)systemImageNamed:(NSString *)name API_AVAILABLE(ios(13.0),tvos(13.0),watchos(6.0));[0m
+      | [0;1;32m^
+[0m[1m/root/flex-src/Classes/GlobalStateExplorers/SystemLog/FLEXSystemLogViewController.m:215:91: [0m[0;1;36mnote: [0menclose 'systemImageNamed:' in an @available check to silence this warning[0m
+  215 |     UIImage *newIcon = self.isPaused ? [UIImage systemImageNamed:@"play.fill"] : [UIImage systemImageNamed:@"pause.fill"];[0m
+      | [0;1;32m                                                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[0m  216 |     self.pauseButton.image = newIcon;[0m
+      | [0;1;32m                                     
+[0m3 warnings generated.
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Manager/FLEXManager+Extensibility.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Manager/FLEXManager+Networking.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Manager/FLEXManager.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Network/FLEXFirebaseTransaction.mm (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Network/FLEXHTTPTransactionDetailController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Network/FLEXMITMDataSource.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Network/FLEXNetworkCurlLogger.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Network/FLEXNetworkMITMViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Network/FLEXNetworkRecorder.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Network/FLEXNetworkSettingsController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Network/FLEXNetworkTransaction.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Network/FLEXNetworkTransactionCell.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Network/OSCache/OSCache.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Network/PonyDebugger/FLEXNetworkObserver.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/FLEXObjectExplorer.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/FLEXObjectExplorerFactory.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/FLEXObjectExplorerViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/Sections/FLEXCollectionContentSection.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/Sections/FLEXColorPreviewSection.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/Sections/FLEXDefaultsContentSection.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/Sections/FLEXMetadataSection.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/Sections/FLEXMutableListSection.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/Sections/Shortcuts/FLEXBlockShortcuts.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/Sections/Shortcuts/FLEXBundleShortcuts.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/Sections/Shortcuts/FLEXClassShortcuts.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/Sections/Shortcuts/FLEXImageShortcuts.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/Sections/Shortcuts/FLEXLayerShortcuts.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/Sections/Shortcuts/FLEXNSDataShortcuts.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/Sections/Shortcuts/FLEXNSStringShortcuts.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/Sections/Shortcuts/FLEXShortcut.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/Sections/Shortcuts/FLEXShortcutsFactory+Defaults.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/Sections/Shortcuts/FLEXShortcutsSection.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/Sections/Shortcuts/FLEXUIAppShortcuts.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/Sections/Shortcuts/FLEXViewControllerShortcuts.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/Sections/Shortcuts/FLEXViewShortcuts.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ObjectExplorers/Sections/Shortcuts/FLEXWindowShortcuts.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Toolbar/FLEXExplorerToolbar.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Toolbar/FLEXExplorerToolbarItem.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Categories/CALayer+FLEX.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Categories/FLEXRuntime+Compare.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Categories/FLEXRuntime+UIKitHelpers.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Categories/NSArray+FLEX.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Categories/NSDateFormatter+FLEX.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Categories/NSObject+FLEX_Reflection.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Categories/NSTimer+FLEX.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Categories/NSUserDefaults+FLEX.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Categories/Private/Cocoa+FLEXShortcuts.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Categories/Private/NSDictionary+ObjcRuntime.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Categories/Private/NSMapTable+FLEX_Subscripting.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Categories/Private/NSString+FLEX.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Categories/Private/NSString+ObjcRuntime.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Categories/Private/UIView+FLEX_Layout.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Categories/UIBarButtonItem+FLEX.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Categories/UIFont+FLEX.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Categories/UIGestureRecognizer+Blocks.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Categories/UIMenu+FLEX.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Categories/UIPasteboard+FLEX.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Categories/UITextField+Range.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/FLEXAlert.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/FLEXColor.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/FLEXHeapEnumerator.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/FLEXResources.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/FLEXUtility.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Keyboard/FLEXKeyboardHelpViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Keyboard/FLEXKeyboardShortcutManager.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Runtime/FLEXRuntimeUtility.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Runtime/Objc/FLEXObjcInternal.mm (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Runtime/Objc/FLEXRuntimeConstants.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Runtime/Objc/FLEXRuntimeSafety.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Runtime/Objc/FLEXSwiftInternal.mm (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Runtime/Objc/FLEXTypeEncodingParser.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Runtime/Objc/Reflection/FLEXBlockDescription.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Runtime/Objc/Reflection/FLEXClassBuilder.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Runtime/Objc/Reflection/FLEXIvar.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Runtime/Objc/Reflection/FLEXMetadataExtras.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Runtime/Objc/Reflection/FLEXMethod.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Runtime/Objc/Reflection/FLEXMethodBase.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Runtime/Objc/Reflection/FLEXMirror.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Runtime/Objc/Reflection/FLEXProperty.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Runtime/Objc/Reflection/FLEXPropertyAttributes.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Runtime/Objc/Reflection/FLEXProtocol.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Runtime/Objc/Reflection/FLEXProtocolBuilder.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/Utility/Runtime/flex_fishhook.c (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ViewHierarchy/FLEXHierarchyViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ViewHierarchy/FLEXImagePreviewViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ViewHierarchy/SnapshotExplorer/FHSRangeSlider.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ViewHierarchy/SnapshotExplorer/FHSSnapshotView.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ViewHierarchy/SnapshotExplorer/FHSView.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ViewHierarchy/SnapshotExplorer/FHSViewController.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ViewHierarchy/SnapshotExplorer/FHSViewSnapshot.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ViewHierarchy/SnapshotExplorer/Scene/FHSSnapshotNodes.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ViewHierarchy/SnapshotExplorer/Scene/SceneKit+Snapshot.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ViewHierarchy/TreeExplorer/FLEXHierarchyTableViewCell.m (arm64)…[m
+[0;32m==> [1;39mCompiling /root/flex-src/Classes/ViewHierarchy/TreeExplorer/FLEXHierarchyTableViewController.m (arm64)…[m
+[1m/root/flex-src/Classes/ViewHierarchy/TreeExplorer/FLEXHierarchyTableViewController.m:140:16: [0m[0;1;35mwarning: [0m[1mincompatible pointer types sending 'NSNumber *' to parameter of type 'UIView<NSCopying> * _Nonnull' [-Wincompatible-pointer-types][0m
+  140 |         depths[@((uintptr_t)(__bridge void *)view)] = @(depth);[0m
+      | [0;1;32m               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[0m[1m/root/flex-src/Classes/Utility/Categories/Private/NSMapTable+FLEX_Subscripting.h:16:83: [0m[0;1;36mnote: [0mpassing argument to parameter 'key' here[0m
+   16 | - (void)setObject:(nullable ObjectType)obj forKeyedSubscript:(KeyType <NSCopying>)key;[0m
+      | [0;1;32m                                                                                  ^
+[0m1 warning generated.
+[0;33m==> [1;39mLinking library FLEX (arm64)…[m
+ld64.lld: warning: Option `-ios_version_min' is not yet implemented. Stay tuned...
+ld64.lld: warning: Option `-multiply_defined' is obsolete. Please modernize your usage.
+[0;34m==> [1;39mStripping FLEX (arm64)…[m
+[0;34m==> [1;39mSigning FLEX…[m
+EXIT=0
+end 2026-12-09 14:14:03
