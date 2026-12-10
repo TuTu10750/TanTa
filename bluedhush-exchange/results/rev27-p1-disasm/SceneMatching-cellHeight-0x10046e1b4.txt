@@ -1,0 +1,9 @@
+
+/root/ipa26/Payload/Blued.app/Blued:	file format mach-o arm64
+
+Disassembly of section __TEXT,__text:
+
+0000000100004000 <__text>:
+10046e1b4: d00330e8    	adrp	x8, 0x106a8c000 <dyld_stub_binder+0x106a8c000>
+10046e1b8: fd479d00    	ldr	d0, [x8, #0xf38]
+10046e1bc: d65f03c0    	ret

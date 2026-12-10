@@ -1,0 +1,85 @@
+
+/root/ipa26/Payload/Blued.app/Blued:	file format mach-o arm64
+
+Disassembly of section __TEXT,__text:
+
+0000000100004000 <__text>:
+10002f940: 6dbb23e9    	stp	d9, d8, [sp, #-0x50]!
+10002f944: a9015ff8    	stp	x24, x23, [sp, #0x10]
+10002f948: a90257f6    	stp	x22, x21, [sp, #0x20]
+10002f94c: a9034ff4    	stp	x20, x19, [sp, #0x30]
+10002f950: a9047bfd    	stp	x29, x30, [sp, #0x40]
+10002f954: 910103fd    	add	x29, sp, #0x40
+10002f958: aa0003f6    	mov	x22, x0
+10002f95c: f00352e8    	adrp	x8, 0x106a8e000 <dyld_stub_binder+0x106a8e000>
+10002f960: d503201f    	nop
+10002f964: fd427108    	ldr	d8, [x8, #0x4e0]
+10002f968: 9593e556    	bl	0x106528ec0 <dyld_stub_binder+0x106528ec0>
+10002f96c: aa0003f4    	mov	x20, x0
+10002f970: aa1603e0    	mov	x0, x22
+10002f974: 9595c4fb    	bl	0x1065a0d60 <dyld_stub_binder+0x1065a0d60>
+10002f978: aa1d03fd    	mov	x29, x29
+10002f97c: 958fbad1    	bl	0x10641e4c0 <dyld_stub_binder+0x10641e4c0>
+10002f980: aa0003f3    	mov	x19, x0
+10002f984: aa1603e0    	mov	x0, x22
+10002f988: 95999e8e    	bl	0x1066973c0 <dyld_stub_binder+0x1066973c0>
+10002f98c: aa0003f5    	mov	x21, x0
+10002f990: aa1603e0    	mov	x0, x22
+10002f994: 9599b083    	bl	0x10669bba0 <dyld_stub_binder+0x10669bba0>
+10002f998: 1e67b009    	fmov	d9, #29.00000000
+10002f99c: 37000380    	tbnz	w0, #0x0, 0x10002fa0c <__text+0x2ba0c>
+10002f9a0: aa1603e0    	mov	x0, x22
+10002f9a4: 9594e45f    	bl	0x106568b20 <dyld_stub_binder+0x106568b20>
+10002f9a8: aa1d03fd    	mov	x29, x29
+10002f9ac: 958fbac5    	bl	0x10641e4c0 <dyld_stub_binder+0x10641e4c0>
+10002f9b0: aa0003f6    	mov	x22, x0
+10002f9b4: 9593cf63    	bl	0x106523740 <dyld_stub_binder+0x106523740>
+10002f9b8: 9e6703e9    	fmov	d9, xzr
+10002f9bc: 37000240    	tbnz	w0, #0x0, 0x10002fa04 <__text+0x2ba04>
+10002f9c0: b00462e8    	adrp	x8, 0x108c8c000 <dyld_stub_binder+0x108c8c000>
+10002f9c4: f943c100    	ldr	x0, [x8, #0x780]
+10002f9c8: 9594786e    	bl	0x10654db80 <dyld_stub_binder+0x10654db80>
+10002f9cc: aa1d03fd    	mov	x29, x29
+10002f9d0: 958fbabc    	bl	0x10641e4c0 <dyld_stub_binder+0x10641e4c0>
+10002f9d4: aa0003f7    	mov	x23, x0
+10002f9d8: 9591087a    	bl	0x106471bc0 <dyld_stub_binder+0x106471bc0>
+10002f9dc: b00352e8    	adrp	x8, 0x106a8c000 <dyld_stub_binder+0x106a8c000>
+10002f9e0: fd417900    	ldr	d0, [x8, #0x2f0]
+10002f9e4: 1e601840    	fdiv	d0, d2, d0
+10002f9e8: 1e651001    	fmov	d1, #12.00000000
+10002f9ec: 1e671002    	fmov	d2, #24.00000000
+10002f9f0: 1f420400    	fmadd	d0, d0, d2, d1
+10002f9f4: 9e6703e1    	fmov	d1, xzr
+10002f9f8: 1e612809    	fadd	d9, d0, d1
+10002f9fc: aa1703e0    	mov	x0, x23
+10002fa00: 958fbaa4    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+10002fa04: aa1603e0    	mov	x0, x22
+10002fa08: 958fbaa2    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+10002fa0c: 1e655000    	fmov	d0, #13.00000000
+10002fa10: 1e602900    	fadd	d0, d8, d0
+10002fa14: 7100029f    	cmp	w20, #0x0
+10002fa18: d2e808c8    	mov	x8, #0x4046000000000000 ; =4631389266797133824
+10002fa1c: 9e670101    	fmov	d1, x8
+10002fa20: 9e6703e2    	fmov	d2, xzr
+10002fa24: 1e621c21    	fcsel	d1, d1, d2, ne
+10002fa28: 1e612800    	fadd	d0, d0, d1
+10002fa2c: f100027f    	cmp	x19, #0x0
+10002fa30: d2e80888    	mov	x8, #0x4044000000000000 ; =4630826316843712512
+10002fa34: 9e670101    	fmov	d1, x8
+10002fa38: 1e610c41    	fcsel	d1, d2, d1, eq
+10002fa3c: 1e612800    	fadd	d0, d0, d1
+10002fa40: 710002bf    	cmp	w21, #0x0
+10002fa44: d2e808e8    	mov	x8, #0x4047000000000000 ; =4631670741773844480
+10002fa48: 9e670101    	fmov	d1, x8
+10002fa4c: 1e621c21    	fcsel	d1, d1, d2, ne
+10002fa50: 1e612800    	fadd	d0, d0, d1
+10002fa54: 1e692808    	fadd	d8, d0, d9
+10002fa58: aa1303e0    	mov	x0, x19
+10002fa5c: 958fba8d    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+10002fa60: 1e604100    	fmov	d0, d8
+10002fa64: a9447bfd    	ldp	x29, x30, [sp, #0x40]
+10002fa68: a9434ff4    	ldp	x20, x19, [sp, #0x30]
+10002fa6c: a94257f6    	ldp	x22, x21, [sp, #0x20]
+10002fa70: a9415ff8    	ldp	x24, x23, [sp, #0x10]
+10002fa74: 6cc523e9    	ldp	d9, d8, [sp], #0x50
+10002fa78: d65f03c0    	ret
