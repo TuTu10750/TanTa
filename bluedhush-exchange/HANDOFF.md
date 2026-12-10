@@ -8,6 +8,7 @@
 - **REV26-MERGED-PROBE-REV1 沙箱侧已交付（2026-12-10 20:35）**：build `074R26M1`（只读探针，修法 0 行）。代码 Ai-TuTu 分支 `rev26m1` 提交 `38919f9` + fix `be12458`，main 合并 `ea06f49` → `c59f71f`；**实际构建基线是 main `1d031a9`，任务书写的 `7e111ecf` 经核验是它的祖先（两者之间只有 BUILD-LOG），boot 串按任务书仍写 base=7e111ecf**。三件套在 `builds/`：deb 617,322 B `93bf8401…`、dylib 380,832 B `bbfbeb8d…`、plist 76 B。结果 `results/task-rev26-merged-probe.md` + 7 个附件。静态已确认：`totalHeight` 无 setter、`switchTopHeight` 无 setter（写入只能 `_switchTopHeight` ivar 直写）、`bd_setFrame:` 存在、HeaderView 只有 `hitTest:`。CITY-GATE / H-PROD / H-APPLY / H-SWITCH-WRITE / H1 全部等真机，未写任何“已定位”。真机按 instructions.md §17 跑，测完重装干净 REV22。
 
 
+- **脱壳 IPA 已入库（2026-12-10 23:30）**：`Ai-TuTu/projects/bluedhush/assets/Blued-7.50.3-decrypted.ipa`（247,569,909 B，SHA-256 `0f77a03789eda57867826ee0de622027b79b71d62d1294f1029a68d27814d946`），用 **Git LFS** 存（GitHub 单文件 100MB 硬限，普通 blob 必被拒）。同目录 `README.md` 记来源与哈希。克隆仓库时若不想拉 248MB：`GIT_LFS_SKIP_SMUDGE=1 git clone …`，需要时再 `git lfs pull --include="projects/bluedhush/assets/*.ipa"`。沙箱本机副本 `/root/blued7503.ipa` 与它同一文件（哈希一致）。
 - **干净回滚版 REV22**：三件套在 `~/workspace/your_files/` 根目录（deb 598,574 B、dylib 313,620 B、plist 76 B）。探针测完后应重装干净 REV22；再上一级回滚是 REV17。
 - **REV23 已拒收（2026-12-10 12:10 独立验收：1 致命 1 中危 5 低危）**：永不交付、永不安装。致命原因：A1 的 expect 编码未归一化，A1 永远装不上。
 - **REV23F1 聊天闪已真机证实修复（2026-12-10 12:48–12:50）**：实际压住的是 A4（p_baseHeaderHeight 234→0）+ A5（layoutSubviews 重藏 2 张卡）；A1/A2 各 0 调用，留覆盖缺口；白块仍 277。三件套在 `~/workspace/your_files/chat-flash-fix1-r23f1/`。
