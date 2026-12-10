@@ -185,7 +185,16 @@ Blued 24 帧：**0 个未映射**。
 - **P3（switchTop 写入）**：`refreshUI` 已确认是发起方法；写入是 ivar 直写，只能靠"refreshUI 内哪条指令写 `_switchTopHeight`"的反汇编定位（下一步可直接反汇编 refreshUI 找 `str d?, [x0, #_switchTopHeight偏移]`）。
 - 本轮**没有**、也不该有的东西：109 来源结论、修法落点、任何返回值改动。
 
-## §7 铁律自查
+## §7 推送记录
+
+| 项 | 值 |
+|---|---|
+| TanTa 推送 commit | `0f982fb`（`results/rev27-p0-symbol-map.md` + `results/rev27-p0-address-map.csv`） |
+| 宿主二进制 | UUID `5011EF41-3065-3A51-9104-C30C54190D58`；SHA-256 `fa5d65e27e599316f6a2a6f2e32d4c57cab890f987c26384549ce8fd67764561`；161,699,808 B |
+| 偏移口径 | `vmaddr = 0x100000000 + 打印偏移`；运行基址 `0x100E18000`（slide `0xE18000`），24/24 帧一致 |
+| CSV | 37 行 × 13 列；Blued 24 / 系统 6 / 自家 7 |
+
+## §8 铁律自查
 
 | 铁律 | 结果 |
 |---|---|
