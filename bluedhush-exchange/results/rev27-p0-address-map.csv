@@ -1,26 +1,26 @@
 sample_id,frame_no,raw_address,image,image_uuid,image_relative_offset,symbol_or_selector,class,imp_range_start,imp_range_end,basis,unmapped_reason,seen_in
 B01,f2,0x0000000100e6cfc8,Blued,5011EF41-3065-3A51-9104-C30C54190D58,348104,refresh_ad_midway_UI,BDNearbyTopFixView,0x100054f88,0x10005502c,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,P-A
-B02,f2,0x0000000100e6ccdc,Blued,5011EF41-3065-3A51-9104-C30C54190D58,347356,p_fetchTopData,BDNearbyMakeFriendsController,0x100054bc4,0x100054f88,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,P-A
-B03,f2,0x0000000100e6cb70,Blued,5011EF41-3065-3A51-9104-C30C54190D58,346992,subViewControllerHeaderRefresh:,BDNearbyMakeFriendsController,0x100054b18,0x100054bc4,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,P-A/T-A
-B04,f2,0x0000000100e6ca64,Blued,5011EF41-3065-3A51-9104-C30C54190D58,346724,p_headerRefreshWithCallbackApi,BDNearbyMakeFriendsSubPageController,0x1000549c0,0x100054b18,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,P-A/T-A
+B02,f3,0x0000000100e6ccdc,Blued,5011EF41-3065-3A51-9104-C30C54190D58,347356,p_fetchTopData,BDNearbyMakeFriendsController,0x100054bc4,0x100054f88,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,P-A
+B03,f4,0x0000000100e6cb70,Blued,5011EF41-3065-3A51-9104-C30C54190D58,346992,subViewControllerHeaderRefresh:,BDNearbyMakeFriendsController,0x100054b18,0x100054bc4,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,P-A/T-A
+B04,f5,0x0000000100e6ca64,Blued,5011EF41-3065-3A51-9104-C30C54190D58,346724,p_headerRefreshWithCallbackApi,BDNearbyMakeFriendsSubPageController,0x1000549c0,0x100054b18,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,P-A/T-A
 B05,f2,0x0000000101388d44,Blued,5011EF41-3065-3A51-9104-C30C54190D58,5705028,p_reloadCallModuleDisplay,BDNearbyTopFixView,0x100570cf4,0x100570e10,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,P-B/P-C
-B06,f2,0x00000001013882f0,Blued,5011EF41-3065-3A51-9104-C30C54190D58,5702384,p_requestCallChatUsersWithMomentStatus:,BDNearbyTopFixView,0x1005700f8,0x100570350,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,P-B
-B07,f2,0x00000001015d2820,Blued,5011EF41-3065-3A51-9104-C30C54190D58,8103968,addFirstPageData:,BDCallForChatManager,0x1007ba554,0x1007bab34,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,P-B
-B08,f2,0x000000010123588c,Blued,5011EF41-3065-3A51-9104-C30C54190D58,4315276,fetchDataWithPage:pageSize:role:rank_by:from:success:failed:,BDCallForChatUsersRequest,0x10041d548,0x10041d910,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,P-B
-B09,f2,0x000000010138869c,Blued,5011EF41-3065-3A51-9104-C30C54190D58,5703324,reapplyCallChatModelFilterIfNeeded,BDNearbyTopFixView,0x100570594,0x1005706b0,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,P-C
-B10,f2,0x0000000101941ecc,Blued,5011EF41-3065-3A51-9104-C30C54190D58,11706060,subViewRefreshHeaderController:isFirstLoadData:,BDNearbyMakeFriendsController,0x100b29e98,0x100b2a0fc,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,P-C
-B11,f2,0x0000000100e82950,Blued,5011EF41-3065-3A51-9104-C30C54190D58,436560,p_refreshUIIfNeed,BDNearbyMakeFriendsSubPageController,0x10006a59c,0x10006a970,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,P-C/T-C
+B06,f3,0x00000001013882f0,Blued,5011EF41-3065-3A51-9104-C30C54190D58,5702384,p_requestCallChatUsersWithMomentStatus:,BDNearbyTopFixView,0x1005700f8,0x100570350,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,P-B
+B07,f4,0x00000001015d2820,Blued,5011EF41-3065-3A51-9104-C30C54190D58,8103968,addFirstPageData:,BDCallForChatManager,0x1007ba554,0x1007bab34,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,P-B
+B08,f5,0x000000010123588c,Blued,5011EF41-3065-3A51-9104-C30C54190D58,4315276,fetchDataWithPage:pageSize:role:rank_by:from:success:failed:,BDCallForChatUsersRequest,0x10041d548,0x10041d910,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,P-B
+B09,f3,0x000000010138869c,Blued,5011EF41-3065-3A51-9104-C30C54190D58,5703324,reapplyCallChatModelFilterIfNeeded,BDNearbyTopFixView,0x100570594,0x1005706b0,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,P-C
+B10,f4,0x0000000101941ecc,Blued,5011EF41-3065-3A51-9104-C30C54190D58,11706060,subViewRefreshHeaderController:isFirstLoadData:,BDNearbyMakeFriendsController,0x100b29e98,0x100b2a0fc,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,P-C
+B11,f5,0x0000000100e82950,Blued,5011EF41-3065-3A51-9104-C30C54190D58,436560,p_refreshUIIfNeed,BDNearbyMakeFriendsSubPageController,0x10006a59c,0x10006a970,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,P-C/T-C
 B12,f2,0x0000000100e48500,Blued,5011EF41-3065-3A51-9104-C30C54190D58,197888,p_fixTopHeaderOfSubTabs,BDNearbyMakeFriendsController,0x1000304c8,0x100030520,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,T-A/T-B/T-C
-B13,f2,0x0000000100e6ccfc,Blued,5011EF41-3065-3A51-9104-C30C54190D58,347388,p_fetchTopData,BDNearbyMakeFriendsController,0x100054bc4,0x100054f88,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,T-A
-B14,f2,0x000000010193dfa4,Blued,5011EF41-3065-3A51-9104-C30C54190D58,11689892,checkAndRequestToFetchSceneMatching,BDNearbyMakeFriendsController,0x100b25ebc,0x100b261d8,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,T-B/H-APPLY-f6
-B15,f2,0x000000010107c25c,Blued,5011EF41-3065-3A51-9104-C30C54190D58,2507356,fetchSceneMatchingWithCompletionHandler:,BDNearybyMakeFriendsManager,0x100263fd4,0x100264298,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,T-B
-B16,f2,0x000000010270cc0c,Blued,5011EF41-3065-3A51-9104-C30C54190D58,26168332,requestDidSucceedWithRequest:,BDNetworkAgent,0x1018f49d8,0x1018f4c58,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,T-B
-B17,f2,0x00000001019420dc,Blued,5011EF41-3065-3A51-9104-C30C54190D58,11706588,subViewRefreshHeaderController:isFirstLoadData:,BDNearbyMakeFriendsController,0x100b29e98,0x100b2a0fc,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,T-C
-B18,f2,0x0000000101475030,Blued,5011EF41-3065-3A51-9104-C30C54190D58,6672432,setADAlreadDismiss:,BDNearbyMakeFriendsSubPageController,0x10065cd88,0x10065d324,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,T-C
-B19,f2,0x0000000100e1f338,Blued,5011EF41-3065-3A51-9104-C30C54190D58,29496,bd_setFrame:,,0x100007300,0x10000734c,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,"H-APPLY-V1/V2/V3/V4-c0,f2"
-B20,f2,0x0000000100e48598,Blued,5011EF41-3065-3A51-9104-C30C54190D58,198040,synchronizeTopHeaderWithHeight:,BDNearbyMakeFriendsSubPageController,0x100030530,0x1000309b8,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,"H-APPLY-V1/V3-c1,f3"
-B21,f2,0x0000000100e485d0,Blued,5011EF41-3065-3A51-9104-C30C54190D58,198096,synchronizeTopHeaderWithHeight:,BDNearbyMakeFriendsSubPageController,0x100030530,0x1000309b8,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,H-APPLY-V2/V4-c2
-B22,f2,0x0000000100e48508,Blued,5011EF41-3065-3A51-9104-C30C54190D58,197896,p_fixTopHeaderOfSubTabs,BDNearbyMakeFriendsController,0x1000304c8,0x100030520,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,H-APPLY-f5
+B13,f3,0x0000000100e6ccfc,Blued,5011EF41-3065-3A51-9104-C30C54190D58,347388,p_fetchTopData,BDNearbyMakeFriendsController,0x100054bc4,0x100054f88,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,T-A
+B14,f3,0x000000010193dfa4,Blued,5011EF41-3065-3A51-9104-C30C54190D58,11689892,checkAndRequestToFetchSceneMatching,BDNearbyMakeFriendsController,0x100b25ebc,0x100b261d8,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,T-B/H-APPLY-f6
+B15,f4,0x000000010107c25c,Blued,5011EF41-3065-3A51-9104-C30C54190D58,2507356,fetchSceneMatchingWithCompletionHandler:,BDNearybyMakeFriendsManager,0x100263fd4,0x100264298,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,T-B
+B16,f5,0x000000010270cc0c,Blued,5011EF41-3065-3A51-9104-C30C54190D58,26168332,requestDidSucceedWithRequest:,BDNetworkAgent,0x1018f49d8,0x1018f4c58,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,T-B
+B17,f3,0x00000001019420dc,Blued,5011EF41-3065-3A51-9104-C30C54190D58,11706588,subViewRefreshHeaderController:isFirstLoadData:,BDNearbyMakeFriendsController,0x100b29e98,0x100b2a0fc,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,T-C
+B18,f5,0x0000000101475030,Blued,5011EF41-3065-3A51-9104-C30C54190D58,6672432,setADAlreadDismiss:,BDNearbyMakeFriendsSubPageController,0x10065cd88,0x10065d324,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,T-C
+B19,f2,0x0000000100e1f338,Blued,5011EF41-3065-3A51-9104-C30C54190D58,29496,bd_setFrame:,,0x100007300,0x10000734c,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,H-APPLY-V1/V2/V3/V4-c0
+B20,f3,0x0000000100e48598,Blued,5011EF41-3065-3A51-9104-C30C54190D58,198040,synchronizeTopHeaderWithHeight:,BDNearbyMakeFriendsSubPageController,0x100030530,0x1000309b8,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,H-APPLY-V1/V3-c1
+B21,f3,0x0000000100e485d0,Blued,5011EF41-3065-3A51-9104-C30C54190D58,198096,synchronizeTopHeaderWithHeight:,BDNearbyMakeFriendsSubPageController,0x100030530,0x1000309b8,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,H-APPLY-V2/V4-c2
+B22,f5,0x0000000100e48508,Blued,5011EF41-3065-3A51-9104-C30C54190D58,197896,p_fixTopHeaderOfSubTabs,BDNearbyMakeFriendsController,0x1000304c8,0x100030520,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,H-APPLY-f5
 B23,f2,0x000000010193af74,Blued,5011EF41-3065-3A51-9104-C30C54190D58,11677556,p_refreshUIWithFetchingCallChatUsers:,BDNearbyMakeFriendsController,0x100b22d8c,0x100b22fb8,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,W-refreshUI-c1
 B24,f2,0x0000000101388d1c,Blued,5011EF41-3065-3A51-9104-C30C54190D58,5704988,p_reloadCallModuleDisplay,BDNearbyTopFixView,0x100570cf4,0x100570e10,ObjC 元数据 + IMP 地址范围 + 反汇编交叉确认,,W-p_setupDisplayData-c1
 S01,f2,0x00000001a24c00b8,UIKitCore,AAC84A00-13AB-3B06-B622-A4E676971EB8,7823544,,,,,非宿主镜像，仅记录（未做离线映射）,非宿主镜像：本轮只映射 Blued；系统/FLEX 帧按 §3.7 仅记录、不纳入 P1 候选,H-APPLY-V2/V4-c1
@@ -33,6 +33,6 @@ O01,f1,0x000000010b0d06c0,BluedHush.dylib,,10128,BHProbeRev26MInstall,BHProbeRev
 O02,f1,0x000000010b0d0a14,BluedHush.dylib,,10980,BHProbeRev26MInstall,BHProbeRev26MInstall,,,自家探针已知（无需映射）,,W-layoutSubviews-c0
 O03,f1,0x000000010b0d0b0c,BluedHush.dylib,,11228,BHProbeRev26MInstall,BHProbeRev26MInstall,,,自家探针已知（无需映射）,,W-refreshUI-c0
 O04,f1,0x000000010b0d0c04,BluedHush.dylib,,11476,BHProbeRev26MInstall,BHProbeRev26MInstall,,,自家探针已知（无需映射）,,W-p_setupDisplayData-c0
-O05,f1,(未打印),BluedHush.dylib,,0,BHProbeRev26MInstall,BHProbeRev26MInstall,,,自家探针已知（无需映射）,日志原文未打印该帧地址（§3.1 只注明 f1 为 BHProbeRev26MInstall），无需映射,P-A/P-B/P-C/T-A/T-B/T-C-f1
-O06,f1,(未打印),BluedHush.dylib,,0,BHProbeRev26MInstall,BHProbeRev26MInstall,,,自家探针已知（无需映射）,日志原文未打印该帧地址（§3.1 只注明 f1 为 BHProbeRev26MInstall），无需映射,P-A/T-A-f1（§3.1 只注明 f1 为 BHProbeRev26MInstall）
+O05,f1,0x000000010b0cfa48,BluedHush.dylib,,6936,BHProbeRev26MInstall,BHProbeRev26MInstall,,,自家探针已知（无需映射）,,T-A/T-B/T-C-f1(totalHeight 栈 f1)
+O06,f1,0x000000010b0cf4d8,BluedHush.dylib,,5544,BHProbeRev26MInstall,BHProbeRev26MInstall,,,自家探针已知（无需映射）,,P-A/P-B/P-C-f1(p_totalHeight 栈 f1)
 O07,f1,0x000000010b0c5404,BluedHush.dylib,,1396,BHProbeAdsModel,BHProbeAdsModel,,,自家探针已知（无需映射）,,"H-APPLY-V1/V3-c2,H-APPLY-stack-f4"
