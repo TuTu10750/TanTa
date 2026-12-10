@@ -103,5 +103,5 @@ A1 expect 由原形 `@48@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16` 改为归一化�
 
 ## §8 TanTa 推送提交
 
-- 首次推送：`__PUSH1__`
-- 回填：`__PUSH2__`
+- 首次推送：**`42e8a8a`**（TanTa `main`，GitHub API **2026-12-10 12:24:14 CST**；含结果、构建日志、`builds/` 三件套）
+- 回填：`__PUSH2__`（内容：本段推送信息）
