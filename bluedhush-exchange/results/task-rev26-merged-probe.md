@@ -156,6 +156,21 @@ NEARBY-HEADER（前缀 `probe NEARBY-HEADER`，26 处字串）：
 | 写 replacement 前核编码（076 + 运行时 + 模拟复算） | 通过：见 `rev26-merged-method-encoding.md`，每条含 expect/actual/归一化/sim_match |
 | 不全局 hook UIView setFrame: / 不无条件记全局 bd_setFrame 栈 | 通过：只挂 `bd_setFrame:`（非 `setFrame:`），且函数体第一判 `isKindOfClass:BDNearbyHeaderView`，非目标直接原样返回、不记栈 |
 
-## 13. 下一步
+## 13. 安装确认（每条）
+
+- 编译期：23 条安装点全部带 `expect / actual / 归一化 / sim_match=1`，逐条见 `rev26-merged-method-encoding.md`。
+- 运行时：每条安装会在真机日志打 `probe <module> install <label> ... installed=1 enc=<真实编码> owner=<类>`；**本文件不预填任何 installed=1**，真机回传后按行核对（§17.1）。
+
+## 14. 推送记录
+
+| 项 | 值 |
+|---|---|
+| Ai-TuTu 分支提交 | `38919f9d241ed1d07f25485eed5fad4988a7b57a`（父 `1d031a9`）、fix `be12458e2618820bbdfaa4e3ea0f87a75d5de4c3` |
+| Ai-TuTu main 合并 | `ea06f49`（首次）、`c59f71f`（含 fix） |
+| 实际构建基线 HEAD | `1d031a9d462ef4176707ba6c611b7eca450a6967`（origin/main） |
+| TanTa 推送 commit | `1f3209a`（结果 + 附件 + SHA256SUMS + builds/ 覆盖 + HANDOFF §1 更新） |
+| 附件 SHA-256 清单 | `results/rev26-merged-SHA256SUMS.txt` |
+
+## 15. 下一步
 
 真机复测按 instructions.md §17 执行（Minis 不写代码）。回传日志后，本轮结果文件按实际数据回填第 6/9/10 节，再交父侧裁决 H-PROD / H-APPLY / H-SWITCH-WRITE / H1 / CITY-GATE。
