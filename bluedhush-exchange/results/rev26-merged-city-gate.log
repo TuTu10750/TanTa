@@ -1,0 +1,72 @@
+# rev26-merged-city-gate.log — CITY-GATE 采集模板与预期日志样例
+
+> **本文件不是真机采集数据。** 本轮无设备，以下每一行都是 `074R26M1` 代码实际会打印的格式（字段名与顺序与源码一致），供真机回传后逐项对照。真机日志请从 `Documents/BHOverlay.log` 全量导出后替换本文件同名内容。
+
+## 1. 门控定义与判定口径（§4.2 / §4.9）
+
+| 项 | 判据 | 日志字段 |
+|---|---|---|
+| ① bvc | 沿响应链（delegate 优先，其次 nextResponder 链）找到 `BDNearbyBViewController` | `bvc=1/0`、`bvcObj=` |
+| ② nav | 该 VC 的 `newNavigationView`（076 L55028，`@16@0:8`）非空 | `nav=1/0`、`navObj=` |
+| ③ tabs | `newNavigationView.configModel.tabLabelModels.count >= 2` | `tabs=N` |
+| tab1 | `tabLabelModels[1]` 存在，且能取到身份串 | `tab1=1/0 tab1Key=<title|label|name|tabTitle> tab1Id=<串>` |
+| gate | ①–③ 全成立 | `gate=1/0` |
+| 对照 | 我方开关 `BHSwitch_no_nearby_ad`（不参与判定） | 安装行 `switch BHSwitch_no_nearby_ad on=0/1` |
+
+`_disableScroll`：只读 `BDNearbyScrollView` 的 ivar（安装行打印 `present=1/0 type=<编码>`），每次采样都带 `disableScroll=`；读不到记 `unreadable(-1.0)`，**不参与任何求和**。
+
+## 2. 预期日志样例（按源码逐字生成）
+
+安装段：
+
+```
+[<ts>] [BHProbeBundle] probe CITY-GATE install CG-1a.gestureRecognizerShouldBegin expect=B@:@ actual=B24@0:8@16 sim_match=1 installed=1 owner=BDNearbyScrollView
+[<ts>] [BHProbeBundle] probe CITY-GATE install CG-1b.setContentOffset(filter=BDNearbyScrollView) expect=v@:{CGPoint=dd} actual=v24@0:8{CGPoint=dd}16 sim_match=1 installed=1 owner=UIScrollView
+[<ts>] [BHProbeBundle] probe CITY-GATE install CG-1b.setContentOffsetAnimated(filter=BDNearbyScrollView) expect=v@:{CGPoint=dd}B actual=v28@0:8{CGPoint=dd}16B24 sim_match=1 installed=1 owner=UIScrollView
+[<ts>] [BHProbeBundle] probe CITY-GATE install CG-1c.viewDidAppear expect=v@:B actual=v20@0:8B16 sim_match=1 installed=1 owner=BDNearbyBViewController
+[<ts>] [BHProbeBundle] probe CITY-GATE install CG-1c.viewDidDisappear expect=v@:B actual=v20@0:8B16 sim_match=1 installed=1 owner=BDNearbyBViewController
+[<ts>] [BHProbeBundle] probe CITY-GATE ivar _disableScroll present=1 type=<B|c|q>
+[<ts>] [BHProbeBundle] probe CITY-GATE switch BHSwitch_no_nearby_ad on=<0|1> (对照，不参与门控判定)
+```
+
+进页（CG-1c）：
+
+```
+[<ts>] [BHProbeBundle] probe CITY-GATE 1c lifecycle=viewDidAppear vc=0x... animated=1
+[<ts>] [BHProbeBundle] probe CITY-GATE 1c scroll=bvc=0x... hdr=0x0(nil) tbl=0x0(nil) page=nearby(x=0.0)
+[<ts>] [BHProbeBundle] probe CITY-GATE gate site=1c.viewDidAppear bvc=1 nav=1 tabs=2 tab1=1 tab1Key=title tab1Id=同城 disableScroll=0 gate=1 scroll=0x... bvcObj=0x... navObj=0x... tab1Obj=0x...
+```
+
+手势（CG-1a，**返回值恒为 orig**）：
+
+```
+[<ts>] [BHProbeBundle] probe CITY-GATE 1a entry gr=UIPanGestureRecognizer isPan=1 scroll=0x...
+[<ts>] [BHProbeBundle] probe CITY-GATE 1a ret=1 (orig passthrough)
+[<ts>] [BHProbeBundle] probe CITY-GATE gate site=1a.gestureRecognizerShouldBegin bvc=1 nav=1 tabs=2 tab1=1 tab1Key=title tab1Id=同城 disableScroll=0 gate=1 scroll=0x... bvcObj=0x... navObj=0x... tab1Obj=0x...
+```
+
+偏移（CG-1b，只记不钳；x 变化 ≥0.5 才打一行）：
+
+```
+[<ts>] [BHProbeBundle] probe CITY-GATE 1b setContentOffset x=12.5 y=0.0 disableScroll=0 scroll=0x...
+[<ts>] [BHProbeBundle] probe CITY-GATE 1b setContentOffset x=88.0 y=0.0 disableScroll=0 scroll=0x...
+[<ts>] [BHProbeBundle] probe CITY-GATE 1b setContentOffset x=440.0 y=0.0 disableScroll=0 scroll=0x...
+[<ts>] [BHProbeBundle] probe CITY-GATE 1b setContentOffset:animated: x=0.0 y=0.0 animated=1 disableScroll=0 scroll=0x...
+```
+
+## 3. CITY-OFFSET 统计表（真机填写）
+
+| 项 | 值 |
+|---|---|
+| 静止值（身边页） | 待填 |
+| 左滑一次 x 序列（0 → 目标值，含中间值） | 待填 |
+| 最大值 | 待填 |
+| 切页后稳定值 | 待填 |
+| `_disableScroll` 三段（静止 / 左滑中 / 切到同城后） | 待填 |
+
+## 4. 真机判读要点
+
+1. `gate=1` 且 `tab1Id` 是“同城”类字样 → 路线 1 门控在我侧成立，可进修法（仍需父侧裁决）。
+2. `gate=0` → 看是哪一项：`bvc=0`（响应链没找到）/ `nav=0`（取不到 newNavigationView）/ `tabs<2` / `tab1=0`（身份未确认，附试过的键）。
+3. `1a ret=` 必须等于宿主原值（真机上若左滑被禁，`ret=0` 也应原样返回 0，不许出现我方返 0 的痕迹）。
+4. `_disableScroll` 任何时刻被写成 1 都不是本轮探针干的（我方只有读），按 §9(6) 停并报。

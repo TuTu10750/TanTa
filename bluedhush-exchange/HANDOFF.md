@@ -4,7 +4,9 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-10 19:56，REV23F1 聊天闪已真机修复、白块仍 277、REV24 探针已跑、甲类 FLEX 证据已齐；用户新令：跟 GPT 策划好、直接推一个最终版本；Minis 需新开会话，之前一张任务书都没贴过）
+## 1. 当前状态（最后更新：2026-12-10 20:35，REV23F1 聊天闪已真机修复、白块仍 277、REV24 探针已跑、甲类 FLEX 证据已齐；用户新令：跟 GPT 策划好、直接推一个最终版本；Minis 需新开会话，之前一张任务书都没贴过）
+- **REV26-MERGED-PROBE-REV1 沙箱侧已交付（2026-12-10 20:35）**：build `074R26M1`（只读探针，修法 0 行）。代码 Ai-TuTu 分支 `rev26m1` 提交 `38919f9` + fix `be12458`，main 合并 `ea06f49` → `c59f71f`；**实际构建基线是 main `1d031a9`，任务书写的 `7e111ecf` 经核验是它的祖先（两者之间只有 BUILD-LOG），boot 串按任务书仍写 base=7e111ecf**。三件套在 `builds/`：deb 617,322 B `93bf8401…`、dylib 380,832 B `bbfbeb8d…`、plist 76 B。结果 `results/task-rev26-merged-probe.md` + 7 个附件。静态已确认：`totalHeight` 无 setter、`switchTopHeight` 无 setter（写入只能 `_switchTopHeight` ivar 直写）、`bd_setFrame:` 存在、HeaderView 只有 `hitTest:`。CITY-GATE / H-PROD / H-APPLY / H-SWITCH-WRITE / H1 全部等真机，未写任何“已定位”。真机按 instructions.md §17 跑，测完重装干净 REV22。
+
 
 - **干净回滚版 REV22**：三件套在 `~/workspace/your_files/` 根目录（deb 598,574 B、dylib 313,620 B、plist 76 B）。探针测完后应重装干净 REV22；再上一级回滚是 REV17。
 - **REV23 已拒收（2026-12-10 12:10 独立验收：1 致命 1 中危 5 低危）**：永不交付、永不安装。致命原因：A1 的 expect 编码未归一化，A1 永远装不上。

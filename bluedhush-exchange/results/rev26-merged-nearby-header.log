@@ -1,0 +1,74 @@
+# rev26-merged-nearby-header.log — NEARBY-HEADER 采集模板与预期日志样例
+
+> **本文件不是真机采集数据。** 以下为 `074R26M1` 代码逐字生成的格式，供真机回传后对照回填。真机请全量导出 `Documents/BHOverlay.log`。
+
+## 1. H-PROD（高度生产链）
+
+每次 `p_totalHeight` 调用打三行（入口 / 主行 / verdict），值变化或状态变化再补一行 C-READS；调用栈 250ms 限流。
+
+```
+[<ts>] [BHProbeBundle] probe NEARBY-HEADER H-PROD entry p_totalHeight obj=0x...
+[<ts>] [BHProbeBundle] probe NEARBY-HEADER H-PROD p_totalHeight ret=277.0 total=277.0 top=101.0 footer=67.0 switchTop=101.0 atTop=13.0 atLeft=125.0 hv=0.0 fv=67.0 fcv=67.0 mv=27.0 tsv=27.0 ntsv=36.0 nv=28.2 sbv=-1.0 sum=269.0 match=0 state=C bvc=0x... hdr=0x... hdrCls=BDNearbyHeaderView tbl=0x... tblCls=BDNearbyListTableView page=nearby(x=0.0)
+[<ts>] [BHProbeBundle] probe NEARBY-HEADER H-PROD verdict ret-footer=210.0 ret-top=176.0 ret-total=0.0 ret-sum=8.0
+[<ts>] [BHProbeBundle] probe NEARBY-HEADER H-PROD p_totalHeight stack f1=<symbol> f2=<symbol> f3=<symbol> f4=<symbol> f5=<symbol>
+[<ts>] [BHProbeBundle] probe NEARBY-HEADER C-READS state=C ret=277.0 total=277.0 top=101.0 tableHeaderViewH=277.0 tblHeaderCls=BDNearbyHeaderView allowsHeaderViewsToFloat=UNAVAILABLE_IN_FLEX sectionHeaderTopPadding=0.0 estSectionHeaderH=0.0 estSectionFooterH=0.0 tbl=0x...(BDNearbyListTableView) hdr=0x...
+```
+
+- `sum` = `switchTop + footer + top`，任一项是 `-1.0` 哨兵时 `sum=-1.0`、`match=0`（哨兵不进求和）。
+- `state`：`A` = ret≈total 且 <200；`B` = ret≥200 且 total<200；`C` = ret≈total 且 ≥200；`X` = 其它；`UNREADABLE` = 两项都是 -1。
+- 每个输入 getter 单独打一行，带 caller0/1 —— **这是判断“谁读了它”的关键证据**：
+
+```
+[<ts>] [BHProbeBundle] probe NEARBY-HEADER H-PROD entry p_topHeight obj=0x...
+[<ts>] [BHProbeBundle] probe NEARBY-HEADER H-PROD p_topHeight ret=101.0 caller0=-[BDNearbyTopFixView p_totalHeight] caller1=-[...] obj=0x...
+```
+
+`totalHeight` getter：
+
+```
+[<ts>] [BHProbeBundle] probe NEARBY-HEADER H-PROD totalHeight ret=277.0 p_totalHeight=277.0 state=C bvc=... hdr=... tbl=... page=nearby(x=0.0)
+[<ts>] [BHProbeBundle] probe NEARBY-HEADER H-PROD totalHeight stack f1=<调用者> ...
+```
+
+## 2. H-APPLY（高度应用链）
+
+```
+[<ts>] [BHProbeBundle] probe NEARBY-HEADER H-APPLY entry bd_setFrame hdr=0x... old={0.0,0.0,440.0,176.0} incoming={0.0,0.0,440.0,277.0}
+[<ts>] [BHProbeBundle] probe NEARBY-HEADER H-APPLY bd_setFrame old={0.0,0.0,440.0,176.0} new={0.0,0.0,440.0,277.0} after={0.0,0.0,440.0,277.0} caller0=-[BDNearbyBViewController <selector>] caller1=... caller2=... bvc=... hdr=... tbl=... page=nearby(x=0.0)
+[<ts>] [BHProbeBundle] probe NEARBY-HEADER H-APPLY bd_setFrame stack f1=... f2=... f3=... f4=... f5=... f6=...
+```
+
+判读：`caller0/1/2` 里出现 `BDNearbyBViewController` 的具体 selector 且该 selector 在 076 表核对通过 → 记“应用方法已定位，selector=…，编码=…”；全程没有 BVC 帧 → 记“应用方法未定位”。
+
+## 3. H-SWITCH-WRITE（switchTop 写入）
+
+```
+[<ts>] [BHProbeBundle] probe NEARBY-HEADER H-SWITCH-WRITE ivar _switchTopHeight present=1 type=d note=076_table_has_no_setSwitchTopHeight
+[<ts>] [BHProbeBundle] probe NEARBY-HEADER H-SWITCH-WRITE install H-SWITCH-WRITE.setSwitchTopHeight installed=0 reason=no_setter runtime_present=0
+[<ts>] [BHProbeBundle] probe NEARBY-HEADER H-SWITCH-WRITE writer=setTabSwitchView: ivar=_switchTopHeight before=0.0 after=101.0 changed=1 caller0=-[...] caller1=-[...] obj=0x...
+[<ts>] [BHProbeBundle] probe NEARBY-HEADER H-SWITCH-WRITE writer=layoutSubviews ivar=_switchTopHeight before=101.0 after=101.0 changed=0 caller0=... caller1=... obj=0x...
+```
+
+只有 `changed=1` 或该方法第一次调用才打一行 → 哪个 writer 打出 `changed=1`，就是 switchTop 的实际写入位置（ivar 直写，无 setter）。
+
+## 4. H1-CARD（109 = 101 + 8）
+
+```
+[<ts>] [BHProbeBundle] probe NEARBY-HEADER H1-CARD sceneMatchingArray count=3 cls=__NSArrayI caller0=-[BDNearbyTopFixView ...] obj=0x...
+[<ts>] [BHProbeBundle] probe NEARBY-HEADER H1-CARD p_rowForData ret=0 dataCls=BDNearbySceneMatchingModel caller0=... caller1=...
+[<ts>] [BHProbeBundle] probe NEARBY-HEADER H1-CARD cellForRow cls=BDNearbySceneMatchingTableViewCell sec=0 row=0 hidden=1 frame={0.0,0.0,440.0,0.0}
+[<ts>] [BHProbeBundle] probe NEARBY-HEADER H1-CARD willDisplay cls=BDNearbySceneMatchingTableViewCell sec=0 row=0 hidden=1 frame={0.0,0.0,440.0,0.0} reuse=BDNearbySceneMatchingCell
+[<ts>] [BHProbeP1] probe numberOfRows sec=0 ret=<N> caller0=<调用者>      ← 本轮给 P-1c 补的 caller0
+[<ts>] [BHProbeP1] probe cellHeight ret=101.0 caller0=... caller1=... caller2=...
+[<ts>] [BHProbeP1] probe cellHeight callerMatch=<0|1>
+```
+
+H1 的**决定性**证据是 `cellHeight callerMatch=1` 或 `p_rowForData/numberOfRows` 的 caller0 指向 `p_totalHeight`（说明计算路径真的读了卡片行高度），单纯“数值差 101”不算。
+
+## 5. 回归红线（出现即停该条探针，§9）
+
+- 白块高度 / 首 cell y / contentSize 与装探针前不同；
+- 场景匹配 cell 的 hidden 状态被改；
+- 聊天闪（CHAT-FIX 相关）回归；
+- 同城分页被改变或 `_disableScroll` 被写；
+- crash / 死锁 / 明显卡顿。
