@@ -1,208 +1,112 @@
-# 任务书：REV25 + REV26 合并只读探针（REV26-MERGED-PROBE-REV1）
+# 任务书：REV27-P0 离线符号化现有调用栈（REV27-P0-REV1）
 
-Tag: `REV26-MERGED-PROBE`
-新 build tag: `074R26M1`
-task_revision: `REV26-MERGED-PROBE-REV1`
-宿主：Blued 7.50.3
-基线：Ai-TuTu main 实际 HEAD `7e111ecf4def33cf7abbe83417a17dba6eac83cf`（本地挂载 `~/workspace/aitu-tu-069`，分支 main，2026-12-07 03:00:17 UTC，commit `bluedhush: build log [skip ci]`，工作区干净；Minis 分支时记录实际 HEAD，不一致即停，不得自动切换基线或覆盖文件）
-归档：三件套进 TanTa `bluedhush-exchange/builds/`（只叫 BluedHush，不带版本号）；主结果 `bluedhush-exchange/results/task-rev26-merged-probe.md` + 附件（见 §12），Minis 执行完立即推 GitHub
-任务性质：只读调查、运行时证据采集；产物性质：独立探针候选 build；是否允许修法：禁止；是否允许改变宿主业务行为：禁止
+Tag: `REV27-P0-OFFLINE-SYMBOLIZE`
+task_revision: `REV27-P0-REV1`
+宿主：Blued 7.50.3（脱壳 Mach-O，见 §1）
+基线：本轮不改源码、不编译、不产包，无代码基线。参考材料：Ai-TuTu 仓库 `projects/bluedhush/BHProbeRev26M.m`（REV26 合并探针源码，分支 `rev26m1` / main `c59f71f`，只读引用，见 §2）；TanTa `bluedhush-exchange/tables/objc_meta-7.50.3.txt`（076 方法表，15,486,647 B，SHA-256 `85a51876…fa1fd`，只作交叉确认，见 §3.5）；真机日志 `BHOverlay-8aed854e.log`（6,111 行，2026-12-10 23:02:15–23:04:43 CST，32 个调用栈样本原文以本任务书 §3 所列表为准，不再另传日志文件）
+归档：主报告 `bluedhush-exchange/results/rev27-p0-symbol-map.md` + 映射表 `bluedhush-exchange/results/rev27-p0-address-map.csv`；Minis 执行完立即推 GitHub，不等 GPT 审过才推；`builds/` 本轮不动
+任务性质：离线只读调查（Altare 沙箱内，不碰手机、不碰真机）；产物性质：地址→方法映射表；是否允许修法：禁止；是否允许编新探针：禁止；是否允许改变宿主业务行为：禁止
 
 ## §0 证据锚点（只读对照，不靠猜）
 
-1. **合并由来与未执行声明**：REV25（同城门控探针，tag `SAME-CITY-SWIPE-PROBE-20261210`）与 REV26 REV1（白块调用链探针，tag `WHITE-109-CALLSTACK-PROBE-20261210-REV1`）均已起草、**均从未贴给 Minis、均从未执行**；本轮唯一有效执行指令是 REV26-MERGED-PROBE-REV1，**不得把两份历史任务书分别执行两次**。GPT 第三轮裁决（`gpt-debate-white109-merged-verdict.md`，会话 28，2026-12-10 19:59）：批准合并为单一探针 build，不批准修法。HANDOFF.md §1 已刷新并推上 TanTa（commit `a4c7a8f63347078e3be8deee87c8aa612c7c09de`），新会话先读 HANDOFF.md §1 再读 instructions.md。
-2. **原工程对照**：老师原版 Hush 5.19.4 对同城左滑四层（源码/注册表/dylib 字符串/运行日志）0 命中，什么都没做；第三方原版 BluedEnhancer 2.20.3 做了手势返 NO + x 钳 0 双保险（登记与行为见 `same-city-swipe-investigation.md`），**只作对照参考**；两个原版均无针对身边页白块 / 109 / totalHeight 的已知处理；GitHub 公开检索亦无任何仓库 hook 过第三方 App 的计算型 header 高度 getter（`p_totalHeight` 29 命中全是苹果 SDK 头文件）。跟进修法必须融进我们自己的插件结构和运行时补丁机制，按我们自己的运行时补丁机制重写；**REV10 直接照抄致栈溢出闪退是教训**。本轮是探针，修法一行不许进。
-3. **REV24 已确立的数字**（`white-109-hunt-device-analysis.md`，2026-12-10 18:43–18:45，build 074R24，日志 12,437 行）：白块仍 277（7/7 dump 最小可见 cell y=277.0，`headerH=277.0` ×876 行）；B1 同刻采样 46 行，`total−footer−top=109` 在 **46/46 行**成立；footer=67.0 全程恒定且 REV23F1 已证实是加项（67→111 与 ret 277→321 精确同步 +44）；switchTop 两轮证伪（不是加项）；top 稳态 101.0；`tableView:heightForHeaderInSection:` 与 `tableView:heightForFooterInSection:` 两个 delegate 方法两轮调用均为 0 次；聊天闪修复 CHAT-FIX-A1 与 CHAT-FIX-A2 调用各 0 次（覆盖缺口，不是修法失败）；12 个采样候选全恒定、无一等于 109；searchBarView 全程 nil（-1.0 哨兵，未测到）；crash 0 次。
-4. **三态时序（REV24）**：A 启动初 2 行 ret=total=176.0；B 过渡 2 行 ret=277.0、total=176.0、top=0、switchTop=101；C 稳态 42 行 ret=total=277.0、top=101。**注意：A 态的 top / switchTop 值从未在任何一轮日志摘要里列出，本轮必须实测记录，不许从 B/C 态反推补齐。目标高度只写 168pt（277−109）；A 态与 B 态的实测 totalHeight 数值绝不是目标。**
-5. **GitHub 新假设 H1-CARD-101+8**（`github-research-white109-samecity.md` §3）：109 = 隐藏的场景匹配卡片行 101 + 8pt 间距。算术全对：P3 测过 `+cellHeight` 恒 101.0；稳态 `ret−sum` 恒 8.0；101+8=109；top=0 时 109 仍在，与 top 无关。关键口子：P3（P-1 Fail）只证伪了 `heightForRow` 问 `+cellHeight` 的**行高路径**，没证伪 `totalHeight` 内部把卡片行高度计入总和的**求和路径**；dump 里 `BDNearbySceneMatchingTableViewCell` 全程 `hidden=1`，藏起来不等于没算高度。H2（tableHeaderView 与吸顶栏两段合成）、H3（floating 预留高度）、H4（sectionHeaderTopPadding / estimated 高度分量）见该报告 §3，本轮 C 项一次补齐读值（甲类已完成，见第 6 条）。
-6. **甲类 REV26-PRE 全部完成**（包位置 `~/workspace/goals/bluedhush/hidden_files/REV26-PRE/`，MANIFEST：`REV26-PRE/REV26-PRE-MANIFEST.md`；41 张截图；抓取 2026-12-10 19:16–19:54 CST；身边页稳态 C；Blued 7.50.3；REV24 build 074R24-20261210）：
-   - TopFix 链全是 67：TopFix 自身 440×67、内层表 440×67、contentSize 67；四条 Masonry 约束全是贴边（内层表 top/left/right/bottom == TopFix 对应边，1:1，无 constant、无 multiplier），无 height 约束、无 109 相关量；HeaderView 唯一子视图就是 TopFix。GPT 第二层（TopFix 内部约束/子视图藏 109）基本排除。
-   - HeaderView 就是白块：frame 440×277，六个 frame 变体一致、无 transform；`_accessoryViewFrame` {0,0,0,0}；277−67=210 的空白不是藏了视图，是 frame 高度本身就是 277。
-   - C 项（UIKit 表格布局）全部排除：tableHeaderView 就是 BDNearbyHeaderView（高 277）；sectionHeaderTopPadding=0；estimatedSectionHeaderHeight=0；estimatedSectionFooterHeight=0；allowsHeaderViewsToFloat 记 UNAVAILABLE_IN_FLEX（FLEX 只出方法签名、无属性行，未点 Call）。
-   - ScrollView 六项：frame 440×956、contentSize {880,956}（440×2，两页并排）、contentInset 全 0、adjustedContentInset 全 0、contentOffset {0,0}、safeAreaInsets {62,0,83,0}（标准值）。
-   - BVC/导航栏：BVC 为 BDNearbyBViewController 0x127cc8700（ScrollView delegate，ivar `_delegate` 一致）；view.frame 440×956；additionalSafeAreaInsets {0,0,0,0}；navigationController 为 BluedNavigationController 0x127cc0c00；navigationBarHidden=1，navigationBar frame (0,-106;440,44)，hidden=YES，translucent=1；导航带来的 inset/offset 调整均为 0。GPT 第三层（contentInset/安全区/导航栏联动）彻底排除。
-   - D1：场景匹配 cell 实例存在（hidden=1），frame 高 ≈ 0（1.19e-07）；内含 3 个 BDNearbySceneMatchingItemView，均为 127×89，x=15/148/281，y=6；布局 6+89+6=101。数据在、只是藏起来了；hidden=1 不等于没卡片。数据源内容 FLEX 看不到，待本轮补证。
-   - H-APPLY 新候选（只记录、不先 hook）：bd_setFrame:（Blued 全局 frame 写入方法，多处出现）、_rectForTableHeaderView、heightForAutohidingTableHeaderView、_setHeightForTableHeaderViewHiding:、_pinsTableHeaderView、_isTableHeaderViewHidden。
-   - **MANIFEST 声明：本包仅为 REV24 稳态快照，不得冒充 A/B/C 时序证据。** 实例地址分属不同代（抓取期间页面自然重建），绝不拼成一条链。
-7. **GPT 前两轮裁决要点**（详见 `gpt-debate-white109-verdict.md` 与 `gpt-debate-white109-planning.md`，会话 28）：需补证，暂不批准修法 hook；109 已定位到计算关系中，但还没定位到代码来源中——算术关系成立不等于宿主真的按三个独立组件相加；首选落点是 `BDNearbyBViewController` 里实际把高度应用到 `BDNearbyHeaderView` 的方法，具体 selector 待调用栈确认，不许凭类名猜；直接 hook totalHeight / p_totalHeight 减 109 明确不批准（共享语义风险：所有调用方都会拿到改过的值）。
+1. **GPT 第四轮裁决**（`gpt-debate-r26m1-device-verdict.md`，会话 28，2026-12-10 23:15–23:17）：**不批准修法，允许进入定点补证。** 下轮命名 `REV27-SELECTOR-AND-DATAFLOW-CLOSURE`，目标只有一个：把现有证据从“裸地址和数值关系”推进到“可复核的宿主 selector 和数据流”。P0 为最优先：离线符号化现有栈——必须交付现有 25+4+3 样本的地址映射表。裁决原文三点校正：符号化是 P0 但不是全部（翻出 selector 后还要证它真生产了 109、真写进身边页、只影响身边页）；H1 是“未判别、搁置”不是死（不再等无卡片对照，只靠调用链判）；`bd_setFrame:` 不能当修法落点（只是最终写入入口，不是业务层应用方法）。subtract-109 的修法落点必须有两个真实宿主 selector（生产 + 应用），且须经 P1–P3 证实，目标 168pt（277−109），不是 176。三条停止条件全保留，新增一条：生产/应用路径无法分别确认、或只能改通用 UIView / UIScrollView 层则不批。
+2. **R26M1 真机证据已验**（`r26m1-device-analysis.md`，2026-12-10 23:02–23:05，build `074R26M1`，base `7e111ecf4def33cf7abbe83417a17dba6eac83cf`）：**109 仍未定位到代码来源。** 五项判定：CITY-GATE 门控成立（左滑 4 次进同城、4 次返回，tab[1] 字符串身份未确认、CG-1c 快照未采到两处小缺口）；H-PROD 未定位（total−footer−top=109 在 10/10 行成立，但只有稳态 C 的 10 行采样，调用栈全是未符号化的裸地址）；H-APPLY 写入口确认是 `bd_setFrame:`，但 BVC 侧具体方法未确认，且两次高度变化写入混进了我们自己的 `BHProbeAdsModel`；H-SWITCH-WRITE 写入时机在 refreshUI（0→101），内部具体方法未定位；H1 未判别（无无卡片态对照）。白块仍 277，crash 0。32 个调用栈样本（H-PROD 25 行、H-APPLY 4 行、H-SWITCH-WRITE 相关 3 行）原文见本任务书 §3。
+3. **原工程对照已做，本轮不新增对照需求**：老师原版 Hush 5.19.4 与第三方 BluedEnhancer 2.20.3 均无针对身边页白块 / 109 / totalHeight 的已知处理（见 `same-city-swipe-investigation.md` 与 `github-research-white109-samecity.md`）；GitHub 公开检索亦无任何仓库 hook 过第三方 App 的计算型 header 高度 getter。本轮是离线符号化，不涉及原版对照的新工作；后续修法必须融进我们自己的插件结构和运行时补丁机制，**REV10 直接照抄致栈溢出闪退是教训**。
+4. **TopFix 四边约束已闭合**（GPT 第二次回复，针对 2026-12-10 23:15 补发的 FLEX 截图）：TopFix `0x1297d6400` 约束数组共 4 条，全是内层 UITableView `0x11fbb9c00` 的四条边贴 TopFix 四条边，无 constant、无 multiplier、无高度约束，与 REV26-PRE 19:26 的 4 条一致；TopFix 的 67pt 不是由这组约束算出来的，内部没有通过这组约束隐藏额外的 109pt。**本轮不重复采 TopFix 约束，不要求 Arue 再开 FLEX 详情页。**
+5. **Arue 约束（2026-12-10 23:11–23:26 亲口确认）**：插件开着卡片一直被杀成白块，自然无卡片态碰不到（H1 对照记碰不到，不再试）；他都是直接覆盖安装，嫌换来换去麻烦（本轮是离线任务，**不需要他装包、不需要他重装 REV22**，只闪退回滚时才提）；TopFix 在 FLEX 里他不会开（约束类手工活不再派给他）；**宿主二进制已定位：脱壳 IPA 在 Altare 沙箱 `/root/blued7503.ipa`（247,569,909 B，SHA-256 `0f77a03789eda57867826ee0de622027b79b71d62d1294f1029a68d27814d946`），Ai-TuTu `projects/bluedhush/assets/Blued-7.50.3-decrypted.ipa` 是同一文件（Git LFS 存，2026-12-10 23:30 入库；来源：Arue 提供的脱壳包，2026-10-02）**。任务书仍要求从 IPA 里解出 Mach-O 再逐项验过（见 §1），不得假设解出的二进制版本、架构、解密状态。
 
-## §1 接手与基线核验
+## §1 步骤 1——定位并验二进制（先验再用，不过就停）
 
-- 新会话开始后，先读 TanTa/bluedhush-exchange/HANDOFF.md §1，再读 instructions.md 的 REV26-MERGED-PROBE-REV1。必须确认 HANDOFF 已包含：REV22 回滚情况；REV23 拒收原因；REV23F1 聊天闪修复 CHAT-FIX-A1..A5；REV24 真机结论；同城调查现状；REV25、REV26 原任务书未贴给 Minis、未执行；GitHub H1-CARD-101+8 假设；GPT 前两轮裁决；REV26-PRE 甲类证据；禁止安装版本清单。不得把未执行的 REV25、REV26 任务书描述为已完成。
-- 源码基线：以本任务书头部的实际 HEAD（`7e111ecf4def33cf7abbe83417a17dba6eac83cf`）为准。执行前必须记录 Git commit、工作区是否干净、相关源码文件 SHA-256、tables/objc_meta-7.50.3.txt SHA-256、当前 REV24 build 身份、当前插件运行时补丁机制入口。任务书不得凭记忆填写不存在或未经核实的 commit、SHA 或路径。如果实际基线与本任务书不一致，停止，不得自动切换基线或覆盖文件。
-- 命名（全文统一）：聊天闪修复 CHAT-FIX-A1..A5（冻结不动）；高度生产链 H-PROD；高度应用链 H-APPLY；switchTop 写入位置 H-SWITCH-WRITE；H1 卡片行假设 H1-CARD-101+8；同城门控 CITY-GATE；同城滚动序列 CITY-OFFSET。高度生产链/应用链不得再称旧 A1/A2（旧命名已废弃，防与 CHAT-FIX-A1..A5 混淆）。
+1.1 首选候选：沙箱 `/root/blued7503.ipa`（脱壳 IPA，247,569,909 B，SHA-256 `0f77a03789eda57867826ee0de622027b79b71d62d1294f1029a68d27814d946`；Ai-TuTu `projects/bluedhush/assets/Blued-7.50.3-decrypted.ipa` 是同一文件，Git LFS 存；来源：Arue 提供的脱壳包，2026-10-02）。先核对该 IPA 文件的 SHA-256 与上述值一致，再从中解出 `Payload/Blued.app/Blued` 可执行文件；若该路径不存在、SHA 对不上、或解出的 Mach-O 验不过（§1.2），再在沙箱内搜索其他候选（例如 `find /root -iname '*blued*' -type f`、已解包的 `.app` 目录、脱壳产物目录），找到几个候选就逐个验，不得只取第一个就当作对的。
+1.2 逐项核验，全部通过才能进入 §3；任一项不过即按 §5 停止并报告，不得硬查：
+- 版本：必须是 Blued **7.50.3**（核对 `CFBundleShortVersionString` / `CFBundleVersion`，或二进制内版本串；版本不对即停）；
+- 架构：必须是 **arm64 单架构**（`lipo -info` / `file` 核对；含 x86_64 或多架构即停）；
+- 已解密：`LC_ENCRYPTION_INFO` / `LC_ENCRYPTION_INFO_64` 的 `cryptid` 必须 == 0（加密的即停——App Store 官方包是 FairPlay 加密的，直接解不开，不得拿加密包硬查）；
+- 身份：记录 Mach-O **UUID**（`LC_UUID`）、**SHA-256**、**文件大小**、沙箱内完整路径，写进主报告 §1；
+- 不得把宿主二进制推上 TanTa（公开仓库）：只记录 UUID / SHA-256 / 大小 / 偏移映射结果，**绝不上传二进制本身**；也不得把二进制拷出沙箱到本地工作区。
+1.3 匹配性说明（写进主报告，不得跳过）：本轮真机日志的 Blued 栈行**没有记录宿主 image UUID**（只有 CoreFoundation 行带 UUID），所以“二进制与日志同一份”不能只凭版本号认；§3 映射完成后必须用映射一致性反证——24 个 Blued 帧的偏移若全部落在合理的 ObjC 方法 IMP 地址范围内（见 §3.4），才算匹配；若多帧落在字符串、常量区或方法范围之外，即判定二进制与日志不匹配，按 §5 停止并报告，不得强行出表。
 
-## §2 全局禁止事项
+## §2 步骤 2——先对偏移口径（口径不明就两种都列，不要猜一个去查）
 
-1. 只读探针，不得加入修法代码。
-2. 不得修改 totalHeight、p_totalHeight、switchTop 的业务返回值或存储值。
-3. 不得修改 BDNearbyHeaderView.frame。
-4. 不得修改 contentOffset、contentInset、adjustedContentInset。
-5. 不得修改 _disableScroll。
-6. 不得改变同城分页门控结果。
-7. 不得改变 tab 数据、卡片数据源、cell hidden、frame 或约束。
-8. 不得新增定时器、延迟重写、持续纠正 frame 的逻辑。
-9. 不得全局 hook UIView setFrame: 或无条件记录全局 bd_setFrame: 调用栈。
-10. 不得无证据批量安装 UIKit 私有方法 hook。
-11. 不得修改聊天闪修复 CHAT-FIX-A1..A5。
-12. 不得修改 D1 sessionName 区分键。
-13. 不得修改现有 FLEX 融合实现。
-14. 不得把同城页左滑线既有结论重新打开。
-15. 不得在探针版中混入任何修法候选。
+2.1 到 Ai-TuTu 仓库沙箱检出里找到探针源码 `projects/bluedhush/BHProbeRev26M.m`（REV26 合并探针，分支 `rev26m1` / main `c59f71f`），**逐行读出打印调用栈的那几行格式串**，把格式串原文抄进主报告 §2。只读，不改源码、不编译。
+2.2 确认 `Blued 0x… +<偏移>` 这一行里第二个数字的语义：到底是**文件偏移**（地址减去 slide 后的 image 基址，即 Mach-O 文件内的偏移），还是 **slide 相对值**（地址减去不含 slide 的 `0x100000000` 基址），或是其他（例如相对 __TEXT 段基址）。只认源码里的计算方式，不得凭 `backtrace_symbols` 的默认格式猜。
+2.3 一致性复核（必须做，写进主报告）：对 §3 的 24 个 Blued 帧逐一验算——是否存在**同一个** image 基址，使得全部 24 行的“打印地址 − 基址 = 打印偏移”同时成立；若存在，记下该基址与口径结论；若不存在（个别行对不上），逐行列出对不上的帧与差值，**两种口径的映射结果都列出**，不得只挑一种去查、把另一种藏起来。
+2.4 口径定不下来（源码找不到、格式串含糊、复核对不上）就停在 §2，报告“偏移口径未确认 + 已试的两种口径 + 各自的映射草表”，不得进入 §3 猜着查。
 
-## §3 方法与类型编码核验
+## §3 步骤 3——逐帧映射（32 个样本，每一帧都映射；猜的不算）
 
-- 所有新增探针方法必须先核对 tables/objc_meta-7.50.3.txt（076 方法表）。要求：找到真实类名、selector、类型编码；对 expected 和 runtime encoding 使用同一套结构化归一化规则；只忽略 ABI frame size、argument offset 等布局数字；保留返回类型、参数数量、参数类型、指针层级、数组长度、结构体、block、qualifier；不得全局删除所有数字；记录原始 encoding、归一化结果、比对结果。
-- 不匹配、未知或无法确认的 selector 一律跳过。同一方法只允许安装一套 hook。每个探针入口第一条有效操作必须记录入口日志。入口日志为 0 时，只允许检查安装状态，不得修改函数体。
-- 安装行逐条记 `installed=1/0` 与 enc，安装前附模拟复算 MATCH。不许再出现 REV23 式安装失败（expect 未归一化）。
+3.1 样本总表（全部取自 `BHOverlay-8aed854e.log`，2026-12-10 23:02:16–23:04:35；**共 32 个样本**：H-PROD 25 行、H-APPLY 4 行、H-SWITCH-WRITE 相关 3 行；f1 全是我们自己的探针安装帧 `BHProbeRev26MInstall`，已知，无需映射，但 CSV 里要逐行标明）：
 
-## §4 探针模块 CITY-GATE（同城分页门控，REV25 原样并入）
+**H-PROD p_totalHeight stack（10 行，3 种不同栈形）：**
+- P-A ×4：f2 `Blued 0x0000000100e6cfc8 Blued + 348104`；f3 `Blued 0x0000000100e6ccdc Blued + 347356`；f4 `Blued 0x0000000100e6cb70 Blued + 346992`；f5 `Blued 0x0000000100e6ca64 Blued + 346724`
+- P-B ×1：f2 `Blued 0x0000000101388d44 Blued + 5705028`；f3 `Blued 0x00000001013882f0 Blued + 5702384`；f4 `Blued 0x00000001015d2820 Blued + 8103968`；f5 `Blued 0x000000010123588c Blued + 4315276`
+- P-C ×5：f2 `Blued 0x0000000101388d44 Blued + 5705028`；f3 `Blued 0x000000010138869c Blued + 5703324`；f4 `Blued 0x0000000101941ecc Blued + 11706060`；f5 `Blued 0x0000000100e82950 Blued + 436560`
 
-4.1 目标：只读确认门控 ①–③ 的实际输入和判断结果，不改变宿主原始行为。
-4.2 门控定义（逐项记 0/1，写进结果文件）：
-- ① bvc=1/0：沿响应链找到 `BDNearbyBViewController`；
-- ② nav=1/0：取到该 VC 的 `newNavigationView`；
-- ③ tabs=N：读导航视图的 `configModel` 与 `tabLabelModels`，要求 `tabLabelModels.count >= 2`；tab1=1/0：`tabLabelModels[1]` 存在且就是同城 tab（见 4.5）；gate=1/0：①–③ 全成立。
-- ④ 的开关语义（`HeIsFlipModeEnabled` / `HeIsNoRegionTabEnabled`）是 Enhancer 自家开关，本轮不复刻、不判定，只记我们这一侧 `BHSwitch_no_nearby_ad` 的开关状态作对照。
-4.3 采集项：门控 ① 的输入、结果；门控 ② 的输入、结果；门控 ③ 的输入、结果；_disableScroll 当前值及读取时机；CITY-OFFSET（contentOffset.x 完整变化序列）；当前页面身份；当前 scrollView 对象地址；tabLabelModels[1] 的存在状态、对象身份和必要只读字段；进入同城、离开同城、返回身边页的生命周期节点。
-4.4 落点（全部只读：只记日志，不改返回值、不改参数、不写 ivar；每个采样点缺失记 `-1.0` / `nil` 哨兵，**绝不把哨兵算进任何求和**）：
-- CITY-GATE-1a `BDNearbyScrollView gestureRecognizerShouldBegin:`：每次调用时采样——入参手势是不是自家 `panGestureRecognizer`（是/否）、门控 ①–③ 是否成立、`_disableScroll` 读值；**返回值一律取 orig 的原值返回**，不许返 NO。
-- CITY-GATE-1b `BDNearbyScrollView setContentOffset:` 与 `setContentOffset:animated:`：每次调用时采样 `contentOffset.x` / `y`（左滑过程中的实际取值序列，**只记不钳**）；原样调 orig，参数一个字节不改。
-- CITY-GATE-1c 入身边页时（`BDNearbyBViewController viewDidAppear:` 或首次采样时）采一次门控链全貌：响应链能否找到 BVC、能否取到 `newNavigationView`、`tabLabelModels.count`、第 2 个 tab 模型的身份（见 4.5）。
-4.5 tabLabelModels[1] 身份确认：对 `tabLabelModels[1]` 依次试 `title` / `label` / `name` / `tabTitle`（`valueForKeyPath` 安全取，nil 即跳过），记第一个非空的字符串值；结果文件附试过的键清单与各键命中情况。若全部键都取不到，如实写“tab[1] 身份未确认 + 试过的键”，不许编造。
-4.6 _disableScroll 只读变化：每次采样都记读值；身边页静止、左滑进行中、切到同城页后三段各取一段读值对照。**不许写 1、不许试写**，只读。
-4.7 CITY-OFFSET：每次调用记一行；结果文件附左滑一次的完整 x 序列（从 0 到切页目标值，含中间值），并统计静止值、最大值、切页后稳定值。
-4.8 禁止：不得写 _disableScroll；不得钳制或重设 contentOffset.x；不得修改分页动画；不得修改 tabLabelModels；不得改变门控分支；不得以探针名义执行修法。
-4.9 判定口径（写进结果文件）：门控 ①–③ 逐项写成立/不成立；若全成立，写“路线 1 门控在我侧成立，可进修法”；若任一不成立，逐项写哪一项不成立、取不到的原因（nil / count 不足 / 身份未确认），并写“路线 1 门控不成立，需改门控或换路线”；不许硬判成立。
-4.10 验收：能区分身边页和同城页；门控 ①–③ 的输入和输出可追溯；contentOffset.x 序列来自真实运行，不是探针构造；tabLabelModels[1] 的对象身份和读取结果明确；无分页行为变化；无 crash；无重复 hook。
+**H-PROD totalHeight stack（15 行，4 种不同栈形）：**
+- T-A ×4：f2 `Blued 0x0000000100e48500 Blued + 197888`；f3 `Blued 0x0000000100e6ccfc Blued + 347388`；f4 `Blued 0x0000000100e6cb70 Blued + 346992`；f5 `Blued 0x0000000100e6ca64 Blued + 346724`
+- T-B ×5：f2 `Blued 0x0000000100e48500 Blued + 197888`；f3 `Blued 0x000000010193dfa4 Blued + 11689892`；f4 `Blued 0x000000010107c25c Blued + 2507356`；f5 `Blued 0x000000010270cc0c Blued + 26168332`
+- T-C ×5：f2 `Blued 0x0000000100e48500 Blued + 197888`；f3 `Blued 0x00000001019420dc Blued + 11706588`；f4 `Blued 0x0000000100e82950 Blued + 436560`；f5 `Blued 0x0000000101475030 Blued + 6672432`
+- T-D ×1（23:04:35，FLEX 触发的读取，非宿主自然调用链，单独标注）：f2 `CoreFoundation 0x000000019db81554 9426FC9A-B36C-3096-B836-D17D6744A75B + 615764`；f3 `CoreFoundation 0x000000019db818a0 9426FC9A-B36C-3096-B836-D17D6744A75B + 616608`；f4 `libFLEX.dylib 0x000000010e3e03c0 FLEXConstructorsShouldRun + 15676`；f5 `libFLEX.dylib 0x000000010e3dff08 FLEXConstructorsShouldRun + 14468`
 
-## §5 探针模块 NEARBY-HEADER（白块高度生产与应用链，REV26 REV1 按新命名改写）
+**H-APPLY bd_setFrame 值行（4 行）与栈行（1 行，23:02:16）：**
+- 值行 V1（23:02:16，176→277）：caller0 `Blued 0x0000000100e1f338 Blued + 29496`；caller1 `Blued 0x0000000100e48598 Blued + 198040`；caller2 `BluedHush.dylib BHProbeAdsModel + 1396`（自家插件模块，见 §3.6）
+- 值行 V2（23:02:16，277→277）：caller0 `Blued 0x0000000100e1f338 Blued + 29496`；caller1 `UIKitCore 0x00000001a24c00b8 AAC84A00-13AB-3B06-B622-A4E676971EB8 + 7823544`；caller2 `Blued 0x0000000100e485d0 Blued + 198096`
+- 值行 V3（23:02:17，77→277）：与 V1 同一组 caller（caller0 `Blued 0x0000000100e1f338 Blued + 29496`；caller1 `Blued 0x0000000100e48598 Blued + 198040`；caller2 `BHProbeAdsModel + 1396`）
+- 值行 V4（23:02:17，277→277）：与 V2 同一组 caller（caller0 `Blued 0x0000000100e1f338 Blued + 29496`；caller1 `UIKitCore 0x00000001a24c00b8 AAC84A00-13AB-3B06-B622-A4E676971EB8 + 7823544`；caller2 `Blued 0x0000000100e485d0 Blued + 198096`）
+- 栈行（23:02:16，6 帧）：f1 `BluedHush.dylib 0x000000010b0d06c0 BHProbeRev26MInstall + 10128`；f2 `Blued 0x0000000100e1f338 Blued + 29496`；f3 `Blued 0x0000000100e48598 Blued + 198040`；f4 `BluedHush.dylib 0x000000010b0c5404 BHProbeAdsModel + 1396`；f5 `Blued 0x0000000100e48508 Blued + 197896`；f6 `Blued 0x000000010193dfa4 Blued + 11689892`
 
-5.1 H-PROD 高度生产链（全部只读：只记日志，不改返回值、不改参数、不写 ivar；调用栈用 `[NSThread callStackSymbols]` 或 backtrace 采，每行记 timestamp + 对象地址 + selector + old/new 值 + 当前控制器 + 当前页面）：
-- `totalHeight` getter（每次调用记入口、返回值、调用栈）；`totalHeight` setter（每次调用记入口、传入值、调用栈）；`p_totalHeight`（若是独立计算方法，记输入、返回值、调用栈，不能只记最终数值）；每次计算时 top / footer 的读取顺序及数值一并记；相关计算方法里是否出现固定数字、加法、约束读取或其他属性读取，照实记。
-- 生产链证据格式：输入数据 → top / footer / 其他输入 → 计算方法 → totalHeight 写入 → totalHeight getter 返回。
-- getter、setter 与计算方法不一定处于同一条调用链；结果文件必须分别还原高度计算路径、属性写入路径、属性读取路径，不得假定三者属于同一调用链。
-5.2 H-APPLY 高度应用链（同上只读 + 调用栈）：读取 totalHeight 或 p_totalHeight → `BDNearbyBViewController` 中的实际调用者 → `BDNearbyHeaderView.frame` 写入 → 最终 frame。调用方 selector 只认调用栈里实际出现的方法，**不许凭类名猜 selector**；找到后记该方法的入口、参数、调用栈。H-PROD 与 H-APPLY 的调用栈分别附结果文件，不许拼成一条。
-- 候选调查对象（仅用于调查，不代表必须全部安装）：bd_setFrame:、_rectForTableHeaderView、heightForAutohidingTableHeaderView、_setHeightForTableHeaderViewHiding:、_pinsTableHeaderView、_isTableHeaderViewHidden。
-- bd_setFrame: 硬约束（见 §6.1）：必须限定当前目标 HeaderView 对象；记录原始 frame、传入 frame、调用者和调用栈；不得全局修改 frame；不得无条件输出全局调用栈。
-- UIKit 私有方法只有在真实调用链证明经过时，才允许进入探针安装评估；必须重新核对 runtime encoding。
-- 优先从真实调用栈反向定位 `BDNearbyBViewController` 中的 selector，不得凭类名或方法名猜测。
-5.3 H-SWITCH-WRITE switchTop 写入位置：**不得假设存在 setSwitchTop:**。通过 076 方法表、运行时元数据和调用栈确定真实写入方式：Objective-C setter、ivar 写入、KVC、计算方法、其他实际写入入口。记录写入前后值、时间戳、对象地址和调用栈。076 表里不存在或无 setter 的，记 `installed=0` 与原因，**不许硬造 hook 点**。
-5.4 A/B/C 三态（分别记录 H-PROD + H-APPLY + 约束/几何；结果文件附三态对照表；每态至少 2 行 H-PROD 链与 2 行 H-APPLY 链，写明 p_totalHeight 变化 → totalHeight 写入 → header frame 更新的实际顺序，H-PROD 与 H-APPLY 分开写）：
-- A 启动初（REV24 已知 ret=total=176；top / switchTop 实测记，不许补）；
-- B 过渡（已知 ret=277、total=176、top=0、switchTop=101）；
-- C 稳态（已知 ret=total=277、top=101）。
-- 每条日志必须包含时间戳、控制器对象地址、HeaderView 对象地址、外层 tableView 对象地址、当前页面身份、当前生命周期阶段、原始值和探针读取值。不得将不同对象或不同生命周期阶段的数据拼接成一条计算链。
-5.5 H1-CARD-101+8（验证 109 = 101 + 8）：
-- 必须分别检查：卡片数据源中是否存在场景匹配数据；卡片 cell 是否存在实例；cell 的 hidden、frame、复用状态；卡片行实际布局高度；101pt 是否被 totalHeight 计算路径读取；8pt 的实际来源；101 与 8 是否真正进入 totalHeight 的计算。
-- 禁止只凭 hidden=1 认定无卡片数据（甲类 D1 已证实：cell 实例存在、hidden=1、frame 高 ≈ 0、3 个 ItemView 127×89、布局 6+89+6=101）。
-- 数据状态确认：必须证明当前状态确实没有场景匹配卡片数据（数据源中无场景匹配项目、cell 无实例/无对应数据对象），而不只是卡片视图 hidden=1；FLEX 无法检查数据源的，记“待本轮补证”，不得将 hidden=1 当成无卡片状态。
-- 布局输入对照：记录有卡片、无卡片两种状态下各自的 top、footer、totalHeight、p_totalHeight、switchTop、header frame、当前页面身份、数据源中卡片行是否存在、卡片行高度计算结果；两种状态除卡片数据外其他布局条件须可比（top/footer、页面初始化路径、数据源数量、header 布局状态、控制器缓存值），不可比的写明差异点，不许只凭 109 消失下结论。
-- 调用链确认：无卡片状态 totalHeight−footer−top=8 且有卡片状态 =109，则差值 109−8=101 与卡片行高度一致；但这只是 H1 的**必要支持证据，不是充分证据**——仍需 H-PROD 证明计算路径确实读取了卡片行高度并把它加进 totalHeight，**调用链才是最终确认依据**。
-- 判定口径汇总（写进结果文件）：H1 成立 = 调用链证实读取卡片行高度并加进 totalHeight（以数据状态确认 + 布局输入对照一致为前提）；H1 死亡 = 无卡片状态下 109 仍在且调用链无 101 读取，或调用链证明是固定常量/间距组合、与卡片无关；只有数值变化、调用链未证实的，写“H1 必要支持，未最终确认”；找不到无卡片状态的，写“H1 未判别 + 已试的状态”，不许编造无卡片状态；找不到自然无卡片态就记 H1_CONTROL_STATE_UNAVAILABLE，不阻塞其他路径。
-5.6 TopFix 与外部几何关联（甲类引用，不重复采）：
-- 甲类 REV26-PRE 已完成的 REV24 稳态快照作为已有证据引用，不得冒充本轮 A/B/C 时序证据。
-- 探针版只补充必要的动态关联：HeaderView 对象地址、TopFix 对象地址、外层 tableView 对象地址、当前控制器对象地址、header frame 写入前后值、约束 owner、firstItem、secondItem、属性、relation、multiplier、constant、isActive、当前 tableHeaderView 对象身份。不得无意义重复导出已经完整的静态视图树。
-- 约束记录格式：每条约束记 owner、firstItem、firstAttribute、secondItem、secondAttribute、relation、multiplier、constant、isActive；每条约束记所属视图与两端对象是否属于 TopFix 子树（内部约束 / 与父视图之间 / 宿主页面容器外部约束 / 其他视图借用）；**multiplier 不可漏**（只记 constant 会漏掉比例约束）。
-- 判定口径：某约束/视图组合“解释 109”= 数值来源明确（constant 或高度组合等于 109）**且** H-PROD 的调用链证明它参与 totalHeight 计算或 header 布局；只数值凑出 109、调用链无佐证的，写“数值巧合，未证实参与计算”；三态外部几何全不变且计算路径不读它们的，写“第三层基本排除”。
-5.7 C 项（GitHub 四个读值，排除性证据，只读）：
-- 这四项只能排除 UIKit 表格布局因素，不能单独证明 109 来源。读值前先确认实际 tableView 实例身份：对象地址、属于哪个控制器或页面容器、是否是当前身边页正在用的表；**不能把 BDNearbyScrollView 当作 tableView，也不能只凭类名叫 BDNearbyListTableView 就假定它是当前白块所属的表**；实例身份确认不了的，读值记“实例未确认”，不许把别的表的属性当成本表的。
-- `tableHeaderView.frame.height`；`allowsHeaderViewsToFloat` 读值（只读读值，不改返回值；甲类记 UNAVAILABLE_IN_FLEX，本轮只读探针补）；`sectionHeaderTopPadding`、`estimatedSectionHeaderHeight`、`estimatedSectionFooterHeight` 读值。
-- 每个读值记对象地址与三态（A/B/C）对照；取不到记 nil / -1.0 哨兵，**绝不把哨兵算进任何求和**；FLEX 里看不到的属性记 UNAVAILABLE_IN_FLEX，不许通过未知 selector 调用去取。
-5.8 判定口径（H-PROD / H-APPLY，写进结果文件）：
-- 109 生产路径“找到”= 以下三者之一，**且调用链证实它进入 totalHeight 计算**：① 找到明确的 109 常量；② 找到明确的间距/约束/视图尺寸组合；③ 找到卡片行高度 101 的读取及其 8pt 间距。**只有数值相加等于 109，不算找到生产路径。** “没找到”= 三态调用链完整但无任何 109 来源，写“生产路径未定位”。
-- header 高度应用方法“找到”= 调用栈里有 BVC 的具体 selector 且核对 076 表通过，写明 selector 与编码；“没找到”= 调用栈里无 BVC 应用方法，写“应用方法未定位”。
+**H-SWITCH-WRITE caller1（3 行）：**
+- refreshUI（23:02:16，changed=1，0→101，全日志唯一一次）：caller0 `BluedHush.dylib 0x000000010b0d0b0c BHProbeRev26MInstall + 11228`（自家探针）；caller1 `Blued 0x000000010193af74 Blued + 11677556`
+- layoutSubviews（23:02:16，changed=0，101→101）：caller0 `BluedHush.dylib 0x000000010b0d0a14 BHProbeRev26MInstall + 10980`（自家探针）；caller1 `UIKitCore 0x00000001a1d555f4 AAC84A00-13AB-3B06-B622-A4E676971EB8 + 46580`
+- p_setupDisplayData（23:02:17，changed=0，101→101）：caller0 `BluedHush.dylib 0x000000010b0d0c04 BHProbeRev26MInstall + 11476`（自家探针）；caller1 `Blued 0x0000000101388d1c Blued + 5704988`
 
-## §6 合并硬约束（四项合并风险，GPT Q1 §2）
+3.2 去重后待映射的不同帧共 **37 帧**：Blued 24 帧（§3.1 所列全部 Blued 地址去重）、系统/FLEX 6 帧（UIKitCore ×2、CoreFoundation ×2、libFLEX ×2）、自家探针 7 帧（`BHProbeRev26MInstall` ×6——p_totalHeight / totalHeight / bd_setFrame 三处安装帧 + H-SWITCH-WRITE 三行 caller0、`BHProbeAdsModel` ×1，已知，不用查，但 CSV 里要逐行标明“自家探针，无需映射”）。CSV 必须一帧一行，37 行全有，不得只映射“看起来重要”的几帧、把其余帧漏掉。
+3.3 映射方法（按 GPT Q1 §3 裁决，顺序执行）：
+- 先用符号表：`atos` / `nm` / `llvm-objdump --syms` 对 §2 确认的偏移做符号查询；符号表里没有的，再走 ObjC 元数据。
+- 再用 ObjC 类元数据 + IMP 地址范围 + 反汇编交叉确认：解析宿主二进制的 `__objc_classlist` / `__objc_methlist`，建 IMP 地址→（类，selector）映射；待查偏移必须落在某个方法的 IMP 地址范围内（IMP 起始 ≤ 偏移 < 下一方法 IMP 起始或方法实现结束地址），才可写成该方法的 selector；同时反汇编该方法实现，确认其行为与调用位置一致（例如调用 totalHeight 的帧，其反汇编里应出现对 totalHeight getter 的调用）。
+- stripped 方法（符号表里无名）只能用上一条的元数据 + 反汇编交叉确认；两种方法互相印证不上的一律写无法映射，不得只凭“这个地址附近有个方法”写上去。
+- **“附近的方法”不算调用者**：对于一个调用栈地址，只有在确认它确实对应某个方法的 IMP 或方法代码范围时，才可以写成该方法的 selector；不得把相邻方法的 selector 当成调用者。
+3.4 映射一致性（写进主报告）：全部 24 个 Blued 帧映射完成后，逐帧核对偏移是否落在方法实现范围内；若某帧落在字符串、常量区、或两个方法之间无法归属的空隙，记“无法映射 + 原因”，不得硬塞进最近的方法。24 帧里若超过半数无法归属，判定二进制与日志不匹配，按 §5 停止。
+3.5 `objc_meta` 交叉确认（只作确认，不作反查）：候选 selector 得出后，到 TanTa `bluedhush-exchange/tables/objc_meta-7.50.3.txt`（076 方法表）核对该 selector 是否在对应类上存在、类型编码是否一致（例如 `totalHeight d16@0:8`）。**该表只有 selector 名与类型编码、没有 IMP 地址、没有文件偏移，不能用它把偏移反查成 selector**——这一点写进主报告，凡是只凭该表“找到”selector 的映射一律无效。
+3.6 宿主/插件发起分离（H-APPLY 必做）：`BHProbeAdsModel + 1396`（值行 V1/V3 的 caller2、栈行 f4）是我们自己的插件模块。映射表里把它标为“自家插件发起”，与宿主发起的帧分开统计；主报告里 H-APPLY 的结论必须分开写——宿主业务发起的写入链是哪几帧、插件发起的是哪几帧，不得合并成一条“宿主应用链”。
+3.7 T-D 特殊处理：T-D（23:04:35）是 FLEX 触发的 totalHeight 读取，调用链经过 libFLEX，不属于宿主自然调用链。6 帧里的 CoreFoundation / libFLEX 帧若能用系统符号查到就记，查不到就写“非宿主镜像，仅记录、不纳入 P1 候选”；不得把 T-D 的帧当成宿主生产链的证据。
 
-6.1 bd_setFrame: 全局高频入口：
-- bd_setFrame: 是 Blued 对 UIView 的全局扩展方法，可能被身边页、同城页、聊天页、其他控制器、大量无关 UI 组件共同调用，不得当作普通页面私有方法处理。
-- 禁止在 bd_setFrame: 中执行全局 frame 修改；禁止无条件输出每次调用的完整调用栈。
-- 只读探针只许对象身份过滤后记录目标 HeaderView 实例：目标对象为当前 BDNearbyHeaderView 实例；辅助关联为当前 BDNearbyBViewController 实例、当前外层 UITableView 实例；记录原始 frame、传入 frame、调用者和调用栈（按原文结构）。
-- 如果入口无法确认目标对象身份，探针必须只记录安装状态，不得扩大采集范围。
-- 调用栈采集需要限流或仅在目标对象匹配时执行，避免全局高频调用造成日志爆量和性能扰动。
-6.2 UIKit 五个私有方法只作调查候选：
-- _rectForTableHeaderView、heightForAutohidingTableHeaderView、_setHeightForTableHeaderViewHiding:、_pinsTableHeaderView、_isTableHeaderViewHidden 目前只能列为运行时调查候选，不能直接全部安装。
-- 原因：属于 UIKit 内部实现，系统版本变化可能改变签名或调用行为；可能在多个 tableView 实例中被调用；可能与 bd_setFrame: 重复记录同一次 frame 更新；仅仅发现方法存在，不代表宿主这条高度计算链调用了它。
-- 顺序：先观察 bd_setFrame: 的目标对象调用栈 → 确认调用者是否进入 UIKit tableHeaderView 路径 → 只有调用链确实经过某个私有方法时，才允许对该方法做只读入口探针评估；必须重新核对 runtime encoding。
-- 本版可以记录这些方法是否存在、是否可识别，但不应为了“覆盖完整”而把五个 UIKit 私有方法全部安装成主动探针。
-6.3 CITY-GATE 不得改变 NEARBY-HEADER 的滚动状态：
-- _disableScroll 只读；contentOffset.x 只记录，不设置；tabLabelModels[1] 只读；门控 ①–③ 只记录计算结果，不改变分支结果；禁止为验证门控而调用可能触发状态改变的 setter。
-- CITY-GATE 与 NEARBY-HEADER 各自使用独立的探针前缀、独立的对象过滤和独立的结果章节；共享同一份宿主基线、同一份 076 方法表、同一套类型编码归一化规则、同一运行时补丁机制、同一份日志时间基准、同一个 build；但不得合并成一条逻辑链。
-6.4 命名冲突已解决：聊天闪修复 CHAT-FIX-A1..A5 冻结；高度生产链 H-PROD、高度应用链 H-APPLY、switchTop 写入位置 H-SWITCH-WRITE、H1 卡片行假设 H1-CARD-101+8、同城门控 CITY-GATE、同城滚动序列 CITY-OFFSET；全文不得再用旧 A1/A2 指代高度生产链/应用链。
+## §4 步骤 4——交付（结果文件立即推 GitHub，不等审查）
 
-## §7 砍掉项（GPT Q4，不重复做）
+4.1 主报告 `results/rev27-p0-symbol-map.md`，必须包含：§1 二进制核验结果（版本、架构、cryptid、UUID、SHA-256、大小、沙箱路径）；§2 偏移口径结论（格式串原文 + 复核结果 + 基址）；§3 映射结果总表（24 个 Blued 帧逐帧的 selector 或无法映射的原因）；每一样本（P-A/P-B/P-C、T-A/T-B/T-C/T-D、H-APPLY V1–V4 + 栈行、H-SWITCH-WRITE 3 行）映射后的调用链还原（只写已确认的 selector，未确认的帧保留原始地址 +“未映射”）；H-APPLY 宿主/插件发起分离结论；T-D 特殊处理结论；`objc_meta` 交叉确认结果；P1 可用的已确认 selector 清单（只列已确认的，未确认的不列）；未映射清单及原因；下一步建议（P1–P3 哪些能直接用本轮映射推进、哪些仍缺）。
+4.2 映射表 `results/rev27-p0-address-map.csv`，一帧一行，共 37 行 + 表头，每行必须含以下列（按 GPT Q1 §3 要求，缺一列即不合格）：`sample_id`（样本编号，如 P-A / T-B / H-APPLY-V1 / W-refreshUI）、`frame_no`（f2/f3/…）、`raw_address`（打印的原始地址，如 `0x0000000100e48500`）、`image`（Blued / UIKitCore / CoreFoundation / libFLEX.dylib / BluedHush.dylib）、`image_uuid`（有就写，无就写空）、`image_relative_offset`（打印的 +偏移，如 `197888`）、`symbol_or_selector`（映射到的符号或 selector，未映射写空）、`class`（映射到的类，未映射写空）、`imp_range_start` / `imp_range_end`（IMP 地址范围，未映射写空）、`basis`（映射依据：符号表 / ObjC 元数据+反汇编 / 自家探针已知 / 未映射）、`unmapped_reason`（无法映射的原因，映射成功的写空）、`seen_in`（该帧出现在哪几个样本里）。
+4.3 主报告与 CSV 的数字必须自洽：CSV 37 行、Blued 24 帧、映射成功数与未映射数之和等于 37；样本数 32（H-PROD 25 + H-APPLY 4 + H-SWITCH-WRITE 3）；主报告里引用的每个地址、偏移都必须与 §3.1 原文逐字一致，不得转抄错。
+4.4 执行完结果文件立即推 GitHub（`results/rev27-p0-symbol-map.md` + `results/rev27-p0-address-map.csv`），不等 GPT 审过才推。结果文件必须写明 TanTa 推送 commit、二进制 UUID / SHA-256 / 大小、偏移口径结论。
+4.5 `builds/` 本轮不动：不编译、不产包、不覆盖三件套。
 
-7.1 砍掉 TopFix 静态视图树重复采集——甲类已确认 TopFix 67、内层表 67、四条贴边约束、没有 height 约束、HeaderView 只有 TopFix 一个子视图；本轮不做完整静态导出，只在动态日志中保留对象地址，确保与 REV26-PRE 的对象类别和结构结论对应。
-7.2 砍掉重复的 contentInset / safe-area 全量采样——甲类已完成 scrollView inset、adjusted inset、offset、safe area、additional safe area、导航栏隐藏状态；不需要每个 A/B/C 状态都重复输出一份完整几何树，只在 H-APPLY 出现异常时补充与该事件同刻的几何量。
-7.3 砍掉无条件安装全部 UIKit 私有方法——不需要为了“覆盖所有可能性”而安装五个私有方法；保留它们作为调用链调查候选（见 §6.2），只有真实调用栈命中且 076/runtime 编码核验通过，才允许对其中必要方法做只读入口探针。
-7.4 砍掉重复验证已经排除的第三层——不需要重新论证 contentInset.top = 109、导航栏高度补偿 109、safe-area 高度 109、TopFix 内部藏着一个 109 高度视图；这些方向已有强证据排除。
-7.5 砍掉为了证明 H1 而主动制造无卡片状态——如果真机当前没有自然可用的无卡片账号或页面状态，不要修改数据源、隐藏卡片、强制构造空数据来制造对照；可以先证明有卡片状态下的计算路径是否读取 101 和 8；如果路径已经明确，就没有必要为了形式上的 A/B 对照而制造额外状态；如果无法找到无卡片自然状态，结果标记为 H1_CONTROL_STATE_UNAVAILABLE，不能因此阻塞其他计算路径的确认。
+## §5 停止条件（出现任一情况立即停止，不得自行改写任务范围）
 
-## §8 日志与性能要求
+(1) 沙箱里找不到 Blued 7.50.3 宿主 Mach-O；(2) 找到的二进制版本不是 7.50.3；(3) 不是 arm64 单架构；(4) cryptid != 0（仍加密）；(5) 探针源码 `BHProbeRev26M.m` 在沙箱检出里找不到，格式串读不到；(6) 偏移口径确认不了（§2.4）；(7) 24 个 Blued 帧里超过半数无法归属（§3.4）；(8) 映射所用的二进制与日志不匹配（§1.3）。停止后只报告已取得的证据和具体阻塞项（例如“已定位候选二进制 2 个，版本分别为 X/Y，均不是 7.50.3”），不得猜一个 selector 交差，不得把“附近的方法”写进映射表。
 
-- CITY-GATE 和 NEARBY-HEADER 使用独立日志前缀；统一时间基准；每条事件记录对象地址和页面身份；目标对象过滤后再采集调用栈；不得对全局高频方法无条件记录完整调用栈；日志失败不得影响宿主原始逻辑；探针异常必须安全跳过；不得阻塞主线程等待日志写入；不得改变宿主原始返回值和参数。
+## §6 禁止事项
 
-## §9 停止条件（出现任一情况立即停止对应探针，不扩大范围）
+1. 不编新探针、不改任何探针源码、不编译、不产包。
+2. 不修改 totalHeight、p_totalHeight、switchTopHeight 的业务返回值或存储值；不修改 BDNearbyHeaderView.frame。
+3. 不减 109，不将 277 改为 168，不在 `bd_setFrame:` 上加任何修正。
+4. 不做真机测试、不碰 Arue 的手机、不要求 Arue 装包或重装 REV22。
+5. 不碰 `instructions.md`、`HANDOFF.md`、`results/rev27-p0-*` 以外的 TanTa 路径；不碰 `builds/`；不碰 `plan.md`。
+6. 不把宿主二进制本身推上 TanTa（公开仓库）；不把二进制拷出沙箱；结果文件里只写 UUID / SHA-256 / 大小 / 偏移映射，不得贴二进制内容或大段反汇编（短指令片段作证据除外）。
+7. 不把数值巧合（例如某 constant 恰好等于 109）写成已定位的 109 来源；不把“109 在计算关系里成立”写成“已定位到代码”。
+8. 不得凭 `objc_meta` 表反查偏移（该表无 IMP 地址、无文件偏移，见 §3.5）。
+9. 不得把未映射的帧写成 selector；不得把相邻方法的 selector 当成调用者。
 
-(1) 076 方法表与实际 runtime encoding 不匹配；(2) 无法确认 selector 或参数类型；(3) 目标对象身份不明确；(4) 入口日志为 0；(5) 安装同一方法时发现已有另一套 hook；(6) 探针造成页面行为变化；(7) 探针造成刷新、分页、聊天闪回归；(8) 发现 crash、死锁或明显性能退化；(9) 需要修改宿主值才能获得目标状态；(10) 必须全局 hook UIKit 方法才能继续。停止后只报告已取得的证据和具体阻塞项，不得自行改写任务范围。
-- 补充停止条件：若本轮证明 109 不在 totalHeight 的生产链中，或 109 是多个不能独立移除的布局输入，或唯一可修改的 getter 被多个页面共享、无法安全门控，则否决“减 109”这条修法路线，不强行找一个返回值 hook；这不是任务失败，是避免 REV10 那类栈溢出、闪退与布局回归。
+## §7 完成标准
 
-## §10 编译与交付
+只有同时满足以下条件才算 P0 完成：(1) 二进制核验四项全过且 UUID / SHA-256 / 大小已记录；(2) 偏移口径已确认（格式串原文 + 复核结果在报告里）；(3) CSV 共 37 行，每行 13 列齐全，无空缺列（未映射的行在 `unmapped_reason` 里写明原因）；(4) 24 个 Blued 帧逐帧有结论（selector 或无法映射的原因），无一漏；(5) H-APPLY 宿主/插件发起已分离；(6) 主报告与 CSV 数字自洽；(7) 结果文件已推 GitHub 并写明推送 commit；(8) 零修法代码、零新探针、零真机测试。
+本任务不授权修法，不授权编新探针，不授权生成最终产品版。
 
-- 只编译一个探针候选 build：074R26M1。编译前记录源码 commit、工作区状态、相关文件 SHA-256、076 方法表 SHA-256、新增探针方法清单、冻结方法清单、预期日志样例、禁止行为清单。产物必须独立标记为探针候选，不得覆盖或替代已冻结版本。
-- 三件套进 TanTa `bluedhush-exchange/builds/`（只叫 BluedHush，不带版本号）。
+## §8 下一步
 
-## §11 真机验收
+P0 结果交父侧审查。父侧根据映射表决定 P1（H-PROD 生产路径）、P2（H-APPLY 应用路径）、P3（H-SWITCH-WRITE 写入点）能否直接推进，还是要补运行时映射探针。不得自行进入 P1–P3 或修法实现轮。
 
-- CITY-GATE：身边页正常；同城页正常；左右分页正常；_disableScroll 没有被写入；contentOffset.x 没有被探针钳制；tab 数据没有变化。
-- NEARBY-HEADER：白块仍保持宿主原始行为，不得因为探针而改变；header 高度、首 cell y 和 contentSize 不因探针变化；刷新正常；场景匹配 cell hidden 状态不变；同城分页正常；导航栏联动正常。
-- 全局回归：聊天闪修复 CHAT-FIX-A1..A5 保持；D1 sessionName 区分键保持；FLEX 融合保持；crash = 0；无死锁；无可见卡顿；关闭探针后宿主原始行为恢复。
-- 修法代码只要有一行进入本 build，即判定任务验收失败。
+## §9 铁律
 
-## §12 结果文件
-
-- 主结果 `results/task-rev26-merged-probe.md`；证据附件 `results/rev26-merged-city-gate.log`、`results/rev26-merged-nearby-header.log`、`results/rev26-merged-method-encoding.md`、`results/rev26-merged-callchains.md`、`results/rev26-merged-h1-card.md`、`results/rev26-merged-build-manifest.md`、`results/rev26-merged-regression.md`。所有文件记录 SHA-256。
-- Minis 执行完结果文件立即推 GitHub（`results/*.md`），不许等 GPT 审过才推。
-- 主结果必须区分：已证实、已排除、未证实、无法采集、因停止条件而跳过。不得将候选方法存在描述为已安装，不得将安装成功描述为入口已命中，不得将数值巧合描述为计算来源。
-- 结果文件必须写明：TanTa 推送 commit、Ai-TuTu 提交（含分支与合并 commit）、实际基线 HEAD、每条安装确认、CITY-GATE 的逐项判定（§4.9）、tab[1] 的键命中清单、CITY-OFFSET 的 x 序列、H-PROD / H-APPLY / H-SWITCH-WRITE / H1-CARD-101+8 的逐项判定、三态对照表、C 项读值表。
-- 结果文件 diff 行数必须与实测一致；每一条“已改/已修”附 diff 行号或二进制证据；不许再写没发生的改动。
-
-## §13 完成标准
-
-只有同时满足以下条件才算探针任务完成：(1) CITY-GATE 证据完整；(2) NEARBY-HEADER 的 H-PROD 和 H-APPLY 分别有明确结果；(3) switchTop 写入位置有明确结果，或明确记录无法定位原因；(4) H1 有明确的证实、证伪或证据不足结论；(5) 076 编码核验完整；(6) 真机回归全部通过；(7) 没有修法代码进入 build；(8) 结果文件与 SHA-256 完整。
-本任务不授权修法，不授权修改业务行为，不授权生成最终产品版。
-
-## §14 下一步
-
-探针结果交父侧审查。父侧根据 H-PROD、H-APPLY、H-SWITCH-WRITE、H1 和 CITY-GATE 证据，单独裁决是否批准后续修法任务书。不得自行进入修法实现轮。
-
-## §15 铁律
-
-- 只探不修：不许改任何高度返回值、不许改 frame、不许改 contentInset、不许改 allowsHeaderViewsToFloat 返回值、不许写 switchTop、不许动 CHAT-FIX-A1..A5 聊天闪修法、不许动 FLEX 融合、不许动 `+cellHeight`、不许合入 REV21 修法 `2b48400`、不许回滚、不许删文件。
-- 同一方法只装一套钩子；新 hook 首行先记入口日志；入口日志为 0 时只查安装、不准改函数体；写 replacement 前先核编码（076 表 + 运行时复核 + 模拟复算）。
-- 目标高度只写 168pt；A 态与 B 态的实测数值不许写成目标高度。
-
-## §16 沙箱验收（Minis 自验，写进结果文件）
-
-1. 构建 EXIT=0，0 error；三件套大小与 SHA-256 全列；dylib 为 arm64 单架构；结果文件首行含任务 tag `REV26-MERGED-PROBE-REV1`。
-2. 二进制字串：`074R26M1` 出现、`074R25-20261210` 为 0、`074R26-20261210` 为 0、`074R24-20261210` 为 0、`base=7e111ecf4def33cf7abbe83417a17dba6eac83cf` 出现；`BHProbeBundle` ≥20；六个页面球标签与 `BHSwitch_flex_debug` 在；`BHSwitch_no_scene_match` 为 0；CHAT-FIX-A1..A5 安装标签在；`probe CITY-GATE` 与 `probe NEARBY-HEADER` 各 ≥1；**改返回值代码（`orig - 109` / `ret - 109` / `totalHeight - 109` 式）、改 frame 代码、contentInset 写值代码、手势返 NO 代码、x 钳 0 代码、`_disableScroll` 写值代码 grep 0 命中**。
-3. diff 范围：相对基线 HEAD 只动 CITY-GATE / NEARBY-HEADER 涉及的探针文件与 tag 行；`BHFlex.m`、`BHSettings*`、面板文件、`BHRemove*.m`（除探针文件外）、`BHChatLiveFix.m` diff 为空。
-4. 启动头字串为 `probe log boot build=074R26M1 base=7e111ecf4def33cf7abbe83417a17dba6eac83cf injected=1`。
-
-## §17 真机复测脚本（Arue 执行，Minis 不写代码）
-
-1. 从当前 REV24 覆盖装，不卸 FLEXTest。装好先导日志，首行必须是 `probe log boot build=074R26M1 base=7e111ecf4def33cf7abbe83417a17dba6eac83cf injected=1`，不是就停；安装块里 CHAT-FIX-A1..A5 全是 installed=1，CITY-GATE 与 NEARBY-HEADER 的探针也须 installed=1（某方法在 076 表里不存在或无 setter 的，记 installed=0 与原因，不算失败）。
-2. 身边：冷启动进身边页，等 3 秒（记稳态 C）；**下拉刷新 2 次**（记刷新开始/结束）；进同城页再返回身边页 1 次；**从身边页向左滑 3 次**（每次滑完等 2 秒，看是否进了同城页——进了也别慌，本轮只探不修，滑回去继续）；身边 dump×2；FLEX 里展开 `BDNearbyTopFixView` 全部后代视图并导出活动约束，截图/导出存档（与甲类 REV26-PRE 对照，缺的补齐）。
-3. 若能进到无场景匹配卡片的状态（数据源中无卡片项目，不只看 hidden=1），在该状态下采一次 `totalHeight` 并 dump 一次，记 top/footer/totalHeight/p_totalHeight/switchTop/header frame 与有卡片状态对照；进不到的如实写“未找到无卡片状态”，不许硬造（记 H1_CONTROL_STATE_UNAVAILABLE）。
-4. 导出从启动开始的完整日志（不要 8 秒就导），重点是 `probe CITY-GATE` / `probe NEARBY-HEADER` 行。
-5. 测完重装干净 REV22；闪退回滚 REV22，REV22 有问题再回 REV17；禁装 REV19/18/16/14/12/10/9。
-
-## §18 新会话接手要点（只读一次，不得误读）
-
-- 新会话的唯一有效执行指令是 REV26-MERGED-PROBE-REV1。
-- REV25 历史上起草过，未贴给 Minis，未执行；REV26 REV1 历史上起草过，未贴给 Minis，未执行；REV26-MERGED-PROBE 本轮唯一待执行版本。
-- 先读 TanTa/bluedhush-exchange/HANDOFF.md §1，再读 instructions.md 的 REV26-MERGED-PROBE-REV1。
-- REV24 现有真机基线；REV26-PRE 已完成的甲类只读快照（仅为稳态快照，不得冒充 A/B/C 时序证据）。
-- CHAT-FIX-A1..A5 冻结，不得修改；D1 sessionName 冻结，不得修改；同城左滑既有结论不重新调查；禁装版本以 HANDOFF 明确列出的版本为准。
-- Minis 不能因为读到 HANDOFF 中有 REV25 和 REV26 两份历史任务书，就分别执行两次。
+- 只读离线：不改源码、不编译、不产包、不真机、不猜 selector。
+- 映射只认三样东西：符号表、ObjC 元数据 + IMP 地址范围、反汇编交叉确认；三样印证不上的，一律写无法映射。
+- 原始地址永不丢：映射表里每一行都保留原始地址与偏移，不得只留下推测出的 selector。
+- 目标高度只写 168pt（277−109）；A 态与 B 态的实测数值不许写成目标高度。
