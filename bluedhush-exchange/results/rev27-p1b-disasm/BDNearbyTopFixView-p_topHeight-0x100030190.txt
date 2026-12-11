@@ -1,0 +1,142 @@
+
+/root/ipa26/Payload/Blued.app/Blued:	file format mach-o arm64
+
+Disassembly of section __TEXT,__text:
+
+0000000100004000 <__text>:
+100030190: 6dbb23e9    	stp	d9, d8, [sp, #-0x50]!
+100030194: a9015ff8    	stp	x24, x23, [sp, #0x10]
+100030198: a90257f6    	stp	x22, x21, [sp, #0x20]
+10003019c: a9034ff4    	stp	x20, x19, [sp, #0x30]
+1000301a0: a9047bfd    	stp	x29, x30, [sp, #0x40]
+1000301a4: 910103fd    	add	x29, sp, #0x40
+1000301a8: aa0003f3    	mov	x19, x0
+1000301ac: 9592945d    	bl	0x1064d5320 <dyld_stub_binder+0x1064d5320>
+1000301b0: aa1d03fd    	mov	x29, x29
+1000301b4: 958fb8c3    	bl	0x10641e4c0 <dyld_stub_binder+0x10641e4c0>
+1000301b8: aa0003f4    	mov	x20, x0
+1000301bc: 958fb8b5    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+1000301c0: 9e6703e8    	fmov	d8, xzr
+1000301c4: b4000814    	cbz	x20, 0x1000302c4 <__text+0x2c2c4>
+1000301c8: aa1303e0    	mov	x0, x19
+1000301cc: 95929455    	bl	0x1064d5320 <dyld_stub_binder+0x1064d5320>
+1000301d0: aa1d03fd    	mov	x29, x29
+1000301d4: 958fb8bb    	bl	0x10641e4c0 <dyld_stub_binder+0x10641e4c0>
+1000301d8: aa0003f4    	mov	x20, x0
+1000301dc: 9591a519    	bl	0x106499640 <dyld_stub_binder+0x106499640>
+1000301e0: f100081f    	cmp	x0, #0x2
+1000301e4: 54000281    	b.ne	0x100030234 <__text+0x2c234>
+1000301e8: aa1303e0    	mov	x0, x19
+1000301ec: 9592944d    	bl	0x1064d5320 <dyld_stub_binder+0x1064d5320>
+1000301f0: aa1d03fd    	mov	x29, x29
+1000301f4: 958fb8b3    	bl	0x10641e4c0 <dyld_stub_binder+0x10641e4c0>
+1000301f8: aa0003f5    	mov	x21, x0
+1000301fc: 9591ed21    	bl	0x1064ab680 <dyld_stub_binder+0x1064ab680>
+100030200: aa1d03fd    	mov	x29, x29
+100030204: 958fb8af    	bl	0x10641e4c0 <dyld_stub_binder+0x10641e4c0>
+100030208: aa0003f6    	mov	x22, x0
+10003020c: 9591b715    	bl	0x10649de60 <dyld_stub_binder+0x10649de60>
+100030210: aa0003f7    	mov	x23, x0
+100030214: aa1603e0    	mov	x0, x22
+100030218: 958fb89e    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+10003021c: aa1503e0    	mov	x0, x21
+100030220: 958fb89c    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+100030224: aa1403e0    	mov	x0, x20
+100030228: 958fb89a    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+10003022c: b50003d7    	cbnz	x23, 0x1000302a4 <__text+0x2c2a4>
+100030230: 14000003    	b	0x10003023c <__text+0x2c23c>
+100030234: aa1403e0    	mov	x0, x20
+100030238: 958fb896    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+10003023c: aa1303e0    	mov	x0, x19
+100030240: 95929438    	bl	0x1064d5320 <dyld_stub_binder+0x1064d5320>
+100030244: aa1d03fd    	mov	x29, x29
+100030248: 958fb89e    	bl	0x10641e4c0 <dyld_stub_binder+0x10641e4c0>
+10003024c: aa0003f4    	mov	x20, x0
+100030250: 9591a4fc    	bl	0x106499640 <dyld_stub_binder+0x106499640>
+100030254: f100041f    	cmp	x0, #0x1
+100030258: 54000321    	b.ne	0x1000302bc <__text+0x2c2bc>
+10003025c: aa1303e0    	mov	x0, x19
+100030260: 95929430    	bl	0x1064d5320 <dyld_stub_binder+0x1064d5320>
+100030264: aa1d03fd    	mov	x29, x29
+100030268: 958fb896    	bl	0x10641e4c0 <dyld_stub_binder+0x10641e4c0>
+10003026c: aa0003f5    	mov	x21, x0
+100030270: 9591ed04    	bl	0x1064ab680 <dyld_stub_binder+0x1064ab680>
+100030274: aa1d03fd    	mov	x29, x29
+100030278: 958fb892    	bl	0x10641e4c0 <dyld_stub_binder+0x10641e4c0>
+10003027c: aa0003f6    	mov	x22, x0
+100030280: 9591b6f8    	bl	0x10649de60 <dyld_stub_binder+0x10649de60>
+100030284: aa0003f7    	mov	x23, x0
+100030288: aa1603e0    	mov	x0, x22
+10003028c: 958fb881    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+100030290: aa1503e0    	mov	x0, x21
+100030294: 958fb87f    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+100030298: aa1403e0    	mov	x0, x20
+10003029c: 958fb87d    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+1000302a0: b4000137    	cbz	x23, 0x1000302c4 <__text+0x2c2c4>
+1000302a4: f00462e8    	adrp	x8, 0x108c8f000 <dyld_stub_binder+0x108c8f000>
+1000302a8: f9440900    	ldr	x0, [x8, #0x810]
+1000302ac: 95914125    	bl	0x106480740 <dyld_stub_binder+0x106480740>
+1000302b0: 9e6703e1    	fmov	d1, xzr
+1000302b4: 1e612808    	fadd	d8, d0, d1
+1000302b8: 14000003    	b	0x1000302c4 <__text+0x2c2c4>
+1000302bc: aa1403e0    	mov	x0, x20
+1000302c0: 958fb874    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+1000302c4: aa1303e0    	mov	x0, x19
+1000302c8: 95949d2e    	bl	0x106557780 <dyld_stub_binder+0x106557780>
+1000302cc: aa1d03fd    	mov	x29, x29
+1000302d0: 958fb87c    	bl	0x10641e4c0 <dyld_stub_binder+0x10641e4c0>
+1000302d4: aa0003f4    	mov	x20, x0
+1000302d8: 9591b6e2    	bl	0x10649de60 <dyld_stub_binder+0x10649de60>
+1000302dc: aa0003f5    	mov	x21, x0
+1000302e0: aa1403e0    	mov	x0, x20
+1000302e4: 958fb86b    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+1000302e8: b40000b5    	cbz	x21, 0x1000302fc <__text+0x2c2fc>
+1000302ec: f00462e8    	adrp	x8, 0x108c8f000 <dyld_stub_binder+0x108c8f000>
+1000302f0: f9440d00    	ldr	x0, [x8, #0x818]
+1000302f4: 9592c303    	bl	0x1064e0f00 <dyld_stub_binder+0x1064e0f00>
+1000302f8: 1e602908    	fadd	d8, d8, d0
+1000302fc: aa1303e0    	mov	x0, x19
+100030300: 9594c878    	bl	0x1065624e0 <dyld_stub_binder+0x1065624e0>
+100030304: aa1d03fd    	mov	x29, x29
+100030308: 958fb86e    	bl	0x10641e4c0 <dyld_stub_binder+0x10641e4c0>
+10003030c: b4000240    	cbz	x0, 0x100030354 <__text+0x2c354>
+100030310: aa0003f4    	mov	x20, x0
+100030314: aa1303e0    	mov	x0, x19
+100030318: 9594c872    	bl	0x1065624e0 <dyld_stub_binder+0x1065624e0>
+10003031c: aa1d03fd    	mov	x29, x29
+100030320: 958fb868    	bl	0x10641e4c0 <dyld_stub_binder+0x10641e4c0>
+100030324: aa0003f5    	mov	x21, x0
+100030328: 9591b6ce    	bl	0x10649de60 <dyld_stub_binder+0x10649de60>
+10003032c: aa0003f6    	mov	x22, x0
+100030330: aa1503e0    	mov	x0, x21
+100030334: 958fb857    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+100030338: aa1403e0    	mov	x0, x20
+10003033c: 958fb855    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+100030340: b40000b6    	cbz	x22, 0x100030354 <__text+0x2c354>
+100030344: f00462e8    	adrp	x8, 0x108c8f000 <dyld_stub_binder+0x108c8f000>
+100030348: f9441100    	ldr	x0, [x8, #0x820]
+10003034c: 959140fd    	bl	0x106480740 <dyld_stub_binder+0x106480740>
+100030350: 1e602908    	fadd	d8, d8, d0
+100030354: aa1303e0    	mov	x0, x19
+100030358: 95957a7a    	bl	0x10658ed40 <dyld_stub_binder+0x10658ed40>
+10003035c: 340000a0    	cbz	w0, 0x100030370 <__text+0x2c370>
+100030360: f00462e8    	adrp	x8, 0x108c8f000 <dyld_stub_binder+0x108c8f000>
+100030364: f9440500    	ldr	x0, [x8, #0x808]
+100030368: 959140f6    	bl	0x106480740 <dyld_stub_binder+0x106480740>
+10003036c: 1e602908    	fadd	d8, d8, d0
+100030370: aa1303e0    	mov	x0, x19
+100030374: 95957b63    	bl	0x10658f100 <dyld_stub_binder+0x10658f100>
+100030378: 340000a0    	cbz	w0, 0x10003038c <__text+0x2c38c>
+10003037c: f00462e8    	adrp	x8, 0x108c8f000 <dyld_stub_binder+0x108c8f000>
+100030380: f9441500    	ldr	x0, [x8, #0x828]
+100030384: 959140ef    	bl	0x106480740 <dyld_stub_binder+0x106480740>
+100030388: 1e602908    	fadd	d8, d8, d0
+10003038c: 1e604100    	fmov	d0, d8
+100030390: a9447bfd    	ldp	x29, x30, [sp, #0x40]
+100030394: a9434ff4    	ldp	x20, x19, [sp, #0x30]
+100030398: a94257f6    	ldp	x22, x21, [sp, #0x20]
+10003039c: a9415ff8    	ldp	x24, x23, [sp, #0x10]
+1000303a0: 6cc523e9    	ldp	d9, d8, [sp], #0x50
+1000303a4: d65f03c0    	ret
+1000303a8: a9bd57f6    	stp	x22, x21, [sp, #-0x30]!
+1000303ac: a9014ff4    	stp	x20, x19, [sp, #0x10]

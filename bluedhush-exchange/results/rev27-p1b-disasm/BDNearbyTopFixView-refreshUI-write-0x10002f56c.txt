@@ -1,0 +1,24 @@
+
+/root/ipa26/Payload/Blued.app/Blued:	file format mach-o arm64
+
+Disassembly of section __TEXT,__text:
+
+0000000100004000 <__text>:
+10002f568: aa1303e0    	mov	x0, x19
+10002f56c: 95958f0d    	bl	0x1065931a0 <dyld_stub_binder+0x1065931a0>
+10002f570: 90046448    	adrp	x8, 0x108cb7000 <dyld_stub_binder+0x108cb7000>
+10002f574: b9857d08    	ldrsw	x8, [x8, #0x57c]
+10002f578: fc286a60    	str	d0, [x19, x8]
+10002f57c: aa1303e0    	mov	x0, x19
+10002f580: 95958ef0    	bl	0x106593140 <dyld_stub_binder+0x106593140>
+10002f584: 90046448    	adrp	x8, 0x108cb7000 <dyld_stub_binder+0x108cb7000>
+10002f588: b9858108    	ldrsw	x8, [x8, #0x580]
+10002f58c: fc286a60    	str	d0, [x19, x8]
+10002f590: a9487bfd    	ldp	x29, x30, [sp, #0x80]
+10002f594: a9474ff4    	ldp	x20, x19, [sp, #0x70]
+10002f598: a94657f6    	ldp	x22, x21, [sp, #0x60]
+10002f59c: a9455ff8    	ldp	x24, x23, [sp, #0x50]
+10002f5a0: 6d4423e9    	ldp	d9, d8, [sp, #0x40]
+10002f5a4: 6d432beb    	ldp	d11, d10, [sp, #0x30]
+10002f5a8: 910243ff    	add	sp, sp, #0x90
+10002f5ac: d65f03c0    	ret
