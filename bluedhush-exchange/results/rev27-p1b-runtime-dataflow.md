@@ -267,7 +267,17 @@
 3. **证据缺口 C**：`bd_isPillScreen` / `bd_isUnconventionalScreen` 两个判定方法的内部实现（本轮只确认了调用点与分支结果，未展开方法体）。
 4. **调查方向**：若真机同刻数据确认 `d1 = statusBar`、`d2 = 8`、`d3 = 0`，则 §5 的口径差结论可从“算术成立”升级为“同刻确认”；H1 是否终判由父侧依据该批数据裁决。
 
-## §11 探针包与构建清单（`074R27P1B`）
+## §11 推送记录
+
+| 项 | 值 |
+|---|---|
+| CSV 第二轮修正 | TanTa `a7b7ffd`（blob `5cb957a71318f5beaeded0201b460ac1ba46fd89`） |
+| P1-B 主报告 + 摘录 + 三件套 | TanTa `086681b` |
+| Ai-TuTu 探针代码 | 分支 `rev27p1b` 提交 `93c248d`，main 合并 `37f87e6` |
+| 二进制 | UUID `5011EF41-3065-3A51-9104-C30C54190D58`；SHA-256 `fa5d65e2…`；161,699,808 B |
+| 代码基线 | origin/main 实际 HEAD `7cd1a99d379286eb436f1258ac7d60cc5a8626e7` |
+
+## §12 探针包与构建清单（`074R27P1B`）
 
 | 项 | 值 |
 |---|---|
@@ -283,7 +293,7 @@
 
 **本 build 的关键变动**：`BHProbeRev26M.m` 的 H-PROD/H-APPLY/H-SWITCH-WRITE/H1 采样在本轮**整体不参与编译**（`#if 0` 包裹，保留 `BHProbeRev26MInstall` 空实现以维持调用点），因为同一方法只允许一套 hook，且本轮只采 §3.1 指定量。冻结文件（`BHChatLiveFix.m`、`BHFlex.m`、`BHRemove*.m`、`BHSettings*`）**diff 为空**。
 
-## §12 真机执行清单（Arue 执行，大白话）
+## §13 真机执行清单（Arue 执行，大白话）
 
 1. 先关掉 Blued（后台划掉），别开着覆盖。
 2. 用文件 App 找到 `BluedHush.deb`，覆盖安装（不卸载 FLEXTest）。
@@ -297,7 +307,7 @@
 
 回传日志后，会核对：首行 `probe log boot build=074R27P1B`、11 条 install 是否全 `installed=1`、`PROD-GROUP` 行的 `match/d1/d2/d3`、`EDGE` 行的成对 enter/exit、`W refreshUIWrite` 的 `writeMatchesTop`。
 
-## §13 铁律自查
+## §14 铁律自查
 
 | 铁律 | 结果 |
 |---|---|
