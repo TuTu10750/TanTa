@@ -308,11 +308,11 @@ instanceMethods: 0x108150040 (entsize 24, count 16)
 
 日志里要找的：首行 `probe log boot build=074R28A1`、`R28.SYNC` / `R28.SETHEIGHT` 的成对 enter/exit、`insideChain=1`、`recv` 类名是否为 `BDNearbyHeaderView`、`h` 是否与 `SYNC h` 相等。**`BDSETFRAME` 不会有行**（本轮按裁决停止安装，这是预期）。
 
-## §10 推送记录
+## §10 推送记录（已回填）
 
 | 项 | 值 |
 |---|---|
-| TanTa 推送 commit | 见文件末尾（自填 `TANTA_COMMIT`） |
+| TanTa 推送 commit | `a414d01` |
 | Ai-TuTu | 分支 `rev28a1` `0f185cd`；main `0c4880d` |
 | 基线 | `590b091f9801f4248b99c41918c4d7987ef33050`（与任务书一致） |
 | 二进制 | UUID `5011EF41-3065-3A51-9104-C30C54190D58`；SHA-256 `fa5d65e27e599316f6a2a6f2e32d4c57cab890f987c26384549ce8fd67764561`；161,699,808 B |
