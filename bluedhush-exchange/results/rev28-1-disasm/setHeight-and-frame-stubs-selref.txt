@@ -1,0 +1,22 @@
+# 两桩 selref 原文（REV28-1-FIX1 §3.4 第 1 处更正补证）
+
+规则：adrp x1,page ; ldr x1,[x1,#imm] → slot = page + imm*8；slot 内容即 selector 指针。
+
+## 桩 0x106622540
+  insn1  0xb0013161  (adrp x1, 0x108c4f000)
+  insn2  0xf9458421  (ldr x1,[x1,#0x161]) -> 绝对 slot 0x108c4fb08
+  selref 槽内容 = 0x1071e4d9a
+  selector 字符串地址 = 0x1071e4d9a  原文 = "setHeight:"  首字节 = 0x73
+
+## 桩 0x1064da6c0
+  insn1  0xf0013881  (adrp x1, 0x108bed000)
+  insn2  0xf941e421  (ldr x1,[x1,#0x79]) -> 绝对 slot 0x108bed3c8
+  selref 槽内容 = 0x1070a2a93
+  selector 字符串地址 = 0x1070a2a93  原文 = "frame"  首字节 = 0x66
+
+## setHeight: 桩所指 selector 在 ImageCorner 分类表里唯一一条
+  ImageCorner category 0x108082c20 → instanceMethods 0x108d20478 entsize 24 count 512
+  [458] entry=0x108d22f70 name=0x1071e4d9a setHeight: types=0x1072b24bd v24@0:8d16 imp=0x10192cfac
+
+## frame 桩 0x1064da6c0 所指 selector
+  （height getter 内部 bl 该桩，桩内 selref 指向 frame；frame 是 UIKit 选择子，宿主无分类定义）
