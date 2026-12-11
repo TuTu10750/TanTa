@@ -142,7 +142,7 @@ $ grep -n "char mainPath" BHProbeRev28F1.m
 | Ai-TuTu 分支提交 | `rev28f3` → `8fe8d07` |
 | 合并 main 前 HEAD | `30c1d2f568eb454190ac0e3ec751164e3f8158eb` |
 | 合并 main 后 HEAD | `389ea8ba90e2be0721526e40a7e7677f68200d97` |
-| TanTa 推送 commit | `PENDING_TANTA` |
+| TanTa 推送 commit | `bb09334` |
 
 ## §5 真机清单（Arue 执行，九步）
 
