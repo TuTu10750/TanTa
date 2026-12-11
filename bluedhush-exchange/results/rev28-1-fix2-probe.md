@@ -121,7 +121,7 @@ FIX1 报告的 `slide_offset=imp − 0x100000000` **不是 slide 归一化**；�
 | Ai-TuTu 分支提交 | `rev28f2` → `fb6f428` |
 | 合并 main 前 HEAD | `bf505962bcc806f89c84baf1f04edc8db610a52a` |
 | 合并 main 后 HEAD | `99d92e10d20ce3df4dbbcda39b257a70bedb9501` |
-| TanTa 推送 commit | 见下方（推送后回填） |
+| TanTa 推送 commit | `7713cf4` |
 
 ## §6 真机清单（Arue 执行，沿用九步，tag 更新）
 
