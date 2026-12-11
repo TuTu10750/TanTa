@@ -1,141 +1,100 @@
-# 任务书：REV28-1 应用链证据（REV28-1）
+# 任务书：REV28-1 探针修正轮（REV28-1-FIX1）
 
-Tag: `REV28-1-APPCHAIN`
-task_revision: `REV28-1-REV1`
-宿主：Blued 7.50.3（脱壳 Mach-O，见 §0.8）
-基线：Ai-TuTu `projects/bluedhush/` **origin/main 实际 HEAD `590b091f9801f4248b99c41918c4d7987ef33050`**（"bluedhush: build log [skip ci]"，2026-12-11 03:11:41 UTC，github-actions[bot]；2026-12-11 12:48 CST 用 GitHub 连接器实时查得）；基线不符就停（R26M1 的 M1 教训：任务书写了 stale 基线 `7e111ecf` 却用 `1d031a9` 构建，字面违反停机指令）
-**本次修订依据：GPT 第九轮裁决（`gpt-debate-rev28-taskbooks-verdict.md`，2026-12-11 12:54–12:57 CST），REV28-1 按裁决 (a)(b)(e)(f) 及文末“跨任务执行风险：重复 hook”修订后推送；基线 `590b091f9801f4248b99c41918c4d7987ef33050` 不变。**
-新 build tag：`074R28A1`（仅在步骤 2 造探针时用）
-归档：主报告 `bluedhush-exchange/results/rev28-1-appchain.md` + 反汇编摘录附件 `bluedhush-exchange/results/rev28-1-disasm/`；结果文件执行完立即推 GitHub，不等 GPT 审过才推；探针包若编出，三件套归档 `bluedhush-exchange/builds/`（覆盖式命名 `BluedHush.deb` / `BluedHush.dylib` / `BluedHush.plist`，不带版本号）
-任务性质：应用链定点只读补证（GPT 第八轮批准 REV28 五项目标进入任务书起草阶段，本份为第 1 项，彼此独立；本项只补应用链证据，不含第 2–5 项）；产物性质：静态摘录原文 + 同对象同周期运行时调用证据；是否允许修法：禁止；是否允许改宿主或插件行为：禁止
+Tag: `REV28-1-FIX1`
+task_revision: `REV28-1-FIX1`
+宿主：Blued 7.50.3（脱壳 Mach-O，见 §0.4）
+基线：Ai-TuTu `projects/bluedhush/` **origin/main 实际 HEAD `b31dd517bf88f4ebf501a551dbcf8ffc7330524f`**（REV28-1 探针段已并入 main，旧基线 `590b091f` 已失效）；执行前复核实际 HEAD，不符即停并报告，不得用别的基线硬编（R26M1 M1 教训）
+新 build tag：`074R28A1F1`；boot 行必须为 `build=074R28A1F1`
+归档：主报告 `bluedhush-exchange/results/rev28-1-fix1-probe.md`，执行完立即推 GitHub，不等审查；三件套归档 `bluedhush-exchange/builds/`（覆盖式命名 `BluedHush.deb` / `BluedHush.dylib` / `BluedHush.plist`，不带版本号）
+任务性质：**只修探针实现，使其符合已批准的原任务书（`task-rev28-1-appchain-taskbook.md`，REV28-1-REV1）§3.1，不扩大调查范围；零修法、零修法落点、零行为修改。** 本轮不重做静态调查，只按 §3 更正报告三处表述。
 
 ## §0 证据锚点（只读对照，不靠猜）
 
-1. **GPT 第八轮裁决**（`gpt-debate-rev28-scope-verdict.md`，会话 https://chatgpt.com/c/6b1ad23a-0228-83ec-9bfe-7cc609cede90 ，2026-12-11 12:44）：**REV28 五项目标调查范围原则上批准，附带收窄与补充；减 109 修法继续不批。** 第 1 项（应用链）批准，重点闭合 `setHeight:` 接收者、编码、`bd_setFrame:` 尾调 selector 与派发机制。裁决把应用链定为五项中技术风险最高的部分，尤其是 `bd_setFrame:`，并增加一项强制证据要求：尾调机制必须以寄存器、指令和 selector 引用的实际证据闭合，不能仅凭 76 字节桩的形态推断；若声称不是递归派发，必须给出能排除递归的指令级证据（见 §0.6、§2.4）。修法设计方案仅在规定的前置证据闭合后允许起草送审，实施授权仍须另行裁决并取得 Arue 明确指令——**本任务书不授权起草修法设计方案**。
-2. **修正附录口径基准**（`rev27-p1b-correction-appendix.md`，Arue 2026-12-11 12:47 认可“按这个口径走”）：引用 TB3、TB5、d2 或五条边状态时以附录为准，不以 P1/P1-B 原报告的旧措辞为准。冻结口径：生产公式 48/48 同对象同周期（同一对象 `0x125fda400`，277 = 101 + 67 + 59 + 50）；`bd_statusBar_H` 本轮场景 59.0 双通道 48/48，不代表所有设备或分支恒为 59；d2 正式结论“当 `_switchTopHeight` 已完成首次写入并达到 101.0 时 d2 为 8.0（46/46）；首次写入前的两组样本因 `_switchTopHeight`=0，d2 为 109.0”，总计 48 组；refreshUI 写值 15/15 `writeMatchesTop=1`；TC6 已确认（5/5）；H1 拆分冻结——旧直接归因“109 直接由卡片行 101 构成”已否定，广义间接关联未判定；ivar offset 以运行时 456/464 为准，报告 §6.7 的 0x30/0x38 作废、永不得引用，408 差值不追查；白块仍 277。五条边逐条保留“未确认”状态：PB1 未确认、PB2 未确认（实际编码 `v72@0:8q16Q24@32@40@48@?56@?64`，旧预期编码 `v@:qQ@@@@@@` 不得继续作为事实引用）、TB3 原方向未确认、TB4 未确认、TB5 原方向本轮未获支持。
-3. **P1 已验**（`rev27-p1-verification-summary.md`，2026-12-11 02:15–02:30）：**可交付，0 致命 / 4 中危 / 8 低危。** 已证实的部分：
-   - `synchronizeTopHeaderWithHeight:` 摘录寄存器流：`0x10003057c mov x0,x19` → `0x100030580 bl 0x1064c3620`（emptyHeader）→ `0x100030588 bl 0x10641e4c0`（retain）→ `0x10003058c mov x20,x0` → `0x100030590 fmov d0,d8` → `0x100030594 bl 0x106622540`（setHeight:）。接收者 = `emptyHeader` 返回值（报告引文略去了 `0x100030584 mov x29,x29` 一行，轻微压缩）。
-   - `setHeight:` 摘录（`0x10192cfac`）：先 `bl 0x1064da6c0` 再尾调桩 `0x10661a0c0`。
-   - `bd_setFrame:` 结构已证实：76 字节（`0x100007300–0x10000734c`，0x4c），4 组 `fcmp`/`fcsel` NaN→0（d0–d3，d4=0；`0x100007314 fmov d4,xzr`），`0x100007334 bl 0x10646a240`，`0x100007344 b 0x10646aac0`，随后死 `ret`。
-   - `p_totalHeight` 公式骨架已证实：84 字节只含 3 条 `fadd`，唯一浮点立即数 50.0（`mov x8, #0x4049000000000000`），方法体内无 109/101/8 常量。
-   - 槽位归属修正读法（P1 M2，GPT 第六轮接受）：`_switchTopHeight = p_topHeight()`（101）、`_totalHeight = p_totalHeight()`（277）。
-4. **P1 M3——§4/§5 “已点名、未证实”，本项只闭合其中应用链部分**：§4/§5 涉及的 12 个方法无一有反汇编摘录；“全二进制 bl 扫描”没给扫描方法、计数或输出；§5 引用的“`p_refreshUIWithFetchingCallChatUsers:` 反汇编（见 `rev27-p1-disasm/`）”是悬空引用——10 个摘录里没有这个文件。本项只补应用链三步（synchronize → setHeight: → bd_setFrame:）的静态与运行时证据；其余 M3 方法（`p_refreshUIWithFetchingCallChatUsers:`、`fetchDataWithPage:`、`addFirstPageData:` 等）属于第 2、3 项或仍记“Minis 已报、待运行时确认”，本项不顺手扩大。
-5. **P1 L5/L6 缺口（本项的静态目标，逐字复述）**：
-   - L5：`setHeight:` 接收者属性类型 `T@"BDNearbyHeaderView"` 引自未附带的 objc_dump L180314，交付里无 objc_dump 文件；objc_meta 只确认 `emptyHeader` getter 存在（`BDNearbyMakeFriendsSubPageController emptyHeader @16@0:8`，第 29213 行），该表不带属性类型。`setHeight:` 是 ImageCorner 分类方法的说法：`ImageCorner` 在 objc_meta 里 **0 行**，无分类元数据摘录附带；“`height` getter 读 frame 的 d3”在 setHeight 摘录里看不到（那是 height getter 方法的内容，未摘录）。
-   - L6：尾调 selector `bd_updateViewVisible`（桩 `0x10646aac0`）只靠未附带的 selref 实读，objc_meta 里 **0 行**；“`BDAdAutoTrackExposure` 分类、cls 槽 NULL”的说法无分类元数据摘录附带（该分类名在 objc_meta 里 **0 行**；`bd_setFrame` 本身 0 行已复核属实）；§9 表里 bd_setFrame 的编码 `v48@0:8{CGRect=...}16` 同样是 Minis 断言、无法交叉核对。
-6. **递归反证问题（第八轮裁决强制证据要求，必须正面回答）**：P1 报告称“先 `bl objc_msgSend(self, bd_setFrame:)`”，但该派发描述与寄存器状态对不上——函数体内从未设置 x1，若桩真是 objc_msgSend 且 x1 仍为入参 selector，会递归；报告没解释这一点，桩是 objc_msgSend 还是直调原实现无法从摘录判定。第八轮裁决要求：不能只交付“桩尾调了某个 selector”的结论；必须提供桩入口及完整相关指令摘录、x0/x1 等关键寄存器在调用前后的数据流、selector 引用的原始内容及其对应关系、派发目标的实际机制（objc_msgSend、直接调用原实现，或其他明确机制）；若声称不是递归派发，必须给出能排除递归的指令级证据（见 §2.4）。
-7. **原工程对照：本项是对照 P1/P1-B 已有证据链的补证，不是新功能。** 无新增原工程对照需求。老师原版 Hush 5.19.4 与第三方 BluedEnhancer 2.20.3 均无针对身边页白块 / 109 / totalHeight 的已知处理（见 `same-city-swipe-investigation.md` 与 `github-research-white109-samecity.md`）；原版资料只作排错对照参考，绝不直接照抄，**REV10 直接照抄致栈溢出闪退是教训**；后续修法必须融进我们自己的插件结构和运行时补丁机制。对照库存 `future-features-comparison.md`（悄悄看、定位、视奸、液态玻璃全应用）与本项无关。
-8. **宿主二进制已定位（P0/P1 已验，本轮复核后复用）**：脱壳 IPA 在 Altare 沙箱 `/root/blued7503.ipa`（247,569,909 B，SHA-256 `0f77a03789eda57867826ee0de622027b79b71d62d1294f1029a68d27814d946`），Ai-TuTu `projects/bluedhush/assets/Blued-7.50.3-decrypted.ipa` 是同一文件（Git LFS 存；来源：Arue 提供的脱壳包，2026-10-02）。解出 `Payload/Blued.app/Blued`，161,699,808 B，SHA-256 `fa5d65e27e599316f6a2a6f2e32d4c57cab890f987c26384549ce8fd67764561`，版本 7.50.3，arm64 单架构，`LC_ENCRYPTION_INFO_64` cryptid=0，UUID `5011EF41-3065-3A51-9104-C30C54190D58`，`__TEXT` vmaddr `0x100000000`、fileoff 0。本轮仍要求先复核二进制身份再动手（见 §1.1），不得假设沙箱里的文件没被换过。
-9. **已闭合、不再补采的项**：生产公式同刻 48/48 已闭合，不重采；槽位归属（`_switchTopHeight = p_topHeight()`、`_totalHeight = p_totalHeight()`）已闭合，不追查“第一次写 101 的原因”；TopFix 四边约束已闭合（4 条内层表贴边约束，无 constant、无 multiplier、无高度约束）；CSV 第二轮修正已完成（blob `5cb957a7…`，6,769 B），不重修；P-A、P-C、T-A 主链已闭合，不重采；H1 拆分冻结，不等待不可取得的自然无卡片态；PB2 不单独开轮；不把 A/B 态与 44.0 分支捆绑补采；FLEX 手工点击不采；tab[1] 试键清单与 CG-1c 生命周期记录后置到修法安全门控审查，本轮不做。
-10. **Arue 约束（历轮重申）**：插件开着卡片一直被杀成白块，自然无卡片态碰不到（H1 对照记碰不到，不再试、不再等）；他都是直接覆盖安装，嫌换来换去麻烦（本轮探针包若编出，默认覆盖安装，**测完不要求他重装 REV22**，只闪退回滚时才提）；TopFix 在 FLEX 里他不会开（约束类手工活不再派给他）。每轮交付必须附一份详细步骤清单（大白话、点名具体 UI 元素），让他知道自己要做什么。
+1. **REV28-1 静态调查已交回并验收，静态成果保留**：接收者类型 `BDNearbyHeaderView` 属性表原文、ImageCorner / BDAdAutoTrackExposure 两分类元数据原文、`bd_setFrame:` 编码与 selref 原文、递归可能性未排除、整链部分闭合。结果报告 `results/rev28-1-appchain.md`，TanTa commit `a414d01`。以上结论本轮不重查、不改写（§3 三处表述更正除外）。
+2. **探针包 `074R28A1` 验收不可交付，2 fatal**（验收报告 `rev28-1-verification-summary.md`）：
+   - F1：`setHeight:` 被装到 `UIView` 且不筛选。原任务书 §3.1 授权的是 `-[BDNearbyHeaderView setHeight:]`；ImageCorner 宿主类未证实，装通用类与停装 `bd_setFrame:` 的理由（通用类、影响面不可控）自相矛盾。
+   - F2：`insideChain` 入口赋值后不清零，第一次 synchronize 之后恒为 1，同周期成组不可信。
+3. **另有 medium**：P1-B 旧 14 个 hook 全保留，超出原任务书 §3.1 范围，且原报告 §11「只装两个」表述不实；原报告 §2.2 缺两桩 selref 原文；`owner_probe` 把预期写成实测；`bd_setFrame:` 编码「与 objc_meta 一致」应为「与 P1 §9 断言一致（objc_meta 实测 0 行）」。
+4. **宿主二进制身份同原任务书 §0.8**：Blued 7.50.3，arm64 单架构，cryptid=0，UUID `5011EF41-3065-3A51-9104-C30C54190D58`，Mach-O 161,699,808 B，SHA-256 `fa5d65e27e599316f6a2a6f2e32d4c57cab890f987c26384549ce8fd67764561`，脱壳 IPA 在 Altare 沙箱 `/root/blued7503.ipa`（SHA-256 `0f77a03789eda57867826ee0de622027b79b71d62d1294f1029a68d27814d946`）。动手前复核，任一项不符即停；二进制不推 TanTa、不拷出沙箱。
+5. **冻结口径不变**：白块仍 277pt，目标只写 168pt（277−109）；生产公式 48/48 同对象同周期已闭合，不重采；递归可能性未排除，整链部分闭合；五条未确认边、H1 拆分、ivar offset 456/464 等按修正附录口径，本轮不触碰、不改写。
 
-## §1 步骤 0——先审计旧摘录与旧日志，再决定要不要新探针（探针不是默认前置）
+## §1 修正要求一：setHeight: 改装 BDNearbyHeaderView（修 F1）
 
-1.1 前置复核（动手前必做）：核对沙箱 `/root/blued7503.ipa` 的 SHA-256 与 §0.8 给定值一致，解出 `Payload/Blued.app/Blued` 后逐项核对版本 7.50.3、arm64 单架构、cryptid=0、UUID `5011EF41-3065-3A51-9104-C30C54190D58`、SHA-256 `fa5d65e2…`、大小 161,699,808 B；任一项对不上即按 §6 停止并报告，不得用另一份二进制硬查。读 Ai-TuTu `projects/bluedhush/` **origin/main 实际 HEAD**，把实际 HEAD commit 写进任务执行记录与主报告，作为本轮代码基线；基线与卷首给定 HEAD 不符即停（见卷首）。不得把宿主二进制推上 TanTa（公开仓库）：只记录 UUID / SHA-256 / 大小 / 偏移映射结果，绝不上传二进制本身；也不得把二进制拷出沙箱到本地工作区。
-1.2 审计对象：P1 反汇编摘录（`results/rev27-p1-disasm/`，10 个文件）与 P1-B 反汇编摘录（`results/rev27-p1b-disasm/`，6 个文件）；R26M1 只读日志（`BHOverlay-8aed854e.log`，6,111 行）、REV24 日志（`BHOverlay-5e024f82.log`）、P1-B 运行时日志（`BHOverlay-462c8f12.log`，9,922 行，1,064,422 B）；`tables/objc_meta-7.50.3.txt`（只作 selector 存在与编码的交叉确认，该表无 IMP 地址、无文件偏移，不得用它反查偏移或反查 IMP）。
-1.3 审计要回答（逐项写进主报告 §1，缺哪项写哪项，不得笼统写“旧摘录不够”）：
-- 已有摘录里，`setHeight:` 接收者属性类型是否有元数据原文？预期：没有——只有寄存器流（§0.3），属性类型引自未附带的 objc_dump L180314。
-- 已有摘录里，ImageCorner 分类归属是否有元数据原文？`height` getter 是否有摘录？预期：都没有——ImageCorner 在 objc_meta 里 0 行。
-- 已有摘录里，`bd_setFrame:` 尾调 selector `bd_updateViewVisible` 是否有 dump 或 selref 原文？BDAdAutoTrackExposure 分类是否有元数据原文？编码 `v48@0:8{CGRect=...}16` 是否可交叉核对？预期：都没有——三项全是 Minis 断言。
-- 已有摘录里，桩的派发机制（objc_msgSend / 直调原实现）是否有指令级证据？x1 的数据流是否讲清？预期：没有——§0.6 的递归冲突未解释。
-- 旧日志里，`synchronizeTopHeaderWithHeight:` → `setHeight:` → `bd_setFrame:` 三步是否有运行时调用证据（同一对象、同一调用周期成组）？预期：没有——旧日志的探针未 hook 这三步，P1-B 探针的 hook 范围也不含它们。
-1.4 审计结论决定下一步：**只有审计确认的缺项才造探针**；审计若证明某项旧摘录或旧日志已能提供证据，该项不得再造探针重采。审计结论与缺项清单写进主报告 §1，作为步骤 1、步骤 2 的授权依据。
+1.1 安装前先运行时解析：用 `class_getMethodImplementation` 取 `BDNearbyHeaderView` 上 `setHeight:` 的实际 IMP，用 `method_getTypeEncoding`（对 `class_getInstanceMethod` 结果）取实际编码原文；编码与预期 `v@:d` 做结构比对（归一化偏移后比对，不得精确字符串比对、不得全局删数字），通过才装；不符拒绝安装并记录预期编码、实际编码、`sim_match=0` 与停止决定。
+1.2 安装方式须只影响 `BDNearbyHeaderView` 及其子类：`setHeight:` 若只是继承来的（分类挂在父类），用 `class_addMethod` 在 `BDNearbyHeaderView` 本类加 replacement、orig 保存解析到的 IMP；若 `BDNearbyHeaderView` 本类已有自己的方法（以 `class_copyMethodList` 核实），只对本类那条 Method 做 `method_setImplementation` 并保存 orig。**严禁装 `UIView` 或任何通用类，严禁对继承来的 Method 对象做 `method_setImplementation`**（那会改父类/分类的方法表，影响面失控，正是 F1 的错法）。
+1.3 replacement 只记录后原样调用 orig：记录 recv 地址、recv 类名、h、insideChain、seq（seq 规则见 §2）；入口日志首行先记（新 hook 首行先记入口日志的铁律）；参数不改、返回值与调用顺序不变、不改任何布局行为。
+1.4 报告须写明：解析到的 IMP 地址（运行时地址，并给出 slide 归一化后的偏移以便与静态 IMP `0x10192cfac` 对照）、编码原文、预期编码与 `sim_match`、`installed=1/0`、采用的安装方式（class_addMethod 或本类 Method 替换）、影响面为何可控（只覆盖 BDNearbyHeaderView 及其子类实例）。缺任一项，验收不通过。
 
-## §2 步骤 1——静态补证（离线做，可与探针并行）
+## §2 修正要求二：insideChain 改窗口内有效（修 F2）
 
-2.1 `setHeight:` 接收者属性类型：补 `emptyHeader` 属性的元数据摘录原文，核对属性类型是否为 `T@"BDNearbyHeaderView"`（不得只引“objc_dump L180314”一行而不附文件）；同时核对 `emptyHeader` getter 存在（objc_meta 第 29213 行，`BDNearbyMakeFriendsSubPageController emptyHeader @16@0:8`）。**“方法存在”不等于“接收者类型已确认”**——寄存器流已证实接收者是 `emptyHeader` 返回值，属性类型须另有元数据原文。
-2.2 ImageCorner 分类归属：补 ImageCorner 分类的元数据摘录原文（分类名、所属方法列表、`setHeight:` 是否确为该分类方法）；补 `height` getter 方法摘录原文，核对“`height` getter 读 frame 的 d3”的说法。**不得把分类文件中的同名方法直接认定为本次调用目标**——须以调用点的桩地址 / selref 与分类元数据交叉核对。
-2.3 `bd_setFrame:` 尾调 selector 与编码：补 `bd_updateViewVisible` 的 dump 或 selref 原文（桩 `0x10646aac0` 的引用原始内容及对应关系）；补 BDAdAutoTrackExposure 分类的元数据摘录原文（分类名、所属方法列表、cls 槽状态）；交叉核对 §9 表里 bd_setFrame 的编码 `v48@0:8{CGRect=...}16`（与 objc_meta 的编码记录逐项比对，逐项写出一致或不一致）。
-**编码原始证据唯一来源规则（第九轮裁决 (e)）**：REV28-5 负责保存和引用静态元数据 / selector 证据，REV28-1 负责将该编码纳入三步应用链的整体一致性核验；两份报告可引用同一原始摘录，但必须标明原始证据文件、行号或地址；两份报告不得各自复制后声称独立验证；如果两份核对结果不一致，不得自行选择其中一个，必须暂停相关结论并查明差异。
-2.4 **递归反证（第八轮裁决强制证据要求，本项最高风险点；第九轮裁决 (b) 扩为七项）**：必须交付以下七项，缺一项即本节不闭合：
-   (a) 桩入口及完整相关指令摘录：`bd_setFrame:` 方法体全范围（`0x100007300–0x10000734c`）逐条指令原文（含指令地址），以及尾调桩 `0x10646aac0` 的入口指令摘录；不得只给“76 字节桩”的形态描述。
-   (b) x0、x1 等关键寄存器在调用前后的数据流：桩入口时 x0（self）与 x1（selector）的来源；`bl 0x10646a240` 前后 x0/x1 是否被重设；`b 0x10646aac0` 跳转时 x0/x1 各自的值与来源；逐条指令写清寄存器写读。
-   (c) selector 引用的原始内容及其对应关系：桩 `0x10646aac0` 的 selref 原文、`bd_updateViewVisible` selector 字符串原文、引用地址与方法体的对应关系。
-   (d) 派发目标的实际机制：明确写出是 objc_msgSend、直接调用原实现，还是其他明确机制，并给出判定依据；不得写“可能是 objc_msgSend”而不给依据。
-   (e) 递归排除：若声称不是递归派发，必须给出能排除递归的指令级证据——例如 x1 在跳转前已被重设为另一 selector 的指令原文，或桩目标不是 objc_msgSend 的直接证据；若证据不足以排除递归，**必须如实写“递归可能性未排除”**，不得写“已排除递归”或把递归问题留空。
-   (f) 桩目标地址 / IMP 解析：尾调桩 `0x10646aac0` 的实际入口地址及完整相关指令；若经过 stub、GOT、间接跳转或指针认证，逐层给出解析过程；给出最终目标地址；若声称目标是原始实现，必须提供原始 IMP 的可复核地址来源和映射依据；若目标是 objc_msgSend，必须明确给出实际调用指令和寄存器状态；不许只凭符号名或反汇编器标签认定派发目标。
-   (g) 调用前 x0/x1 来源及接收者方法解析：x0 是什么对象、来自哪个寄存器传递或加载路径；x1 是从入参保留、重新加载，还是被其他指令覆盖；如果 x1 仍是 `bd_setFrame:`，还要判断 x0 的动态类及该类对此 selector 的实际解析结果；只有证明该接收者的 `bd_setFrame:` 不会重新落入同一桩 / 同一 hook 派发路径，才可声称排除了递归。
-2.5 摘录存进 `results/rev28-1-disasm/`（按方法分文件，文件名含类名、selector 与 IMP 地址，例如 `BDNearbyMakeFriendsSubPageController-synchronizeTopHeaderWithHeight-0x100030530.txt`）；每个文件含完整方法范围、逐条指令原文（含指令地址）、关键寄存器数据流注释；主报告引用摘录时写文件名与行号。
-2.6 若取不到完整摘录：明确标记“静态未闭合”，不得用运行时值替代方法级静态证明；最终报告必须保留“运行时调用已确认、静态派发机制未闭合”的限定（如适用），不得把“桩长 76 字节、形态像 thunk”写成“派发机制已证实”。
+2.1 `synchronizeTopHeaderWithHeight:` 的 SYNC enter 时置位 insideChain 并绑定本次 seq；SYNC exit 时清零。嵌套调用用深度计数，只有最外层 exit 才清零；insideChain 只对与 SYNC enter 同一线程的 `setHeight:` 有效。
+2.2 窗口外的 `setHeight:` 记 `insideChain=0` 且不带 seq（seq 记 0 或省略，二选一并在报告写明）；窗口内的记 `insideChain=1` 并带所绑定的 SYNC seq。
+2.3 成组判读规则同原任务书 §3.3 口径：`insideChain=1` 且 h 与该次 synchronize 传入高度相等才成组；异常样本（时序对不上、对象对不上、h 不等、窗口外样本）单列、不过滤、不得拼进链里。
+2.4 报告须给出日志字段定义（SYNC / SETHEIGHT 每行字段含义）与成组判读规则原文，并说明清零逻辑在源码哪一处（文件与函数名），供验收核对 F2 已修。
 
-## §3 步骤 2——最小只读探针（仅在步骤 0 确认缺项后；只采不修）
+## §3 修正要求三：synchronize 不变、bd_setFrame: 继续停装、报告三处更正
 
-3.1 探针范围（只 hook 以下三个方法，超出即越界）：
-- `-[BDNearbyMakeFriendsSubPageController synchronizeTopHeaderWithHeight:]`：入口 + 返回双点记录。记录：self 地址（控制器实例）、调用时刻、线程、传入的高度值（d0）、调用深度或可关联的调用 ID。
-- `-[BDNearbyHeaderView setHeight:]`（按 §2.1/§2.2 核实的实际接收者类型与分类归属安装；若静态核实未完成，探针安装前须先按 §3.2 核对实际编码，编码对不上即停，不得凭“方法存在”硬装）：入口 + 返回双点记录。记录：self 地址（实际接收者）、调用时刻、线程、传入的高度值、调用深度或可关联的调用 ID。
-- `bd_setFrame:`（按 §2.3 核实的实际桩地址与 selector 安装）：入口 + 返回双点记录。记录：self 地址、调用时刻、线程、传入的 frame 值（CGRect 四个分量）、调用深度或可关联的调用 ID。
-- **同对象同周期成组**：三步记录必须绑定在同一次 `synchronizeTopHeaderWithHeight:` 调用周期内——`setHeight:` 与 `bd_setFrame:` 的调用须落在该次 synchronize 调用的 enter/exit 窗口内，且三步的对象地址须能关联（页面控制器实例、高度生产链调用对象、header 对象、`setHeight:` 的实际接收者、对应的页面切换阶段）；对象地址发生变化时，必须记录对象生命周期或新旧对象关系，**不得把不同实例的日志拼成同一条调用链**。禁止把不同对象、不同时间点的数据拼成一条应用链。
-- **bd_setFrame: 方法归属与 hook 范围核对（第九轮裁决 (a)，位于 §3 探针范围）**：安装该 hook 前，须先证明实际 owner、继承/分类派发范围、安装后影响范围——若它是挂在 UIView 等通用类上的分类方法，hook 入口本身可能覆盖大量无关对象，不能仅凭“只记录目标对象”就认为没有扩大 hook 范围；若无法证明范围可控，按 §6 停止条件（第 6 条：需要扩大到通用 UIKit 方法、全局布局 hook 或其他无关业务页面）停止该 hook，不得为完成运行时链条突破通用 UIKit 方法限制。
-3.2 安装编码核对（PB2 教训，逐方法执行）：安装前先核对每个方法的实际编码与 objc_meta 记录是否一致，记录预期编码、实际编码与 `sim_match`；`sim_match=0` 即明确停止该方法的安装，不得强行 hook；安装失败的方法在报告里写明预期编码、实际编码与停止决定，不得写成“该方法不存在”或“该边已证伪”。安装行须逐条记录 `installed=1/0` 与原因，见 §7(5)。
-3.3 探针铁律（沿用历轮探针铁律，违反即验收不通过）：新 hook 首行先记入口日志；入口日志为 0 时只查安装、不准改函数体；同一方法只装一套 hook；探针只采集，**不改返回值、不改调用顺序、不改布局行为、不改任何宿主或插件方法行为**；不得把探针改成修法（Minis 不得私自把任务书里的探针改成修法）；`BHLog` 格式 / 参数不匹配即致命；采样读输入数组，绝不把返回值当样本；不得在 UIKit cell 构建 / 更新路径内同步跑扫表，不得用 `visibleCells`；`heightForRow` 探针代码不得调用 `cellForRowAtIndexPath:`、`visibleCells` 或 cell 构建路径。
-3.4 构建与交付：代码在 Ai-TuTu `projects/bluedhush/`（基线见卷首实际 HEAD）；Minis 在 Altare 沙箱编译（`-j1` / `-j2`，按 cgroup 真配额防 OOM，clang 18.1.3）；聊天闪修法 CHAT-FIX-A1..A5 不动，冻结文件（`BHChatLiveFix.m`、`BHFlex.m`、`BHRemove*.m`、`BHSettings*`）不动；三件套归档 TanTa `bluedhush-exchange/builds/`（覆盖式命名，不带版本号），本地存档保留带版本号的原文件；构建清单写明 dylib 内新 build tag `074R28A1` 出现次数、旧 tag（`074R27P1B`、`074R26M1`）出现 0 次、dylib 内 `109` 字面量出现 0 次（探针不得写死 109）；交付 Arue 时附详细步骤清单（大白话、点名具体 UI 元素：进身边页、等 3 秒、下拉刷新 2 次、进同城再回身边、左滑 3 次、身边 dump、导完整日志），**测完不要求他重装 REV22**（只闪退回滚时才提）。
-3.5 探针不是默认前置的重申：若步骤 0 审计证明全部缺项都不存在（即旧摘录与旧日志已能提供应用链证据），**本步骤整体跳过**，不编包、不装机，直接进入 §4 的闭合判定；跳过决定与审计依据写进主报告 §1。
+3.1 synchronize 安装保持不变：`-[BDNearbyMakeFriendsSubPageController synchronizeTopHeaderWithHeight:]`，日志标记 `R28.SYNC`，安装前编码核对照旧（预期 `v24@0:8d16`，结构比对、`sim_match`、`installed=1/0` 逐条记录）。
+3.2 `bd_setFrame:` 继续停装，理由照旧：owner 为通用类方向、影响面不可控，按原任务书 §3.1(a) 与 §6 第 6 条停止。日志中 `BDSETFRAME` 无行属预期，报告须明说这是停装的预期结果，不是漏采。
+3.3 报告不得再把 `owner_probe` 预期写成实测结果：本轮若真跑了 owner 探测，附原始日志行；没跑就写未跑。不得出现「owner_probe 显示……」而无原始日志行支撑的表述。
+3.4 报告文字修正三处，在修正轮结果报告中逐处更正并注明更正原报告哪一节：
+   - 原报告 §2.2「闭合」：二选一并说明理由——降为部分闭合；或补两桩（`0x106622540`、`0x1064da6c0`）selref 原文（引用地址、selref 槽内容、selector 字符串原文）后维持闭合。
+   - `owner_probe` 表述（原报告 §3.1）：按 §3.3 更正，注明原表述无运行时证据。
+   - `bd_setFrame:` 编码一致性表述（原报告 §4 第 2 项、§5）：更正为「与 P1 §9 断言一致（objc_meta 实测 0 行）」，不得再写「与 objc_meta 一致」。
 
-## §4 闭合标准（全部满足才算本项闭合）
+## §4 修正要求四：P1-B 旧探针本轮停用、安装清单如实
 
-1. 每一步（synchronize → setHeight: → bd_setFrame:）都有可复核的静态证据（反汇编摘录原文、元数据摘录、selref 原文）或同一调用周期内的运行时证据（enter/exit 对、对象地址、传入值）；只给结论文字、不给关键指令和数据流的项，按不通过处理。**静态证据与运行时证据区分（第九轮裁决 (a)）**：静态摘录只证指令 / selector 关系，同周期 enter/exit 才证运行时发生，不得拼接后称每一步都已运行时确认。
-2. 三个方法的编码逐项与 objc_meta 交叉核对，逐项写出一致或不一致；编码对不上的项不得写成“已确认”。
-3. 尾调 selector 与派发机制有书面解释，不留“断言”项；§2.4 的七项（a)–(g) 全部交付，或未交付项明确标“未闭合”并写清缺什么。
-4. `setHeight:` 接收者属性类型与 ImageCorner 分类归属分别证明，各有元数据摘录原文；不得把“方法存在”替代“接收者类型已确认”，不得把分类文件中的同名方法直接认定为本次调用目标。
-5. 递归反证有明确结论：或是指令级证据排除递归，或是如实写“递归可能性未排除”；不得留空、不得含糊。**递归闭合判定硬规则（第九轮裁决 (b)）**：递归可能性未排除 = 该子项不通过、整条链最多部分闭合；不得用“未观察到递归调用”替代静态排除；不得用运行时没有崩溃作为排除递归的证据。
-6. **任何一处只能推测，整条应用链只能标记为“部分闭合”**，不得写成“应用链已闭合”。
-7. 运行时调用时序、传入高度值、对象同一性有逐组表；异常样本（时序对不上、对象对不上、传入值异常）不得过滤，必须列出。
+4.1 P1-B 旧探针 hook 本轮停用：`BHProbeRev27P1B` 安装入口只记 inactive 日志（参照 R26M 的 `#if 0` 处置，源码保留不删）；REV28 段的安装不得挂在被停用的 P1-B 安装路径末尾，须有独立安装入口，确保停用旧探针不连带停掉本轮两个 hook。
+4.2 新 build 日志中旧 tag `074R27P1B` 行数为 0；boot 行与 inactive 行若含旧 tag 字样，须单独注明并计数，不得混报为 0。报告给出计数方法（按什么字符串数、数的是日志还是 dylib）。
+4.3 报告如实列明本 build 全部 active hook 清单（探针 active 应只有 SYNC 与 SETHEIGHT 两处，`bd_setFrame:` 停装、P1-B 旧 14 个 inactive 逐条列明），与报告自查表一致；不许再写「只装两个」而实际更多。既有插件功能 hook（CHAT-FIX-A1..A5 等）与探针 hook 分开列，注明未改动。
+4.4 冻结文件 `BHChatLiveFix.m` / `BHFlex.m` / `BHRemove*.m` / `BHSettings*` 相对基线 diff 为空，报告给出 diff 核对结果；新写/改动的探针源码无 `109` 字面量（既有 `[BHRemove] y109` 诊断串不在此列，报告如实披露 dylib 内计数与来源，不得隐瞒）。
+4.5 聊天回归只引用唯一表（路径 `~/workspace/goals/bluedhush/hidden_files/chat-regression-coverage-table.md`，SHA-256 `bdea0583fee5212cd658800e9b800fdcb29729ec188d5a1d38fd7b4e059d5fc1`），不复制内容、不写「本轮未闪」、不写「聊天回归已完整覆盖」；A1/A2 零调用是覆盖缺口的口径保留。
 
-## §5 禁止事项
+## §5 构建与交付
 
-1. **§6.12 重申（M4 教训，逐条写死）**：只允许报告观测事实、公式和证据缺口；**禁止提出、比较、推荐具体修法落点**；禁止把“供父侧参考”作为越过任务边界的理由；修法审批必须由父侧单独裁决。P1 报告 §12.2 写“修法落点（供父侧参考，本轮不实现）”已记录为违规——本轮报告再出现同类表述即验收不通过。
-2. 不改任何一步的返回值或传入值；不以 `bd_setFrame:` 或 `synchronizeTopHeaderWithHeight:` 为名义做提前高度门控实验。
-3. 不写修法代码，不定修法落点；不把本项变成修法前置试改轮；不直接把 totalHeight getter 返回值改成 168；不减 109，不将 277 改为 168。
-4. 不碰 `bd_statusBar_H` 的共享实现：本阶段只记录和验证当前生产链实际调用的 BDUIDefine 实现，不修改、不替换、不拦截该方法；不得拿 BDCoreUtil 的同名实现作为替代证据；将来任何方案若拟修改它，必须先完成独立隔离分析（两个类的 IMP 与实现身份、全部调用者及调用场景、身边页与非身边页覆盖、59.0/44.0 分支触发条件、其他页面/组件/插件依赖、能否用具体业务 selector 或目标对象门控避免全局影响），无法证明影响范围可控即停止该方向。
-5. 不重采已闭合的 48 组公式样本；不追查“第一次写 101 的原因”；不重新调查已闭合的槽位归属（`_switchTopHeight` / `_totalHeight`）。
-6. 不编超出 §3.1 范围的探针；不扩成大而全快照；不重采 TopFix 四边约束，不采 TopFix 全部后代约束树。
-7. 不采 FLEX 手工点击；不要求 Arue 手工打开 FLEX 查约束；不把 FLEX 手工点击作为默认交付方式。
-8. 不要求每轮测完重装 REV22（只在闪退回滚时讨论回滚）。
-9. 不得凭 `objc_meta` 表反查偏移或反查 IMP（该表无 IMP 地址、无文件偏移，见 §2.6）。
-10. 不得把未确认的调用边写成已确认；不得把“未确认”写成“已证伪”或“边不存在”；不得把“本轮未触发”等同于“边不存在”；不得把“分支结构已证实”写成“59.0 已全证实”；不得把“当前样本始终 59”写成“该方法恒为 59”；不得把“执行窗口包含”升级为“所有情况下都是直接调用”。
-11. 不碰 `instructions.md`、`HANDOFF.md`、`results/rev28-1-*` 以外的 TanTa 路径；不碰 `plan.md`；不把宿主二进制本身推上 TanTa（公开仓库）；不把二进制拷出沙箱；结果文件里只写 UUID / SHA-256 / 大小 / 指令摘录，不得贴二进制内容。
-12. 不把 H1 判死（见 §0.2）；不把五条未确认边的状态改写（见 §0.2）；不把修正附录的口径改写。
+5.1 构建：Altare 沙箱，命令固定为：
 
-## §6 停止条件（GPT 第六轮裁决原文，P1-B 继承，出现任一情况立即停止，不得自行改写任务范围）
+```
+make -j2 DEBUG=0 PACKAGE_VERSION=1.0.0-1 ARCHS=arm64
+```
+
+5.2 三件套归档 TanTa `bluedhush-exchange/builds/`（`BluedHush.deb` / `BluedHush.dylib` / `BluedHush.plist` 覆盖式不带版本号）；报告写明三件套大小、SHA-256、dylib 内新 tag `074R28A1F1` 出现次数、旧 tag（`074R27P1B`、`074R26M1`）出现次数。
+5.3 结果文件 `results/rev28-1-fix1-probe.md` 执行完立即推 GitHub 不等审查，报告写明 TanTa 推送 commit；源码提交 Ai-TuTu 并写明分支与 commit，合并 main 前后 HEAD 都写明。
+5.4 报告必须包含：§0 基线与二进制身份复核；§1 setHeight: 解析与安装证据（§1.4 全项）；§2 insideChain 窗口逻辑与字段定义；§3 三处表述更正（注明原报告节号）；§4 active hook 全清单与旧 tag 计数、冻结文件 diff 结果；§5 构建与三件套清单；§6 聊天回归唯一表引用；§7 真机清单（§7）；§8 自查表（与 §4 清单一致）。只写观测事实与证据缺口，禁止提出、比较、推荐修法落点。
+
+## §6 停止条件（沿用原任务书 §6 六条，出现任一立即停止，不得自行改写任务范围）
 
 1. 同一对象同一调用周期无法取得公式各输入项；
 2. `p_totalHeight` 的运行时值无法与静态公式对应；
 3. `bd_statusBar_H` 的实际分支与报告推断不一致；
 4. 发现存在未纳入的额外输入项或其他生产路径；
 5. 为取得证据必须修改宿主行为或改变方法返回值；
-6. 需要扩大到通用 UIKit 方法、全局布局 hook 或其他无关业务页面。
+6. 需要扩大到通用 UIKit 方法、全局布局 hook 或其他无关业务页面；
+7. **新增**：`setHeight:` 在 `BDNearbyHeaderView` 上解析不到 IMP 或编码不符 → 停装该 hook 并如实报告（写明解析结果与编码原文），不许改装其他类兜底。
 
-停止后只报告已取得的证据和具体阻塞项，不得猜一个来源交差，不得把“附近的方法”写进数据流结论。
+停止后只报告已取得的证据和具体阻塞项，不得猜一个来源交差。
 
-## §7 完成标准
+## §7 真机清单（沿用原报告 §9 九步，tag 与查找项更新）
 
-只有同时满足以下条件才算 REV28-1 完成：(1) 二进制身份复核全过且 UUID / SHA-256 / 大小已记录，代码基线为 Ai-TuTu origin/main 实际 HEAD `590b091f…`；(2) 步骤 0 审计已交付（逐项回答 §1.3，缺项清单明确，探针授权有据）；(3) `setHeight:` 接收者属性类型与 ImageCorner 分类归属分别证明，各有元数据摘录原文（或已明确标“未闭合”并写清缺什么）；(4) `bd_setFrame:` 尾调 selector 有 dump 或 selref 原文，编码 `v48@0:8{CGRect=...}16` 已交叉核对；(5) 递归反证已回答（§2.4 七项全交付，或“递归可能性未排除”已如实记录）；(6) 探针安装编码逐方法核对，安装行逐条记录 `installed=1/0` 与原因，安装失败已明确停止、未强行 hook；(7) 运行时三步调用时序、传入高度值、对象同一性已交付（同对象同周期成组表，异常样本全列）；(8) 每条结论的证据来源已标注（本侧复核 / Minis 静态分析 / 运行时日志 / 尚未确认）；(9) 结果文件已推 GitHub 并写明推送 commit；(10) 零修法代码、零修法落点表述、零行为修改。
-本任务不授权修法，不授权超出 §3.1 的探针，不授权生成最终产品版，不授权起草修法设计方案。
+探针只采集不修，白块仍 277 属正常；覆盖安装，不卸载 Blued、不卸载 FLEXTest，测完不要求重装 REV22（只闪退回滚时才提）。九步：
 
-## §8 交付（结果文件立即推 GitHub，不等审查）
+1. 覆盖安装三件套（`BluedHush.deb` / `BluedHush.dylib` / `BluedHush.plist`）；
+2. 打开 Blued，确认插件悬浮球出现；
+3. 进「身边」页，等 3 秒；
+4. 下拉刷新 2 次；
+5. 点进同城页，等 3 秒；
+6. 回到身边页，等 3 秒；
+7. 在身边页左滑 3 次（每次滑完等 1 秒）；
+8. 做一次身边 dump；
+9. 导出完整日志发回。
 
-8.1 主报告 `results/rev28-1-appchain.md`，必须包含：§0 二进制身份复核结果（含代码基线实际 HEAD）与本轮基线核对记录；§1 步骤 0 审计结论与缺项清单；§2 静态补证（`setHeight:` 接收者类型、ImageCorner 分类归属、`bd_setFrame:` 尾调 selector 与编码、递归反证七项）；§3 运行时三步调用证据（同对象同周期成组表，异常样本全列）；§4 闭合判定表（按 §4 七项逐项写“闭合 / 部分闭合 / 未闭合”并给证据定位）；§5 每条结论的证据来源标注；§6 聊天回归覆盖表（见 8.4）；§7 下一步建议（只写证据缺口与后续调查方向，不得写修法落点）。
-8.2 反汇编摘录附件 `results/rev28-1-disasm/`：按方法分文件，文件名含类名、selector 与 IMP 地址（例如 `BDNearbyMakeFriendsSubPageController-synchronizeTopHeaderWithHeight-0x100030530.txt`）；每个文件含完整方法范围、逐条指令原文（含指令地址）、关键寄存器数据流注释；主报告引用摘录时写文件名与行号。
-8.3 主报告与附件的数字必须自洽：引用的每个 IMP 地址、指令地址、偏移都必须与 §0 / §2 原文逐字一致，不得转抄错；不得把“数值巧合”写成已定位的来源；不得把“桩长 76 字节、形态像 thunk”写成“派发机制已证实”。
-8.4 聊天回归覆盖表（仅汇总已有证据，不新开聊天调查——第八轮裁决 (d) 第 1 项；第九轮裁决 (f)：三份任务书不再各自维护完整表格副本，改为引用唯一表）：唯一表路径
+日志查找项：boot 行 `build=074R28A1F1`；`R28.SYNC` 行；`R28.SETHEIGHT` 行且 recv 类名为 `BDNearbyHeaderView`；`insideChain` 字段（窗口内 1 带 seq、窗口外 0 不带 seq）；`BDSETFRAME` 无行属预期（停装）；旧 tag `074R27P1B` 行数为 0（boot/inactive 行除外须注明）。
 
-```
-~/workspace/goals/bluedhush/hidden_files/chat-regression-coverage-table.md
-```
+## §8 铁律
 
-SHA-256：bdea0583fee5212cd658800e9b800fdcb29729ec188d5a1d38fd7b4e059d5fc1。唯一表以 REV23F1 和 P1-B 既有证据为依据，明确 A1–A5 的安装、入口日志、触发、已验证结果、未覆盖原因和风险；本项报告引用该表，不得在任务书或主报告里另行维护可独立修改的重复副本。必须保留的结论：A4、A5 已有起效证据；A1、A2 零调用是覆盖缺口，不是已证实功能失效；P1-B 无法判断聊天闪是否发生；不得新增“本轮未闪”结论；不得写“聊天回归已完整覆盖”。
-8.5 执行完结果文件立即推 GitHub（主报告 + `rev28-1-disasm/` 全部附件），不等 GPT 审过才推。结果文件必须写明 TanTa 推送 commit、二进制 UUID / SHA-256 / 大小、代码基线实际 HEAD。
-8.6 探针包若编出：三件套归档 `bluedhush-exchange/builds/`（覆盖式命名，不带版本号）；构建清单写明 dylib 内新 build tag `074R28A1` 出现次数、旧 tag 出现 0 次、dylib 内 `109` 字面量出现 0 次。
-
-## §9 下一步
-
-REV28-1 结果交父侧审查 + GPT 下一轮裁决。父侧根据应用链闭合情况决定是否进入 REV28 第 2、3 项任务书的执行、是否满足修法设计方案起草送审的前置门槛（第八轮裁决 (c)）。不得自行进入修法设计起草、修法实现轮。
-
-## §10 铁律
-
-- 只读定点：只采 §3.1 的量，不改返回值、不改调用顺序、不改布局、不猜来源、不猜接收者。
-- 同刻成组：同一对象、同一调用周期的数据才能拼成一条应用链；不同对象、不同时间点的数据拼链即验收不通过；对象地址变化时须记录生命周期或新旧对象关系。
-- 异常样本不过滤：时序对不上、对象对不上、传入值异常的样本必须列出，不得只报通过样本。
-- 证据等级分开写：静态摘录已证实 ≠ 派发机制已证实 ≠ 运行时调用已证实 ≠ 应用链已闭合；四种状态不得混写；任何一处只能推测，整条链只能标记为“部分闭合”。
-- 目标高度只写 168pt（277−109）；A 态与 B 态的实测数值不许写成目标高度。
-- **跨任务共同纪律（第九轮裁决文末“跨任务执行风险：重复 hook”）**：不同 REV28 build 不得同时安装、同时运行；每份单独执行时先确认当前运行的探针版本，确保同一宿主方法没有同时安装两套 hook；不得为共用采样批次把多个 build 的重复 hook 叠加；若确实要共用一次采样，须先有一份经过批准的统一探针设计（每个宿主方法只有一套 hook），再分别输出独立证据表与独立验收结论，否则按各自 build 分开采样，不得把两轮日志描述成同一批次。本项与 REV28-2、REV28-3、REV28-4 共用方法（`synchronizeTopHeaderWithHeight:`、`setHeight:`、`bd_setFrame:` 等）时同样适用。
+- 只读定点：只采本任务书 §1–§3 的量，不改返回值、不改调用顺序、不改布局、不猜接收者、不猜宿主类。
+- 同一方法只装一套 hook；新 hook 首行先记入口日志；入口日志为 0 时只查安装、不准改函数体；`BHLog` 格式/参数不匹配即致命。
+- 同刻成组：同一对象、同一调用周期的数据才能拼成一条链；异常样本不过滤。
+- 跨任务纪律：本 build 不得与 REV28-2/3/4 的 build 同时安装、同时运行；执行前确认当前运行的探针版本，确保同一宿主方法没有两套 hook；不得为共用采样批次叠加重复 hook。
+- 证据等级分开写：静态已证实 ≠ 运行时已证实 ≠ 整链闭合；递归可能性未排除，整链维持部分闭合，不得因本轮探针修好就升级闭合判定。
+- 本任务不授权修法、不授权修法落点、不授权超出 §1–§3 的探针；结果交父侧独立验收，0 fatal 才发 Arue 真机跑。
