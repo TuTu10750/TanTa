@@ -220,7 +220,7 @@ git diff --stat b31dd517 -- projects/bluedhush/{BHChatLiveFix.m,BHFlex.m,BHRemov
 | Ai-TuTu 分支提交 | `rev28f1` → `c08a6e4` |
 | 合并 main 前 HEAD | `b31dd517bf88f4ebf501a551dbcf8ffc7330524f` |
 | 合并 main 后 HEAD | `e3d89ecf3e772e21470e3085d9e4b1355a25bfdf` |
-| TanTa 推送 commit | 见下方推送记录 |
+| TanTa 推送 commit | `0052d47` |
 
 ## §10 证据缺口（不写修法落点）
 
