@@ -1,0 +1,77 @@
+# bd_setFrame: 尾调桩逐层解析（递归反证 §2.4）
+
+## 1) bd_setFrame: 方法体 0x100007300-0x10000734c（76 字节，0x4c）
+
+/root/ipa26/Payload/Blued.app/Blued:	file format mach-o arm64
+
+Disassembly of section __TEXT,__text:
+
+0000000100004000 <__text>:
+100007300: a9be4ff4    	stp	x20, x19, [sp, #-0x20]!
+100007304: a9017bfd    	stp	x29, x30, [sp, #0x10]
+100007308: 910043fd    	add	x29, sp, #0x10
+10000730c: aa0003f3    	mov	x19, x0
+100007310: 1e602000    	fcmp	d0, d0
+100007314: 9e6703e4    	fmov	d4, xzr
+100007318: 1e647c00    	fcsel	d0, d0, d4, vc
+10000731c: 1e612020    	fcmp	d1, d1
+100007320: 1e647c21    	fcsel	d1, d1, d4, vc
+100007324: 1e622040    	fcmp	d2, d2
+100007328: 1e647c42    	fcsel	d2, d2, d4, vc
+10000732c: 1e632060    	fcmp	d3, d3
+100007330: 1e647c63    	fcsel	d3, d3, d4, vc
+100007334: 95918bc3    	bl	0x10646a240 <dyld_stub_binder+0x10646a240>
+100007338: aa1303e0    	mov	x0, x19
+10000733c: a9417bfd    	ldp	x29, x30, [sp, #0x10]
+100007340: a8c24ff4    	ldp	x20, x19, [sp], #0x20
+100007344: 15918ddf    	b	0x10646aac0 <dyld_stub_binder+0x10646aac0>
+100007348: d65f03c0    	ret
+
+逐条寄存器说明（人工注释）：
+  0x10000730c mov  x19,x0        ; x19 = 入参 x0 = self（接收者）
+  0x100007310 fcmp d0,d0         ; NaN 判定（CGRect.origin.x）
+  0x100007314 fmov d4,xzr        ; d4 = 0.0
+  0x100007318 fcsel d0,d0,d4,vc  ; d0 = (d0==d0)?d0:0
+  0x10000731c-0x100007330        ; d1/d2/d3 同型 NaN->0
+  0x100007334 bl   0x10646a240   ; 此处 x0=self，x1=**入参 x1（仍是 bd_setFrame: 的 selector）**
+  0x100007338 mov  x0,x19        ; 重设 x0 = self（从 x19 恢复）
+  0x10000733c-0x100007340        ; 恢复 x29/x30、x20/x19
+  0x100007344 b    0x10646aac0   ; 尾跳：x0=self，x1 仍为入参 x1（**未被任何指令覆盖**）
+  0x100007348 ret                ; 死代码（b 是无条件跳转，控制流不回此处）
+
+## 2) 桩 0x10646a240（bl 目标）
+
+/root/ipa26/Payload/Blued.app/Blued:	file format mach-o arm64
+
+Disassembly of section __TEXT,__objc_stubs:
+
+0000000106428b20 <__objc_stubs>:
+10646a240: 90013b01    	adrp	x1, 0x108bca000 <dyld_stub_binder+0x108bca000>
+10646a244: f946a821    	ldr	x1, [x1, #0xd50]
+10646a248: f000b010    	adrp	x16, 0x107a6d000 <dyld_stub_binder+0x107a6d000>
+10646a24c: f9416a10    	ldr	x16, [x16, #0x2d0]
+10646a250: d61f0200    	br	x16
+
+解码：slot=0x108bcad50  selref_content=0x10703227b  selector="bd_setFrame:"  x16_load_ok=True
+
+## 3) 桩 0x10646aac0（尾跳目标）
+
+/root/ipa26/Payload/Blued.app/Blued:	file format mach-o arm64
+
+Disassembly of section __TEXT,__objc_stubs:
+
+0000000106428b20 <__objc_stubs>:
+10646aac0: 90013b01    	adrp	x1, 0x108bca000 <dyld_stub_binder+0x108bca000>
+10646aac4: f947d021    	ldr	x1, [x1, #0xfa0]
+10646aac8: f000b010    	adrp	x16, 0x107a6d000 <dyld_stub_binder+0x107a6d000>
+10646aacc: f9416a10    	ldr	x16, [x16, #0x2d0]
+10646aad0: d61f0200    	br	x16
+
+解码：slot=0x108bcafa0  selref_content=0x107032c79  selector="bd_updateViewVisible"  x16_load_ok=True
+
+## 4) 两个桩的 x16 槽内容（GOT/Lazy 槽）
+x16 slot 0x107a6d2d0 文件内值 = 0x0（未绑定；由 dyld bind 在运行时填入 objc_msgSend 实现地址）
+
+## 5) selector 字符串原文（__objc_methname）
+  0x10703227b: "bd_setFrame:"  首字节=0x62
+  0x107032c79: "bd_updateViewVisible"  首字节=0x62

@@ -1,0 +1,25 @@
+
+/root/ipa26/Payload/Blued.app/Blued:	file format mach-o arm64
+
+Disassembly of section __TEXT,__text:
+
+0000000100004000 <__text>:
+10192cf94: a9bf7bfd    	stp	x29, x30, [sp, #-0x10]!
+10192cf98: 910003fd    	mov	x29, sp
+10192cf9c: 952eb5c9    	bl	0x1064da6c0 <dyld_stub_binder+0x1064da6c0>
+10192cfa0: 1e604060    	fmov	d0, d3
+10192cfa4: a8c17bfd    	ldp	x29, x30, [sp], #0x10
+10192cfa8: d65f03c0    	ret
+10192cfac: 6dbd23e9    	stp	d9, d8, [sp, #-0x30]!
+10192cfb0: a9014ff4    	stp	x20, x19, [sp, #0x10]
+10192cfb4: a9027bfd    	stp	x29, x30, [sp, #0x20]
+10192cfb8: 910083fd    	add	x29, sp, #0x20
+10192cfbc: 1e604008    	fmov	d8, d0
+10192cfc0: aa0003f3    	mov	x19, x0
+10192cfc4: 952eb5bf    	bl	0x1064da6c0 <dyld_stub_binder+0x1064da6c0>
+10192cfc8: aa1303e0    	mov	x0, x19
+10192cfcc: 1e604103    	fmov	d3, d8
+10192cfd0: a9427bfd    	ldp	x29, x30, [sp, #0x20]
+10192cfd4: a9414ff4    	ldp	x20, x19, [sp, #0x10]
+10192cfd8: 6cc323e9    	ldp	d9, d8, [sp], #0x30
+10192cfdc: 1533b439    	b	0x10661a0c0 <dyld_stub_binder+0x10661a0c0>

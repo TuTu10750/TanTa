@@ -1,0 +1,218 @@
+# llvm-objdump --macho --objc-meta-data 等价导出（本脚本按 Mach-O 结构逐项读出）
+# binary: /root/ipa26/Payload/Blued.app/Blued  sha256 fa5d65e27e599316f6a2a6f2e32d4c57cab890f987c26384549ce8fd67764561
+
+## __objc_classlist (14839 entries) @0x107f25098
+
+CLASS BDNearbyTopFixView  class_ptr=0x108d1c5c0  ro=0x108050a08
+  baseProperties @0x108050530 entsize=16 count=77
+    [  0] entry=0x108050538 name=0x10727ab9f tableView                          attributes=0x106dc9788 T@"UITableView",&,N,V_tableView
+    [  1] entry=0x108050548 name=0x1070a12f9 footerView                         attributes=0x106f14c8a T@"UIView",&,N,V_footerView
+    [  2] entry=0x108050558 name=0x10727a22b tabSwitchView                      attributes=0x106e771e0 T@"BDTabSwitchView",&,N,V_tabSwitchView
+    [  3] entry=0x108050568 name=0x10712918e nowTabSwitchView                   attributes=0x106f2523d T@"_TtC5Blued21BDNearByTabSwitchView",&,N,V_nowTabSwitchView
+    [  4] entry=0x108050578 name=0x106e88ed5 haveNow                            attributes=0x106f36a64 TB,N,V_haveNow
+    [  5] entry=0x108050588 name=0x1070f5d92 isSuspendMenu                      attributes=0x106f3f350 TB,N,V_isSuspendMenu
+    [  6] entry=0x108050598 name=0x107076c45 dataList                           attributes=0x106ea5fbc T@"NSMutableArray",&,N,V_dataList
+    [  7] entry=0x1080505a8 name=0x107041ee4 callEntryView                      attributes=0x106defb2f T@"BDNearbyTopCallEntryView",&,N,V_callEntryView
+    [  8] entry=0x1080505b8 name=0x1070288f3 atTheMomentViewWidth               attributes=0x106f53cac Td,N,V_atTheMomentViewWidth
+    [  9] entry=0x1080505c8 name=0x107028929 atTheMomentView_V2_Width_Constraint attributes=0x106e07281 T@"MASConstraint",&,N,V_atTheMomentView_V2_Width_Constraint
+    [ 10] entry=0x1080505d8 name=0x107028908 atTheMomentView_V2_TopConstraint   attributes=0x106e8bb1b T@"MASConstraint",&,N,V_atTheMomentView_V2_TopConstraint
+    [ 11] entry=0x1080505e8 name=0x1070a1226 footerContentView                  attributes=0x106f14c67 T@"UIView",&,N,V_footerContentView
+    [ 12] entry=0x1080505f8 name=0x106e9cdaf refreshMarkView                    attributes=0x106f16f0b T@"UIView",&,N,V_refreshMarkView
+    [ 13] entry=0x108050608 name=0x107012ef5 activityView                       attributes=0x106eebb5d T@"UIActivityIndicatorView",&,N,V_activityView
+    [ 14] entry=0x108050618 name=0x106df48ba callPopoverView                    attributes=0x106e77827 T@"BDTipsView",&,N,V_callPopoverView
+    [ 15] entry=0x108050628 name=0x10704222b callPopoverTimer                   attributes=0x106edd6d3 T@"NSTimer",&,N,V_callPopoverTimer
+    [ 16] entry=0x108050638 name=0x10715e615 placeMarkView                      attributes=0x106def90a T@"BDNearbyPlaceMarkView",&,N,V_placeMarkView
+    [ 17] entry=0x108050648 name=0x1070ca314 headerView                         attributes=0x106f15195 T@"UIView",&,N,V_headerView
+    [ 18] entry=0x108050658 name=0x10703f389 cCallBubbleInfoForRequestModel     attributes=0x106e6bfa2 T@"BDCallBubbleInfoForRequestModel",&,N,V_cCallBubbleInfoForRequestModel
+    [ 19] entry=0x108050668 name=0x10725f5dd showAtTheMomentTipsView            attributes=0x106f45228 TB,N,V_showAtTheMomentTipsView
+    [ 20] entry=0x108050678 name=0x1070288a1 atTheMomentTipsView                attributes=0x106e42391 T@"BDNearbyTopFixAtTheMomentTipsView",&,N,V_atTheMomentTipsView
+    [ 21] entry=0x108050688 name=0x1071116c7 mRealTipView                       attributes=0x106f24f48 T@"_TtC5Blued19BDNearbyRealTipView",&,N,V_mRealTipView
+    [ 22] entry=0x108050698 name=0x1071113f9 mMenuArray                         attributes=0x106e0b791 T@"NSArray",&,N,V_mMenuArray
+    [ 23] entry=0x1080506a8 name=0x106e947e2 nowView                            attributes=0x106f2527a T@"_TtC5Blued21BDNearbyTopFixNowView",&,N,V_nowView
+    [ 24] entry=0x1080506b8 name=0x10709c029 filterBtn                          attributes=0x106eed0d2 T@"UIButton",&,N,V_filterBtn
+    [ 25] entry=0x1080506c8 name=0x10709c330 filterLineView                     attributes=0x106dc9bf4 T@"UIView",&,N,V_filterLineView
+    [ 26] entry=0x1080506d8 name=0x1070f4e28 isShowNearbySortPopView            attributes=0x106f3e879 TB,N,V_isShowNearbySortPopView
+    [ 27] entry=0x1080506e8 name=0x1070288d6 atTheMomentViewTopConstraint       attributes=0x106e0723c T@"MASConstraint",&,N,V_atTheMomentViewTopConstraint
+    [ 28] entry=0x1080506f8 name=0x1070288b5 atTheMomentViewLeadingConstraint   attributes=0x106e8bad2 T@"MASConstraint",&,N,V_atTheMomentViewLeadingConstraint
+    [ 29] entry=0x108050708 name=0x107041b7c callChatModel                      attributes=0x106de786e T@"BDCallForChatModel",&,N,V_callChatModel
+    [ 30] entry=0x108050718 name=0x106df4889 callModuleToken                    attributes=0x106e2e420 T@"NSObject",&,N,V_callModuleToken
+    [ 31] entry=0x108050728 name=0x1070ee26f isFetchingCallChatUsers            attributes=0x106f39bfd TB,N,V_isFetchingCallChatUsers
+    [ 32] entry=0x108050738 name=0x1070efee3 isInCallChatUsersRefreshCycle      attributes=0x106f3b3e6 TB,N,V_isInCallChatUsersRefreshCycle
+    [ 33] entry=0x108050748 name=0x1070c8ad7 hasRequestedCallChatUsersInCurrentRefreshCycle attributes=0x106f36204 TB,N,V_hasRequestedCallChatUsersInCurrentRefreshCycle
+    [ 34] entry=0x108050758 name=0x1070ffc2e lastCallChatUsersRequestTimestamp  attributes=0x106f56be1 Td,N,V_lastCallChatUsersRequestTimestamp
+    [ 35] entry=0x108050768 name=0x1070c8722 hasPendingCallChatUsersRequest     attributes=0x106f35f84 TB,N,V_hasPendingCallChatUsersRequest
+    [ 36] entry=0x108050778 name=0x107118c3b menuView                           attributes=0x106f189bb T@"UIView",R,N
+    [ 37] entry=0x108050788 name=0x107197d97 searchBarView                      attributes=0x106e742c3 T@"BDNearbySearchBarView",&,N,V_searchBarView
+    [ 38] entry=0x108050798 name=0x1072861b0 totalHeight                        attributes=0x106f5c31d Td,R,N,V_totalHeight
+    [ 39] entry=0x1080507a8 name=0x106ebe561 switchTopHeight                    attributes=0x106f5c263 Td,R,N,V_switchTopHeight
+    [ 40] entry=0x1080507b8 name=0x10709e33a firstAds                           attributes=0x106e6a6c4 T@"BDAdsInfoForADXModel",&,N,V_firstAds
+    [ 41] entry=0x1080507c8 name=0x107199051 secondPriceAdModel                 attributes=0x106e76501 T@"BDSelfOrTemplateExpressAdModel",&,N,V_secondPriceAdModel
+    [ 42] entry=0x1080507d8 name=0x10711a227 midwaysList                        attributes=0x106e0f166 T@"NSArray",C,N,V_midwaysList
+    [ 43] entry=0x1080507e8 name=0x106e9c740 recommendModule                    attributes=0x106e7423b T@"BDNearbyRecommendModuleModel",&,N,V_recommendModule
+    [ 44] entry=0x1080507f8 name=0x107123cbb nearbySceneMatchingModelArray      attributes=0x106e0bd8b T@"NSArray",&,N,V_nearbySceneMatchingModelArray
+    [ 45] entry=0x108050808 name=0x107042064 callManager                        attributes=0x106e6c2f7 T@"BDCallStateManager",W,N,V_callManager
+    [ 46] entry=0x108050818 name=0x107074648 currentVC                          attributes=0x106f1e9bb T@"UIViewController",W,N,V_currentVC
+    [ 47] entry=0x108050828 name=0x1070f0908 isLiveShown                        attributes=0x106f3ba1b TB,N,V_isLiveShown
+    [ 48] entry=0x108050838 name=0x1070f37e9 isRefreshState                     attributes=0x106f3d776 TB,N,V_isRefreshState
+    [ 49] entry=0x108050848 name=0x10715e60b placeMark                          attributes=0x106def8d4 T@"BDNearbyPlaceMark",W,N,V_placeMark
+    [ 50] entry=0x108050858 name=0x1070ec63c isClickSignCloseBtn                attributes=0x106f38bd1 TB,N,V_isClickSignCloseBtn
+    [ 51] entry=0x108050868 name=0x107197c8f searchBarClickHandler              attributes=0x106e50068 T@?,C,N,V_searchBarClickHandler
+    [ 52] entry=0x108050878 name=0x10710ea29 lookAdvertisementHandler           attributes=0x106f2a968 T@?,C,N,V_lookAdvertisementHandler
+    [ 53] entry=0x108050888 name=0x107084367 dismissAdvertisementHander         attributes=0x106f28e34 T@?,C,N,V_dismissAdvertisementHander
+    [ 54] entry=0x108050898 name=0x10725eee3 showAdvertisementHandler           attributes=0x106f2c9b6 T@?,C,N,V_showAdvertisementHandler
+    [ 55] entry=0x1080508a8 name=0x106e3993c successLoadAdvertisementHandler    attributes=0x106f2cf47 T@?,C,N,V_successLoadAdvertisementHandler
+    [ 56] entry=0x1080508b8 name=0x107097a77 failLoadAdvertisementHandler       attributes=0x106f295da T@?,C,N,V_failLoadAdvertisementHandler
+    [ 57] entry=0x1080508c8 name=0x10704ff48 clickMidwayHandler                 attributes=0x106f27e57 T@?,C,N,V_clickMidwayHandler
+    [ 58] entry=0x1080508d8 name=0x107041ed3 callEntryHandler                   attributes=0x106f277a0 T@?,C,N,V_callEntryHandler
+    [ 59] entry=0x1080508e8 name=0x1070421cb callPopoverHandler                 attributes=0x106f277bb T@?,C,N,V_callPopoverHandler
+    [ 60] entry=0x1080508f8 name=0x107107b09 liveUserClickHandler               attributes=0x106f2a6f5 T@?,C,N,V_liveUserClickHandler
+    [ 61] entry=0x108050908 name=0x10710eb2c lookMoreLiveUsersHandler           attributes=0x106f2a9d7 T@?,C,N,V_lookMoreLiveUsersHandler
+    [ 62] entry=0x108050918 name=0x1070848f9 dismissPlaceMarkHander             attributes=0x106f28f1a T@?,C,N,V_dismissPlaceMarkHander
+    [ 63] entry=0x108050928 name=0x1070502f1 clickPlaceMarkHander               attributes=0x106f27e8d T@?,C,N,V_clickPlaceMarkHander
+    [ 64] entry=0x108050938 name=0x10715e661 placeShadowClickHandler            attributes=0x106f2b515 T@?,C,N,V_placeShadowClickHandler
+    [ 65] entry=0x108050948 name=0x10719a4c8 selectHandler                      attributes=0x106f2c526 T@?,C,N,V_selectHandler
+    [ 66] entry=0x108050958 name=0x10712907e nowOpenBlock                       attributes=0x106f2af5e T@?,C,N,V_nowOpenBlock
+    [ 67] entry=0x108050968 name=0x10708115f didGetRealSizeToRefreshHandler     attributes=0x106f28bc4 T@?,C,N,V_didGetRealSizeToRefreshHandler
+    [ 68] entry=0x108050978 name=0x107041b8a callChatModelFilterHandler         attributes=0x106f2777b T@?,C,N,V_callChatModelFilterHandler
+    [ 69] entry=0x108050988 name=0x1070134df adDismissed                        attributes=0x106f2fb5a TB,N,V_adDismissed
+    [ 70] entry=0x108050998 name=0x107080a27 didCloseAtTheMomentTipsViewRefreshHandler attributes=0x106f289c9 T@?,C,N,V_didCloseAtTheMomentTipsViewRefreshHandler
+    [ 71] entry=0x1080509a8 name=0x10717564d refreshBlock                       attributes=0x106f2bc66 T@?,C,N,V_refreshBlock
+    [ 72] entry=0x1080509b8 name=0x106ebbd7a showRealTipView                    attributes=0x106f457cc TB,N,V_showRealTipView
+    [ 73] entry=0x1080509c8 name=0x1070c962e hash                               attributes=0x106f4fe8c TQ,R
+    [ 74] entry=0x1080509d8 name=0x107276a08 superclass                         attributes=0x106e5d468 T#,R
+    [ 75] entry=0x1080509e8 name=0x10707e309 description                        attributes=0x106edb433 T@"NSString",R,C
+    [ 76] entry=0x1080509f8 name=0x107078e1c debugDescription                   attributes=0x106ec1fcc T@"NSString",?,R,C
+  ivars @0x10804fbe8 entsize=32 count=74
+    [ 16] entry=0x10804fdf0 name=0x107003230 _totalHeight         offset=0x30(48) type=0x1072b259c d
+    [ 17] entry=0x10804fe10 name=0x106ffd7e9 _switchTopHeight     offset=0x38(56) type=0x1072b259c d
+
+CLASS BDNearbyHeaderView  class_ptr=0x108d25d28  ro=0x1080873f0
+
+CLASS BDNearbyMakeFriendsSubPageController  class_ptr=0x108d25d50  ro=0x1080882c8
+  baseProperties @0x108086d70 entsize=16 count=97
+    [  0] entry=0x108086d78 name=0x1070a0195 floorsDownNumberForSingleList      attributes=0x106f65f33 Tq,N
+    [  1] entry=0x108086d88 name=0x10701c3c6 adxPreloadProcessLock              attributes=0x106e2fc71 T@"NSObject<OS_dispatch_semaphore>",&,N
+    [  2] entry=0x108086d98 name=0x107076c62 dataManager                        attributes=0x106e73f39 T@"BDNearbyMakeFriendsSubPageManager",&,N,V_dataManager
+    [  3] entry=0x108086da8 name=0x1070c82c5 hasLockedMapGuideTab               attributes=0x106f35de1 TB,N,V_hasLockedMapGuideTab
+    [  4] entry=0x108086db8 name=0x10708d429 emptyHeader                        attributes=0x106e73e0a T@"BDNearbyHeaderView",&,N,V_emptyHeader
+    [  5] entry=0x108086dc8 name=0x107125451 netWorkView                        attributes=0x106de86ae T@"BDDefaultMapView",&,N,V_netWorkView
+    [  6] entry=0x108086dd8 name=0x107284d80 tooMuchConditionView               attributes=0x106e73dc4 T@"BDNearbyGuyDefaultView",&,N,V_tooMuchConditionView
+    [  7] entry=0x108086de8 name=0x106e0b97b lessDataTipView                    attributes=0x106def563 T@"BDNearbyGuyTipView",&,N,V_lessDataTipView
+    [  8] entry=0x108086df8 name=0x1070f37f8 isRefreshUserDataFinished          attributes=0x106f3d78c TB,N,V_isRefreshUserDataFinished
+    [  9] entry=0x108086e08 name=0x1070f5525 isSortTypeChanged                  attributes=0x106f3ef2a TB,N,V_isSortTypeChanged
+    [ 10] entry=0x108086e18 name=0x10728c5f3 uidGridStr                         attributes=0x106eafe92 T@"NSMutableString",&,N,V_uidGridStr
+    [ 11] entry=0x108086e28 name=0x10728c60b uidListStr                         attributes=0x106e2b633 T@"NSMutableString",&,N,V_uidListStr
+    [ 12] entry=0x108086e38 name=0x107042618 callUidGridStr                     attributes=0x106eafe1a T@"NSMutableString",&,N,V_callUidGridStr
+    [ 13] entry=0x108086e48 name=0x107042627 callUidListStr                     attributes=0x106e2b5b6 T@"NSMutableString",&,N,V_callUidListStr
+    [ 14] entry=0x108086e58 name=0x1070befc1 gridJsonArr                        attributes=0x106ea6b1b T@"NSMutableArray",&,N,V_gridJsonArr
+    [ 15] entry=0x108086e68 name=0x1071053a2 listJsonArr                        attributes=0x106e22d7a T@"NSMutableArray",&,N,V_listJsonArr
+    [ 16] entry=0x108086e78 name=0x10728c5fe uidGridToRow                       attributes=0x106e16ec6 T@"NSIndexPath",&,N,V_uidGridToRow
+    [ 17] entry=0x108086e88 name=0x10728c616 uidListToRow                       attributes=0x106f75420 Tq,N,V_uidListToRow
+    [ 18] entry=0x108086e98 name=0x10701e44d allListToRow                       attributes=0x106f66d9f Tq,N,V_allListToRow
+    [ 19] entry=0x108086ea8 name=0x106e0427b hasMore                            attributes=0x106f35e90 TB,N,V_hasMore
+    [ 20] entry=0x108086eb8 name=0x1071255f0 networkBroken                      attributes=0x106f429eb TB,N,V_networkBroken
+    [ 21] entry=0x108086ec8 name=0x106e8cd46 isEmpty                            attributes=0x106f396f8 TB,N,V_isEmpty
+    [ 22] entry=0x108086ed8 name=0x107109f86 loadLive                           attributes=0x106e51f3c TB,N,V_loadLive
+    [ 23] entry=0x108086ee8 name=0x1070ee516 isFirstLoad                        attributes=0x106f39e80 TB,N,V_isFirstLoad
+    [ 24] entry=0x108086ef8 name=0x106e0877e isFirstLoadData                    attributes=0x106f39e93 TB,N,V_isFirstLoadData
+    [ 25] entry=0x108086f08 name=0x1070663f9 contentState                       attributes=0x106f4c453 TQ,N,V_contentState
+    [ 26] entry=0x108086f18 name=0x107076db9 dataRefreshCount                   attributes=0x106f695dd Tq,N,V_dataRefreshCount
+    [ 27] entry=0x108086f28 name=0x107176273 refreshTotalCount                  attributes=0x106f71985 Tq,N,V_refreshTotalCount
+    [ 28] entry=0x108086f38 name=0x107085b56 displayTotalUserCount              attributes=0x106f69cdb Tq,N,V_displayTotalUserCount
+    [ 29] entry=0x108086f48 name=0x107106d32 livePlayerManager                  attributes=0x106def65a T@"BDNearbyLivePlayManager",&,N,V_livePlayerManager
+    [ 30] entry=0x108086f58 name=0x107105b89 liveCell                           attributes=0x106f11bfc T@"UITableViewCell",W,N,V_liveCell
+    [ 31] entry=0x108086f68 name=0x1070f08be isLivePlaying                      attributes=0x106f3b9f4 TB,N,V_isLivePlaying
+    [ 32] entry=0x108086f78 name=0x10729b1ca upstairModel                       attributes=0x106defb9d T@"BDNearbyUpstairModel",&,N,V_upstairModel
+    [ 33] entry=0x108086f88 name=0x1070f6241 isThePopViewForNewUserToVIPHasDisplayed attributes=0x106f3f697 TB,N,V_isThePopViewForNewUserToVIPHasDisplayed
+    [ 34] entry=0x108086f98 name=0x106e03249 gridShowedArray                    attributes=0x106e2237e T@"NSMutableArray",&,N,V_gridShowedArray
+    [ 35] entry=0x108086fa8 name=0x106e0be1b listShowedArray                    attributes=0x106e22daf T@"NSMutableArray",&,N,V_listShowedArray
+    [ 36] entry=0x108086fb8 name=0x1070ef8e3 isHeaderLoad                       attributes=0x106f3b0f4 TB,N,V_isHeaderLoad
+    [ 37] entry=0x108086fc8 name=0x1070f1851 isNeedLoad                         attributes=0x106f3c5b1 TB,N,V_isNeedLoad
+    [ 38] entry=0x108086fd8 name=0x1070735fd currentOffset                      attributes=0x106f551d0 Td,N,V_currentOffset
+    [ 39] entry=0x108086fe8 name=0x10719653a scrollViewOffset                   attributes=0x106f59bc8 Td,N,V_scrollViewOffset
+    [ 40] entry=0x108086ff8 name=0x10708b3b2 dynamicNewCityView                 attributes=0x106f25966 T@"_TtC5Blued25BDDynamicNewCityAlertView",&,N,V_dynamicNewCityView
+    [ 41] entry=0x108087008 name=0x10703c6bf bubbleNewCityView                  attributes=0x106f2572e T@"_TtC5Blued24BDBubbleNewCityAlertView",&,N,V_bubbleNewCityView
+    [ 42] entry=0x108087018 name=0x107178c23 releaseNewCityView                 attributes=0x106f25a63 T@"_TtC5Blued25BDReleaseNewCityAlertView",&,N,V_releaseNewCityView
+    [ 43] entry=0x108087028 name=0x10711076d mBubbleAlertModel                  attributes=0x106e6ba29 T@"BDBubbleAlertModel",&,N,V_mBubbleAlertModel
+    [ 44] entry=0x108087038 name=0x1070f6976 isTwentyKMAway                     attributes=0x106f3f8c0 TB,N,V_isTwentyKMAway
+    [ 45] entry=0x108087048 name=0x106e94ccf oldCity                            attributes=0x106ebe048 T@"NSString",&,N,V_oldCity
+    [ 46] entry=0x108087058 name=0x10710017f lastLatitude                       attributes=0x106e45e4f T@"NSString",&,N,V_lastLatitude
+    [ 47] entry=0x108087068 name=0x107100288 lastLongtitude                     attributes=0x106e3877b T@"NSString",&,N,V_lastLongtitude
+    [ 48] entry=0x108087078 name=0x106e7e8cd currentLatitude                    attributes=0x106eba2ba T@"NSString",&,N,V_currentLatitude
+    [ 49] entry=0x108087088 name=0x107073190 currentLongtitude                  attributes=0x106e35bbe T@"NSString",&,N,V_currentLongtitude
+    [ 50] entry=0x108087098 name=0x10729ce68 userPayGuideModel                  attributes=0x106f25ba9 T@"_TtC5Blued28BDBubbleNewUserPayGuideModel",&,N,V_userPayGuideModel
+    [ 51] entry=0x1080870a8 name=0x1070d22c5 in_test_group                      attributes=0x106f3771d TB,N,V_in_test_group
+    [ 52] entry=0x1080870b8 name=0x1070ec7dd isColdLaunchToRefresh              attributes=0x106f38d13 TB,N,V_isColdLaunchToRefresh
+    [ 53] entry=0x1080870c8 name=0x1070f18cd isNeedRequestUpstairAfterColdLaunchLoading attributes=0x106f3c641 TB,N,V_isNeedRequestUpstairAfterColdLaunchLoading
+    [ 54] entry=0x1080870d8 name=0x107080dac didEndDisplayingCellSet            attributes=0x106eafdb6 T@"NSMutableSet",C,N,V_didEndDisplayingCellSet
+    [ 55] entry=0x1080870e8 name=0x1070f965b is_take_launch_cost                attributes=0x106f40c39 TB,N,V_is_take_launch_cost
+    [ 56] entry=0x1080870f8 name=0x1070923cd enterViewModel                     attributes=0x106f25cfd T@"_TtC5Blued32BDAudioLiveCardEntranceViewModel",&,N,V_enterViewModel
+    [ 57] entry=0x108087108 name=0x107077e52 datingCardView                     attributes=0x106f24917 T@"_TtC5Blued16BDDatingCardView",&,N,V_datingCardView
+    [ 58] entry=0x108087118 name=0x107175796 refreshCount                       attributes=0x106f71903 Tq,N,V_refreshCount
+    [ 59] entry=0x108087128 name=0x1070f17b1 isNeedDelayShowLocationAlert       attributes=0x106f3c531 TB,N,V_isNeedDelayShowLocationAlert
+    [ 60] entry=0x108087138 name=0x1070ee733 isFloatLayerAdShowFinished         attributes=0x106f3a094 TB,N,V_isFloatLayerAdShowFinished
+    [ 61] entry=0x108087148 name=0x10702970d audioEnterRequestCount             attributes=0x106f5e799 Ti,N,V_audioEnterRequestCount
+    [ 62] entry=0x108087158 name=0x1070f501b isShowUserInfoCompletionAlert      attributes=0x106f3eaa5 TB,N,V_isShowUserInfoCompletionAlert
+    [ 63] entry=0x108087168 name=0x107052731 coldLaunchLoadingView              attributes=0x106e6c96f T@"BDColdLaunchLoadingView",&,N,V_coldLaunchLoadingView
+    [ 64] entry=0x108087178 name=0x1070ec7c2 isColdLaunchLoadingVisible         attributes=0x106f38cf1 TB,N,V_isColdLaunchLoadingVisible
+    [ 65] entry=0x108087188 name=0x10705270a coldLaunchLoadingOriginalScrollEnabled attributes=0x106f319d8 TB,N,V_coldLaunchLoadingOriginalScrollEnabled
+    [ 66] entry=0x108087198 name=0x107081e14 didRetryShowColdLaunchLoading      attributes=0x106f32629 TB,N,V_didRetryShowColdLaunchLoading
+    [ 67] entry=0x1080871a8 name=0x1072772ec suppressRefreshHeaderCallbackOnce  attributes=0x106f4651b TB,N,V_suppressRefreshHeaderCallbackOnce
+    [ 68] entry=0x1080871b8 name=0x10707bd88 delegate                           attributes=0x106e601b4 T@"<BDNearbyMakeFriendsSubPageActionDelegate>",W,N,V_delegate
+    [ 69] entry=0x1080871c8 name=0x1070a3525 from                               attributes=0x106f60229 Ti,N,V_from
+    [ 70] entry=0x1080871d8 name=0x10704682d cellStyle                          attributes=0x106f4c187 TQ,N,V_cellStyle
+    [ 71] entry=0x1080871e8 name=0x107268a28 sort_type                          attributes=0x106ed537f T@"NSString",C,N,V_sort_type
+    [ 72] entry=0x1080871f8 name=0x107155cee pageTitle                          attributes=0x106ed0ddb T@"NSString",C,N,V_pageTitle
+    [ 73] entry=0x108087208 name=0x10707278a currentCondition                   attributes=0x106ee7637 T@"ScreeningConditionMode",&,N,V_currentCondition
+    [ 74] entry=0x108087218 name=0x10719ba17 selectedPlaceMark                  attributes=0x106e7412b T@"BDNearbyPlaceMark",&,N,V_selectedPlaceMark
+    [ 75] entry=0x108087228 name=0x106ec01f0 topView                            attributes=0x106defb70 T@"BDNearbyTopFixView",W,N,V_topView
+    [ 76] entry=0x108087238 name=0x1071271d7 noLocationTipLabel                 attributes=0x106f05549 T@"UILabel",&,N,V_noLocationTipLabel
+    [ 77] entry=0x108087248 name=0x10727ab9f tableView                          attributes=0x106e4e090 T@"UITableView",W,N,V_tableView
+    [ 78] entry=0x108087258 name=0x106e114c3 op_type                            attributes=0x106f4e392 TQ,N,V_op_type
+    [ 79] entry=0x108087268 name=0x106ebe994 tableViewHeader                    attributes=0x106e75ecf T@"BDRefreshAllScreenHeader",&,N,V_tableViewHeader
+    [ 80] entry=0x108087278 name=0x106e3fdf7 ADAlreadDismiss                    attributes=0x106f2f662 TB,N,V_ADAlreadDismiss
+    [ 81] entry=0x108087288 name=0x1070f5603 isSplashAdDissmissHandler          attributes=0x106f2a224 T@?,C,N,V_isSplashAdDissmissHandler
+    [ 82] entry=0x108087298 name=0x1070c962e hash                               attributes=0x106f4fe8c TQ,R
+    [ 83] entry=0x1080872a8 name=0x107276a08 superclass                         attributes=0x106e5d468 T#,R
+    [ 84] entry=0x1080872b8 name=0x10707e309 description                        attributes=0x106edb433 T@"NSString",R,C
+    [ 85] entry=0x1080872c8 name=0x107078e1c debugDescription                   attributes=0x106ec1fcc T@"NSString",?,R,C
+    [ 86] entry=0x1080872d8 name=0x1072839c8 titleView                          attributes=0x106f188f3 T@"UIView",?,&,N
+    [ 87] entry=0x1080872e8 name=0x1070cbab2 hideNavigationView                 attributes=0x106f2e2cb TB,?,N
+    [ 88] entry=0x1080872f8 name=0x10712385d navigationView                     attributes=0x106f188f3 T@"UIView",?,&,N
+    [ 89] entry=0x108087308 name=0x1072a6ef9 webViewTitle                       attributes=0x106e3d86d T@"NSString",?,&,N
+    [ 90] entry=0x108087318 name=0x1072a6f06 webViewTitleColor                  attributes=0x106ef4837 T@"UIColor",?,&,N
+    [ 91] entry=0x108087328 name=0x106e80201 detailTitleView                    attributes=0x106f188f3 T@"UIView",?,&,N
+    [ 92] entry=0x108087338 name=0x10707f1d1 detailRightButton                  attributes=0x106eef3b0 T@"UIButton",?,&,N
+    [ 93] entry=0x108087348 name=0x10708d53d emptyView                          attributes=0x106de8821 T@"BDDefaultMapView",?,R,N
+    [ 94] entry=0x108087358 name=0x107097d56 failedView                         attributes=0x106e7517f T@"BDOneChoiceDefaultMapView",?,R,N
+    [ 95] entry=0x108087368 name=0x107066406 contentStatus                      attributes=0x106f65e6a Tq,?,N
+    [ 96] entry=0x108087378 name=0x10707b069 defaultMapHandler                  attributes=0x106f26bfc T@?,?,C,N
+
+CLASS BDUIDefine  class_ptr=0x108e259a8  ro=0x1083f5198
+
+CATEGORY ImageCorner entry=0x108082c20 name_addr=0x106d6af13 cls_ptr=NULL
+  instanceMethods @0x108d20478 entsize=24 count=512
+    [457] entry=0x108d22f58 name=0x1070ca9b9 height                 types=0x1072afce7 d16@0:8                            imp=0x10192cf94
+    [458] entry=0x108d22f70 name=0x1071e4d9a setHeight:             types=0x1072b24bd v24@0:8d16                         imp=0x10192cfac
+  classMethods @0x108e0e9b8 entsize=24 count=15
+CATEGORY BDAdAutoTrackExposure entry=0x108150200 name_addr=0x106d6fb47 cls_ptr=NULL
+  instanceMethods @0x108150040 entsize=24 count=16
+    [  0] entry=0x108150048 name=0x1070306b4 bd_didMoveToWindow     types=0x1072afc5b v16@0:8                            imp=0x100008ebc
+    [  1] entry=0x108150060 name=0x10703069e bd_didMoveToSuperview  types=0x1072afc5b v16@0:8                            imp=0x100007518
+    [  2] entry=0x108150078 name=0x10703227b bd_setFrame:           types=0x1072b364b v48@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16 imp=0x100007300
+    [  3] entry=0x108150090 name=0x10703213d bd_setBounds:          types=0x1072b364b v48@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16 imp=0x100017ee8
+    [  4] entry=0x1081500a8 name=0x107032288 bd_setHidden:          types=0x1072afc71 v20@0:8B16                         imp=0x100008e98
+    [  5] entry=0x1081500c0 name=0x107031fb5 bd_setAlpha:           types=0x1072b24bd v24@0:8d16                         imp=0x100007618
+    [  6] entry=0x1081500d8 name=0x10702fad7 bd_adStartAutoTrackExposure types=0x1072afc5b v16@0:8                            imp=0x1000759d4
+    [  7] entry=0x1081500f0 name=0x1070311a1 bd_isAutoTrackView     types=0x1072afc7c B16@0:8                            imp=0x1000075f8
+    [  8] entry=0x108150108 name=0x107032c79 bd_updateViewVisible   types=0x1072afc5b v16@0:8                            imp=0x10000734c
+    [  9] entry=0x108150120 name=0x1070300c7 bd_calculateViewVisible types=0x1072afc5b v16@0:8                            imp=0x100076884
+    [ 10] entry=0x108150138 name=0x10703122b bd_isDisplayedInScreen types=0x1072afc7c B16@0:8                            imp=0x1000768b8
+    [ 11] entry=0x108150150 name=0x10702fa89 bd_adAutoTrackExposure types=0x1072afc5b v16@0:8                            imp=0x1009a3b70
+    [ 12] entry=0x108150168 name=0x1071b035f setBd_viewVisible:     types=0x1072afc71 v20@0:8B16                         imp=0x100075a2c
+    [ 13] entry=0x108150180 name=0x107032cb6 bd_viewVisible         types=0x1072afc7c B16@0:8                            imp=0x100075ab0
+    [ 14] entry=0x108150198 name=0x107032b9b bd_trackHasPerform     types=0x1072afc7c B16@0:8                            imp=0x1000074d4
+    [ 15] entry=0x1081501b0 name=0x1071b0348 setBd_trackHasPerform: types=0x1072afc71 v20@0:8B16                         imp=0x100075af4
+  classMethods @0x1081501c8 entsize=24 count=2
+    [  0] entry=0x1081501d0 name=0x1070944c8 exChanageMethodSystemSel:swizzSel: types=0x1072baf2d v32@0:8:16:24                      imp=0x10000e200
+    [  1] entry=0x1081501e8 name=0x1071083c8 load                   types=0x1072afc5b v16@0:8                            imp=0x1009a39dc

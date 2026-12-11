@@ -1,0 +1,36 @@
+# category dump: BDAdAutoTrackExposure
+
+category entry (__objc_catlist[i]): 0x108150200
+name_addr: 0x106d6fb47
+name: BDAdAutoTrackExposure
+cls_ptr: NULL  (category_cls_t 的 cls 槽未绑定；运行时由 dyld/objc 解析)
+
+instanceMethods: 0x108150040
+method_list addr=0x108150040 entsize=24 count=16
+  [  0] entry=0x108150048 name=0x1070306b4 bd_didMoveToWindow                         types=0x1072afc5b v16@0:8                                  imp=0x100008ebc
+  [  1] entry=0x108150060 name=0x10703069e bd_didMoveToSuperview                      types=0x1072afc5b v16@0:8                                  imp=0x100007518
+  [  2] entry=0x108150078 name=0x10703227b bd_setFrame:                               types=0x1072b364b v48@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16 imp=0x100007300
+  [  3] entry=0x108150090 name=0x10703213d bd_setBounds:                              types=0x1072b364b v48@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16 imp=0x100017ee8
+  [  4] entry=0x1081500a8 name=0x107032288 bd_setHidden:                              types=0x1072afc71 v20@0:8B16                               imp=0x100008e98
+  [  5] entry=0x1081500c0 name=0x107031fb5 bd_setAlpha:                               types=0x1072b24bd v24@0:8d16                               imp=0x100007618
+  [  6] entry=0x1081500d8 name=0x10702fad7 bd_adStartAutoTrackExposure                types=0x1072afc5b v16@0:8                                  imp=0x1000759d4
+  [  7] entry=0x1081500f0 name=0x1070311a1 bd_isAutoTrackView                         types=0x1072afc7c B16@0:8                                  imp=0x1000075f8
+  [  8] entry=0x108150108 name=0x107032c79 bd_updateViewVisible                       types=0x1072afc5b v16@0:8                                  imp=0x10000734c
+  [  9] entry=0x108150120 name=0x1070300c7 bd_calculateViewVisible                    types=0x1072afc5b v16@0:8                                  imp=0x100076884
+  [ 10] entry=0x108150138 name=0x10703122b bd_isDisplayedInScreen                     types=0x1072afc7c B16@0:8                                  imp=0x1000768b8
+  [ 11] entry=0x108150150 name=0x10702fa89 bd_adAutoTrackExposure                     types=0x1072afc5b v16@0:8                                  imp=0x1009a3b70
+  [ 12] entry=0x108150168 name=0x1071b035f setBd_viewVisible:                         types=0x1072afc71 v20@0:8B16                               imp=0x100075a2c
+  [ 13] entry=0x108150180 name=0x107032cb6 bd_viewVisible                             types=0x1072afc7c B16@0:8                                  imp=0x100075ab0
+  [ 14] entry=0x108150198 name=0x107032b9b bd_trackHasPerform                         types=0x1072afc7c B16@0:8                                  imp=0x1000074d4
+  [ 15] entry=0x1081501b0 name=0x1071b0348 setBd_trackHasPerform:                     types=0x1072afc71 v20@0:8B16                               imp=0x100075af4
+
+classMethods: 0x1081501c8
+method_list addr=0x1081501c8 entsize=24 count=2
+  [  0] entry=0x1081501d0 name=0x1070944c8 exChanageMethodSystemSel:swizzSel:         types=0x1072baf2d v32@0:8:16:24                            imp=0x10000e200
+  [  1] entry=0x1081501e8 name=0x1071083c8 load                                       types=0x1072afc5b v16@0:8                                  imp=0x1009a39dc
+
+protocols: NULL
+
+instanceProperties: NULL
+
+classProperties: NULL
