@@ -120,4 +120,4 @@ EXP1（`074W109EXP1`）真机结论：277→168 命中有效，身边去广开�
 |---|---|
 | 修法代码提交 | `1255d6e1c02c57037b33a19c4ed30e65b026c220`（分支 `w109exp2`） |
 | main 合并 | `143a425672ed6a539091b76ffa32b3cd360cb309` |
-| TanTa 推送 commit | `PENDING` |
+| TanTa 推送 commit | `b76e08c51fbb4bd65bb5f01cf2a86ab70e14ce7a` |
