@@ -1,0 +1,10 @@
+# REV28-3 静态栏 A：11 条命中接收者（x0）的最终来源
+# 方法：itiv 追踪 x0 ← ldr x0,[xN,#off] ← adrp xN,page / ldr xN,[xN,#imm]（全局槽）或 ivar 基址
+
+全局槽 0x108c8cd18          文件内值=0x108e088f8  类名=BDCoreUtil
+全局槽 0x108c8d3c0          文件内值=0x108e259a8  类名=BDUIDefine
+全局槽 0x108c8cb78          文件内值=0x0  类名=非类对象/未绑定
+
+# BDAdAutoTrackExposure 分类里 bd_statusBar_H 的 objc_msgSend 目标：同名 selector，但宿主里没有
+# 任何类注册 bd_statusBar_H —— 该 selector 只由分类提供，接收者是谁取决于调用点的 x0。
+# 两个全局槽指向的类决定了 10 条 bd_statusBar_H 命中的接收者。

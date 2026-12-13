@@ -1,0 +1,80 @@
+
+/root/ipa26/Payload/Blued.app/Blued:	file format mach-o arm64
+
+Disassembly of section __TEXT,__text:
+
+0000000100004000 <__text>:
+100e248b4: aa1503e0    	mov	x0, x21
+100e248b8: 9557e6f6    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+100e248bc: aa1403e0    	mov	x0, x20
+100e248c0: 9557e6f4    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+100e248c4: aa1303e0    	mov	x0, x19
+100e248c8: 955c715e    	bl	0x106540e40 <dyld_stub_binder+0x106540e40>
+100e248cc: aa1d03fd    	mov	x29, x29
+100e248d0: 9557e6fc    	bl	0x10641e4c0 <dyld_stub_binder+0x10641e4c0>
+100e248d4: aa0003f4    	mov	x20, x0
+100e248d8: f8766a60    	ldr	x0, [x19, x22]
+100e248dc: aa1403e2    	mov	x2, x20
+100e248e0: 95618430    	bl	0x1066859a0 <dyld_stub_binder+0x1066859a0>
+100e248e4: aa1403e0    	mov	x0, x20
+100e248e8: 9557e6ea    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+100e248ec: d10123a0    	sub	x0, x29, #0x48
+100e248f0: aa1303e1    	mov	x1, x19
+100e248f4: 9557e6c0    	bl	0x10641e3f4 <dyld_stub_binder+0x10641e3f4>
+100e248f8: d0036214    	adrp	x20, 0x107a66000 <dyld_stub_binder+0x107a66000>
+100e248fc: f9452a94    	ldr	x20, [x20, #0xa50]
+100e24900: f9001bf4    	str	x20, [sp, #0x30]
+100e24904: 9002e348    	adrp	x8, 0x106a8c000 <dyld_stub_binder+0x106a8c000>
+100e24908: fd40c508    	ldr	d8, [x8, #0x188]
+100e2490c: 10001048    	adr	x8, 0x100e24b14 <__text+0xe20b14>
+100e24910: d503201f    	nop
+100e24914: fd001fe8    	str	d8, [sp, #0x38]
+100e24918: b0036289    	adrp	x9, 0x107a75000 <dyld_stub_binder+0x107a75000>
+100e2491c: 910c2129    	add	x9, x9, #0x308
+100e24920: a90427e8    	stp	x8, x9, [sp, #0x40]
+100e24924: 9100c3f7    	add	x23, sp, #0x30
+100e24928: 910082e0    	add	x0, x23, #0x20
+100e2492c: d10123a1    	sub	x1, x29, #0x48
+100e24930: 9557e68d    	bl	0x10641e364 <dyld_stub_binder+0x10641e364>
+100e24934: f8766a60    	ldr	x0, [x19, x22]
+100e24938: 9100c3e2    	add	x2, sp, #0x30
+100e2493c: 955f6011    	bl	0x1065fc980 <dyld_stub_binder+0x1065fc980>
+100e24940: f90007f4    	str	x20, [sp, #0x8]
+100e24944: 100010c8    	adr	x8, 0x100e24b5c <__text+0xe20b5c>
+100e24948: d503201f    	nop
+100e2494c: fd000be8    	str	d8, [sp, #0x10]
+100e24950: 90036269    	adrp	x9, 0x107a70000 <dyld_stub_binder+0x107a70000>
+100e24954: 91042129    	add	x9, x9, #0x108
+100e24958: a901a7e8    	stp	x8, x9, [sp, #0x18]
+100e2495c: 910023f8    	add	x24, sp, #0x8
+100e24960: 91008300    	add	x0, x24, #0x20
+100e24964: d10123a1    	sub	x1, x29, #0x48
+100e24968: 9557e67f    	bl	0x10641e364 <dyld_stub_binder+0x10641e364>
+100e2496c: f8766a60    	ldr	x0, [x19, x22]
+100e24970: 910023e2    	add	x2, sp, #0x8
+100e24974: 956071db    	bl	0x1066410e0 <dyld_stub_binder+0x1066410e0>
+100e24978: f8766a60    	ldr	x0, [x19, x22]
+100e2497c: f0036382    	adrp	x2, 0x107a97000 <dyld_stub_binder+0x107a97000>
+100e24980: 913a0042    	add	x2, x2, #0xe80
+100e24984: 95619e3f    	bl	0x10668c280 <dyld_stub_binder+0x10668c280>
+100e24988: f8766a75    	ldr	x21, [x19, x22]
+100e2498c: aa1303e0    	mov	x0, x19
+100e24990: 95624574    	bl	0x1066b5f60 <dyld_stub_binder+0x1066b5f60>
+100e24994: aa1d03fd    	mov	x29, x29
+100e24998: 9557e6ca    	bl	0x10641e4c0 <dyld_stub_binder+0x10641e4c0>
+100e2499c: aa0003f4    	mov	x20, x0
+100e249a0: aa1503e2    	mov	x2, x21
+100e249a4: 956150c7    	bl	0x106678cc0 <dyld_stub_binder+0x106678cc0>
+100e249a8: aa1403e0    	mov	x0, x20
+100e249ac: 9557e6b9    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+100e249b0: aa1303e0    	mov	x0, x19
+100e249b4: 9562456b    	bl	0x1066b5f60 <dyld_stub_binder+0x1066b5f60>
+100e249b8: aa1d03fd    	mov	x29, x29
+100e249bc: 9557e6c1    	bl	0x10641e4c0 <dyld_stub_binder+0x10641e4c0>
+100e249c0: aa0003f4    	mov	x20, x0
+100e249c4: 955e5e1f    	bl	0x1065bc240 <dyld_stub_binder+0x1065bc240>
+100e249c8: aa1403e0    	mov	x0, x20
+100e249cc: 9557e6b1    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+100e249d0: f8766a60    	ldr	x0, [x19, x22]
+100e249d4: 955e52c3    	bl	0x1065b94e0 <dyld_stub_binder+0x1065b94e0>
+

@@ -1,0 +1,40 @@
+# REV28-3 静态扫描 A：BDNearbyDynamicPageViewController 全部方法体内对 §2.1 清单的 bl 调用
+# 扫描方法：
+#  1) 解析 __objc_classlist（14839 类）→ 每个 class 的 class_ro_t.baseMethods 与 metaclass.baseMethods，建立全局 IMP 表（classlist+metaclass）
+#  2) 方法区间 = [IMP, 全局 IMP 表中下一个更大 IMP)；不使用“本类内下一个 IMP”（该写法对类内稀疏方法会跨到无关方法，已废弃）
+#  3) 区间内 4 字节步进，匹配 (w & 0xFC000000)==0x94000000 的 bl imm26，目标 = 地址
+#  4) 目标若为 __objc_stubs 内的 selector 桩（adrp x1,page + ldr x1,[x1,#imm]），解出 selector 字符串
+#  5) 只保留 selector ∈ §2.1 清单的命中
+#  6) 扫描器限制（如实）：仅统计直接 bl 到 selector 桩；objc_msgSend 动态派发、performSelector:、NSInvocation、
+#     函数指针/间接跳转、以及尾调用 b 到桩（b 指令）不在本次统计范围 → “间接派发未完全排除”
+
+全局 IMP 表条目数 = 281128
+BDNearbyDynamicPageViewController: class_ptr=0x108d5ea30 class_ro=0x10824b820 方法数=164
+该类自身方法名命中清单的个数 = 0
+
+HIT 0x10003126c  在 -[BDNearbyDynamicPageViewController viewDidLoad]  -> bd_statusBar_H（桩 0x10646a800）
+HIT 0x100e21db4  在 -[BDNearbyDynamicPageViewController dealWithHeaderView]  -> bd_statusBar_H（桩 0x10646a800）
+HIT 0x100e22184  在 -[BDNearbyDynamicPageViewController dealWithHeaderView]  -> bd_statusBar_H（桩 0x10646a800）
+HIT 0x100e22208  在 -[BDNearbyDynamicPageViewController dealWithHeaderView]  -> bd_statusBar_H（桩 0x10646a800）
+HIT 0x100e222ac  在 -[BDNearbyDynamicPageViewController dealWithHeaderView]  -> bd_statusBar_H（桩 0x10646a800）
+HIT 0x100e22a08  在 -[BDNearbyDynamicPageViewController p_menuSuspendTop]  -> bd_statusBar_H（桩 0x10646a800）
+HIT 0x100e23070  在 -[BDNearbyDynamicPageViewController p_showBackToRefreshView]  -> bd_statusBar_H（桩 0x10646a800）
+HIT 0x100e249d4  在 -[BDNearbyDynamicPageViewController p_refreshLiveHeader]  -> refreshUI（桩 0x1065b94e0）
+HIT 0x100e2911c  在 -[BDNearbyDynamicPageViewController p_updateMenuSuspendWithOffsetY:]  -> bd_statusBar_H（桩 0x10646a800）
+HIT 0x100e29138  在 -[BDNearbyDynamicPageViewController p_updateMenuSuspendWithOffsetY:]  -> bd_statusBar_H（桩 0x10646a800）
+HIT 0x100e2a0b0  在 -[BDNearbyDynamicPageViewController searchBarView]  -> bd_statusBar_H（桩 0x10646a800）
+
+命中总数 = 11
+按目标方法计数：
+  p_totalHeight                                0
+  p_topHeight                                  0
+  p_footerHeight                               0
+  bd_statusBar_H                               10
+  p_fixTopHeaderOfSubTabs                      0
+  synchronizeTopHeaderWithHeight:              0
+  setHeight:                                   0
+  bd_setFrame:                                 0
+  refreshUI                                    1
+  p_refreshUIWithFetchingCallChatUsers:        0
+  p_reloadCallModuleDisplay                    0
+  refresh_ad_midway_UI                         0

@@ -1,0 +1,37 @@
+
+/root/ipa26/Payload/Blued.app/Blued:	file format mach-o arm64
+
+Disassembly of section __TEXT,__text:
+
+0000000100004000 <__text>:
+100e21cd0: 6db82beb    	stp	d11, d10, [sp, #-0x80]!
+100e21cd4: 6d0123e9    	stp	d9, d8, [sp, #0x10]
+100e21cd8: a9026ffc    	stp	x28, x27, [sp, #0x20]
+100e21cdc: a90367fa    	stp	x26, x25, [sp, #0x30]
+100e21ce0: a9045ff8    	stp	x24, x23, [sp, #0x40]
+100e21ce4: a90557f6    	stp	x22, x21, [sp, #0x50]
+100e21ce8: a9064ff4    	stp	x20, x19, [sp, #0x60]
+100e21cec: a9077bfd    	stp	x29, x30, [sp, #0x70]
+100e21cf0: 9101c3fd    	add	x29, sp, #0x70
+100e21cf4: d10803ff    	sub	sp, sp, #0x200
+100e21cf8: aa0003fa    	mov	x26, x0
+100e21cfc: f0036248    	adrp	x8, 0x107a6c000 <dyld_stub_binder+0x107a6c000>
+
+=== heightForHeaderInSection
+
+/root/ipa26/Payload/Blued.app/Blued:	file format mach-o arm64
+
+Disassembly of section __TEXT,__text:
+
+0000000100004000 <__text>:
+1000337d8: f100007f    	cmp	x3, #0x0
+1000337dc: d2e80968    	mov	x8, #0x404b000000000000 ; =4632796641680687104
+1000337e0: 9e670100    	fmov	d0, x8
+1000337e4: 9e6703e1    	fmov	d1, xzr
+1000337e8: 1e610c00    	fcsel	d0, d0, d1, eq
+1000337ec: d65f03c0    	ret
+1000337f0: 6dbb2beb    	stp	d11, d10, [sp, #-0x50]!
+1000337f4: 6d0123e9    	stp	d9, d8, [sp, #0x10]
+1000337f8: a90257f6    	stp	x22, x21, [sp, #0x20]
+1000337fc: a9034ff4    	stp	x20, x19, [sp, #0x30]
+
