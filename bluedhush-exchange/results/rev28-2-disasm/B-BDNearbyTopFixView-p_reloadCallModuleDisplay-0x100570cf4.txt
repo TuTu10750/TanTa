@@ -1,0 +1,80 @@
+# BDNearbyTopFixView -p_reloadCallModuleDisplay  IMP 0x100570cf4  range 0x100570cf4..0x100570e10
+# 读取：llvm-objdump -d --start-address=0x100570cf4 --stop-address=0x100570e10 Payload/Blued.app/Blued（arm64, __TEXT vmaddr 0x100000000 fileoff 0）
+
+
+/tmp/bluedipa/Payload/Blued.app/Blued:	file format mach-o arm64
+
+Disassembly of section __TEXT,__text:
+
+0000000100004000 <__text>:
+100570cf4: 6dbc23e9    	stp	d9, d8, [sp, #-0x40]!
+100570cf8: a90157f6    	stp	x22, x21, [sp, #0x10]
+100570cfc: a9024ff4    	stp	x20, x19, [sp, #0x20]
+100570d00: a9037bfd    	stp	x29, x30, [sp, #0x30]
+100570d04: 9100c3fd    	add	x29, sp, #0x30
+100570d08: aa0003f3    	mov	x19, x0
+100570d0c: f0043a28    	adrp	x8, 0x108cb7000 <dyld_stub_binder+0x108cb7000>
+100570d10: b9857d15    	ldrsw	x21, [x8, #0x57c]
+100570d14: fc756809    	ldr	d9, [x0, x21]
+100570d18: 958073ca    	bl	0x10658dc40 <dyld_stub_binder+0x10658dc40>
+100570d1c: aa1303e0    	mov	x0, x19
+100570d20: 95851490    	bl	0x1066b5f60 <dyld_stub_binder+0x1066b5f60>
+100570d24: aa1d03fd    	mov	x29, x29
+100570d28: 957ab5e6    	bl	0x10641e4c0 <dyld_stub_binder+0x10641e4c0>
+100570d2c: aa0003f4    	mov	x20, x0
+100570d30: 95812d44    	bl	0x1065bc240 <dyld_stub_binder+0x1065bc240>
+100570d34: aa1403e0    	mov	x0, x20
+100570d38: 957ab5d6    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+100570d3c: aa1303e0    	mov	x0, x19
+100570d40: 95808918    	bl	0x1065931a0 <dyld_stub_binder+0x1065931a0>
+100570d44: 1e604008    	fmov	d8, d0
+100570d48: aa1303e0    	mov	x0, x19
+100570d4c: 95851485    	bl	0x1066b5f60 <dyld_stub_binder+0x1066b5f60>
+100570d50: aa1d03fd    	mov	x29, x29
+100570d54: 957ab5db    	bl	0x10641e4c0 <dyld_stub_binder+0x10641e4c0>
+100570d58: aa0003f4    	mov	x20, x0
+100570d5c: 1e604100    	fmov	d0, d8
+100570d60: 9582c5f8    	bl	0x106622540 <dyld_stub_binder+0x106622540>
+100570d64: aa1403e0    	mov	x0, x20
+100570d68: 957ab5ca    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+100570d6c: aa1303e0    	mov	x0, x19
+100570d70: 1e604100    	fmov	d0, d8
+100570d74: 9582c5f3    	bl	0x106622540 <dyld_stub_binder+0x106622540>
+100570d78: fc356a68    	str	d8, [x19, x21]
+100570d7c: aa1303e0    	mov	x0, x19
+100570d80: 958088f0    	bl	0x106593140 <dyld_stub_binder+0x106593140>
+100570d84: f0043a28    	adrp	x8, 0x108cb7000 <dyld_stub_binder+0x108cb7000>
+100570d88: b9858108    	ldrsw	x8, [x8, #0x580]
+100570d8c: fc286a60    	str	d0, [x19, x8]
+100570d90: aa1303e0    	mov	x0, x19
+100570d94: 957d166b    	bl	0x1064b6740 <dyld_stub_binder+0x1064b6740>
+100570d98: aa1d03fd    	mov	x29, x29
+100570d9c: 957ab5c9    	bl	0x10641e4c0 <dyld_stub_binder+0x10641e4c0>
+100570da0: b40002e0    	cbz	x0, 0x100570dfc <__text+0x56cdfc>
+100570da4: 1e683920    	fsub	d0, d9, d8
+100570da8: 1e614001    	fneg	d1, d0
+100570dac: 1e602008    	fcmp	d0, #0.0
+100570db0: 1e604c28    	fcsel	d8, d1, d0, mi
+100570db4: 957ab5b7    	bl	0x10641e490 <dyld_stub_binder+0x10641e490>
+100570db8: d2e79608    	mov	x8, #0x3cb0000000000000 ; =4372995238176751616
+100570dbc: 9e670100    	fmov	d0, x8
+100570dc0: 1e602100    	fcmp	d8, d0
+100570dc4: 540001cd    	b.le	0x100570dfc <__text+0x56cdfc>
+100570dc8: aa1303e0    	mov	x0, x19
+100570dcc: 957d165d    	bl	0x1064b6740 <dyld_stub_binder+0x1064b6740>
+100570dd0: aa1d03fd    	mov	x29, x29
+100570dd4: 957ab5bb    	bl	0x10641e4c0 <dyld_stub_binder+0x10641e4c0>
+100570dd8: aa0003f3    	mov	x19, x0
+100570ddc: f9400808    	ldr	x8, [x0, #0x10]
+100570de0: d63f0100    	blr	x8
+100570de4: aa1303e0    	mov	x0, x19
+100570de8: a9437bfd    	ldp	x29, x30, [sp, #0x30]
+100570dec: a9424ff4    	ldp	x20, x19, [sp, #0x20]
+100570df0: a94157f6    	ldp	x22, x21, [sp, #0x10]
+100570df4: 6cc423e9    	ldp	d9, d8, [sp], #0x40
+100570df8: 157ab5a6    	b	0x10641e490 <dyld_stub_binder+0x10641e490>
+100570dfc: a9437bfd    	ldp	x29, x30, [sp, #0x30]
+100570e00: a9424ff4    	ldp	x20, x19, [sp, #0x20]
+100570e04: a94157f6    	ldp	x22, x21, [sp, #0x10]
+100570e08: 6cc423e9    	ldp	d9, d8, [sp], #0x40
+100570e0c: d65f03c0    	ret

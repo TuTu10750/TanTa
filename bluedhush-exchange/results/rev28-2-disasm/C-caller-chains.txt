@@ -1,0 +1,75 @@
+# REV28-2 附件 C：静态调用方链（基于 A-static-callers.txt 扫描结果 + B-* 反汇编核对）
+# 说明：每条链列出 bl 调用点地址（扫描所得）与调用者（类 / selector）。
+#       未标注“已核对”的调用点只来自扫描，未逐条反汇编复核；已标注者附 B-* 文件中的上下文。
+
+## 1. 生产链 p_totalHeight 的上游
+p_totalHeight (IMP 0x10003013c) 直接调用者（7 处）：
+  0x10002f4a8  BDNearbyTopFixView / refreshUI
+  0x10002f56c  BDNearbyTopFixView / refreshUI
+  0x100054fc4  BDNearbyTopFixView / refresh_ad_midway_UI      ← 已核对（B-BDNearbyTopFixView-refresh_ad_midway_UI，位于方法末尾 fadd 后）
+  0x100570364  BDNearbyTopFixView / refresh_tableView_UI
+  0x1005706d0  BDNearbyTopFixView / refresh_recommend_UI
+  0x100570794  BDNearbyTopFixView / refresh_recommend_UI
+  0x100570d40  BDNearbyTopFixView / p_reloadCallModuleDisplay  ← 已核对（B-...p_reloadCallModuleDisplay，位于返回前）
+
+refresh_ad_midway_UI 的上游（3 处）：
+  0x100054cd8  BDNearbyMakeFriendsController / p_fetchTopData
+  0x100b25a3c  BDNearbyMakeFriendsController / canPerformClickCallAction
+  0x100b25b70  BDNearbyMakeFriendsController / canPerformClickCallAction
+
+p_reloadCallModuleDisplay 的上游（3 处）：
+  0x1005702ec  BDNearbyTopFixView / p_requestCallChatUsersWithMomentStatus:
+  0x10057033c  BDNearbyTopFixView / p_requestCallChatUsersWithMomentStatus:
+  0x100570698  BDNearbyTopFixView / reapplyCallChatModelFilterIfNeeded
+
+## 2. 应用链 p_fixTopHeaderOfSubTabs（IMP 0x1000304c8，属主 BDNearbyMakeFriendsController）
+直接调用者（12 处，全部来自 BDNearbyMakeFriendsController 自身方法）：
+  0x100054cf8  p_fetchTopData
+  0x100b23d5c  p_deselectPlaceMarkLogic
+  0x100b2587c  p_fetchLocalCallState:
+  0x100b25934  canPerformClickCallAction
+  0x100b25a5c  canPerformClickCallAction
+  0x100b25b90  canPerformClickCallAction
+  0x100b25c34  canPerformClickCallAction
+  0x100b25cd4  canPerformClickCallAction
+  0x100b25ea8  canPerformClickCallAction
+  0x100b2b358  p_syncTopMenuWithCurrentSortIfNeeded
+  0x100b2b810  p_syncTopMenuWithCurrentSortIfNeeded
+  0x100b2ba44  p_syncTopMenuWithCurrentSortIfNeeded
+  0x100b2bb28  p_syncTopMenuWithCurrentSortIfNeeded
+
+被调用者（同方法内，见 B-BDNearbyMakeFriendsController-p_fixTopHeaderOfSubTabs）：
+  0x1000304f4/0x1000304fc  取 subPageVC / topView
+  0x100030500  bl totalHeight（BDNearbyTopFixView -totalHeight）
+  0x100030504  bl synchronizeTopHeaderWithHeight:（→ BDNearbyMakeFriendsSubPageController）
+
+## 3. synchronizeTopHeaderWithHeight:（IMP 0x100030530，属主 BDNearbyMakeFriendsSubPageController）
+直接调用者（1 处）：0x100030504  BDNearbyMakeFriendsController / p_fixTopHeaderOfSubTabs
+
+## 4. setHeight:（ImageCorner 分类方法，静态 IMP 0x10192cfac）
+静态 bl 到该 selector 桩的调用点共 296 处（全表见 A-static-callers.txt 的 "## setHeight:" 段），
+分布跨越多类（BDHomeViewController、BDVipPayPageViewController、BDGroupStatusView、BDMessageViewController、
+PrivateChatViewController、BDNearbyTopFixView、BDNearbyMakeFriendsSubPageController、BDEmojiKeyBoardView 等）。
+→ 结论：setHeight: 是全局通用的“高度设置”入口，调用方遍布多个模块，**不具页面专属语义**。
+   其中与本项目相关的两处：
+     0x100030594  BDNearbyMakeFriendsSubPageController / synchronizeTopHeaderWithHeight:
+     0x10002f4c8 / 0x10002f4f0 / 0x100054fe4 / 0x100054ff8  BDNearbyTopFixView / refreshUI、refresh_ad_midway_UI
+
+## 5. bd_setFrame:（BDAdAutoTrackExposure 分类方法，IMP 0x100007300，cls 槽 NULL）
+静态 bl 到该 selector 桩的调用点仅 1 处：
+  0x100007334  BDAdAutoTrackExposure(cat) / bd_setFrame:   ← 该分类实现自身（thunk 内部，见 REV28-1）
+→ 宿主其他模块调用 bd_setFrame: 走的是 objc_msgSend（分类 attach 后由运行时解析），静态 bl 不出现；
+   因此**静态无法穷举 bd_setFrame: 的宿主调用方**。本项只记录“分类实现内部 1 处 bl”。
+
+## 6. 中继 p_refreshUIWithFetchingCallChatUsers:（IMP 0x100b22d8c）
+直接调用者（5 处）：
+  0x10004f16c  BDGlobalConfig / liveHideEffectTab                    ← 非附近页控制器（跨模块）
+  0x100056d44  BDNearbyMakeFriendsController / subViewControllerIsRefreshing:
+  0x100b25d18  BDNearbyMakeFriendsController / canPerformClickCallAction
+  0x100b25fa0  BDNearbyMakeFriendsController / checkAndRequestToFetchSceneMatching
+  0x100b2a0d8  BDNearbyMakeFriendsController / subViewRefreshHeaderController:isFirstLoadData:
+
+## 7. subViewRefreshHeaderController:isFirstLoadData:（IMP 0x100b29e98）
+直接调用者（2 处）：
+  0x10006a94c  BDNearbyMakeFriendsSubPageController / p_refreshUIIfNeed
+  0x100b2b30c  BDNearbyMakeFriendsController / p_syncTopMenuWithCurrentSortIfNeeded
