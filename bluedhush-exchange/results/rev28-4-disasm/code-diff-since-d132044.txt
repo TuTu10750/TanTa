@@ -1,0 +1,13 @@
+# REV28-4 相对基线 d132044 的代码改动（探针部分）
+# `git diff --stat d132044 be-commit -- projects/bluedhush`
+
+ projects/bluedhush/BHProbeRev28P4.h   | 12 +          （新增：安装入口声明）
+ projects/bluedhush/BHProbeRev28P4.m   | 约 380 +      （新增：本探针实现）
+ projects/bluedhush/BHProbeRev28C3.m   |  4 +-         （仅 begin/end 字面量改 C3-INACTIVE、头注释加“历史”）
+ projects/bluedhush/BHProbeRev26M.m    |  1 +-         （inactive 行 tag 统一为 074R28-4）
+ projects/bluedhush/BHProbeRev27P1B.m  |  1 +-         （inactive 行 tag 统一为 074R28-4）
+ projects/bluedhush/BHOverlay.m        |  1 +-         （kBHBuildTag -> 074R28-4）
+ projects/bluedhush/Makefile           |  1 +-         （FILES 追加 BHProbeRev28P4.m）
+ projects/bluedhush/Tweak.xm           |  3 +-         （import + 注释 C3 入口 + 调用 P4 入口）
+
+# 冻结文件（BHChatLiveFix.m / BHFlex.m* / BHRemove*.m / BHSettings*）diff：空（未改）
