@@ -1,0 +1,8 @@
+# REV28-2 静态勘误第 6 项：refresh_ad_midway_UI 内 p_totalHeight 调用前后寄存器/数据流
+# 来源：A-static-callers.txt（bl 扫描）+ 方法体反汇编
+# BDNearbyTopFixView -refresh_ad_midway_UI (IMP 0x100054f88)
+# 调用点 0x100054fc4：x0 = self（TopFix 实例，方法入口 0x100054f88 处 mov x19,x0 保存，未改写），
+#                     x1 = selector 桩（adrp x1,__objc_methname + ldr）→ "p_totalHeight"
+# 调用后：返回值 d0 直接进入 fadd 链（本方法末尾把 p_totalHeight 的结果并入刷新高度），
+#         x0/x1 不再复用，未回写任何 ivar。
+# 说明：本项只记录调用上下文，不做公式验证（公式核心 48/48 已闭合，不重采）。

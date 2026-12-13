@@ -1,0 +1,9 @@
+# REV28-2 静态勘误第 6 项：p_reloadCallModuleDisplay 内 p_totalHeight 调用前后寄存器/数据流
+# BDNearbyTopFixView -p_reloadCallModuleDisplay (IMP 0x100570cf4)
+# 调用点 0x100570d40：x0 = self（方法入口保存于 x19，全程未改写）；
+#                     x1 = selector 桩 → "p_totalHeight"
+# 调用后：返回 d0 作为高度值继续参与本方法的后续计算（setHeight:/reloadData 之前的取值）；
+#         调用不写任何 ivar，不改变 self 的既有状态。
+# 该方法的三个直接上游（静态）：p_requestCallChatUsersWithMomentStatus: ×2（0x1005702ec / 0x10057033c）、
+#                               reapplyCallChatModelFilterIfNeeded（0x100570698）
+# 三者均在 BDNearbyTopFixView 内，非控制器直接触发。

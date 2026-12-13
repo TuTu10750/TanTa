@@ -1,0 +1,13 @@
+# REV28-2 静态勘误第 6 项：synchronizeTopHeaderWithHeight: 被调用者汇总
+# BDNearbyMakeFriendsSubPageController -synchronizeTopHeaderWithHeight: (IMP 0x100030530)
+# 摘录原文见 results/rev27-p1-disasm/BDNearbyMakeFriendsSubPageController-synchronizeTopHeaderWithHeight-0x100030530.txt
+# 调用者（bl-to-stub 扫描）：1 处 —— 0x100030504，BDNearbyMakeFriendsController -p_fixTopHeaderOfSubTabs
+#                            （尾调用 b / 间接 blr / 动态派发未排除，见勘误第 4 项）
+# 被调用者（本方法内，按出现顺序）：
+#   0x100030530 入口，x19=self，d8=入参高度
+#   0x100030554 bl emptyHeader（桩 0x1064c3620）→ 取 self.emptyHeader
+#   0x100030564 bl height（桩 0x1064fd920）→ 当前 header 高度（同高守卫比较）
+#   0x100030574 fcmp d9,d8 + 0x100030578 b.eq → 相等则跳过 setHeight:（同高守卫）
+#   0x100030580 bl emptyHeader → 0x100030594 bl setHeight:（桩 0x106622540）→ 高度写入
+#   其余：tableView / tableViewHeader / setTableHeaderView: / setFrame: 等布局调用
+# 结论：本方法内 setHeight: 是否被调用取决于同高守卫；采样须同时记 h 与当前 header 高度。
