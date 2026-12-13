@@ -216,7 +216,7 @@ h1=-[BDNearbyTopFixView refreshUI] h2=-[BDNearbyMakeFriendsController p_refreshU
 | 项 | 值 |
 |---|---|
 | 探针代码提交 | `501826039d5041bd454388f9fc8f8295b9e8b086`（分支 `rev28p4`） |
-| TanTa 推送 commit | `PENDING` |
+| TanTa 推送 commit | `6b767c5ca5cedeb35bf62e56656be66359112b4c` |
 | 二进制 | UUID `5011EF41-3065-3A51-9104-C30C54190D58`；SHA-256 `fa5d65e2…`；161,699,808 B |
 | 代码基线 | `d1320447b852ece8112d7bf138bb8336c5920cd7` |
 | 静态摘录附件 | **本轮无静态摘录需求**（§9.2 允许，以运行时证据为主） |
