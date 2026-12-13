@@ -214,6 +214,6 @@
 |---|---|
 | 探针代码提交 | `c159ca565dedeaee3e2be45509b2a348e4e9f790`（分支 `rev28c3`） |
 | 合并 main | `c8b94d9f77a4b4737005ff4a235bd77d412c6cf6` |
-| TanTa 推送 commit | `PENDING`（见回填） |
+| TanTa 推送 commit | `dec3933244cf84a05ae9c675010142201e3dd0fb` |
 | 二进制 | UUID `5011EF41-3065-3A51-9104-C30C54190D58`；SHA-256 `fa5d65e2…`；161,699,808 B |
 | 代码基线 | `b628257225c2138b7a363940681e7d911501643f` |
