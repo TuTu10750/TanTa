@@ -1,14 +1,14 @@
-# 任务书：白块实验版 v2——筛选行锚定修复（Arue 真机反馈 2026-12-14 01:44）
+# 任务书：白块 v3——筛选行真身定位与锚定（EXP2 真机未修好）
 
-Tag: `074W109EXP2`
-基线：Ai-TuTu main `e2440f3d4afeebf3f68ecada5f11f7061cf47fff`（不符即停）
+Tag: `074W109EXP3`
+基线：Ai-TuTu main `5842285933b2e2683b31e97d692ac22feeaf35bf`（不符即停）
 
-## §0 真机现状
-EXP1 有效：277→168 命中、身边去广开关 A/B 对照闭环（关变高开变低）。缺陷（两张截图）：稳态下「距离/在线」筛选行消失（被顶到标题区上方裁掉），下拉刷新时才露出；白块往中间收。目标：168 高度保持，筛选行稳态可见可点，位于「交友」标题下方。
+## §0 真机证据
+EXP2：277→168 命中 52 次；anchor 日志 menuView y 13→67（footerContentMaxY=67，hdrH=0.0），但截图稳态「距离/在线」筛选行仍消失、下拉才露出。结论：menuView 不是筛选行本体，或其父视图坐标系/裁剪使 y=67 仍不可见。聊天往返视频无闪退。
 
-## §1 修复（最小实验，不探针矩阵）
-1.1 保留 EXP1 的 p_totalHeight 277→168。**开关并入身边页去广（Arue 2026-12-14 01:46 定）：去掉独立的 BHSwitch_white109_fix 与面板「实验」球，门控改用身边页去广开关 BHSwitch_no_nearby_ad；去广开=168，去广关=透传恢复。** 这是最终成品形态，不是实验开关。
-1.2 定位筛选行所在视图（footer/subView，p_footerHeight=67 区域）与 emptyHeader/TopFix 的布局关系：高度减 109 后子视图为何上移被裁（frame origin 未随高度调整 / autoresizing / 约束锚点）。在 synchronizeTopHeaderWithHeight: 或 refreshUI 后做最小修正：把筛选行容器 frame 的 origin.y 锚定到标题下方可见位置（以开关开时 168 布局为准，关时恢复原布局），或等价的约束修正。只动身边页 TopFix 相关视图，不碰 bd_statusBar_H、不碰聊天/同城。
-1.3 日志：修正前后筛选行 frame、header 高度、去广开关状态，tag 074W109EXP2。
-1.4 Altare 编译，三件套归档 TanTa builds/；结果 results/white109-fix2.md 立即推 GitHub 写明全哈希与三件套 SHA；真机清单：身边稳态筛选行可见可点、下拉刷新、身边去广开关 A/B、聊天/同城往返。
-1.5 两轮修不好停下报告具体卡点，不扩围。
+## §1 修复
+1.1 保留 277→168 + BHSwitch_no_nearby_ad 门控，无实验球。
+1.2 refreshUI 后 dump BDNearbyTopFixView 与 emptyHeader 的完整子视图树（类名、frame、hidden、alpha、父链、window 坐标），找出含「距离/在线」按钮的真实视图（按钮 title 或类名匹配），日志 tag 074W109EXP3。dump 只在前 3 次 refreshUI，避免刷屏。
+1.3 基于树结果在同一版内锚定真实筛选行：去广开时其 window 坐标落在标题下方可见区（约 y 110–150 屏幕坐标，以截图标题位置为准），去广关恢复。修正后日志打印筛选行修正前后 frame 与 window 坐标。若静态无法确定锚点公式，给出树 dump 版并在结果里说明，不要猜锚点乱改。
+1.4 Altare 编译，三件套 TanTa builds/；results/white109-fix3.md 立即推，写全哈希、三件套 SHA、树 dump 摘要、真机清单。
+1.5 两轮不过停下报告。
