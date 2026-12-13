@@ -1,0 +1,21 @@
+# L4 SceneMatching cellHeight 常量池数据 dump
+# 读取方法：llvm 风格 dump —— 目标虚拟地址 0x106a8cf38；所在段 __TEXT (vmaddr 0x100000000 fileoff 0x0 size 0x7a64000)；
+#           文件偏移 fileoff = vmaddr - seg.vmaddr + seg.fileoff = 0x6a8cf38；读 8 字节小端 → IEEE754 double
+
+地址        原始字节(hex)          double
+0x106a8cf38  00 00 00 00 00 40 59 40  101
+
+# 字节反向展开（小端）
+  raw = b'\x00\x00\x00\x00\x00@Y@'
+  0x4059400000000000 == 0x4059400000000000 (101.0 的 IEEE754 双精度位模式) → MATCH
+
+# 引用该常量的指令（反汇编原文）
+  10046e1b4: adrp x8, 0x106a8c000
+  10046e1b8: ldr  d0, [x8, #0xf38]      ; = *0x106a8cf38 → 101.0
+  10046e1bc: ret
+
+# 邻近常量（便于核对同一池）
+  0x106a8cf28 : 205
+  0x106a8cf30 : 151
+  0x106a8cf40 : 6
+  0x106a8cf48 : 127

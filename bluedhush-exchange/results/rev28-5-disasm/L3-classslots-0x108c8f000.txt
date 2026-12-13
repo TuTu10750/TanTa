@@ -1,0 +1,16 @@
+# L3 类槽映射：0x108c8f000 段内 0x808/0x810/0x818/0x820/0x828 → 类对象 → 类名
+# 读取方法：读 __DATA 段 GOT/全局槽（vmaddr 0x108c8f808 等），值为 objc_class* 指针；
+#           再读 class_t+0x20（class_ro_t*），ro+0x18 = name 指针 → __objc_methname 字符串
+
+slot 0x108c8f808 -> class_ptr 0x108d276a0 -> class_ro 0x1080a3f28 -> name "BDNearbyTopFixCallTableViewCell"
+slot 0x108c8f810 -> class_ptr 0x108d319a8 -> class_ro 0x10810a470 -> name "BDNearbyBannerCell"
+slot 0x108c8f818 -> class_ptr 0x108d4a1b0 -> class_ro 0x1081a9c98 -> name "BDNearbyMidwayCell"
+slot 0x108c8f820 -> class_ptr 0x108d17e30 -> class_ro 0x108014e08 -> name "BDNearbySceneMatchingTableViewCell"
+slot 0x108c8f828 -> class_ptr 0x108d2a558 -> class_ro 0x1080c7808 -> name "BDNearbyRecommendCell"
+
+# 反向核对：classlist 中每个类的首地址，确认上述 class_ptr 均在 __objc_classlist 内
+  0x108d276a0 in_classlist=YES  (classlist @0x107f25098 count=14839)
+  0x108d319a8 in_classlist=YES  (classlist @0x107f25098 count=14839)
+  0x108d4a1b0 in_classlist=YES  (classlist @0x107f25098 count=14839)
+  0x108d17e30 in_classlist=YES  (classlist @0x107f25098 count=14839)
+  0x108d2a558 in_classlist=YES  (classlist @0x107f25098 count=14839)

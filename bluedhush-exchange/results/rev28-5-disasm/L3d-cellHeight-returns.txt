@@ -1,0 +1,51 @@
+# L3 附2：分支①② 的 cellHeight 实现（BannerCell）与分支③④⑤ 的实现
+# 说明：只摘录返回路径关键指令；完整方法未展开者如实标注
+
+## BDNearbyBannerCell +cellHeight  (IMP 0x100884984)
+100884984: stp d9,d8,[sp,#-0x30]!
+100884994: adrp x20,0x1090c2000
+100884998: ldr  d0,[x20,#0x890]      ; 读 __DATA 全局对象（非常量）
+10088499c: fmov d8,xzr
+1008849a0: fcmp d0,#0.0
+1008849a4: b.le 0x1008849e4         ; <=0 → 返回 0
+1008849c4: fmov d0,#-30.0
+1008849c8: fadd d0,d2,d0            ; d2 = 屏宽 - 30
+1008849d0: fdiv d0,d0,d1
+1008849d4: fmov d1,#12.0
+1008849d8: fadd d8,d0,d1            ; 结果 = (宽-30)/divisor + 12
+1008849e4: fmov d0,d8 ; ret
+  → 非固定常量：依赖运行时 d1/d2，方法未完整展开（只摘录返回路径）
+
+## BDNearbyMidwayCell +getCellHeight (IMP 0x100b19664)
+100b19664: adrp x8,0x106a8e000
+100b19668: ldr  d0,[x8,#0x440]      ; = *(0x106a8e440)
+100b1966c: ret
+  → 常量 119.5（文件读值见下）
+
+## BDNearbySceneMatchingTableViewCell +cellHeight (IMP 0x10046e1b4)
+10046e1b4: adrp x8,0x106a8c000
+10046e1b8: ldr  d0,[x8,#0xf38]      ; = *(0x106a8cf38) = 101.0（dump 见 L4 文件）
+10046e1bc: ret
+
+## BDNearbyTopFixCallTableViewCell +cellHeight (IMP 0x1006eb9cc)
+1006eb9cc: adrp x8,0x106a8d000
+1006eb9d0: ldr  d0,[x8,#0x8f8]      ; = *(0x106a8d8f8)
+1006eb9d4: ret
+  → 常量 146.5
+
+## BDNearbyRecommendCell +cellHeight (IMP 0x1000645e4)
+1000645f0: adrp x8,0x108c8c000 ; ldr x0,[x8,#0x780] ; bl mainScreen ; bounds
+100064610: ldr  d0,[x8,#0x2f0]      ; 375.0（作比较用阈值）
+100064614: fcmp d2,d0
+100064618: cset w20,gt             ; 屏宽 > 375 ?
+10006462c: ldr  d0,[x8,w20,uxtw #3]; 从表 0x106a8da40 取 [0]=139.0 或 [1]=146.60000610351562
+100064638: ret
+  → 二值常量表，依赖屏宽
+
+## 上述常量池原始读值（同一读取方法）
+0x106a8e440 = 119.5
+0x106a8cf38 = 101.0
+0x106a8d8f8 = 146.5
+0x106a8c2f0 = 375.0（阈值，非返回值）
+0x106a8da40 = 139.0
+0x106a8da48 = 146.60000610351562

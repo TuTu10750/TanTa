@@ -1,0 +1,9 @@
+# L3 附：5 个 cell 类的 cellHeight / getCellHeight 实现（分支落入后实际取值的来源）
+# 读取方法：__objc_classlist 精确匹配类名；分别遍历 class 与 metaclass 方法表；
+#           注意 bd_setFrame 等分类方法不在 classlist 里（分类单独处理）
+
+BDNearbyBannerCell                         cellHeight     META imp=0x100884984 types=d16@0:8 entry=0x108109c78
+BDNearbyMidwayCell                         getCellHeight  META imp=0x100b19664 types=d16@0:8 entry=0x1081a98c0
+BDNearbySceneMatchingTableViewCell         cellHeight     META imp=0x10046e1b4 types=d16@0:8 entry=0x108014a70
+BDNearbyTopFixCallTableViewCell            cellHeight     META imp=0x1006eb9cc types=d16@0:8 entry=0x1080a3c40
+BDNearbyRecommendCell                      cellHeight     META imp=0x1000645e4 types=d16@0:8 entry=0x1080c6cb8

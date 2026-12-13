@@ -1,0 +1,9 @@
+# L5 证据 A：BDNearbyMakeFriendsSubPageController 属性表原文（emptyHeader 类型）
+# 读取方法：__objc_classlist → class_t(+0x20=class_ro_t*) → ro+0x40 = baseProperties(method_list_like)，
+#           entsize@+0 entry: name_ptr(+0) attributes_ptr(+8)
+
+class_ptr 0x108d25d50  class_ro 0x1080882c8  baseProperties 0x108086d70  entsize=16 count=97
+  [4] entry=0x108086db8 name=0x10708d429 "emptyHeader" attributes=0x106e73e0a "T@"BDNearbyHeaderView",&,N,V_emptyHeader"
+
+# objc_meta 交叉确认（getter 存在，不带属性类型）
+  0x108d25d50: name=0x10708d429 "emptyHeader" types=0x1072afc48 "@16@0:8" imp=0x100022ff4

@@ -1,0 +1,65 @@
+# L3 证据 1：p_topHeight（IMP 0x100030190）五个分支的入口条件原文
+# 读取方法：llvm-objdump -d --start-address=0x100030190 --stop-address=0x1000303b0（完整方法体，见 L3-BDNearbyTopFixView-p_topHeight-0x100030190.txt）
+# 寄存器注记：x19 = self；x20/x21/x22/x23 = 属性对象/数组；d8 = 累加器（0x1000301c0 fmov d8,xzr 起步）
+
+## 前置：firstAds 为空则整段跳过 banner 分支
+1000301ac: bl   0x1064d5320        ; → -[self firstAds]       (桩实读 "firstAds")
+1000301c4: cbz  x20, 0x1000302c4  ; firstAds == nil → 跳过后面的 banner 段
+
+## 分支①：firstAds.connect_type == 2
+1000301dc: bl   0x106499640        ; → -[firstAds connect_type]  (桩实读 "connect_type")
+1000301e0: cmp  x0, #0x2
+1000301e4: b.ne 0x100030234        ; connect_type != 2 → 跳过
+1000301fc: bl   0x1064ab680        ; → [firstAds data]        (桩实读 "data")
+10003020c: bl   0x10649de60        ; → [data count]           (桩实读 "count")
+10003022c: cbnz x23, 0x1000302a4  ; count != 0 → 走 banner fadd
+100030230: b    0x10003023c        ; count == 0 → 跳过 banner
+
+## 分支① 的补：connect_type == 1 同样走同一段 banner fadd
+100030250: bl   0x106499640        ; → -[firstAds connect_type]
+100030254: cmp  x0, #0x1
+100030258: b.ne 0x1000302bc        ; connect_type != 1 → 跳过
+100030270: bl   0x1064ab680        ; → [firstAds data]
+100030280: bl   0x10649de60        ; → [data count]
+1000302a0: cbz  x23, 0x1000302c4  ; count == 0 → 跳过
+1000302a4: adrp x8, 0x108c8f000
+1000302a8: ldr  x0, [x8, #0x810]   ; x0 = 槽 0x810 里的类（BDNearbyBannerCell）
+1000302ac: bl   0x106480740        ; → +[BDNearbyBannerCell cellHeight]  (桩实读 "cellHeight")
+1000302b0: fmov d1, xzr
+1000302b4: fadd d8, d0, d1        ; d8 += cellHeight  → 分支①② 汇入同一 fadd
+
+## 分支②：midwaysList.count != 0
+1000302c8: bl   0x106557780        ; → -[self midwaysList]    (桩实读 "midwaysList")
+1000302d8: bl   0x10649de60        ; → [midwaysList count]
+1000302e8: cbz  x21, 0x1000302fc  ; count == 0 → 跳过
+1000302f0: ldr  x0, [x8, #0x818]   ; 槽 0x818 → BDNearbyMidwayCell
+1000302f4: bl   0x1064e0f00        ; → +[BDNearbyMidwayCell getCellHeight]  (桩实读 "getCellHeight")
+1000302f8: fadd d8, d8, d0
+
+## 分支③：nearbySceneMatchingModelArray.count != 0
+100030300: bl   0x1065624e0        ; → -[self nearbySceneMatchingModelArray]  (桩实读 "nearbySceneMatchingModelArray")
+10003030c: cbz  x0, 0x100030354    ; nil → 跳过
+100030318: bl   0x1065624e0        ; 再取一次
+100030328: bl   0x10649de60        ; → [数组 count]
+100030340: cbz  x22, 0x100030354  ; count == 0 → 跳过
+100030348: ldr  x0, [x8, #0x820]   ; ← 地址纠正：0x100030348（不是原报告写的 0x1000302fc）
+10003034c: bl   0x106480740        ; → +[BDNearbySceneMatchingTableViewCell cellHeight]
+100030350: fadd d8, d8, d0
+
+## 分支④：p_shouldDisplayCallModule
+100030358: bl   0x10658ed40        ; → -[self p_shouldDisplayCallModule]  (桩实读同名)
+10003035c: cbz  w0, 0x100030370   ; false → 跳过
+100030364: ldr  x0, [x8, #0x808]   ; 槽 0x808 → BDNearbyTopFixCallTableViewCell
+100030368: bl   0x106480740        ; → +[...TopFixCallTableViewCell cellHeight]
+10003036c: fadd d8, d8, d0
+
+## 分支⑤：p_shouldShowRecommendModule
+100030374: bl   0x10658f100        ; → -[self p_shouldShowRecommendModule]  (桩实读同名)
+100030378: cbz  w0, 0x10003038c   ; false → 跳过
+100030380: ldr  x0, [x8, #0x828]   ; 槽 0x828 → BDNearbyRecommendCell
+100030384: bl   0x106480740        ; → +[BDNearbyRecommendCell cellHeight]
+100030388: fadd d8, d8, d0
+
+## 返回
+10003038c: fmov d0, d8              ; return d8
+100030390: ... ldp/ret

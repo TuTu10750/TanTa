@@ -1,0 +1,20 @@
+# L6 证据 A：尾调 selector 的 selref 原文
+# 读取方法：__objc_stubs 中桩的两条指令 adrp x1/page + ldr x1,[x1,#imm] 解出 slot 绝对地址，
+#           读 slot 内容 = selector 字符串指针；再读指针指向的 __objc_methname 字符串。
+#           x16 槽 = 0x107a6d2d0（文件内值 0x0，运行时由 dyld 绑定 objc_msgSend 实现地址）
+
+## 桩 0x10646a240  —  bl 目标桩（0x100007334 bl 0x10646a240）
+  0x10646a240: 90013b01   adrp x1, 0x108bca000
+  0x10646a244: f946a821   ldr  x1, [x1, #0x1aa]   → selref slot 0x108bcad50
+  0x10646a248: f000b010   adrp x16, 0x107a6d000
+  0x10646a24c: f9416a10   ldr  x16, [x16, #0x2d0]  → 槽 0x107a6d2d0（文件内值 0x0，未绑定）
+  0x10646a250: d61f0200   br   x16
+  selref slot 0x108bcad50 内容 = 0x10703227b  → 字符串地址 0x10703227b 原文 = "bd_setFrame:"  首字节 = 0x62
+
+## 桩 0x10646aac0  —  尾调桩（0x100007344 b 0x10646aac0）
+  0x10646aac0: 90013b01   adrp x1, 0x108bca000
+  0x10646aac4: f947d021   ldr  x1, [x1, #0x1f4]   → selref slot 0x108bcafa0
+  0x10646aac8: f000b010   adrp x16, 0x107a6d000
+  0x10646aacc: f9416a10   ldr  x16, [x16, #0x2d0]  → 槽 0x107a6d2d0（文件内值 0x0，未绑定）
+  0x10646aad0: d61f0200   br   x16
+  selref slot 0x108bcafa0 内容 = 0x107032c79  → 字符串地址 0x107032c79 原文 = "bd_updateViewVisible"  首字节 = 0x62
