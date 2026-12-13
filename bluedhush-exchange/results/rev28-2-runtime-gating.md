@@ -198,7 +198,7 @@
 
 | 项 | 值 |
 |---|---|
-| TanTa 推送 commit | 见下方回填（全哈希） |
+| TanTa 推送 commit（结果+三件套） | `b647ba836dc1987f2d8a4c6c60fd26ca78b0bb0f` |
 | 探针代码 commit | `3cb24c675b287c6215bc47b08b4e0e750c1a5aac` |
 | 代码修正 commit | `7d208ba0e6687a6dd3871de7ae4ba4a7669b8f8d` |
 | Theos 补丁 commit | `038fa5b56eb76bfe2780254cb57edf1fca671a45` |
