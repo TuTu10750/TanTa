@@ -31,3 +31,8 @@ EXP4：钳位生效（sync hOrig 321→hPass 168），筛选 reparent 到 topFix
 1.3 筛选改钉到 BDNearbyHeaderView 本体 frame {15,132,425,27} bringToFront，每次 refreshUI 校验复位。
 1.4 删树 dump，保留 pin/sync/header 日志。
 1.5 编译前查磁盘超 85% 先清；Altare 编译三件套 TanTa builds/；results/white109-exp5.md 立即推，写全哈希/SHA/清单（初始、滑到底筛选始终显示无白块、换页返回、去广 A/B）。
+
+## §2 沙盒清理（Arue 2026-12-14 15:13 追加，防储存爆满关机）
+2.1 编译前先清理 Altare 沙盒：删 .theos 缓存、旧 build 产物、临时文件、旧日志；不删源码、工具链、未归档结果。
+2.2 目标磁盘用量低于配额 80%（当前配额 18GiB），结果文件报告清理前后数字（配额口径，非宿主 df）。
+2.3 以后每份任务书默认带本节，编译前查磁盘，超 85% 先清再编。
