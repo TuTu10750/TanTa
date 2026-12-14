@@ -17,16 +17,21 @@
 
 ---
 
-# 任务书：白块 EXP12 撤 inset 改透明 header（Arue 2026-12-14 22:21 真机）
+# 任务书：同城去广球 + 隐私相册（Arue 2026-12-14 23:16 拍板）
 
-Tag: `074W109EXP12`
-基线：Ai-TuTu main 以 EXP11 合并后 HEAD 为准（a4afbc02 之后实查）
+Tag: `075CITYALBUM1`
+基线：Ai-TuTu main 以 EXP12 合并后 HEAD 为准（2029932c 之后实查）；白块 EXP12 已拍板定版，机制不动。
 
-## §0 真机事实
-EXP11 下滑大白块持续、松手刷新卡住。inset/offset 改法破坏下拉刷新，作废。
+## §0 对照（原工程优先）
+隐私相册：future-features-comparison.md §N——原版 hook BDPersonPrivacyAlbumCollectView updatePrivateAlbumWithUid:photos:hasMore:islock:isAccessOpen:picNums:，Arue 抓包发现主页 JSON「隐私相册上锁」布尔 1 改 0。原版只作对照，融进自有结构重写，不照抄。
+同城：same-city-page-analysis.md——同城页 BDNearbyDynamicPageViewController，pager BDNearbyBViewController。
 
-## §1 EXP12
-1.1 撤掉 EXP11 全部 contentInset/contentOffset 修改，回到 EXP10 行为（总高140、backing38、筛选108、pager host、逐帧校验、门控 BHSwitch_no_nearby_ad）。
-1.2 滑动白块改透明法：BDNearbyHeaderView 本体 backgroundColor=clear，其子视图除筛选相关外 hidden/透明，逐帧校验维持；列表滑动时透过 header 区显示，不再露白。
-1.3 编译前沙盒清理：删 .theos 缓存/旧产物/临时文件，不删源码工具链未归档结果；目标低于配额 80%（18GiB），报告清理前后；每份任务书默认带清理节。
-1.4 Altare 编译三件套 TanTa builds/；results/white109-exp12.md 立即推，写全哈希/SHA/清单（静态、下滑刷新正常、滑动无白块、切页、去广 A/B）。
+## §1 同城去广独立功能球
+去广分类球内新增「同城」功能小球，独立开关 BHSwitch_no_samecity_ad（默认开）；开启时同城页广告/推广卡片隐藏回收高度，关恢复；不影响身边页白块与筛选钉死。
+
+## §2 隐私相册
+相册分类球内新增「隐私相册」功能，开关 BHSwitch_privacy_album（默认开）；hook updatePrivateAlbumWithUid:... 将 islock 强制 0、isAccessOpen 强制开，查看闸门打开；日志记 uid/islock 原值/改后值（uid 脱敏只记尾号）。
+
+## §3 清理与交付
+编译前沙盒清理：删 .theos 缓存/旧产物/临时文件，不删源码工具链未归档结果；目标低于配额 80%（18GiB），报告清理前后；每份任务书默认带清理节。
+Altare 编译三件套 TanTa builds/；results/city-album-1.md 立即推，写全哈希/SHA/清单（去广球里同城球在、相册球里隐私相册在、同城页无广、隐私相册可看、两开关 A/B、白块不回退）。
