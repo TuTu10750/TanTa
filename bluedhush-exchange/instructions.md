@@ -17,22 +17,16 @@
 
 ---
 
-# 任务书：白块 EXP5 header 本体钉死（Arue 2026-12-14 15:12 真机纠正）
+# 任务书：白块 EXP6 筛选持续钉死（Arue 2026-12-14 15:52 真机：有时会丢）
 
-Tag: `074W109EXP5`
-基线：Ai-TuTu main 以 EXP4 合并后 HEAD 为准（129feb89 build log 之后，执行前实查记录，不符任务书预期链即停）
+Tag: `074W109EXP6`
+基线：Ai-TuTu main 以 EXP5 合并后 HEAD 为准（1b2b15c6 之后实查记录）
 
 ## §0 真机事实
-EXP4：钳位生效（sync hOrig 321→hPass 168），筛选 reparent 到 topFix y=132 成功；但刷动时筛选仍被顶到标题下被白块挡、列表跳。根因：BDNearbyHeaderView 本体随滚动上移/收缩，钉在 topFix 里的筛选跟着一起走。完美形态（Arue）：滑到底没有白块，筛选始终固定显示在初始位置。
+EXP5：header frame 恒 {0,0,440,168}、sync 钳 168、筛选 pin 到 header y=132 均生效；但筛选有时消失、白块还在。根因：宿主在 refreshUI 之外重建/摘除筛选行，pin 只在 refreshUI 时校验，摘了没人补钉。
 
-## §1 EXP5
-1.1 保留 p_totalHeight 277→168、sync 钳 168、BHSwitch_no_nearby_ad 门控。
-1.2 header 本体钉死：hook BDNearbyHeaderView 的 setFrame:（先核 objc_meta 编码），门控开时 frame 恒 {0,0,宽,168}，关时透传；日志前 20 次原始 frame。
-1.3 筛选改钉到 BDNearbyHeaderView 本体 frame {15,132,425,27} bringToFront，每次 refreshUI 校验复位。
-1.4 删树 dump，保留 pin/sync/header 日志。
-1.5 编译前查磁盘超 85% 先清；Altare 编译三件套 TanTa builds/；results/white109-exp5.md 立即推，写全哈希/SHA/清单（初始、滑到底筛选始终显示无白块、换页返回、去广 A/B）。
-
-## §2 沙盒清理（Arue 2026-12-14 15:13 追加，防储存爆满关机）
-2.1 编译前先清理 Altare 沙盒：删 .theos 缓存、旧 build 产物、临时文件、旧日志；不删源码、工具链、未归档结果。
-2.2 目标磁盘用量低于配额 80%（当前配额 18GiB），结果文件报告清理前后数字（配额口径，非宿主 df）。
-2.3 以后每份任务书默认带本节，编译前查磁盘，超 85% 先清再编。
+## §1 EXP6
+1.1 保留 EXP5 全部（p_totalHeight 277→168、sync 钳 168、header setFrame 钉死、门控 BHSwitch_no_nearby_ad）。
+1.2 持续钉死：hook BDNearbyHeaderView layoutSubviews（核 objc_meta），门控开时每次布局校验 BDTabSwitchView：不在 header 子树或 frame≠{15,132,425,27} 或 hidden 则 reparent+复位+bringToFront+hidden=NO；日志只记纠正动作。
+1.3 编译前沙盒清理：删 .theos 缓存/旧产物/临时文件，不删源码工具链未归档结果；目标低于配额 80%（18GiB），结果报告清理前后数字；以后每份任务书默认带清理节。
+1.4 Altare 编译三件套 TanTa builds/；results/white109-exp6.md 立即推，写全哈希/SHA/清单（初始、滑到底筛选始终在、反复刷不丢、换页返回、去广 A/B）。
