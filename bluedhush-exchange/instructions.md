@@ -17,16 +17,16 @@
 
 ---
 
-# 任务书：白块 EXP6 筛选持续钉死（Arue 2026-12-14 15:52 真机：有时会丢）
+# 任务书：白块 EXP7 筛选钉 VC 层（Arue 2026-12-14 17:12 真机）
 
-Tag: `074W109EXP6`
-基线：Ai-TuTu main 以 EXP5 合并后 HEAD 为准（1b2b15c6 之后实查记录）
+Tag: `074W109EXP7`
+基线：Ai-TuTu main 以 EXP6 合并后 HEAD 为准（9b51a1bd 之后实查）
 
 ## §0 真机事实
-EXP5：header frame 恒 {0,0,440,168}、sync 钳 168、筛选 pin 到 header y=132 均生效；但筛选有时消失、白块还在。根因：宿主在 refreshUI 之外重建/摘除筛选行，pin 只在 refreshUI 时校验，摘了没人补钉。
+EXP6 高度与切页完美跟原版一样；滑动时筛选被遮挡。日志 pin winAfter y=199≠132：header 在滚动内容里随 contentOffset 平移，钉 header 内永远跟滚动走。原版筛选滑动时始终固定显示不变。
 
-## §1 EXP6
-1.1 保留 EXP5 全部（p_totalHeight 277→168、sync 钳 168、header setFrame 钉死、门控 BHSwitch_no_nearby_ad）。
-1.2 持续钉死：hook BDNearbyHeaderView layoutSubviews（核 objc_meta），门控开时每次布局校验 BDTabSwitchView：不在 header 子树或 frame≠{15,132,425,27} 或 hidden 则 reparent+复位+bringToFront+hidden=NO；日志只记纠正动作。
-1.3 编译前沙盒清理：删 .theos 缓存/旧产物/临时文件，不删源码工具链未归档结果；目标低于配额 80%（18GiB），结果报告清理前后数字；以后每份任务书默认带清理节。
-1.4 Altare 编译三件套 TanTa builds/；results/white109-exp6.md 立即推，写全哈希/SHA/清单（初始、滑到底筛选始终在、反复刷不丢、换页返回、去广 A/B）。
+## §1 EXP7
+1.1 保留 EXP6 全部（277→168、sync 钳 168、header setFrame 钉死、门控 BHSwitch_no_nearby_ad）。
+1.2 筛选改钉滚动层之外：reparent BDTabSwitchView 到身边页 VC 的 view（BDNearbyMakeFriendsController.view，经 header 的 nextResponder 链找），frame {15,132,425,27} 窗口坐标即 132；其下加不透明白底 backing {0,110,440,58} 挡列表穿透；layoutSubviews/refreshUI 持续校验补钉；切页离开身边页时 backing+筛选随 VC view 自然隐藏，不得残留聊天/我的页。
+1.3 编译前沙盒清理：删 .theos 缓存/旧产物/临时文件，不删源码工具链未归档结果；目标低于配额 80%（18GiB），报告清理前后数字；每份任务书默认带清理节。
+1.4 Altare 编译三件套 TanTa builds/；results/white109-exp7.md 立即推，写全哈希/SHA/清单（初始、滑动筛选始终固定、滑到底、切页无残留、去广 A/B）。
