@@ -17,20 +17,22 @@
 
 ---
 
-# 任务书：同城+隐私相册 EXP2（Arue 2026-12-15 00:24 真机）
+# 任务书：同城+隐私相册 EXP3 抄原版（Arue 2026-12-15 01:02）
 
-Tag: `075CITYALBUM2`
-基线：Ai-TuTu main 以 075CITYALBUM1 合并后 HEAD 为准（874b955c 之后实查）；白块定版不动。
+Tag: `075CITYALBUM3`
+基线：Ai-TuTu main 以 EXP2 合并后 HEAD 为准（d5e633d4 之后实查）；白块定版不动。
+Arue 原话：跟刚才版本情况一样，别忘了我们有 GitHub 和原版参考抄作业。先对照原版/GitHub 再动手，不许再猜方向。
 
-## §0 真机事实
-日志 hook 全命中：city collect/extra/flush dropped、album islock=1->0 isAccessOpen=0->1。但：①上方城市页入口几秒后消失、点位置无反应、左滑仍可进——extra 里混着城市页入口被一起丢了；②隐私相册仍模糊上锁，picNums=0，照片数据/模糊层不在 updatePrivateAlbum 这一层。
+## §0 原版对照（future-features-comparison.md §N 实测）
+隐私相册原版日志 hooo:7548：islock 1→1 不动，isAccessOpen 2→0。单功能 dylib 反汇编：privacy_photos_has_locked getter 恒返 1、setter 强制写 1、updatePrivateAlbum islock 强制 1。我们 EXP1/2 方向反了（islock 1→0、isAccessOpen 0→1），所以没生效。
+同城：same-city-page-analysis.md + 原版 hooks_final.json 查同城相关 hook 抄行为；GitHub 搜 Blued 同城/隐私相册 tweak 对照。
 
-## §1 同城修正
-collect/extra 只丢广告推广卡，保留城市页入口/导航项；入口按钮可点进同城页；同城页内广告仍去。
+## §1 隐私相册按原版
+updatePrivateAlbum：islock 强制 1，isAccessOpen 强制 0；privacy_photos_has_locked getter 恒 1、setter 强制 1（视图+模型两层）；access_private_photos 按原版簇处理。日志记原值→改后值。
 
-## §2 隐私相册修正
-在 EXP1 基础上加：BDPhotoBrowserPrivacyAlbumCell setupPhotoData: 去模糊去锁图标；相册 cell 模糊层 hidden；模型 islock getter 强制 0。日志记 cell 命中数。
+## §2 同城按原版
+先查原版同城 hook 行为再改；城市页入口常驻可点进同城页，同城页内广告去干净；不许再把入口跟广告一起丢。
 
 ## §3 清理与交付
 编译前沙盒清理：删 .theos 缓存/旧产物/临时文件，不删源码工具链未归档结果；目标低于配额 80%（18GiB），报告清理前后；每份任务书默认带清理节。
-Altare 编译三件套 TanTa builds/；results/city-album-2.md 立即推，写全哈希/SHA/清单（城市入口常驻可点、同城无广、隐私相册清晰可看、开关 A/B、白块不回退）。
+Altare 编译三件套 TanTa builds/；results/city-album-3.md 立即推，写全哈希/SHA/对照出处/清单（入口常驻可点、同城无广、隐私相册清晰、开关 A/B、白块不回退）。
