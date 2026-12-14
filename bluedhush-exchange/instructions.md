@@ -17,16 +17,16 @@
 
 ---
 
-# 任务书：白块 EXP10 总高再压（Arue 2026-12-14 20:49 真机）
+# 任务书：白块 EXP11 滑动白块收尾（Arue 2026-12-14 21:56 真机）
 
-Tag: `074W109EXP10`
-基线：Ai-TuTu main 以 EXP9 合并后 HEAD 为准（3c92e2d8 之后实查）
+Tag: `074W109EXP11`
+基线：Ai-TuTu main 以 EXP10 合并后 HEAD 为准（38eb5142 之后实查）
 
 ## §0 真机事实
-EXP9 筛选已贴标题，白块大在筛选与列表之间：总高 168、筛选止于 135，中间约 33 空白。
+EXP10 静态完美；滑动时筛选与列表间仍有白块。列表 contentInset/起始偏移仍按旧高度，静态贴合、滚动露白。
 
-## §1 EXP10
-1.1 保留 EXP9 全部机制与坐标（backing {0,102,440,38}、筛选 {15,108,425,27}、pager host、逐帧校验、门控 BHSwitch_no_nearby_ad）。
-1.2 总高目标 168→140：p_totalHeight 277→140、sync 钳 140、header setFrame 钉 {0,0,宽,140}；列表紧贴筛选下方。
+## §1 EXP11
+1.1 保留 EXP10 全部（总高140、backing38、筛选108、pager host、逐帧校验、门控 BHSwitch_no_nearby_ad）。
+1.2 逐帧校验同时修正身边页列表 UIScrollView contentInset.top 与 contentOffset 起始：inset 顶部对齐 140（减去多余 28），滑动全程筛选下方直接列表、无白块；日志记 inset 修正值。
 1.3 编译前沙盒清理：删 .theos 缓存/旧产物/临时文件，不删源码工具链未归档结果；目标低于配额 80%（18GiB），报告清理前后；每份任务书默认带清理节。
-1.4 Altare 编译三件套 TanTa builds/；results/white109-exp10.md 立即推，写全哈希/SHA/清单（筛选列表贴合、滑动固定、切页无残留、去广 A/B）。
+1.4 Altare 编译三件套 TanTa builds/；results/white109-exp11.md 立即推，写全哈希/SHA/清单（静态、滑动无白块、滑到底、切页、去广 A/B）。
