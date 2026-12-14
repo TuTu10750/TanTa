@@ -16,7 +16,9 @@
 
 - **本类自有方法表只有 1 条**：`-[BDNearbyHeaderView hitTest:withEvent:] @40@0:8{CGPoint=dd}16@32`，IMP `0x100653274`。
 - **本类没有自有 `setFrame:`** → 继承自 `UIView`。因此**不能用 `method_setImplementation`**（那会改掉全 App 的 UIView），必须 `class_addMethod` 只在本类加，orig 取 `class_getInstanceMethod` 解析到的 UIView IMP。
-- 运行时安装前再核一次编码 `v@:{CGRect={CGPoint=dd}{CGSize=dd}}`（归一化 `v@:{CGRect={CGPoint=dd}{CGSize=dd}}` 比对），不符即 `installed=0 (STOP)`，不动任何方法。
+- 运行时安装前再核一次编码 `v@:{CGRect={CGPoint=dd}{CGSize=dd}}`（归一化比对），不符即 `installed=0 (STOP)`，不动任何方法。
+- **作用面核实**：全二进制里 `BDNearbyHeaderView` 只出现 3 次，属性引用只有 1 条 `T@"BDNearbyHeaderView",&,N,V_emptyHeader`（`BDNearbyTopFixView` 的 `emptyHeader`）→ 该 header 类只在身边页用，钉 frame 不会波及别的页面。
+- 静态 `class_t.superclass` 槽为 0（未绑定），父类由运行时 `class_getSuperclass` 打出。
 
 ## §2 改动清单（4 项，全部身边页内，不碰 bd_statusBar_H / 聊天 / 同城）
 
