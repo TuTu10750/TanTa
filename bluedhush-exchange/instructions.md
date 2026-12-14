@@ -17,16 +17,16 @@
 
 ---
 
-# 任务书：白块 EXP11 滑动白块收尾（Arue 2026-12-14 21:56 真机）
+# 任务书：白块 EXP12 撤 inset 改透明 header（Arue 2026-12-14 22:21 真机）
 
-Tag: `074W109EXP11`
-基线：Ai-TuTu main 以 EXP10 合并后 HEAD 为准（38eb5142 之后实查）
+Tag: `074W109EXP12`
+基线：Ai-TuTu main 以 EXP11 合并后 HEAD 为准（a4afbc02 之后实查）
 
 ## §0 真机事实
-EXP10 静态完美；滑动时筛选与列表间仍有白块。列表 contentInset/起始偏移仍按旧高度，静态贴合、滚动露白。
+EXP11 下滑大白块持续、松手刷新卡住。inset/offset 改法破坏下拉刷新，作废。
 
-## §1 EXP11
-1.1 保留 EXP10 全部（总高140、backing38、筛选108、pager host、逐帧校验、门控 BHSwitch_no_nearby_ad）。
-1.2 逐帧校验同时修正身边页列表 UIScrollView contentInset.top 与 contentOffset 起始：inset 顶部对齐 140（减去多余 28），滑动全程筛选下方直接列表、无白块；日志记 inset 修正值。
+## §1 EXP12
+1.1 撤掉 EXP11 全部 contentInset/contentOffset 修改，回到 EXP10 行为（总高140、backing38、筛选108、pager host、逐帧校验、门控 BHSwitch_no_nearby_ad）。
+1.2 滑动白块改透明法：BDNearbyHeaderView 本体 backgroundColor=clear，其子视图除筛选相关外 hidden/透明，逐帧校验维持；列表滑动时透过 header 区显示，不再露白。
 1.3 编译前沙盒清理：删 .theos 缓存/旧产物/临时文件，不删源码工具链未归档结果；目标低于配额 80%（18GiB），报告清理前后；每份任务书默认带清理节。
-1.4 Altare 编译三件套 TanTa builds/；results/white109-exp11.md 立即推，写全哈希/SHA/清单（静态、滑动无白块、滑到底、切页、去广 A/B）。
+1.4 Altare 编译三件套 TanTa builds/；results/white109-exp12.md 立即推，写全哈希/SHA/清单（静态、下滑刷新正常、滑动无白块、切页、去广 A/B）。
