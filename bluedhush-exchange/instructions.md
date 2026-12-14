@@ -17,17 +17,16 @@
 
 ---
 
-# 任务书：白块 EXP8 筛选钉 pager 层+逐帧校验（Arue 2026-12-14 18:07 真机）
+# 任务书：白块 EXP9 白底缩短（Arue 2026-12-14 19:26 真机）
 
-Tag: `074W109EXP8`
-基线：Ai-TuTu main 以 EXP7 合并后 HEAD 为准（ec93e452 之后实查）
+Tag: `074W109EXP9`
+基线：Ai-TuTu main 以 EXP8 合并后 HEAD 为准（520ede9e 之后实查）
 
 ## §0 真机事实
-EXP7 刚进锁得稳，滑动后筛选消失。日志 host=BDNearbyMakeFriendsSubPageController，其 view 本身随滚动平移（winBefore y=-74/90/23），pin 只在 refresh/layout 时纠正，滚动中无人补钉。
+EXP8 筛选滑动固定成功。Arue 新要求：白块再缩短小一点（标题与筛选间白底过高）。
 
-## §1 EXP8
-1.1 保留 EXP7 全部（277→168、sync 钳 168、header 钉死、门控 BHSwitch_no_nearby_ad）。
-1.2 host 上移一层：筛选+白底 backing reparent 到 BDNearbyBViewController（pager owner，经 parentViewController 链找）的 view，frame {15,132,425,27}、backing {0,110,440,58}。
-1.3 逐帧校验：CADisplayLink 在身边页可见期间每帧校验筛选 superview/frame/hidden，漂移即复位 bringToFront；离开身边页（host view 不在 window 或同城页 x 偏移）隐藏 backing+筛选，返回恢复；日志只记纠正与显隐切换。
-1.4 编译前沙盒清理：删 .theos 缓存/旧产物/临时文件，不删源码工具链未归档结果；目标低于配额 80%（18GiB），报告清理前后；每份任务书默认带清理节。
-1.5 Altare 编译三件套 TanTa builds/；results/white109-exp8.md 立即推，写全哈希/SHA/清单（初始、滑动全程筛选固定、滑到底、切页/同城无残留、去广 A/B）。
+## §1 EXP9
+1.1 保留 EXP8 全部机制（277→168、sync 钳、header 钉死、pager host、逐帧校验、门控 BHSwitch_no_nearby_ad）。
+1.2 只缩白底：backing {0,110,440,58}→{0,106,440,44}，筛选 y 132→114（frame {15,114,425,27}），逐帧校验目标值同步改；列表起始不变。
+1.3 编译前沙盒清理：删 .theos 缓存/旧产物/临时文件，不删源码工具链未归档结果；目标低于配额 80%（18GiB），报告清理前后；每份任务书默认带清理节。
+1.4 Altare 编译三件套 TanTa builds/；results/white109-exp9.md 立即推，写全哈希/SHA/清单（白底变小、筛选位置、滑动固定、切页无残留、去广 A/B）。
