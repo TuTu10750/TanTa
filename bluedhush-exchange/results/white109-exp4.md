@@ -88,7 +88,7 @@ EXP3 的 `W3FindFilterRow / W3LooksLikeFilterRow / W3ScanForText`（按「距离
 |---|---|
 | 修法代码提交 | `8529b854939a9abbec9aa012a8f10d2dd9935f89`（分支 `w109exp4`） |
 | Ai-TuTu main 合并 | `f495955b0bb292dff98e1b19fb8f3e101ea41693` |
-| TanTa 推送 commit | `PENDING` |
+| TanTa 推送 commit | `3ac581046670eb3563059b96c0059c80261dc91c` |
 
 ## §8 已知限制
 
