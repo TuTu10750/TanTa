@@ -17,16 +17,17 @@
 
 ---
 
-# 任务书：白块 EXP7 筛选钉 VC 层（Arue 2026-12-14 17:12 真机）
+# 任务书：白块 EXP8 筛选钉 pager 层+逐帧校验（Arue 2026-12-14 18:07 真机）
 
-Tag: `074W109EXP7`
-基线：Ai-TuTu main 以 EXP6 合并后 HEAD 为准（9b51a1bd 之后实查）
+Tag: `074W109EXP8`
+基线：Ai-TuTu main 以 EXP7 合并后 HEAD 为准（ec93e452 之后实查）
 
 ## §0 真机事实
-EXP6 高度与切页完美跟原版一样；滑动时筛选被遮挡。日志 pin winAfter y=199≠132：header 在滚动内容里随 contentOffset 平移，钉 header 内永远跟滚动走。原版筛选滑动时始终固定显示不变。
+EXP7 刚进锁得稳，滑动后筛选消失。日志 host=BDNearbyMakeFriendsSubPageController，其 view 本身随滚动平移（winBefore y=-74/90/23），pin 只在 refresh/layout 时纠正，滚动中无人补钉。
 
-## §1 EXP7
-1.1 保留 EXP6 全部（277→168、sync 钳 168、header setFrame 钉死、门控 BHSwitch_no_nearby_ad）。
-1.2 筛选改钉滚动层之外：reparent BDTabSwitchView 到身边页 VC 的 view（BDNearbyMakeFriendsController.view，经 header 的 nextResponder 链找），frame {15,132,425,27} 窗口坐标即 132；其下加不透明白底 backing {0,110,440,58} 挡列表穿透；layoutSubviews/refreshUI 持续校验补钉；切页离开身边页时 backing+筛选随 VC view 自然隐藏，不得残留聊天/我的页。
-1.3 编译前沙盒清理：删 .theos 缓存/旧产物/临时文件，不删源码工具链未归档结果；目标低于配额 80%（18GiB），报告清理前后数字；每份任务书默认带清理节。
-1.4 Altare 编译三件套 TanTa builds/；results/white109-exp7.md 立即推，写全哈希/SHA/清单（初始、滑动筛选始终固定、滑到底、切页无残留、去广 A/B）。
+## §1 EXP8
+1.1 保留 EXP7 全部（277→168、sync 钳 168、header 钉死、门控 BHSwitch_no_nearby_ad）。
+1.2 host 上移一层：筛选+白底 backing reparent 到 BDNearbyBViewController（pager owner，经 parentViewController 链找）的 view，frame {15,132,425,27}、backing {0,110,440,58}。
+1.3 逐帧校验：CADisplayLink 在身边页可见期间每帧校验筛选 superview/frame/hidden，漂移即复位 bringToFront；离开身边页（host view 不在 window 或同城页 x 偏移）隐藏 backing+筛选，返回恢复；日志只记纠正与显隐切换。
+1.4 编译前沙盒清理：删 .theos 缓存/旧产物/临时文件，不删源码工具链未归档结果；目标低于配额 80%（18GiB），报告清理前后；每份任务书默认带清理节。
+1.5 Altare 编译三件套 TanTa builds/；results/white109-exp8.md 立即推，写全哈希/SHA/清单（初始、滑动全程筛选固定、滑到底、切页/同城无残留、去广 A/B）。
