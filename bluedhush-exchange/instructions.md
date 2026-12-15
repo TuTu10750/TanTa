@@ -16,10 +16,10 @@
 - 交换 watch 每 2 分钟扫 TanTa results/+builds/，永不停，无新结果静默。
 
 ---
-
-# 任务书 EXP4（Arue 2026-12-15 12:55 真机）
-Tag 076ALBUMCITY4，基线 EXP3 合并后实查。白块/解锁不动。
-1 角标只一个：相册居中下方单角标，不每张照片一个。
-2 去水印：删 bd_imageWithWaterImage 猜 selector 路线，改原版保存三闸门 album_ban_save/feed_pic_ban_save/is_open_pic_ban_save 开时恒返0/NO 并到去水印开关，全局保存无水印。
-3 同城启动不闪：启动即不显示城市页（之前直接消失），过几秒消失不行；左滑不进入保持。
-4 清理节：编译前删 .theos/旧产物，目标低于配额80%(18GiB)报前后。Altare 三件套 TanTa，results/album-city-4.md 立即推写清单哈希。
+# EXP5（Arue 2026-12-15 13:40 真机）Tag 076ALBUMCITY5 基线EXP4后实查
+1 保存仍水印：三闸门不够，先对照原版hook注册表/日志找水印合成点，不猜selector，抄原版。
+2 角标位置对了，底色去掉（透明底，只文字+锁图标）。
+3 看照片滑动上一张下一张无反应（上下滑动？左右滑动翻页恢复），返回选下一张不行；查手势拦截误伤照片浏览器分页。
+4 截图被app拦截黑屏，原版截图不拦截是什么就是什么；对照原版截图保护hook解除。
+5 进入app仍显示城市页几秒消失，启动即无没做到，提前摘除时机。
+清理节同前低于80%报前后。Altare三件套TanTa results/album-city-5.md立即推。
