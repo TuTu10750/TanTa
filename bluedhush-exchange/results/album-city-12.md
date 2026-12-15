@@ -342,3 +342,72 @@ TanTa 已推：`builds/BluedHush.{deb,dylib,plist}`（deb `185edba0…`、dylib 
 - [x] 结果立即推
 - [x] 删文件先问（§7 只列候选）
 - [x] 密钥不落仓库
+
+---
+
+## 13. 追加：闪视频真机成功 + 首帧修复（076ALBUMCITY12e，21:43）
+
+### 13.1 真机实测证据（BHOverlay_2.log 21:31:57）
+
+```
+[BLUEDHOOK] snap-probe(default) inType=25 marker=0 videoExtra=1
+  plain=https://burn-chatfiles.bldimg.cn/f687f3f0…/burn_chatfiles/videos/100938367/100938367_1797341466_59213.mp4
+  -> Video(5)
+```
+
+**闪视频真实推送 type = 25**（不是 24、不是 10），`videoExtra=1`（msgExtra 带视频三字段），URL 后缀 `.mp4`。
+12d 的 default 兜底按 `msgExtra` 铁证判中，转换成功。
+
+### 13.2 首帧丢失的根因（实据）
+
+同一条 push 的 `msgExtra` 全文（日志 6052–6060 行）：
+
+```
+{
+  "identify_yellow" = 0; "is_match_msg" = 0; "is_new_user" = 0;
+  videoCoverUrl = "<加密串>?ci-process=snapshot&time=0.0&format=jpg";   ← 首帧
+  "video_height" = 960; "video_time_long" = 0; "video_width" = 540;
+}
+```
+
+`videoCoverUrl` 末尾的 `ci-process=snapshot&time=0.0&format=jpg` 就是腾讯云 CI **第 0 秒截图**＝视频首帧。
+12d 用**新建字典**整体替换 `msgExtra`，把这个字段丢了 → 转出来的视频没有封面/首帧。
+
+### 13.3 12e 修法
+
+```objc
+static NSDictionary *BHSnapMergeExtra(id original, BOOL isVideo) {
+    NSMutableDictionary *d = [NSMutableDictionary dictionary];
+    if ([original isKindOfClass:[NSDictionary class]]) [d addEntriesFromDictionary:original];  // 保留全部原字段
+    d[@"BLUEDHOOK_IS_SNAPIMG"] = @1;
+    d[@"BLUEDHOOK_SNAP_IS_VIDEO"] = @(isVideo ? 1 : 0);   // 只追加
+    return d;
+}
+```
+
+三处赋值（case 24/10、default 兜底、render 段）全部换成 merge，**原 msgExtra 一个字段不丢**。
+
+### 13.4 文案分家
+
+```objc
+BOOL isVid = [[msg.msgExtra objectForKey:@"BLUEDHOOK_SNAP_IS_VIDEO"] boolValue] || msg.type == 5;
+labelText = isVid ? @"该视频由闪视频转换而成。" : @"该照片由闪照转换而成。";
+```
+
+render 段的转历史消息判定也补上 type 25：`msg.type == 24 || msg.type == 25 || msg.type == 10`。
+
+### 13.5 12e 产物
+
+```
+deb    643,556 B  sha256 6b6e214d7b52c27810733f3701a4c33e78733fe9a494c1b9ceb22d3e55020d49
+dylib  466,524 B  sha256 2a8bc47ff6a082d53cc8b383b2f2b3b59cf0ec61e8b14012c320e025404b3308
+plist       76 B  sha256 8c97ffce1adcec7c29106f5b4bcea8bbb633a6202b4eb52bef54217f727dd1b5
+代码 48220f6 → main 16cd5ec
+文案「该视频由闪视频转换而成。」UTF-16LE 1 处、「该照片由闪照转换而成。」1 处
+```
+
+### 13.6 待真机确认
+
+1. 闪视频转出来后**有没有首帧画面**
+2. 提示文案是不是「该视频由闪视频转换而成。」
+3. 闪照仍然正常（文案仍是「该照片由闪照转换而成。」）
