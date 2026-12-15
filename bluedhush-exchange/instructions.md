@@ -16,6 +16,6 @@
 - 交换 watch 每 2 分钟扫 TanTa results/+builds/，永不停，无新结果静默。
 
 ---
-# EXP12 私聊点不了查证（Arue 2026-12-15 18:41）
-Tag 076ALBUMCITY12。只修私聊照片/视频点不了（插件误伤bug），查原版证据+日志7213b8f0，证据锚点先行。
-已通不动。installed=0不许交付。清理低于80%报前后。Altare三件套TanTa results/album-city-12.md立即推。
+# EXP13 虚拟定位（Arue 2026-12-15 23:27）
+Tag 076ALBUMCITY13。先查 reference/ 对照库定位节+原版注册表证据，写锚点再施工；独立功能球，开关默认开。
+已通不动。installed=0不许交付。清理低于80%报前后。Altare三件套TanTa results/album-city-13.md立即推。
