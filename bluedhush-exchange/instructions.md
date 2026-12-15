@@ -17,22 +17,24 @@
 
 ---
 
-# 任务书：同城+隐私相册 EXP3 抄原版（Arue 2026-12-15 01:02）
+# 任务书：相册提醒+保存去水印+同城页去除（Arue 2026-12-15 10:12）
 
-Tag: `075CITYALBUM3`
-基线：Ai-TuTu main 以 EXP2 合并后 HEAD 为准（d5e633d4 之后实查）；白块定版不动。
-Arue 原话：跟刚才版本情况一样，别忘了我们有 GitHub 和原版参考抄作业。先对照原版/GitHub 再动手，不许再猜方向。
+Tag: `076ALBUMCITY1`
+基线：Ai-TuTu main 以 EXP3 合并后 HEAD 为准（5c837bfa 之后实查）；白块定版、隐私相册解锁成功机制不动。
+Arue 原话：相册解锁成功生效，接下来跟原版一样加个提醒，还有保存照片去水印，都是老师原版该有的功能；同城页还是没去除。
 
-## §0 原版对照（future-features-comparison.md §N 实测）
-隐私相册原版日志 hooo:7548：islock 1→1 不动，isAccessOpen 2→0。单功能 dylib 反汇编：privacy_photos_has_locked getter 恒返 1、setter 强制写 1、updatePrivateAlbum islock 强制 1。我们 EXP1/2 方向反了（islock 1→0、isAccessOpen 0→1），所以没生效。
-同城：same-city-page-analysis.md + 原版 hooks_final.json 查同城相关 hook 抄行为；GitHub 搜 Blued 同城/隐私相册 tweak 对照。
+## §0 对照原版/GitHub
+先查原版 hooks_final.json + orig-log hooo 里相册提醒（toast/角标）、保存去水印相关 hook 与日志，GitHub 搜 Blued tweak 对照；抄行为融自有结构。
 
-## §1 隐私相册按原版
-updatePrivateAlbum：islock 强制 1，isAccessOpen 强制 0；privacy_photos_has_locked getter 恒 1、setter 强制 1（视图+模型两层）；access_private_photos 按原版簇处理。日志记原值→改后值。
+## §1 相册提醒
+进主页隐私相册解锁生效时弹提醒（跟原版一样式/文案方向），开关随 BHSwitch_privacy_album；不重复刷屏，同一主页一次。
 
-## §2 同城按原版
-先查原版同城 hook 行为再改；城市页入口常驻可点进同城页，同城页内广告去干净；不许再把入口跟广告一起丢。
+## §2 保存照片去水印
+长按保存照片时去掉水印再存相册，相册分类球内独立开关 BHSwitch_save_no_watermark 默认开；保存闸门已有 Hook12 不动。
 
-## §3 清理与交付
+## §3 同城页去除
+同城功能球开启时：上方城市入口去掉、左滑进不了同城页、pager 只剩身边页；关闭恢复。去广分类球内同城球开关 BHSwitch_no_samecity_ad 沿用，语义改去除同城页。
+
+## §4 清理与交付
 编译前沙盒清理：删 .theos 缓存/旧产物/临时文件，不删源码工具链未归档结果；目标低于配额 80%（18GiB），报告清理前后；每份任务书默认带清理节。
-Altare 编译三件套 TanTa builds/；results/city-album-3.md 立即推，写全哈希/SHA/对照出处/清单（入口常驻可点、同城无广、隐私相册清晰、开关 A/B、白块不回退）。
+Altare 编译三件套 TanTa builds/；results/album-city-1.md 立即推，写全哈希/SHA/对照出处/清单（提醒弹出、保存无水印、同城入口没了左滑进不去、开关 A/B、白块不回退、相册仍解锁）。
