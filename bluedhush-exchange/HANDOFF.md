@@ -4,26 +4,85 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-10 23:27，R26M1 真机证据已验、GPT 第四轮裁决已出、REV27-P0 离线符号化在途；白块仍 277、109 未定位）
-- **REV27-P0 离线符号化任务书已推 TanTa instructions.md（2026-12-10 23:27，tag `REV27-P0-OFFLINE-SYMBOLIZE`，task_revision `REV27-P0-REV1`）**：只做 P0——离线符号化 R26M1 的 32 个调用栈样本（H-PROD 25 行、H-APPLY 4 行、H-SWITCH-WRITE 相关 3 行，去重 37 帧），不编新探针、不编译、不产包、不真机。步骤：① 沙箱内定位并验 Blued 7.50.3 宿主 Mach-O（arm64、cryptid==0、UUID/SHA-256/大小）；② 先对偏移口径（读 `BHProbeRev26M.m` 打印格式串）；③ 逐帧映射（符号表 + ObjC 元数据 + IMP 范围 + 反汇编交叉确认，猜的不算）；④ 交付 `results/rev27-p0-symbol-map.md` + `results/rev27-p0-address-map.csv`（37 行，13 列），执行完立即推 GitHub。宿主二进制已定位：脱壳 IPA 在沙箱 `/root/blued7503.ipa`（247,569,909 B，SHA-256 `0f77a037…14d946`），Ai-TuTu `projects/bluedhush/assets/Blued-7.50.3-decrypted.ipa` 是同一文件（Git LFS 存）；任务书要求从 IPA 里解出 Mach-O 再逐项验过，二进制本身绝不推上 TanTa（公开仓库）。本轮不需要 Arue 装包。
-- **GPT 第四轮裁决（2026-12-10 23:15–23:17，会话 28，`gpt-debate-r26m1-device-verdict.md`）**：**不批准修法，允许进入定点补证。** 三点校正：符号化是 P0 但不是全部（翻出 selector 后还要证它真生产了 109、真写进身边页、只影响身边页）；H1 是“未判别、搁置”不是死（不再等无卡片对照，只靠调用链判）；`bd_setFrame:` 不能当修法落点（只是最终写入入口）。subtract-109 需两个 selector（生产 + 应用）+ 页面隔离 + 回归，目标 168pt（277−109），不是 176；三条停止条件全保留，新增一条（生产/应用路径无法分别确认、或只能改通用 UIView / UIScrollView 层则不批）。下轮命名 `REV27-SELECTOR-AND-DATAFLOW-CLOSURE`：P0 离线符号化（先做，不用 Arue 装包）→ P1 生产路径 → P2 应用路径 + 宿主/插件分离 → P3 refreshUI 写入点 → P4 启动 A/B/C 同对象采样 → P5 V2 约束仅生产链指向时追 → P6 tab[1] 试键 + CG-1c。TopFix 四边约束已闭合（23:15 补发截图后 GPT 确认），不再补采；count=3 vs 1 不构成矛盾，不用追。P0 堵点：本地无 Blued 7.50.3 宿主二进制（`objc_meta` 无 IMP 地址不能反查；`bluedhush-work/asm` 是老师 dylib 切片），已由 Arue 确认沙箱有。
-- **REV26-MERGED-PROBE 真机证据已验（2026-12-10 23:02–23:05，`r26m1-device-analysis.md`）**：**109 仍未定位到代码来源，证据不够批修法。** 五项：CITY-GATE 门控成立（左滑 4 次进同城、4 次返回，tab[1] 身份未确认、CG-1c 快照未采到）；H-PROD 未定位（total−footer−top=109 在 10/10 行成立，但只有稳态 C 的 10 行，调用栈全是没名字的地址）；H-APPLY 写入口确认是 `bd_setFrame:`，但 BVC 侧具体方法未确认，且两次高度变化写入混进了我们自己的 `BHProbeAdsModel`；H-SWITCH-WRITE 写入时机在 refreshUI（0→101），内部具体方法未定位；H1 未判别（无无卡片态对照）。白块仍 277，0 闪退。Arue 2026-12-10 23:11 确认：插件开着卡片一直被杀成白块，自然无卡片态碰不到（H1 对照记碰不到）；TopFix 在 FLEX 里不会开；他都是直接覆盖安装，嫌换来换去麻烦——以后别让他反复换 REV22，只闪退回滚时提。23:15 他补发 TopFix 约束截图：4 条全是内层表贴 TopFix 四条边，无高度约束，与 REV26-PRE 一致。
-- **REV26-MERGED-PROBE-REV1 沙箱侧已交付（2026-12-10 20:35）**：build `074R26M1`（只读探针，修法 0 行）。代码 Ai-TuTu 分支 `rev26m1` 提交 `38919f9` + fix `be12458`，main 合并 `ea06f49` → `c59f71f`；**实际构建基线是 main `1d031a9`，任务书写的 `7e111ecf` 经核验是它的祖先（两者之间只有 BUILD-LOG），boot 串按任务书仍写 base=7e111ecf**。三件套在 `builds/`：deb 617,322 B `93bf8401…`、dylib 380,832 B `bbfbeb8d…`、plist 76 B。结果 `results/task-rev26-merged-probe.md` + 7 个附件。静态已确认：`totalHeight` 无 setter、`switchTopHeight` 无 setter（写入只能 `_switchTopHeight` ivar 直写）、`bd_setFrame:` 存在、HeaderView 只有 `hitTest:`。CITY-GATE / H-PROD / H-APPLY / H-SWITCH-WRITE / H1 全部等真机，未写任何“已定位”。真机按 instructions.md §17 跑，测完重装干净 REV22。
+## 1. 当前状态（最后更新：2026-12-15 23:25，EXP12i 已交付：私聊媒体点不了已修、私聊禁截图/禁录像已解禁、闪视频转普通已通、本地永久缓存已加；三件套 + 结果全部推齐）
 
+### 最新交付（076ALBUMCITY12i，2026-12-15 23:17）
 
-- **脱壳 IPA 已入库（2026-12-10 23:30）**：`Ai-TuTu/projects/bluedhush/assets/Blued-7.50.3-decrypted.ipa`（247,569,909 B，SHA-256 `0f77a03789eda57867826ee0de622027b79b71d62d1294f1029a68d27814d946`），用 **Git LFS** 存（GitHub 单文件 100MB 硬限，普通 blob 必被拒）。同目录 `README.md` 记来源与哈希。克隆仓库时若不想拉 248MB：`GIT_LFS_SKIP_SMUDGE=1 git clone …`，需要时再 `git lfs pull --include="projects/bluedhush/assets/*.ipa"`。沙箱本机副本 `/root/blued7503.ipa` 与它同一文件（哈希一致）。
-- **干净回滚版 REV22**：三件套在 `~/workspace/your_files/` 根目录（deb 598,574 B、dylib 313,620 B、plist 76 B）。探针测完后应重装干净 REV22；再上一级回滚是 REV17。
-- **REV23 已拒收（2026-12-10 12:10 独立验收：1 致命 1 中危 5 低危）**：永不交付、永不安装。致命原因：A1 的 expect 编码未归一化，A1 永远装不上。
-- **REV23F1 聊天闪已真机证实修复（2026-12-10 12:48–12:50）**：实际压住的是 A4（p_baseHeaderHeight 234→0）+ A5（layoutSubviews 重藏 2 张卡）；A1/A2 各 0 调用，留覆盖缺口；白块仍 277。三件套在 `~/workspace/your_files/chat-flash-fix1-r23f1/`。
-- **REV24 白块探针已独立验过并跑过真机（2026-12-10 14:00 验收：0 致命 0 中危 3 低危；真机 18:46）**：109 未定位；total−footer−top=109 在 46/46 行成立；12 候选全恒定；searchBarView 全程 nil 未测到；D1 sessionName 能区分会话（含小蓝情报局）；0 闪退；白块仍 277。三件套在 `~/workspace/your_files/white-109-hunt-r24/`。测完应重装干净 REV22——用户是否已重装未确认，不要写已重装。
-- **同城左滑调查（2026-12-10 18:47–19:00）**：老师原版 Hush 5.19.4 对左滑什么都没做；Enhancer 2.20.3 用手势返 NO + contentOffset.x 钳 0 双保险禁了左滑（四重门控，页还在）；FLEX 已证实 BDNearbyScrollView delegate = BDNearbyBViewController。报告已推 TanTa `docs/same-city-swipe-investigation.md`（commit `d05501a5`）。
-- **REV25 同城门控探针任务书已推 TanTa instructions.md（commit `c30a80f3`，tag `SAME-CITY-SWIPE-PROBE-20261210`，build tag `074R25-20261210`，base `a7102a2`，只探不修）**：但用户一张都没贴给 Minis，Minis 没跑。
-- **REV26 白块调用链探针任务书已改到 REV1（93 行，SHA-256 `ecc7f468…`，tag `WHITE-109-CALLSTACK-PROBE-20261210-REV1`，build tag `074R26-20261210`），未推**：用户也没贴，Minis 没跑。
-- **GitHub 调研（2026-12-10 19:00–19:15，8 个候选）**：Blued 专属为零，hook 计算型 header 高度 getter 无公开先例；最推荐 shenxiang11/NestedPaging（外层 plain 表 + tableHeaderView + 吸顶栏 + 横向分页，与身边页同构）；**109 假设 H1：109 = 隐藏场景匹配卡片行 101 + 8pt 间距**。
-- **GPT 两轮裁决**：第一轮（19:06）需补证、暂不批准修法 hook，目标 168pt（277−109），不是 176；第二轮规划（19:21）修改后可执行，分甲类（FLEX 现抓）与乙类（等探针构建）。
-- **甲类已全部完成（2026-12-10 19:16–19:54 CST，REV24 稳态快照）**：TopFix 自身 440×67（即 footer 67），4 条 Masonry 贴边约束、无 height 约束；HeaderView frame 440×277，唯一子视图 TopFix；外层表 C 项全部排除（sectionHeaderTopPadding 0、两个 estimated 高度 0、allowsHeaderViewsToFloat 记 UNAVAILABLE_IN_FLEX）；ScrollView frame 440×956、contentSize {880,956}、contentInset/adjusted 全 0、contentOffset {0,0}、safeAreaInsets {62,0,83,0}；BVC 为 BDNearbyBViewController、view.frame 440×956、additionalSafeAreaInsets 0、navigationBarHidden=1 且 frame (0,-106;440,44) hidden=YES、translucent=1；D1 场景匹配 cell 存在（hidden=1，frame 高≈0），内含 3 个 127×89 ItemView（x=15/148/281，y=6），布局 6+89+6=101 与 P3 的 +cellHeight 101 对上。GPT 第二层、第三层基本排除，109 只能在 totalHeight 生产链里。甲类已归档成 REV26-PRE/ 包 + MANIFEST（41 张截图，2026-12-10 19:57 完成；仅为稳态快照，不得冒充 A/B/C 时序证据）。
-- **禁装版本**：REV19、REV18、REV16、REV14、REV12、REV10、REV9；REV21 已搁置作废。
-- **当前待办（2026-12-10 23:27）**：REV27-P0 离线符号化在途（任务书已推 instructions.md，Minis 在沙箱内执行，不用 Arue 装包）；GPT 第三轮裁决已出（19:59，批准合并探针、不批修法），第四轮裁决已出（23:17，不批修法、允许定点补证）；REV25/REV26 原任务书均未执行，已并入 REV26-MERGED-PROBE（已交付、已跑真机、已验完）；**新 Minis 会话接手时先读本 §1，再读 instructions.md**。
+- 代码：Ai-TuTu main `bf504ca`（分支 `albumcity12`）。TanTa `builds/` 三件套已是最新。
+- 产物：
+  ```
+  deb    646,362 B  sha256 fcec57e8059de170d1da47e47090bc367e77a665838aa212b22bb0b303049ec8
+  dylib  466,708 B  sha256 9bd5791ca3b14502917bd06fb5a909e14b9a0b8b2b6016b2627f318f315d27e4
+  plist       76 B  sha256 8c97ffce1adcec7c29106f5b4bcea8bbb633a6202b4eb52bef54217f727dd1b5
+  ```
+- 结果：`results/album-city-12.md`（23,277 B，§1–§14 全量证据）
+
+### 这一阶段（albumcity 系列）做完的东西
+
+| 编号 | 内容 | 状态 |
+|---|---|---|
+| 10 | 底栏回三栏 / 照片左右滑 / 全屏容器 / 同城手势门控 | 已交付（同城常显仍开放） |
+| 11 | 最高画质查证：照片 `!original.png`、视频原文件直存不转码 | 已证实，无需改代码 |
+| 12b | **私聊照片/视频点不了**：`BDSecurityView secure_addSubview:` 被整条吞掉（它是内容视图唯一入口）→ 改为只拦遮挡层 | **已修，真机确认** |
+| 12b | **BDSecurityView 全屏空壳吞点击**：`hitTest:`/`pointInside:` 空壳返 nil（class_addMethod） | **已修，真机确认** |
+| 12e | 闪视频转普通：真机定死 **type = 25**，按 `msgExtra` 视频字段兜底分流 | **已通** |
+| 12f/12g | 视频首帧：`videoCoverUrl` 是「密文 + `?ci-process=snapshot&time=0.0&format=jpg`」，先拆 query 再解密 | **新消息已通** |
+| 12i | 私聊禁截图/禁录像：`is_prohibit_chat_screenshot` 恒 0（VM + Mgr 两处） | 已交付 |
+| 12i | **闪退修复**：cell 钩子里遍历视图树 + 发网络请求 → `EXC_BAD_ACCESS 0x2`，整段删除 | **已修** |
+| 12i | **本地永久缓存**：媒体落 `Documents/BHCache/`，content 改 `file://` | 已交付，待真机长历史验证 |
+
+### 三条铁律（本轮血亏换来的，必须遵守）
+
+1. **编译命令固定**：
+   ```sh
+   export THEOS=/root/theos
+   make -j1 package DEBUG=0 MODULESFLAGS= ARCHS=arm64
+   ```
+   用 `FINALPACKAGE=1` 会触发 clang modules 探针报 `could not build module 'std'`，与源码无关。
+
+2. **cell 钩子禁止碰视图树**：
+   `setupData:` / `willDisplay` 在 `_heightForRowAtIndexPath:` 阶段就会被调用，cell 未初始化完。
+   只允许改 message 数据（`msgExtra`/`content`/`type`），**禁止遍历 subviews、禁止发网络请求**。
+   违反 = `objc_retain` on 0x2 = 点进聊天直接闪退（12h 实据）。
+
+3. **Tweak.xm 结构**：
+   - 新模块必须插在所有 `%ctor` 之前；文件末尾那个注释掉的 `%ctor {` 也是锚点。
+   - `BHLog` 的 extern 声明只能有一处，且必须在 `#import <UIKit/UIKit.h>` 之后。
+   - 改完用「逐行 `{`−`}` 累加，FINAL 必须为 0」自检括号。
+
+### 已通不动（不要再改）
+
+水印、相册截图、角标、隐私相册解锁、白块（`074W109EXP12`）、左右滑、全屏容器、三栏底栏、最高画质。
+
+### 开放缺口（如实记录）
+
+- **同城常显**：原版 Hush 5.19.4 相关 0 命中，宿主 `p_removeSameCityFromLocalIndexTab` 静态 bl 0 命中。只做了手势门控，常显本身无证据、未做。
+- **旧视频首帧**：cover 解密成功但画面空 → `burn-chatfiles` 一次性文件被服务端清理（TTL），代码层无解。**不要再试图在 cell 钩子里重试**（那正是 12h 闪退的原因）。
+- **历史媒体**：12i 的本地缓存只对之后新收到的生效，已被服务器清掉的老消息救不回来。
+
+### 沙箱
+
+- `sg-sgp04.altare.global:25062`（hostname `89302c7de691`），altare-run.sh 已指向它。
+- 磁盘：宿主 `df` 91%（整机盘，不是 16 GiB 配额）。`/root` 可清候选：`base22` 503M、`tanta` 386M、`cleanw4` 244M、`models` 182M（约 1.3 GB），**删文件先问 Arue**。
+
+### 关键锚点速查（7.50.3）
+
+```
+BDSecurityView  secure_addSubview:      0x101a30890   ← 内容视图唯一入口
+BDSecurityView  secure_updateSecure:    0x101a3099c
+BDSecurityView  hitTest/pointInside     继承 UIView（要 class_addMethod）
+BDMessageViewController is_prohibit_chat_screenshot   0x10038533c  q16@0:8
+BDChatProtectionManager is_prohibit_chat_screenshot   0x10077f2b0  q16@0:8
+BDPhotoBrowserController sizeForItemAtIndexPath       0x10097c9f0  （页宽=屏宽+10）
+BDPhotoBrowserPhotoCell  setupPhotoData:              0x1002f6a74  （+ @"!original.png"）
+BDPhotoBrowserBasicCell  cachedImage:                 0x10040ea98  （降级链 480→640→720→1080）
+BDPhotoBrowserBasicCell  p_savePhoto                  0x10040c768
+BDChatVideoCell  setupData                            0x1008b9f30  （读 video_* + videoCoverUrl）
+BDDestoryChatCell setupData                           0x100b7ee98
+BDDownLoadVideoFile startDownLoadVedioWithUrl:        0x10091df80  （原始 URL 直下，不转码）
+GJIMEngine handleingGRPCPrivatePackage:               0x101c7e5c0
+GJIMSessionService p_handlePushPackage:               0x101ca7970  （撤回 55 / 闪照 24 / 闪视频 25）
+```
 
 ## 2. 这是什么项目（一句话）
 
