@@ -1,0 +1,1070 @@
+{
+ "HushKeyAlbumBadge": {
+  "var_addr": "0x2390c0",
+  "ptr_kind": "rebase",
+  "ptr": "0x244018",
+  "value": "switch_album_count_badge_visible"
+ },
+ "HushKeyPrivatePhoto": {
+  "var_addr": "0x2390b8",
+  "ptr_kind": "rebase",
+  "ptr": "0x243ff8",
+  "value": "switch_private_photo"
+ },
+ "HushKeyFloatBall": {
+  "var_addr": "0x238ec0",
+  "ptr_kind": "rebase",
+  "ptr": "0x243818",
+  "value": "float_ball"
+ },
+ "HushKeyBallIcon": {
+  "var_addr": "0x238ec8",
+  "ptr_kind": "rebase",
+  "ptr": "0x243838",
+  "value": "ball_icon"
+ },
+ "HushKeySwitchLite": {
+  "var_addr": "0x238ed0",
+  "ptr_kind": "rebase",
+  "ptr": "0x243858",
+  "value": "switch_lite"
+ },
+ "HushKeyPurifyMaster": {
+  "var_addr": "0x238ed8",
+  "ptr_kind": "rebase",
+  "ptr": "0x243878",
+  "value": "purify_master"
+ },
+ "HushKeyQQHome": {
+  "var_addr": "0x238ee0",
+  "ptr_kind": "rebase",
+  "ptr": "0x243898",
+  "value": "qq_home"
+ },
+ "HushKeyChatButtonStyle": {
+  "var_addr": "0x238ee8",
+  "ptr_kind": "rebase",
+  "ptr": "0x2438b8",
+  "value": "switch_chat_button_style"
+ },
+ "HushKeyStalkEnabled": {
+  "var_addr": "0x238ef0",
+  "ptr_kind": "rebase",
+  "ptr": "0x2438d8",
+  "value": "switch_stalk"
+ },
+ "HushKeyStalkAvatarLongPress": {
+  "var_addr": "0x238ef8",
+  "ptr_kind": "rebase",
+  "ptr": "0x2438f8",
+  "value": "switch_avatar_long_press"
+ },
+ "HushKeyStalkAvatarLongPressArea": {
+  "var_addr": "0x238f00",
+  "ptr_kind": "rebase",
+  "ptr": "0x243918",
+  "value": "switch_avatar_long_press_area"
+ },
+ "HushKeyStalkNameColor": {
+  "var_addr": "0x238f08",
+  "ptr_kind": "rebase",
+  "ptr": "0x243938",
+  "value": "stalk_name_color"
+ },
+ "HushKeyStalkLongPress": {
+  "var_addr": "0x238f10",
+  "ptr_kind": "rebase",
+  "ptr": "0x243958",
+  "value": "longpress_nearby"
+ },
+ "HushKeyVisitClear": {
+  "var_addr": "0x238f18",
+  "ptr_kind": "rebase",
+  "ptr": "0x243978",
+  "value": "switch_visit_clear"
+ },
+ "HushKeyViewedStrike": {
+  "var_addr": "0x238f20",
+  "ptr_kind": "rebase",
+  "ptr": "0x243998",
+  "value": "switch_viewed_strike"
+ },
+ "HushKeyStalkList": {
+  "var_addr": "0x238f28",
+  "ptr_kind": "rebase",
+  "ptr": "0x2439b8",
+  "value": "runtime_stalk_targets"
+ },
+ "HushKeyStalkSnapshots": {
+  "var_addr": "0x238f30",
+  "ptr_kind": "rebase",
+  "ptr": "0x2439d8",
+  "value": "runtime_stalk_snapshots"
+ },
+ "HushKeyStalkChanges": {
+  "var_addr": "0x238f38",
+  "ptr_kind": "rebase",
+  "ptr": "0x2439f8",
+  "value": "runtime_stalk_changes"
+ },
+ "HushKeyNearbyPageBg": {
+  "var_addr": "0x238f40",
+  "ptr_kind": "rebase",
+  "ptr": "0x243a18",
+  "value": "switch_nearby_page_bg"
+ },
+ "HushKeyNearbySignature": {
+  "var_addr": "0x238f48",
+  "ptr_kind": "rebase",
+  "ptr": "0x243a38",
+  "value": "switch_nearby_signature"
+ },
+ "HushKeyMsgPageBg": {
+  "var_addr": "0x238f50",
+  "ptr_kind": "rebase",
+  "ptr": "0x243a58",
+  "value": "switch_msg_page_bg"
+ },
+ "HushKeyAntiRecall": {
+  "var_addr": "0x238f58",
+  "ptr_kind": "rebase",
+  "ptr": "0x243a78",
+  "value": "switch_anti_recall"
+ },
+ "HushKeyMsgHeal": {
+  "var_addr": "0x238f60",
+  "ptr_kind": "rebase",
+  "ptr": "0x243a98",
+  "value": "switch_msg_heal"
+ },
+ "HushKeyStuckSendHeal": {
+  "var_addr": "0x238f68",
+  "ptr_kind": "rebase",
+  "ptr": "0x243ab8",
+  "value": "switch_stuck_send_heal"
+ },
+ "HushKeyFlashPhoto": {
+  "var_addr": "0x238f70",
+  "ptr_kind": "rebase",
+  "ptr": "0x243ad8",
+  "value": "switch_flash_photo"
+ },
+ "HushKeyFlashText": {
+  "var_addr": "0x238f78",
+  "ptr_kind": "rebase",
+  "ptr": "0x243af8",
+  "value": "switch_flash_text"
+ },
+ "HushKeyAutoSelectPhoto": {
+  "var_addr": "0x238f80",
+  "ptr_kind": "rebase",
+  "ptr": "0x243b18",
+  "value": "switch_auto_select_photo"
+ },
+ "HushKeyAutoSelectBurn": {
+  "var_addr": "0x238f88",
+  "ptr_kind": "rebase",
+  "ptr": "0x243b38",
+  "value": "switch_auto_select_burn"
+ },
+ "HushKeyLastBurnChecked": {
+  "var_addr": "0x238f90",
+  "ptr_kind": "rebase",
+  "ptr": "0x243b58",
+  "value": "auto_select_burn_last_checked"
+ },
+ "HushKeyAutoSelectPhotoCount": {
+  "var_addr": "0x238f98",
+  "ptr_kind": "rebase",
+  "ptr": "0x243b78",
+  "value": "auto_select_photo_count"
+ },
+ "HushKeyAlbumGrant": {
+  "var_addr": "0x238fa0",
+  "ptr_kind": "rebase",
+  "ptr": "0x243b98",
+  "value": "switch_album_grant"
+ },
+ "HushKeyBlacklistJump": {
+  "var_addr": "0x238fa8",
+  "ptr_kind": "rebase",
+  "ptr": "0x243bb8",
+  "value": "switch_blacklist_jump"
+ },
+ "HushKeyFlashThumb": {
+  "var_addr": "0x238fb0",
+  "ptr_kind": "rebase",
+  "ptr": "0x243bd8",
+  "value": "switch_flash_thumb"
+ },
+ "HushKeyFlashAdSkip": {
+  "var_addr": "0x238fb8",
+  "ptr_kind": "rebase",
+  "ptr": "0x243bf8",
+  "value": "switch_flash_ad_skip"
+ },
+ "HushKeyFoldCoord": {
+  "var_addr": "0x238fc0",
+  "ptr_kind": "rebase",
+  "ptr": "0x243c18",
+  "value": "switch_fold_coord"
+ },
+ "HushKeyNearbyChat": {
+  "var_addr": "0x238fc8",
+  "ptr_kind": "rebase",
+  "ptr": "0x243c38",
+  "value": "switch_nearby_chat"
+ },
+ "HushKeyNearbyAlbum": {
+  "var_addr": "0x238fd0",
+  "ptr_kind": "rebase",
+  "ptr": "0x243c58",
+  "value": "switch_nearby_album"
+ },
+ "HushKeyNearbyDefaultDistance": {
+  "var_addr": "0x238fd8",
+  "ptr_kind": "rebase",
+  "ptr": "0x243c78",
+  "value": "switch_nearby_default_distance"
+ },
+ "HushKeyNearbyMark": {
+  "var_addr": "0x238fe0",
+  "ptr_kind": "rebase",
+  "ptr": "0x243c98",
+  "value": "switch_nearby_mark"
+ },
+ "HushKeyCardIntel": {
+  "var_addr": "0x238fe8",
+  "ptr_kind": "rebase",
+  "ptr": "0x243cb8",
+  "value": "switch_card_intel"
+ },
+ "HushKeyMarkLabel1": {
+  "var_addr": "0x238ff0",
+  "ptr_kind": "rebase",
+  "ptr": "0x243cd8",
+  "value": "nearby_mark_label_1"
+ },
+ "HushKeyMarkLabel2": {
+  "var_addr": "0x238ff8",
+  "ptr_kind": "rebase",
+  "ptr": "0x243cf8",
+  "value": "nearby_mark_label_2"
+ },
+ "HushKeyMarkLabel3": {
+  "var_addr": "0x239000",
+  "ptr_kind": "rebase",
+  "ptr": "0x243d18",
+  "value": "nearby_mark_label_3"
+ },
+ "HushKeyMarkLabel4": {
+  "var_addr": "0x239008",
+  "ptr_kind": "rebase",
+  "ptr": "0x243d38",
+  "value": "nearby_mark_label_4"
+ },
+ "HushKeyNearbySort": {
+  "var_addr": "0x239010",
+  "ptr_kind": "rebase",
+  "ptr": "0x243d58",
+  "value": "switch_nearby_sort"
+ },
+ "HushKeyOnlineSort": {
+  "var_addr": "0x239018",
+  "ptr_kind": "rebase",
+  "ptr": "0x243d78",
+  "value": "switch_online_distance_sort"
+ },
+ "HushKeyScreenshot": {
+  "var_addr": "0x239020",
+  "ptr_kind": "rebase",
+  "ptr": "0x243d98",
+  "value": "switch_screenshot"
+ },
+ "HushKeyReadReceipt": {
+  "var_addr": "0x239028",
+  "ptr_kind": "rebase",
+  "ptr": "0x243db8",
+  "value": "switch_read_receipt"
+ },
+ "HushKeySecretViewAll": {
+  "var_addr": "0x239030",
+  "ptr_kind": "rebase",
+  "ptr": "0x243dd8",
+  "value": "switch_secret_view_all"
+ },
+ "HushKeyDeletedMark": {
+  "var_addr": "0x239038",
+  "ptr_kind": "rebase",
+  "ptr": "0x243df8",
+  "value": "switch_deleted_mark"
+ },
+ "HushKeyMsgTimestamp": {
+  "var_addr": "0x239040",
+  "ptr_kind": "rebase",
+  "ptr": "0x243e18",
+  "value": "switch_msg_timestamp"
+ },
+ "HushKeyChatWatermark": {
+  "var_addr": "0x239048",
+  "ptr_kind": "rebase",
+  "ptr": "0x243e38",
+  "value": "switch_chat_watermark"
+ },
+ "HushKeyChatHeartOff": {
+  "var_addr": "0x239050",
+  "ptr_kind": "rebase",
+  "ptr": "0x243e58",
+  "value": "switch_chat_heart_off"
+ },
+ "HushKeyChatAlbumStrip": {
+  "var_addr": "0x239058",
+  "ptr_kind": "rebase",
+  "ptr": "0x243e78",
+  "value": "switch_chat_album_strip"
+ },
+ "HushKeyRiskUserBlock": {
+  "var_addr": "0x239060",
+  "ptr_kind": "rebase",
+  "ptr": "0x243e98",
+  "value": "switch_risk_user_block"
+ },
+ "HushKeySpoofLite": {
+  "var_addr": "0x239068",
+  "ptr_kind": "rebase",
+  "ptr": "0x243eb8",
+  "value": "switch_spoof_lite"
+ },
+ "HushKeyMapAvatarClear": {
+  "var_addr": "0x239070",
+  "ptr_kind": "rebase",
+  "ptr": "0x243ed8",
+  "value": "switch_map_avatar_clear"
+ },
+ "HushKeyBlacklistUnlock": {
+  "var_addr": "0x239078",
+  "ptr_kind": "rebase",
+  "ptr": "0x243ef8",
+  "value": "switch_blacklist_unlock"
+ },
+ "HushKeyFairExchange": {
+  "var_addr": "0x239080",
+  "ptr_kind": "rebase",
+  "ptr": "0x243f18",
+  "value": "switch_fair_exchange"
+ },
+ "HushKeyExchangeUnlock": {
+  "var_addr": "0x239088",
+  "ptr_kind": "rebase",
+  "ptr": "0x243f38",
+  "value": "switch_exchange_unlock"
+ },
+ "HushKeyExchangePeek": {
+  "var_addr": "0x239090",
+  "ptr_kind": "rebase",
+  "ptr": "0x243f58",
+  "value": "switch_exchange_peek"
+ },
+ "HushKeyPrivacyUnlock": {
+  "var_addr": "0x239098",
+  "ptr_kind": "rebase",
+  "ptr": "0x243f78",
+  "value": "switch_privacy_unlock"
+ },
+ "HushKeyFollowUnlock": {
+  "var_addr": "0x2390a0",
+  "ptr_kind": "rebase",
+  "ptr": "0x243f98",
+  "value": "switch_follow_unlock"
+ },
+ "HushKeyRiskLoginBypass": {
+  "var_addr": "0x2390a8",
+  "ptr_kind": "rebase",
+  "ptr": "0x243fb8",
+  "value": "switch_risk_login_bypass"
+ },
+ "HushKeyImageSaveMenu": {
+  "var_addr": "0x2390b0",
+  "ptr_kind": "rebase",
+  "ptr": "0x243fd8",
+  "value": "switch_image_save_menu"
+ },
+ "HushKeyWatermark": {
+  "var_addr": "0x2390c8",
+  "ptr_kind": "rebase",
+  "ptr": "0x244038",
+  "value": "switch_watermark"
+ },
+ "HushKeyLocalVip": {
+  "var_addr": "0x2390d0",
+  "ptr_kind": "rebase",
+  "ptr": "0x244058",
+  "value": "switch_local_vip"
+ },
+ "HushKeyVirtualLocation": {
+  "var_addr": "0x2390d8",
+  "ptr_kind": "rebase",
+  "ptr": "0x244078",
+  "value": "switch_virtual_location"
+ },
+ "HushKeyLocationSim": {
+  "var_addr": "0x2390e0",
+  "ptr_kind": "rebase",
+  "ptr": "0x244098",
+  "value": "switch_location_sim"
+ },
+ "HushKeyAltitudeSim": {
+  "var_addr": "0x2390e8",
+  "ptr_kind": "rebase",
+  "ptr": "0x2440b8",
+  "value": "switch_altitude_sim"
+ },
+ "HushKeyTrack": {
+  "var_addr": "0x2390f0",
+  "ptr_kind": "rebase",
+  "ptr": "0x2440d8",
+  "value": "switch_track"
+ },
+ "HushKeyRewriteHost": {
+  "var_addr": "0x2390f8",
+  "ptr_kind": "rebase",
+  "ptr": "0x2440f8",
+  "value": "switch_rewrite_host"
+ },
+ "HushKeyCaptureSSL": {
+  "var_addr": "0x239100",
+  "ptr_kind": "rebase",
+  "ptr": "0x244118",
+  "value": "switch_capture_ssl"
+ },
+ "HushKeyAntiKick": {
+  "var_addr": "0x239108",
+  "ptr_kind": "rebase",
+  "ptr": "0x244138",
+  "value": "switch_anti_kick"
+ },
+ "HushKeyLicenseBypass": {
+  "var_addr": "0x239110",
+  "ptr_kind": "rebase",
+  "ptr": "0x244158",
+  "value": "switch_license_bypass"
+ },
+ "HushKeyForcePushGroup": {
+  "var_addr": "0x239118",
+  "ptr_kind": "rebase",
+  "ptr": "0x244178",
+  "value": "switch_force_push_group"
+ },
+ "HushKeyPushTakeover": {
+  "var_addr": "0x239120",
+  "ptr_kind": "rebase",
+  "ptr": "0x244198",
+  "value": "switch_push_takeover"
+ },
+ "HushKeyKeepAlive": {
+  "var_addr": "0x239128",
+  "ptr_kind": "rebase",
+  "ptr": "0x2441b8",
+  "value": "switch_keep_alive"
+ },
+ "HushKeyKeepAliveRelaunch": {
+  "var_addr": "0x239130",
+  "ptr_kind": "rebase",
+  "ptr": "0x2441d8",
+  "value": "switch_keep_alive_relaunch"
+ },
+ "HushKeyPastEntangle": {
+  "var_addr": "0x239138",
+  "ptr_kind": "rebase",
+  "ptr": "0x2441f8",
+  "value": "switch_past_entangle"
+ },
+ "HushKeyQuickPhrase": {
+  "var_addr": "0x239140",
+  "ptr_kind": "rebase",
+  "ptr": "0x244218",
+  "value": "switch_quick_phrase"
+ },
+ "HushKeyScheduledRecall": {
+  "var_addr": "0x239148",
+  "ptr_kind": "rebase",
+  "ptr": "0x244238",
+  "value": "switch_scheduled_recall"
+ },
+ "HushKeyRegretAuto": {
+  "var_addr": "0x239150",
+  "ptr_kind": "rebase",
+  "ptr": "0x244258",
+  "value": "switch_regret_auto"
+ },
+ "HushKeyRegretAutoReadDelay": {
+  "var_addr": "0x239158",
+  "ptr_kind": "rebase",
+  "ptr": "0x244278",
+  "value": "regret_auto_read_delay"
+ },
+ "HushKeyVersionSpoof": {
+  "var_addr": "0x239160",
+  "ptr_kind": "rebase",
+  "ptr": "0x244298",
+  "value": "switch_version_spoof"
+ },
+ "HushKeyOnlineTrace": {
+  "var_addr": "0x239168",
+  "ptr_kind": "rebase",
+  "ptr": "0x2442b8",
+  "value": "runtime_online_trace"
+ },
+ "HushKeyPhysicalTrack": {
+  "var_addr": "0x239170",
+  "ptr_kind": "rebase",
+  "ptr": "0x2442d8",
+  "value": "switch_physical_track"
+ },
+ "HushKeyTrackInstant": {
+  "var_addr": "0x239178",
+  "ptr_kind": "rebase",
+  "ptr": "0x2442f8",
+  "value": "switch_track_instant"
+ },
+ "HushKeyRealLocationMask": {
+  "var_addr": "0x239180",
+  "ptr_kind": "rebase",
+  "ptr": "0x244318",
+  "value": "switch_real_location_mask"
+ },
+ "HushKeyAutoVisit": {
+  "var_addr": "0x239188",
+  "ptr_kind": "rebase",
+  "ptr": "0x244338",
+  "value": "switch_auto_visit"
+ },
+ "HushKeySkipList": {
+  "var_addr": "0x239190",
+  "ptr_kind": "rebase",
+  "ptr": "0x244358",
+  "value": "runtime_skip_list"
+ },
+ "HushKeyFanPaiEnabled": {
+  "var_addr": "0x239198",
+  "ptr_kind": "rebase",
+  "ptr": "0x244378",
+  "value": "switch_fanpai"
+ },
+ "HushKeySkipEnabled": {
+  "var_addr": "0x2391a0",
+  "ptr_kind": "rebase",
+  "ptr": "0x244398",
+  "value": "switch_skip_list"
+ },
+ "HushKeyNTFanPaiConfig": {
+  "var_addr": "0x2391a8",
+  "ptr_kind": "rebase",
+  "ptr": "0x2443b8",
+  "value": "runtime_nt_fanpai_config"
+ },
+ "HushKeyNTFindTargetConfig": {
+  "var_addr": "0x2391b0",
+  "ptr_kind": "rebase",
+  "ptr": "0x2443d8",
+  "value": "runtime_nt_find_target_config"
+ },
+ "HushKeyNTSkipEnabled": {
+  "var_addr": "0x2391b8",
+  "ptr_kind": "rebase",
+  "ptr": "0x2443f8",
+  "value": "runtime_nt_skip_enabled"
+ },
+ "HushKeyNTSkipMode": {
+  "var_addr": "0x2391c0",
+  "ptr_kind": "rebase",
+  "ptr": "0x244418",
+  "value": "runtime_nt_skip_mode"
+ },
+ "HushKeyNTVisitTimes": {
+  "var_addr": "0x2391c8",
+  "ptr_kind": "rebase",
+  "ptr": "0x244438",
+  "value": "runtime_nt_visit_times"
+ },
+ "HushKeyNTAutoVisitTimes": {
+  "var_addr": "0x2391d0",
+  "ptr_kind": "rebase",
+  "ptr": "0x244458",
+  "value": "runtime_nt_auto_visit_times"
+ },
+ "HushKeyNTRelationStates": {
+  "var_addr": "0x2391d8",
+  "ptr_kind": "rebase",
+  "ptr": "0x244478",
+  "value": "runtime_nt_relation_states"
+ },
+ "HushKeyNTRelationOnline": {
+  "var_addr": "0x2391e0",
+  "ptr_kind": "rebase",
+  "ptr": "0x244498",
+  "value": "runtime_nt_relation_online"
+ },
+ "HushKeyChatGallery": {
+  "var_addr": "0x2391e8",
+  "ptr_kind": "rebase",
+  "ptr": "0x2444b8",
+  "value": "switch_chat_gallery"
+ },
+ "HushKeyChatGalleryBall": {
+  "var_addr": "0x2391f0",
+  "ptr_kind": "rebase",
+  "ptr": "0x2444d8",
+  "value": "switch_chat_gallery_ball"
+ },
+ "HushKeyLegacyAutoImport": {
+  "var_addr": "0x2391f8",
+  "ptr_kind": "rebase",
+  "ptr": "0x2444f8",
+  "value": "switch_legacy_auto_import"
+ },
+ "HushKeyGalleryNames": {
+  "var_addr": "0x239200",
+  "ptr_kind": "rebase",
+  "ptr": "0x244518",
+  "value": "runtime_nt_gallery_names"
+ },
+ "HushKeyGalleryChatNames": {
+  "var_addr": "0x239208",
+  "ptr_kind": "rebase",
+  "ptr": "0x244538",
+  "value": "runtime_nt_gallery_chat_names"
+ },
+ "HushKeyGalleryUnwanted": {
+  "var_addr": "0x239210",
+  "ptr_kind": "rebase",
+  "ptr": "0x244558",
+  "value": "runtime_nt_gallery_unwanted"
+ },
+ "HushKeyGalleryFilters": {
+  "var_addr": "0x239218",
+  "ptr_kind": "rebase",
+  "ptr": "0x244578",
+  "value": "runtime_nt_gallery_filters"
+ },
+ "HushKeyGalleryShowIds": {
+  "var_addr": "0x239220",
+  "ptr_kind": "rebase",
+  "ptr": "0x244598",
+  "value": "runtime_nt_gallery_show_ids"
+ },
+ "HushKeyGalleryUserNames": {
+  "var_addr": "0x239228",
+  "ptr_kind": "rebase",
+  "ptr": "0x2445b8",
+  "value": "runtime_nt_gallery_user_names"
+ },
+ "HushKeyVanished": {
+  "var_addr": "0x239230",
+  "ptr_kind": "rebase",
+  "ptr": "0x2445d8",
+  "value": "switch_vanished"
+ },
+ "HushKeyVanishedStore": {
+  "var_addr": "0x239238",
+  "ptr_kind": "rebase",
+  "ptr": "0x2445f8",
+  "value": "runtime_vanished_users"
+ },
+ "HushKeyAutoPickPhoto": {
+  "var_addr": "0x239240",
+  "ptr_kind": "rebase",
+  "ptr": "0x244618",
+  "value": "switch_auto_pick_photo"
+ },
+ "HushKeyAutoPickCount": {
+  "var_addr": "0x239248",
+  "ptr_kind": "rebase",
+  "ptr": "0x244638",
+  "value": "runtime_auto_pick_count"
+ },
+ "HushKeyChatAlbum": {
+  "var_addr": "0x239250",
+  "ptr_kind": "rebase",
+  "ptr": "0x244658",
+  "value": "switch_chat_album"
+ },
+ "HushKeyChatAlbumStore": {
+  "var_addr": "0x239258",
+  "ptr_kind": "rebase",
+  "ptr": "0x244678",
+  "value": "runtime_chat_album_store"
+ },
+ "HushKeySpyDetect": {
+  "var_addr": "0x239260",
+  "ptr_kind": "rebase",
+  "ptr": "0x244698",
+  "value": "switch_spy_detect"
+ },
+ "HushKeyLogLevel": {
+  "var_addr": "0x239268",
+  "ptr_kind": "rebase",
+  "ptr": "0x2446b8",
+  "value": "switch_log_level"
+ },
+ "HushKeyDebugLog": {
+  "var_addr": "0x239270",
+  "ptr_kind": "rebase",
+  "ptr": "0x2446d8",
+  "value": "switch_debug_log"
+ },
+ "HushKeyBlockDeviceUpload": {
+  "var_addr": "0x239278",
+  "ptr_kind": "rebase",
+  "ptr": "0x2446f8",
+  "value": "switch_block_device_upload"
+ },
+ "HushKeyBypassJailbreak": {
+  "var_addr": "0x239280",
+  "ptr_kind": "rebase",
+  "ptr": "0x244718",
+  "value": "switch_bypass_jailbreak"
+ },
+ "HushKeyDeviceFake": {
+  "var_addr": "0x239288",
+  "ptr_kind": "rebase",
+  "ptr": "0x244738",
+  "value": "switch_device_fake"
+ },
+ "HushKeyDeviceEmpty": {
+  "var_addr": "0x239290",
+  "ptr_kind": "rebase",
+  "ptr": "0x244758",
+  "value": "switch_device_empty"
+ },
+ "HushKeyDeviceIntercept": {
+  "var_addr": "0x239298",
+  "ptr_kind": "rebase",
+  "ptr": "0x244778",
+  "value": "switch_device_intercept"
+ },
+ "HushKeyFakeDeviceId": {
+  "var_addr": "0x2392a0",
+  "ptr_kind": "rebase",
+  "ptr": "0x244798",
+  "value": "runtime_fake_device_id"
+ },
+ "HushKeyBuglyOff": {
+  "var_addr": "0x2392a8",
+  "ptr_kind": "rebase",
+  "ptr": "0x2447b8",
+  "value": "switch_bugly_off"
+ },
+ "HushKeyPurifyNearbyAd": {
+  "var_addr": "0x2392b0",
+  "ptr_kind": "rebase",
+  "ptr": "0x2447d8",
+  "value": "purify_nearby_ad"
+ },
+ "HushKeyPurifyVisitorAd": {
+  "var_addr": "0x2392b8",
+  "ptr_kind": "rebase",
+  "ptr": "0x2447f8",
+  "value": "purify_visitor_ad"
+ },
+ "HushKeyVisitorUnlock": {
+  "var_addr": "0x2392c0",
+  "ptr_kind": "rebase",
+  "ptr": "0x244818",
+  "value": "switch_visitor_unlock"
+ },
+ "HushKeyPurifySplashAd": {
+  "var_addr": "0x2392c8",
+  "ptr_kind": "rebase",
+  "ptr": "0x244838",
+  "value": "purify_splash_ad"
+ },
+ "HushKeyPurifyFeedAd": {
+  "var_addr": "0x2392d0",
+  "ptr_kind": "rebase",
+  "ptr": "0x244858",
+  "value": "purify_feed_ad"
+ },
+ "HushKeyPurifyLiveEntry": {
+  "var_addr": "0x2392d8",
+  "ptr_kind": "rebase",
+  "ptr": "0x244878",
+  "value": "purify_live_entry"
+ },
+ "HushKeyPurifyBanner": {
+  "var_addr": "0x2392e0",
+  "ptr_kind": "rebase",
+  "ptr": "0x244898",
+  "value": "purify_banner"
+ },
+ "HushKeyPurifySafeTip": {
+  "var_addr": "0x2392e8",
+  "ptr_kind": "rebase",
+  "ptr": "0x2448b8",
+  "value": "purify_safe_tip"
+ },
+ "HushKeyPurifyNewNavTag": {
+  "var_addr": "0x2392f0",
+  "ptr_kind": "rebase",
+  "ptr": "0x2448d8",
+  "value": "purify_new_nav_tag"
+ },
+ "HushKeyPurifyMineAd": {
+  "var_addr": "0x2392f8",
+  "ptr_kind": "rebase",
+  "ptr": "0x2448f8",
+  "value": "purify_mine_ad"
+ },
+ "HushKeyPurifyFloatLayer": {
+  "var_addr": "0x239300",
+  "ptr_kind": "rebase",
+  "ptr": "0x244918",
+  "value": "purify_float_layer"
+ },
+ "HushKeyPurifyMapGuide": {
+  "var_addr": "0x239308",
+  "ptr_kind": "rebase",
+  "ptr": "0x244938",
+  "value": "purify_map_guide"
+ },
+ "HushKeyPurifyCallHeader": {
+  "var_addr": "0x239310",
+  "ptr_kind": "rebase",
+  "ptr": "0x244958",
+  "value": "purify_call_header"
+ },
+ "HushKeyPurifySessionCard": {
+  "var_addr": "0x239318",
+  "ptr_kind": "rebase",
+  "ptr": "0x244978",
+  "value": "purify_session_card"
+ },
+ "HushKeyPurifySensitive": {
+  "var_addr": "0x239320",
+  "ptr_kind": "rebase",
+  "ptr": "0x244998",
+  "value": "purify_sensitive"
+ },
+ "HushKeyPurifyBlurLabel": {
+  "var_addr": "0x239328",
+  "ptr_kind": "rebase",
+  "ptr": "0x2449b8",
+  "value": "purify_blur_label"
+ },
+ "HushKeyPurifySVGAd": {
+  "var_addr": "0x239330",
+  "ptr_kind": "rebase",
+  "ptr": "0x2449d8",
+  "value": "purify_svg_ad"
+ },
+ "HushKeyPurifySetItems": {
+  "var_addr": "0x239338",
+  "ptr_kind": "rebase",
+  "ptr": "0x2449f8",
+  "value": "purify_set_items"
+ },
+ "HushKeyPurifyMineVip": {
+  "var_addr": "0x239340",
+  "ptr_kind": "rebase",
+  "ptr": "0x244a18",
+  "value": "purify_mine_vip"
+ },
+ "HushKeyPurifyBlockCall": {
+  "var_addr": "0x239348",
+  "ptr_kind": "rebase",
+  "ptr": "0x244a38",
+  "value": "purify_block_call"
+ },
+ "HushKeyPurifyBlockVoice": {
+  "var_addr": "0x239350",
+  "ptr_kind": "rebase",
+  "ptr": "0x244a58",
+  "value": "purify_block_voice"
+ },
+ "HushKeyPurifyAdSDKLoad": {
+  "var_addr": "0x239358",
+  "ptr_kind": "rebase",
+  "ptr": "0x244a78",
+  "value": "purify_ad_sdk_load"
+ },
+ "HushKeyPurifyWelcomePop": {
+  "var_addr": "0x239360",
+  "ptr_kind": "rebase",
+  "ptr": "0x244a98",
+  "value": "purify_welcome_pop"
+ },
+ "HushKeyPurifyFollowCard": {
+  "var_addr": "0x239368",
+  "ptr_kind": "rebase",
+  "ptr": "0x244ab8",
+  "value": "purify_follow_card"
+ },
+ "HushKeyPurifyChatEmoji": {
+  "var_addr": "0x239370",
+  "ptr_kind": "rebase",
+  "ptr": "0x244ad8",
+  "value": "purify_chat_emoji"
+ },
+ "HushKeyPurifyMatchEmojiBar": {
+  "var_addr": "0x239378",
+  "ptr_kind": "rebase",
+  "ptr": "0x244af8",
+  "value": "purify_match_emoji_bar"
+ },
+ "HushKeyPurifySensitiveAlert": {
+  "var_addr": "0x239380",
+  "ptr_kind": "rebase",
+  "ptr": "0x244b18",
+  "value": "purify_sensitive_alert"
+ },
+ "HushKeyPurifyPassbyTip": {
+  "var_addr": "0x239388",
+  "ptr_kind": "rebase",
+  "ptr": "0x244b38",
+  "value": "purify_passby_tip"
+ },
+ "HushKeyHideDiscoverTab": {
+  "var_addr": "0x239390",
+  "ptr_kind": "rebase",
+  "ptr": "0x244b58",
+  "value": "switch_hide_discover_tab"
+ },
+ "HushKeyHideCallingUI": {
+  "var_addr": "0x239398",
+  "ptr_kind": "rebase",
+  "ptr": "0x244b78",
+  "value": "switch_hide_calling_ui"
+ },
+ "HushKeyHidePurpleCard": {
+  "var_addr": "0x2393a0",
+  "ptr_kind": "rebase",
+  "ptr": "0x244b98",
+  "value": "switch_hide_purple_card"
+ },
+ "HushKeyHideLiveEntry": {
+  "var_addr": "0x2393a8",
+  "ptr_kind": "rebase",
+  "ptr": "0x244bb8",
+  "value": "switch_hide_live_entry"
+ },
+ "HushKeyHideLiveTab": {
+  "var_addr": "0x2393b0",
+  "ptr_kind": "rebase",
+  "ptr": "0x244bd8",
+  "value": "switch_hide_live_tab"
+ },
+ "HushKeyBlockLiveRequest": {
+  "var_addr": "0x2393b8",
+  "ptr_kind": "rebase",
+  "ptr": "0x244bf8",
+  "value": "switch_block_live_request"
+ },
+ "HushKeyNoDataCollect": {
+  "var_addr": "0x2393c0",
+  "ptr_kind": "rebase",
+  "ptr": "0x244c18",
+  "value": "switch_no_data_collect"
+ },
+ "HushKeyPurifyMinePage": {
+  "var_addr": "0x2393c8",
+  "ptr_kind": "rebase",
+  "ptr": "0x244c38",
+  "value": "switch_purify_mine_page"
+ },
+ "HushKeyAuthToken": {
+  "var_addr": "0x2393d0",
+  "ptr_kind": "rebase",
+  "ptr": "0x244c58",
+  "value": "runtime_auth_token"
+ },
+ "HushKeyUserAgent": {
+  "var_addr": "0x2393d8",
+  "ptr_kind": "rebase",
+  "ptr": "0x244c78",
+  "value": "runtime_user_agent"
+ },
+ "HushKeyCustomLat": {
+  "var_addr": "0x2393e0",
+  "ptr_kind": "rebase",
+  "ptr": "0x244c98",
+  "value": "runtime_custom_lat"
+ },
+ "HushKeyCustomLng": {
+  "var_addr": "0x2393e8",
+  "ptr_kind": "rebase",
+  "ptr": "0x244cb8",
+  "value": "runtime_custom_lng"
+ },
+ "HushKeyCustomAltitude": {
+  "var_addr": "0x2393f0",
+  "ptr_kind": "rebase",
+  "ptr": "0x244cd8",
+  "value": "runtime_custom_altitude"
+ },
+ "HushKeyBackupDir": {
+  "var_addr": "0x2393f8",
+  "ptr_kind": "rebase",
+  "ptr": "0x244cf8",
+  "value": "runtime_backup_dir"
+ },
+ "HushKeyMapEngine": {
+  "var_addr": "0x239400",
+  "ptr_kind": "rebase",
+  "ptr": "0x244d18",
+  "value": "runtime_map_engine"
+ },
+ "HushKeyRewriteTarget": {
+  "var_addr": "0x239408",
+  "ptr_kind": "rebase",
+  "ptr": "0x244d38",
+  "value": "runtime_rewrite_host"
+ },
+ "HushKeyBallCenter": {
+  "var_addr": "0x239410",
+  "ptr_kind": "rebase",
+  "ptr": "0x244d58",
+  "value": "runtime_ball_center"
+ },
+ "HushKeyGalBallCenter": {
+  "var_addr": "0x239418",
+  "ptr_kind": "rebase",
+  "ptr": "0x244d78",
+  "value": "runtime_gal_ball_center"
+ },
+ "HushKeyCoordFav": {
+  "var_addr": "0x239420",
+  "ptr_kind": "rebase",
+  "ptr": "0x244d98",
+  "value": "runtime_coord_fav"
+ },
+ "HushKeyCoordBookmark": {
+  "var_addr": "0x239428",
+  "ptr_kind": "rebase",
+  "ptr": "0x244db8",
+  "value": "runtime_coord_bookmark"
+ },
+ "HushKeyLocName": {
+  "var_addr": "0x239430",
+  "ptr_kind": "rebase",
+  "ptr": "0x244dd8",
+  "value": "runtime_loc_name"
+ },
+ "HushKeyLocAddress": {
+  "var_addr": "0x239438",
+  "ptr_kind": "rebase",
+  "ptr": "0x244df8",
+  "value": "runtime_loc_address"
+ },
+ "HushKeyNeedsActivation": {
+  "var_addr": "0x1bda4",
+  "ptr_kind": "bind",
+  "ptr": "?idx417804381474804",
+  "value": null
+ },
+ "HushKeyHasExclusivePeer": {
+  "var_addr": "0x1cac78",
+  "ptr_kind": "bind",
+  "ptr": "?idx417804381474804",
+  "value": null
+ }
+}

@@ -1,0 +1,954 @@
+[
+ {
+  "index": 0,
+  "key": "float_ball",
+  "value": 1,
+  "key_raw": "('addr', 2373656)",
+  "obj_raw": "('bool', 1)"
+ },
+ {
+  "index": 1,
+  "key": "ball_icon",
+  "value": "bubble_bolt",
+  "key_raw": "('addr', 2373688)",
+  "obj_raw": "('addr', 2379480)"
+ },
+ {
+  "index": 2,
+  "key": "switch_lite",
+  "value": 0,
+  "key_raw": "('addr', 2373720)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 3,
+  "key": "purify_master",
+  "value": 0,
+  "key_raw": "('addr', 2373752)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 4,
+  "key": "qq_home",
+  "value": 0,
+  "key_raw": "('addr', 2373784)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 5,
+  "key": "switch_chat_button_style",
+  "value": 0,
+  "key_raw": "('addr', 2373816)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 6,
+  "key": "switch_nearby_page_bg",
+  "value": 0,
+  "key_raw": "('addr', 2374168)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 7,
+  "key": "switch_nearby_signature",
+  "value": 0,
+  "key_raw": "('addr', 2374200)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 8,
+  "key": "switch_msg_page_bg",
+  "value": 0,
+  "key_raw": "('addr', 2374232)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 9,
+  "key": "switch_anti_recall",
+  "value": 0,
+  "key_raw": "('addr', 2374264)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 10,
+  "key": "switch_msg_heal",
+  "value": 0,
+  "key_raw": "('addr', 2374296)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 11,
+  "key": "switch_stuck_send_heal",
+  "value": 1,
+  "key_raw": "('addr', 2374328)",
+  "obj_raw": "('bool', 1)"
+ },
+ {
+  "index": 12,
+  "key": "switch_flash_photo",
+  "value": 0,
+  "key_raw": "('addr', 2374360)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 13,
+  "key": "switch_flash_text",
+  "value": 0,
+  "key_raw": "('addr', 2374392)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 14,
+  "key": "switch_auto_select_photo",
+  "value": 0,
+  "key_raw": "('addr', 2374424)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 15,
+  "key": "switch_auto_select_burn",
+  "value": 0,
+  "key_raw": "('addr', 2374456)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 16,
+  "key": "switch_album_grant",
+  "value": 0,
+  "key_raw": "('addr', 2374552)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 17,
+  "key": "switch_blacklist_jump",
+  "value": 0,
+  "key_raw": "('addr', 2374584)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 18,
+  "key": "switch_flash_thumb",
+  "value": 0,
+  "key_raw": "('addr', 2374616)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 19,
+  "key": "switch_flash_ad_skip",
+  "value": 0,
+  "key_raw": "('addr', 2374648)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 20,
+  "key": "switch_nearby_chat",
+  "value": 0,
+  "key_raw": "('addr', 2374712)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 21,
+  "key": "switch_nearby_album",
+  "value": 0,
+  "key_raw": "('addr', 2374744)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 22,
+  "key": "switch_nearby_default_distance",
+  "value": 0,
+  "key_raw": "('addr', 2374776)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 23,
+  "key": "switch_nearby_mark",
+  "value": 0,
+  "key_raw": "('addr', 2374808)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 24,
+  "key": "switch_card_intel",
+  "value": 0,
+  "key_raw": "('addr', 2374840)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 25,
+  "key": "nearby_mark_label_1",
+  "value": "帅",
+  "key_raw": "('addr', 2374872)",
+  "obj_raw": "('addr', 2379512)"
+ },
+ {
+  "index": 26,
+  "key": "nearby_mark_label_2",
+  "value": "一般",
+  "key_raw": "('addr', 2374904)",
+  "obj_raw": "('addr', 2379544)"
+ },
+ {
+  "index": 27,
+  "key": "nearby_mark_label_3",
+  "value": "丑",
+  "key_raw": "('addr', 2374936)",
+  "obj_raw": "('addr', 2379576)"
+ },
+ {
+  "index": 28,
+  "key": "nearby_mark_label_4",
+  "value": "沙比",
+  "key_raw": "('addr', 2374968)",
+  "obj_raw": "('addr', 2379608)"
+ },
+ {
+  "index": 29,
+  "key": "switch_nearby_sort",
+  "value": 0,
+  "key_raw": "('addr', 2375000)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 30,
+  "key": "switch_online_distance_sort",
+  "value": 0,
+  "key_raw": "('addr', 2375032)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 31,
+  "key": "switch_screenshot",
+  "value": 0,
+  "key_raw": "('addr', 2375064)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 32,
+  "key": "switch_read_receipt",
+  "value": 0,
+  "key_raw": "('addr', 2375096)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 33,
+  "key": "switch_secret_view_all",
+  "value": 0,
+  "key_raw": "('addr', 2375128)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 34,
+  "key": "switch_deleted_mark",
+  "value": 0,
+  "key_raw": "('addr', 2375160)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 35,
+  "key": "switch_msg_timestamp",
+  "value": 0,
+  "key_raw": "('addr', 2375192)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 36,
+  "key": "switch_chat_watermark",
+  "value": 0,
+  "key_raw": "('addr', 2375224)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 37,
+  "key": "switch_chat_heart_off",
+  "value": 0,
+  "key_raw": "('addr', 2375256)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 38,
+  "key": "switch_chat_album_strip",
+  "value": 0,
+  "key_raw": "('addr', 2375288)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 39,
+  "key": "switch_risk_user_block",
+  "value": 0,
+  "key_raw": "('addr', 2375320)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 40,
+  "key": "switch_spoof_lite",
+  "value": 0,
+  "key_raw": "('addr', 2375352)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 41,
+  "key": "switch_map_avatar_clear",
+  "value": 0,
+  "key_raw": "('addr', 2375384)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 42,
+  "key": "switch_blacklist_unlock",
+  "value": 0,
+  "key_raw": "('addr', 2375416)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 43,
+  "key": "switch_fair_exchange",
+  "value": 0,
+  "key_raw": "('addr', 2375448)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 44,
+  "key": "switch_exchange_unlock",
+  "value": 0,
+  "key_raw": "('addr', 2375480)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 45,
+  "key": "switch_exchange_peek",
+  "value": 0,
+  "key_raw": "('addr', 2375512)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 46,
+  "key": "switch_privacy_unlock",
+  "value": 0,
+  "key_raw": "('addr', 2375544)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 47,
+  "key": "switch_follow_unlock",
+  "value": 0,
+  "key_raw": "('addr', 2375576)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 48,
+  "key": "switch_risk_login_bypass",
+  "value": 0,
+  "key_raw": "('addr', 2375608)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 49,
+  "key": "switch_image_save_menu",
+  "value": 0,
+  "key_raw": "('addr', 2375640)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 50,
+  "key": "switch_private_photo",
+  "value": 0,
+  "key_raw": "('addr', 2375672)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 51,
+  "key": "switch_album_count_badge_visible",
+  "value": 0,
+  "key_raw": "('addr', 2375704)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 52,
+  "key": "switch_watermark",
+  "value": 0,
+  "key_raw": "('addr', 2375736)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 53,
+  "key": "switch_local_vip",
+  "value": 0,
+  "key_raw": "('addr', 2375768)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 54,
+  "key": "switch_virtual_location",
+  "value": 0,
+  "key_raw": "('addr', 2375800)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 55,
+  "key": "switch_altitude_sim",
+  "value": 0,
+  "key_raw": "('addr', 2375864)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 56,
+  "key": "switch_location_sim",
+  "value": 0,
+  "key_raw": "('addr', 2375832)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 57,
+  "key": "switch_track",
+  "value": 0,
+  "key_raw": "('addr', 2375896)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 58,
+  "key": "switch_rewrite_host",
+  "value": 0,
+  "key_raw": "('addr', 2375928)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 59,
+  "key": "switch_capture_ssl",
+  "value": 0,
+  "key_raw": "('addr', 2375960)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 60,
+  "key": "switch_anti_kick",
+  "value": 0,
+  "key_raw": "('addr', 2375992)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 61,
+  "key": "switch_license_bypass",
+  "value": 0,
+  "key_raw": "('addr', 2376024)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 62,
+  "key": "switch_force_push_group",
+  "value": 0,
+  "key_raw": "('addr', 2376056)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 63,
+  "key": "switch_push_takeover",
+  "value": 0,
+  "key_raw": "('addr', 2376088)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 64,
+  "key": "switch_keep_alive",
+  "value": 0,
+  "key_raw": "('addr', 2376120)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 65,
+  "key": "switch_keep_alive_relaunch",
+  "value": 0,
+  "key_raw": "('addr', 2376152)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 66,
+  "key": "switch_past_entangle",
+  "value": 0,
+  "key_raw": "('addr', 2376184)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 67,
+  "key": "switch_quick_phrase",
+  "value": 0,
+  "key_raw": "('addr', 2376216)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 68,
+  "key": "switch_scheduled_recall",
+  "value": 0,
+  "key_raw": "('addr', 2376248)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 69,
+  "key": "switch_regret_auto",
+  "value": 0,
+  "key_raw": "('addr', 2376280)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 70,
+  "key": "regret_auto_read_delay",
+  "value": "10",
+  "key_raw": "('addr', 2376312)",
+  "obj_raw": "('addr', 2379640)"
+ },
+ {
+  "index": 71,
+  "key": "switch_version_spoof",
+  "value": 1,
+  "key_raw": "('addr', 2376344)",
+  "obj_raw": "('bool', 1)"
+ },
+ {
+  "index": 72,
+  "key": "switch_physical_track",
+  "value": 0,
+  "key_raw": "('addr', 2376408)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 73,
+  "key": "switch_track_instant",
+  "value": 0,
+  "key_raw": "('addr', 2376440)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 74,
+  "key": "switch_fold_coord",
+  "value": 0,
+  "key_raw": "('addr', 2374680)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 75,
+  "key": "switch_real_location_mask",
+  "value": 0,
+  "key_raw": "('addr', 2376472)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 76,
+  "key": "switch_auto_visit",
+  "value": 0,
+  "key_raw": "('addr', 2376504)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 77,
+  "key": "switch_fanpai",
+  "value": 0,
+  "key_raw": "('addr', 2376568)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 78,
+  "key": "switch_skip_list",
+  "value": 0,
+  "key_raw": "('addr', 2376600)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 79,
+  "key": "switch_auto_pick_photo",
+  "value": 0,
+  "key_raw": "('addr', 2377240)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 80,
+  "key": "switch_chat_album",
+  "value": 0,
+  "key_raw": "('addr', 2377304)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 81,
+  "key": "switch_spy_detect",
+  "value": 0,
+  "key_raw": "('addr', 2377368)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 82,
+  "key": "switch_chat_gallery",
+  "value": 0,
+  "key_raw": "('addr', 2376888)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 83,
+  "key": "switch_chat_gallery_ball",
+  "value": 0,
+  "key_raw": "('addr', 2376920)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 84,
+  "key": "switch_legacy_auto_import",
+  "value": 0,
+  "key_raw": "('addr', 2376952)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 85,
+  "key": "switch_vanished",
+  "value": 0,
+  "key_raw": "('addr', 2377176)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 86,
+  "key": "switch_stalk",
+  "value": 0,
+  "key_raw": "('addr', 2373848)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 87,
+  "key": "switch_avatar_long_press",
+  "value": 0,
+  "key_raw": "('addr', 2373880)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 88,
+  "key": "switch_avatar_long_press_area",
+  "value": 0,
+  "key_raw": "('addr', 2373912)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 89,
+  "key": "stalk_name_color",
+  "value": "0",
+  "key_raw": "('addr', 2373944)",
+  "obj_raw": "('addr', 2369176)"
+ },
+ {
+  "index": 90,
+  "key": "longpress_nearby",
+  "value": "sheet",
+  "key_raw": "('addr', 2373976)",
+  "obj_raw": "('addr', 2379672)"
+ },
+ {
+  "index": 91,
+  "key": "switch_visit_clear",
+  "value": 0,
+  "key_raw": "('addr', 2374008)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 92,
+  "key": "switch_viewed_strike",
+  "value": 0,
+  "key_raw": "('addr', 2374040)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 93,
+  "key": "switch_debug_log",
+  "value": 0,
+  "key_raw": "('addr', 2377432)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 94,
+  "key": "switch_block_device_upload",
+  "value": 0,
+  "key_raw": "('addr', 2377464)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 95,
+  "key": "switch_bypass_jailbreak",
+  "value": 0,
+  "key_raw": "('addr', 2377496)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 96,
+  "key": "switch_device_fake",
+  "value": 0,
+  "key_raw": "('addr', 2377528)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 97,
+  "key": "switch_device_empty",
+  "value": 0,
+  "key_raw": "('addr', 2377560)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 98,
+  "key": "switch_device_intercept",
+  "value": 0,
+  "key_raw": "('addr', 2377592)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 99,
+  "key": "switch_bugly_off",
+  "value": 0,
+  "key_raw": "('addr', 2377656)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 100,
+  "key": "purify_nearby_ad",
+  "value": 0,
+  "key_raw": "('addr', 2377688)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 101,
+  "key": "purify_visitor_ad",
+  "value": 0,
+  "key_raw": "('addr', 2377720)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 102,
+  "key": "switch_visitor_unlock",
+  "value": 0,
+  "key_raw": "('addr', 2377752)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 103,
+  "key": "purify_splash_ad",
+  "value": 0,
+  "key_raw": "('addr', 2377784)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 104,
+  "key": "purify_feed_ad",
+  "value": 0,
+  "key_raw": "('addr', 2377816)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 105,
+  "key": "purify_live_entry",
+  "value": 0,
+  "key_raw": "('addr', 2377848)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 106,
+  "key": "purify_banner",
+  "value": 0,
+  "key_raw": "('addr', 2377880)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 107,
+  "key": "purify_safe_tip",
+  "value": 0,
+  "key_raw": "('addr', 2377912)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 108,
+  "key": "purify_new_nav_tag",
+  "value": 0,
+  "key_raw": "('addr', 2377944)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 109,
+  "key": "purify_mine_ad",
+  "value": 0,
+  "key_raw": "('addr', 2377976)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 110,
+  "key": "purify_float_layer",
+  "value": 0,
+  "key_raw": "('addr', 2378008)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 111,
+  "key": "purify_map_guide",
+  "value": 0,
+  "key_raw": "('addr', 2378040)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 112,
+  "key": "purify_call_header",
+  "value": 0,
+  "key_raw": "('addr', 2378072)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 113,
+  "key": "purify_session_card",
+  "value": 0,
+  "key_raw": "('addr', 2378104)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 114,
+  "key": "purify_sensitive",
+  "value": 0,
+  "key_raw": "('addr', 2378136)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 115,
+  "key": "purify_blur_label",
+  "value": 0,
+  "key_raw": "('addr', 2378168)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 116,
+  "key": "purify_svg_ad",
+  "value": 0,
+  "key_raw": "('addr', 2378200)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 117,
+  "key": "purify_set_items",
+  "value": 0,
+  "key_raw": "('addr', 2378232)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 118,
+  "key": "purify_mine_vip",
+  "value": 0,
+  "key_raw": "('addr', 2378264)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 119,
+  "key": "purify_block_call",
+  "value": 0,
+  "key_raw": "('addr', 2378296)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 120,
+  "key": "purify_block_voice",
+  "value": 0,
+  "key_raw": "('addr', 2378328)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 121,
+  "key": "purify_ad_sdk_load",
+  "value": 0,
+  "key_raw": "('addr', 2378360)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 122,
+  "key": "purify_welcome_pop",
+  "value": 0,
+  "key_raw": "('addr', 2378392)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 123,
+  "key": "purify_follow_card",
+  "value": 0,
+  "key_raw": "('addr', 2378424)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 124,
+  "key": "purify_chat_emoji",
+  "value": 0,
+  "key_raw": "('addr', 2378456)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 125,
+  "key": "purify_match_emoji_bar",
+  "value": 0,
+  "key_raw": "('addr', 2378488)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 126,
+  "key": "purify_sensitive_alert",
+  "value": 0,
+  "key_raw": "('addr', 2378520)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 127,
+  "key": "purify_passby_tip",
+  "value": 0,
+  "key_raw": "('addr', 2378552)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 128,
+  "key": "switch_hide_discover_tab",
+  "value": 0,
+  "key_raw": "('addr', 2378584)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 129,
+  "key": "switch_hide_calling_ui",
+  "value": 0,
+  "key_raw": "('addr', 2378616)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 130,
+  "key": "switch_hide_purple_card",
+  "value": 0,
+  "key_raw": "('addr', 2378648)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 131,
+  "key": "switch_hide_live_entry",
+  "value": 0,
+  "key_raw": "('addr', 2378680)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 132,
+  "key": "switch_hide_live_tab",
+  "value": 0,
+  "key_raw": "('addr', 2378712)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 133,
+  "key": "switch_block_live_request",
+  "value": 0,
+  "key_raw": "('addr', 2378744)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 134,
+  "key": "switch_no_data_collect",
+  "value": 0,
+  "key_raw": "('addr', 2378776)",
+  "obj_raw": "('bool', 0)"
+ },
+ {
+  "index": 135,
+  "key": "switch_purify_mine_page",
+  "value": 0,
+  "key_raw": "('addr', 2378808)",
+  "obj_raw": "('bool', 0)"
+ }
+]

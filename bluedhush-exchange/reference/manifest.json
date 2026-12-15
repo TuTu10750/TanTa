@@ -1,0 +1,4293 @@
+[
+ {
+  "class": "ABUNativeAdsManager",
+  "sel": "loadAdData",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "ABUNativeAdsManager",
+  "sel": "loadAdDataWithCount:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "AppDelegate",
+  "sel": "application:didFinishLaunchingWithOptions:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "AppDelegateModel",
+  "sel": "getSplashAdForColdLaunch",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "AppDelegateModel",
+  "sel": "isNeedShowSplashAd",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "AppDelegateModel",
+  "sel": "p_getSplashAdvertisementForColdLaunch",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "AppDelegateModel",
+  "sel": "removeAllSplashAdViews:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "AppDelegateModel",
+  "sel": "showSplashAd:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "AppDelegateModel",
+  "sel": "updateMessagesUnreadCount:showWeakBadge:roomType:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "AppGlobalVariable",
+  "sel": "legal_comply",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "AppGlobalVariable",
+  "sel": "legal_comply_album",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDADXBaseSplashAdManager",
+  "sel": "assembleSplashContainerView:needRemoveHandler:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDADX_Blued_Splash_Image_ViewController",
+  "sel": "presentBluedSplashImageViewController",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDADX_Blued_Splash_Image_ViewController",
+  "sel": "removeBluedSplashImageViewController",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDADX_Blued_Splash_Video_ViewController",
+  "sel": "viewDidLoad",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAnimatedImageView",
+  "sel": "setImage:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAudioServiceCollectionViewCell",
+  "sel": "awakeFromNib",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAudioServiceCollectionViewCell",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAutoDestoryImageViewController",
+  "sel": "bluedxTipDoneAction",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAutoDestoryImageViewController",
+  "sel": "countDown",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAutoDestoryImageViewController",
+  "sel": "destoryChatAddTimeAction",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAutoDestoryImageViewController",
+  "sel": "exitAction",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAutoDestoryImageViewController",
+  "sel": "finishReview",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAutoDestoryImageViewController",
+  "sel": "initBluexTipView",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAutoDestoryImageViewController",
+  "sel": "isVertify",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAutoDestoryImageViewController",
+  "sel": "popBack",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAutoDestoryImageViewController",
+  "sel": "setTakeScreenBlock:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAutoDestoryImageViewController",
+  "sel": "viewDidLoad",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAutoDestoryImageViewController",
+  "sel": "viewWillAppear:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAvatarAnnotationView",
+  "sel": "setImage:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAvatarAnnotationView",
+  "sel": "setMapFriendUid:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAvatarLocationModel",
+  "sel": "is_hide_distance",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAvatarSurroundingModel",
+  "sel": "avatar",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAvatarSurroundingModel",
+  "sel": "avatar_is_fuzzy",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAvatarSurroundingModel",
+  "sel": "distance",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAvatarSurroundingModel",
+  "sel": "is_hide_distance",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAvatarSurroundingModel",
+  "sel": "is_hide_last_operate",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAvatarSurroundingModel",
+  "sel": "is_unlock",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAvatarSurroundingModel",
+  "sel": "needBlur",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAvatarSurroundingModel",
+  "sel": "outOfDistance",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAvatarSurroundingModel",
+  "sel": "setAvatar:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAvatarSurroundingModel",
+  "sel": "uid",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAvatarSurroundingRequest",
+  "sel": "requestArgument",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDAvatarSurroundingRequest",
+  "sel": "use_pay_map",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDBluedSplashAdHotLimitView",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDBlurredLabel",
+  "sel": "blurRadius",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDBlurredLabel",
+  "sel": "isBlurringForDesc",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDBlurredLabel",
+  "sel": "isBlurringForName",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDBlurredLabel",
+  "sel": "setBlurRadius:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDBlurredLabel",
+  "sel": "setIsBlurringForDesc:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDBlurredLabel",
+  "sel": "setIsBlurringForName:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDBottomTabLiveRequest",
+  "sel": "requestUrl",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDBurnAfterReadManager",
+  "sel": "exchangeCount",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDCanOpenSuperCallRequest",
+  "sel": "requestUrl",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDChatBasicCell",
+  "sel": "setLimitMessageState",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDChatBasicCell",
+  "sel": "setupData",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDChatBasicCell",
+  "sel": "tipsHeight",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDChatHeartSoulmateCell",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDChatImageCell",
+  "sel": "setupData",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDChatMessageManager",
+  "sel": "parseChatgRPCMsgPack:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDChatMessageManager",
+  "sel": "parseSyncgRPCMsgPack:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDChatProtectionManager",
+  "sel": "is_prohibit_chat_screenshot",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDChatProtectionModel",
+  "sel": "is_prohibit_chat_screenshot",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDChatSafeTipCell",
+  "sel": "setupData",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDChatSafeTipCell",
+  "sel": "systemLayoutSizeFittingSize:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDChatSafeTipCell",
+  "sel": "systemLayoutSizeFittingSize:withHorizontalFittingPriority:verticalFittingPriority:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDChatTextAndFaceCell",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDChatTextAndFaceCell",
+  "sel": "setupData",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDChatTextAndFaceCellPrivateOther",
+  "sel": "setupData",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDChatTextAndFaceCellSelf",
+  "sel": "setupData",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDChatVideoCell",
+  "sel": "setupData",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDColdLaunchLoadingView",
+  "sel": "shouldShowColdLaunchLoadingForIdentifier:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDDataCollectManager",
+  "sel": "sharedInstance",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDDestoryChatCell",
+  "sel": "prepareForReuse",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDDestoryChatCell",
+  "sel": "setImageURL:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDDestoryChatCell",
+  "sel": "setVideoURL:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDDestoryChatCell",
+  "sel": "setupData",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDDirectCallingStateView",
+  "sel": "countdown",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDEmotionChatCell",
+  "sel": "prepareForReuse",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDEmotionChatCell",
+  "sel": "setupData",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDFingerprintManager",
+  "sel": "fingerprint",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDFingerprintManager",
+  "sel": "getDuDeviceId",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDFingerprintManager",
+  "sel": "getShumeiDeviceId",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDFingerprintManager",
+  "sel": "lastOutSideExtra",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDFingerprintManager",
+  "sel": "uploadDeviceInfoByLogin",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDFingerprintManager",
+  "sel": "uploadDeviceInfoByRegister",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDGDTSplashAdManager",
+  "sel": "showGDTSplash",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDGlobalBannerView",
+  "sel": "showNsnofyView",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDGlobalConfig",
+  "sel": "ban_applestore_review",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDGlobalConfig",
+  "sel": "is_open_pic_ban_save",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDGlobalConfig",
+  "sel": "is_vip",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDGlobalConfig",
+  "sel": "legal_comply",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDGlobalConfig",
+  "sel": "legal_comply_album",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDGlobalConfig",
+  "sel": "private_chat_auth_limit",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDGlobalConfig",
+  "sel": "vip_expire_days",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDGlobalConfig",
+  "sel": "vip_status",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDGlobalConfig",
+  "sel": "vip_type",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHealthServiceCollectionCell",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomeAlbumCell",
+  "sel": "configureAllAlbum:lockStatus:isMultiple:indexPath:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomeAlbumCell",
+  "sel": "p_configureTempAlbum:lockStatus:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomeAlbumCell",
+  "sel": "p_hideEffectView:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomeDynamicAlbumModel",
+  "sel": "is_hide_distance",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomeDynamicController",
+  "sel": "fromSourse",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePageAlbumCell",
+  "sel": "applyPrivacyAlbumStatus:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePageAlbumCell",
+  "sel": "awakeFromNib",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePageAlbumCell",
+  "sel": "blurImage:withRadius:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePageAlbumCell",
+  "sel": "configurePrivacyAlbumStatus:isSelf:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePageAlbumCell",
+  "sel": "setUserAlbum:isSelf:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePageBlockController",
+  "sel": "p_changeBlockStatus:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePageBlockController",
+  "sel": "reloadDataForChangeRelationship",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePageBlockController",
+  "sel": "setBlockTip:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePageBlockController",
+  "sel": "updateWithUserInfo:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePageBlockController",
+  "sel": "viewDidAppear:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePageBlockController",
+  "sel": "viewDidLayoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePageHeaderView",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePageHeaderView",
+  "sel": "setInfoTagView:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePageHeaderView",
+  "sel": "setProtectLockState:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePageHeaderView",
+  "sel": "setUserInfo:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePageHeaderView",
+  "sel": "updatePrivateAlbum",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePageHeaderView",
+  "sel": "updateWithUserInfo:isCacheData:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePhotoModel",
+  "sel": "audit_status",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePhotoModel",
+  "sel": "setAudit_status:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePrivacyAlbumModel",
+  "sel": "access_private_photos",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePrivacyAlbumModel",
+  "sel": "privacy_photos_has_locked",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePrivacyAlbumModel",
+  "sel": "setAccess_private_photos:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePrivacyAlbumModel",
+  "sel": "setPrivacy_photos_has_locked:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePrivacyAlbumModel",
+  "sel": "setStatus:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomePrivacyAlbumModel",
+  "sel": "status",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomeViewController",
+  "sel": "fromSourse",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomeViewController",
+  "sel": "isUnlockPrivateAlbum",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomeViewController",
+  "sel": "p_presentFollowSomeoneSecretlyVCWithType:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomeViewController",
+  "sel": "p_scheduleFollowSomeoneSecretlyVC",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomeViewController",
+  "sel": "p_updatePrivatePhoto",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomeViewController",
+  "sel": "setIsUnlockPrivateAlbum:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomeViewController",
+  "sel": "viewDidAppear:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomeViewController",
+  "sel": "viewDidDisappear:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDHomeViewController",
+  "sel": "viewWillAppear:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDIndexPageCoversManager",
+  "sel": "p_showBluedImageSplash:currentWinAdModel:isColdLaunch:finished:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDIndexPageCoversManager",
+  "sel": "p_showBluedVideoSplash:currentWinAdModel:isColdLaunch:finished:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDIndexPageCoversManager",
+  "sel": "p_showFloatingLayerAds:image:finished:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDIndexPageCoversManager",
+  "sel": "p_showGDTSplash:isColdLaunch:finished:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDIndexPageCoversManager",
+  "sel": "p_showKSSplash:isColdLaunch:finished:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDIndexPageCoversManager",
+  "sel": "p_showPangleSplash:isColdLaunch:finished:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDIndexPageCoversManager",
+  "sel": "showCoverWithType:currentShowAdModel:currentWinAdModel:extroInfo:isColdLaunch:finished:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDIndexPageCoversManager",
+  "sel": "showFloatingLayerAfterNearbyPageShown",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDIndexPageCoversManager",
+  "sel": "showSplashAd:currentWinAdModel:isColdLaunch:finished:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDIndexPageCoversManager",
+  "sel": "showSplashAd_Adx:currentWinAdModel:isColdLaunch:finished:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDIndexPageCoversManager",
+  "sel": "showSplashAd_Normal:isColdLaunch:finished:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDJailbreakChecker",
+  "sel": "amIJailBroken",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDJailbreakChecker",
+  "sel": "amIRunInEmulator",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDJailbreakChecker",
+  "sel": "canOpenURLFromList:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDJailbreakChecker",
+  "sel": "checkDYLD",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDJailbreakChecker",
+  "sel": "checkExistenceOfSuspiciousFiles",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDJailbreakChecker",
+  "sel": "checkFork",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDJailbreakChecker",
+  "sel": "checkForkWithCompletion:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDJailbreakChecker",
+  "sel": "checkRestrictedDirectoriesWriteable",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDJailbreakChecker",
+  "sel": "checkSuspiciousFilesCanBeOpened",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDJailbreakChecker",
+  "sel": "checkSymbolicLinks",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDJailbreakChecker",
+  "sel": "checkURLSchemes",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDJailbreakChecker",
+  "sel": "emulatorCheckCompile",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDJailbreakChecker",
+  "sel": "emulatorCheckRuntime",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDJailbreakChecker",
+  "sel": "performChecks",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDKSSplashAdManager",
+  "sel": "showKSSplash",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDLivePullLiveRequest",
+  "sel": "requestUrl",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDLiveServiceCollectionCell",
+  "sel": "awakeFromNib",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDLocationService",
+  "sel": "latitude",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDLocationService",
+  "sel": "locationManager:didUpdateLocations:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDLocationService",
+  "sel": "longitude",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDLocationService",
+  "sel": "p_reverseGeocodeLocation:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDLocationService",
+  "sel": "p_saveLocationWithLot:lat:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMapBlurBaseView",
+  "sel": "applyBlurAlpha:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMapBlurBaseView",
+  "sel": "applyBlurRadius:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMenHealthCareCenterCollectionViewCell",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMessageRecentSendPhotoModel",
+  "sel": "isPorn",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMessageRecentSendPhotoModel",
+  "sel": "vertifyStatus",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMessageSafetyTipView",
+  "sel": "getSafetyTipViewHeight",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMessageSafetyTipView",
+  "sel": "initWithFrame:info:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMessageViewController",
+  "sel": "chatKeyBoardWillChangeFrameWithNewFrame:animationTime:keyBoardState:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMessageViewController",
+  "sel": "checkSendScreenshotTip",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMessageViewController",
+  "sel": "didReceivePhotoLook:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMessageViewController",
+  "sel": "didReceivePhotoRevoke:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMessageViewController",
+  "sel": "is_prohibit_chat_screenshot",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMessageViewController",
+  "sel": "p_screenshotTip",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMessageViewController",
+  "sel": "p_screenshotWarning",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMessageViewController",
+  "sel": "p_showDestoryTip:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMessageViewController",
+  "sel": "receiveNewMessage:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMessageViewController",
+  "sel": "setMessages:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMessageViewController",
+  "sel": "setUserModel:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMessageViewController",
+  "sel": "updateMessages:updateType:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMessageViewController",
+  "sel": "viewDidAppear:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMessageViewController",
+  "sel": "viewDidLoad",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMessageViewController",
+  "sel": "viewWillAppear:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMessageViewController",
+  "sel": "viewWillDisappear:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMineBannerCell",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMineBannerTwoImageCollectionViewCell",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMineHeaderView2",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMineSVGAFloatView",
+  "sel": "initWithFrame:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMineServiceCollectionCell",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMineViewController2",
+  "sel": "collectionView:cellForItemAtIndexPath:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMineViewController2",
+  "sel": "collectionView:numberOfItemsInSection:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMineVipOperateView",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMineWalletCollectionCell",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMsgSafetyTipView",
+  "sel": "getSafetyTipViewHeight",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDMsgSessionDeletedTipView",
+  "sel": "showIfNeed",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyBViewController",
+  "sel": "viewDidAppear:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyBViewController",
+  "sel": "viewDidLayoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyBannerCell",
+  "sel": "awakeFromNib",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyBannerCell",
+  "sel": "cellHeight",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDNearbyBannerCell",
+  "sel": "initWithStyle:reuseIdentifier:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyBannerCell",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyDataAdapter",
+  "sel": "inputWithArray:offset:hasMore:limit:headline:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyDataAdapter",
+  "sel": "insertBigMapAndOperationWithModel:originalAd:adBanner:sortType:isRefresh:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyDataAdapter",
+  "sel": "setAdmsArray:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyDataAdapter",
+  "sel": "setOriginUserAdsArray:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyFloatingLayerModel",
+  "sel": "hasShown",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyFloatingLayerModel",
+  "sel": "images",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyFloatingLayerModel",
+  "sel": "is_show_adm_icon",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyFloatingLayerModel",
+  "sel": "setHasShown:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyFloatingLayerModel",
+  "sel": "videos",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyFloatingLayerView",
+  "sel": "didMoveToSuperview",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyFloatingLayerView",
+  "sel": "setLayerModel:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyFloatingLayerView",
+  "sel": "showWithAnimation",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyGridView",
+  "sel": "setUser:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyListCardCell",
+  "sel": "setUser:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyListPopForH5View",
+  "sel": "showPopWithUrl:handler:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDNearbyListPopForH5View",
+  "sel": "showPopWithUrl:type:handler:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDNearbyListPublicUserInfoView",
+  "sel": "calculatedAgeHeightWeightWidthWithBodyTypeName:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyListPublicUserInfoView",
+  "sel": "calculatedWeightUnitTrailingWithBodyTypeName:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyListPublicUserInfoView",
+  "sel": "setUser:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyListPublicUserInfoView",
+  "sel": "setUser:heightHandler:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyListPublicUserInfoView",
+  "sel": "updateAgeHeightWeightSection",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyListPublicUserInfoView",
+  "sel": "updateOperationThirdLineContent",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyListPublicUserInfoView",
+  "sel": "updateUserThirdLineContent",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyListTableViewCell",
+  "sel": "setUser:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyMakeFriendsSubPageController",
+  "sel": "synchronizeTopHeaderWithHeight:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyMakeFriendsSubPageController",
+  "sel": "tableView:cellForRowAtIndexPath:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyMakeFriendsSubPageController",
+  "sel": "tableView:heightForRowAtIndexPath:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyMakeFriendsSubPageController",
+  "sel": "tableView:willDisplayCell:forRowAtIndexPath:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyMakeFriendsSubPageController",
+  "sel": "viewDidAppear:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyMakeFriendsSubPageController",
+  "sel": "viewDidLayoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyMakeFriendsSubPageController",
+  "sel": "viewWillAppear:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyMakeFriendsSubPageManager",
+  "sel": "p_parseWithModel:offset:isCached:sortType:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyMapSearchController",
+  "sel": "dismiss",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyMapSearchController",
+  "sel": "handleMapFriendSelection:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyMapSearchController",
+  "sel": "mapView:viewForAnnotation:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyMapSearchController",
+  "sel": "p_dismissWithCompletion:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyMapSearchController",
+  "sel": "p_showGuideView",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyMapSearchController",
+  "sel": "p_showMapLocationAlert",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyMapSearchController",
+  "sel": "viewDidAppear:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyMapSearchSignal",
+  "sel": "use_pay_map",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyMenu",
+  "sel": "tableView:cellForRowAtIndexPath:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyMenu",
+  "sel": "tableView:heightForRowAtIndexPath:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyRecommendCell",
+  "sel": "awakeFromNib",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyRecommendCell",
+  "sel": "cellHeight",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDNearbyRecommendCell",
+  "sel": "initWithStyle:reuseIdentifier:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyRecommendSquareItemCell",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbySceneMatchingTableViewCell",
+  "sel": "awakeFromNib",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbySceneMatchingTableViewCell",
+  "sel": "cellHeight",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDNearbySceneMatchingTableViewCell",
+  "sel": "initWithStyle:reuseIdentifier:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbySceneMatchingTableViewCell",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyTopFixView",
+  "sel": "layoutDidFinish",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyTopFixView",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyTopFixView",
+  "sel": "p_topHeight",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyTopFixView",
+  "sel": "tableView:cellForRowAtIndexPath:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyTopFixView",
+  "sel": "tableView:heightForRowAtIndexPath:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNearbyTopFixView",
+  "sel": "tableView:numberOfRowsInSection:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNetworkAgent",
+  "sel": "sessionTaskForRequest:error:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNewNavigationTitleViewTagView",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNewNavigationTitleViewTagView",
+  "sel": "updatetext:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNewNavigationTitleViewTagView",
+  "sel": "updatetext:colors:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDNormalCallingStateView",
+  "sel": "countdown",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDOtherServiceCollectionCell",
+  "sel": "awakeFromNib",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPangleSplashAdManager",
+  "sel": "showPangleSplash",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPersonPrivacyAlbumCollectView",
+  "sel": "access_private_photos",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPersonPrivacyAlbumCollectView",
+  "sel": "convertToSwiftStatus:obj:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPersonPrivacyAlbumCollectView",
+  "sel": "didMoveToSuperview",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPersonPrivacyAlbumCollectView",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPersonPrivacyAlbumCollectView",
+  "sel": "privacy_photos_has_locked",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPersonPrivacyAlbumCollectView",
+  "sel": "setAccess_private_photos:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPersonPrivacyAlbumCollectView",
+  "sel": "setAlpha:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPersonPrivacyAlbumCollectView",
+  "sel": "setFrame:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPersonPrivacyAlbumCollectView",
+  "sel": "setHidden:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPersonPrivacyAlbumCollectView",
+  "sel": "setPrivacy_photos_has_locked:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPersonPrivacyAlbumCollectView",
+  "sel": "updatePrivateAlbumWithUid:photos:hasMore:islock:isAccessOpen:picNums:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPhotoBrowserBasicCell",
+  "sel": "album_ban_save",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPhotoBrowserBasicCell",
+  "sel": "feed_pic_ban_save",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPhotoBrowserBasicCell",
+  "sel": "setAlbum_ban_save:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPhotoBrowserBasicCell",
+  "sel": "setFeed_pic_ban_save:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPhotoBrowserController",
+  "sel": "isChatProtection",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPhotoBrowserController",
+  "sel": "isSecurity",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPhotoBrowserController",
+  "sel": "privatePhoto",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPhotoBrowserController",
+  "sel": "privatePhotoOn",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPhotoBrowserController",
+  "sel": "setIsChatProtection:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPhotoBrowserController",
+  "sel": "setIsSecurity:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPhotoBrowserController",
+  "sel": "setPrivatePhoto:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPhotoBrowserController",
+  "sel": "setPrivatePhotoOn:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPhotoBrowserController",
+  "sel": "setWaterMarkText:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPhotoBrowserController",
+  "sel": "waterMarkText",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPhotoBrowserDynamic",
+  "sel": "is_hide_distance",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPhotoBrowserPrivacyAlbumCell",
+  "sel": "setupPhotoData:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPrivacyAlbumCell",
+  "sel": "showMaskViewOrNot:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPrivateChatSetingController",
+  "sel": "heartSwitchClick:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPrivateChatSetingController",
+  "sel": "viewDidAppear:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDPrivilegeService",
+  "sel": "canGotoSecondLevelViewWithPid:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDPrivilegeService",
+  "sel": "isHavingSomePrivilege",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDPrivilegeService",
+  "sel": "isHavingThePrivilege:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDPrivilegeService",
+  "sel": "needToBuyPrivilege:sender:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDProfile",
+  "sel": "expire_type",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDProfile",
+  "sel": "is_eco_user",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDProfile",
+  "sel": "is_hide_distance",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDProfile",
+  "sel": "is_hide_last_operate",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDProfile",
+  "sel": "is_prohibit_chat_screenshot",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDProfile",
+  "sel": "is_vip_annual",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDProfile",
+  "sel": "vip_exp_lvl",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDProfile",
+  "sel": "vip_grade",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDProgressHUD",
+  "sel": "showWithStatus:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDSMeiIDManager",
+  "sel": "getShumeiDeviceId",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSVGAAnimationView",
+  "sel": "playWithResource:bundle:completion:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSVGAAnimationView",
+  "sel": "playWithURLString:completion:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSVGAAnimationView",
+  "sel": "startAnimation",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSecurityView",
+  "sel": "secure_updateSecure:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSecurityView",
+  "sel": "setup",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionCallRequest",
+  "sel": "requestUrl",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionCell",
+  "sel": "configureSubviewsWithData:inSearchResultController:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionCell",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionCell",
+  "sel": "setStatusIconImageView:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionGuestCallView",
+  "sel": "initWithFrame:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionGuestCallView",
+  "sel": "updateWithCallModel:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionGuestCallView",
+  "sel": "updateWithCallState:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionListHeader",
+  "sel": "setCallListView:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionListHeader1",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionListHeader1",
+  "sel": "p_baseHeaderHeight",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionListHeader1",
+  "sel": "p_callListHeaderHeightWithTip:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionListHeader1",
+  "sel": "p_callNewGuestHeaderHeightWithTip:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionListHeader1",
+  "sel": "p_updateHeaderHeight",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionListHeader1",
+  "sel": "setCallListView:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionPageController",
+  "sel": "updateMessagesUnreadCount:unreadNotiCount:showWeakBadge:roomType:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionPageController",
+  "sel": "viewDidAppear:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionPageController",
+  "sel": "viewWillAppear:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionViewController",
+  "sel": "dealWithSessionsSort:oldSessions:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionViewController",
+  "sel": "dealWithSessionsSort:oldSessions:newYYModel:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionViewController",
+  "sel": "p_insertRecommendUserModelIfNeeded",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionViewController",
+  "sel": "p_insertRecommendUserModelsIfNeeded",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionViewController",
+  "sel": "removeRecommendSession",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionViewController",
+  "sel": "removeRecommendSessionWithUid:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionViewController",
+  "sel": "saveRecommendSession:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionViewController",
+  "sel": "saveRecommendSessions",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionViewController",
+  "sel": "setAllSessions:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSessionViewController",
+  "sel": "setSessions:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSettingShadowRequest",
+  "sel": "uploadShadowLocation:longitude:latitude:isOpen:shadowId:success:failed:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSettingViewController",
+  "sel": "tableView:cellForRowAtIndexPath:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSettingViewController",
+  "sel": "tableView:heightForRowAtIndexPath:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSettingViewController",
+  "sel": "viewDidAppear:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSettingViewController",
+  "sel": "viewDidDisappear:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSettingViewController",
+  "sel": "viewDidLoad",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSettingViewController",
+  "sel": "viewWillAppear:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDShadowPrivilegeController",
+  "sel": "distanceFromLocation",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDShadowPrivilegeController",
+  "sel": "inserShadowSetRecordWithKeyword:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDShadowPrivilegeController",
+  "sel": "p_confirmAction",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDShadowPrivilegeController",
+  "sel": "selectApplePlacemark:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDShadowPrivilegeController",
+  "sel": "selectGaodePOI:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSplashImageAdViewController",
+  "sel": "presentInViewController:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSplashImageAdViewController",
+  "sel": "viewDidLoad",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSplashVideoAdViewController",
+  "sel": "viewDidLoad",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSuperCallCardCell",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSuperCallingCardConfigView",
+  "sel": "collectionView:numberOfItemsInSection:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSuperCallingCardFriendView",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDSuperCallingCardTopView",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDTabBarConfig",
+  "sel": "animationImages_dark",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDTabBarConfig",
+  "sel": "animationImages_light",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDTabBarConfig",
+  "sel": "normalImages",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDTabBarConfig",
+  "sel": "selectedImages",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDTabBarConfig",
+  "sel": "titles",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BDTabBarItem",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDTabSwitchView",
+  "sel": "scrollToTabAtIndex:animated:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDUserVisitorCell",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDUserVisitorCell",
+  "sel": "removeVistorAction:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDUserVisitorCell",
+  "sel": "setShowBlur:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDUserVisitorCell",
+  "sel": "setVisitor:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDUserVisitorCell",
+  "sel": "showBlur",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDVIPPrivilegeConfigModel",
+  "sel": "is_filter_ads",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDVIPPrivilegeConfigModel",
+  "sel": "is_global_view_secretly",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDVIPPrivilegeConfigModel",
+  "sel": "is_improve_backlist",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDVIPPrivilegeConfigModel",
+  "sel": "is_view_secretly",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDVIPPrivilegeConfigModel",
+  "sel": "is_vip_annual_mark",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDVIPPrivilegeConfigModel",
+  "sel": "is_vip_mark",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDVideoFileManager",
+  "sel": "deleteAllVideos",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDVideoFileManager",
+  "sel": "deleteVideoPath:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDVisitBottomView",
+  "sel": "initWithFrame:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDVisitorCallRequest",
+  "sel": "requestUrl",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDVisitorHeaderNewView",
+  "sel": "setVisitorCount:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BDVisitorTopView",
+  "sel": "setVisitorCount:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BELicenseHelper",
+  "sel": "checkLicenseResult:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BLYSDKManager",
+  "sel": "startWithAppInfo:delegate:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BUNativeAdsManager",
+  "sel": "loadAdData",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BUNativeAdsManager",
+  "sel": "loadAdDataWithCount:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BUNativeExpressAdManager",
+  "sel": "loadAdData",
+  "tag_a": 0,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BUNativeExpressAdManager",
+  "sel": "loadAdDataWithCount:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BaseModel",
+  "sel": "is_hide_distance",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BaseModel",
+  "sel": "is_hide_last_operate",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BluedFileCache",
+  "sel": "clearAllCache",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BluedFileCache",
+  "sel": "deleteFlashListFromFile",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "BluedTabBar",
+  "sel": "p_showFindBubble",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BluedTabBar",
+  "sel": "releaseAllAtItemIndex:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BluedTabBar",
+  "sel": "releaseForKey:atItemIndex:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BluedTabBar",
+  "sel": "requestLiveTabItemConfig",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BluedTabBar",
+  "sel": "retainForKey:atItemIndex:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BluedTabBar",
+  "sel": "setBadgeValue:atItemIndex:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BluedTabBar",
+  "sel": "setCustomImage:atItemIndex:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BluedTabBar",
+  "sel": "setEntryBadgeText:atItemIndex:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BluedTabBar",
+  "sel": "setFocusBadgeValue:tItemIndex:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BluedTabBar",
+  "sel": "setWaringHidden:atItemIndex:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "BluedTabBar",
+  "sel": "updateTabBarLiveItemWithConfig:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "Bugly",
+  "sel": "start:config:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "Bugly",
+  "sel": "start:config:completeHandler:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "Bugly",
+  "sel": "startWithConfig:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "CLLocation",
+  "sel": "altitude",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "CLLocation",
+  "sel": "coordinate",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "CLLocation",
+  "sel": "verticalAccuracy",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "CLLocationManager",
+  "sel": "accuracyAuthorization",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "CLLocationManager",
+  "sel": "location",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "CLLocationManager",
+  "sel": "requestLocation",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "CLLocationManager",
+  "sel": "requestTemporaryFullAccuracyAuthorizationWithPurposeKey:completion:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "CLLocationManager",
+  "sel": "setDelegate:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "CLLocationManager",
+  "sel": "setDesiredAccuracy:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "CLLocationManager",
+  "sel": "startUpdatingLocation",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "CSJNativeAdsManager",
+  "sel": "loadAdDataWithCount:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "CSJNativeAdsManager",
+  "sel": "loadAdDataWithCount:invokeByPublisher:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "CSJNativeExpressAdManager",
+  "sel": "loadAdData",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "CSJNativeExpressAdManager",
+  "sel": "loadAdDataWithCount:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "CSJNativeExpressAdManager",
+  "sel": "loadAdDataWithCount:invokeByPublisher:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "CSJSplashAd",
+  "sel": "loadAdData",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "ChatKeyBoardModel",
+  "sel": "showGiftView",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "DLDeviceFingerprint",
+  "sel": "getDeviceFingerprint",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLDeviceFingerprint",
+  "sel": "infoClsArray",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "DLDeviceFingerprint",
+  "sel": "p_deviceInfo",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "DLDeviceFingerprint",
+  "sel": "p_requestParams",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "DLDeviceFingerprint",
+  "sel": "p_retryUploadDeviceInfoCompletion:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "DLDeviceFingerprint",
+  "sel": "p_uploadRequest:completion:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "DLJailbreakChecker",
+  "sel": "amIJailBroken",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLJailbreakChecker",
+  "sel": "amIRunInEmulator",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLJailbreakChecker",
+  "sel": "canOpenURLFromList:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLJailbreakChecker",
+  "sel": "checkDYLD",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLJailbreakChecker",
+  "sel": "checkExistenceOfSuspiciousFiles",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLJailbreakChecker",
+  "sel": "checkFork",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLJailbreakChecker",
+  "sel": "checkRestrictedDirectoriesWriteable",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLJailbreakChecker",
+  "sel": "checkSuspiciousFilesCanBeOpened",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLJailbreakChecker",
+  "sel": "checkSymbolicLinks",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLJailbreakChecker",
+  "sel": "checkURLSchemes",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLJailbreakChecker",
+  "sel": "emulatorCheckCompile",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLJailbreakChecker",
+  "sel": "emulatorCheckRuntime",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLJailbreakChecker",
+  "sel": "performChecks",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLRiskAppChecker",
+  "sel": "getAutoToolsApp",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLRiskAppChecker",
+  "sel": "getCrackingToolApp",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLRiskAppChecker",
+  "sel": "getRiskApps",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLRiskInfo",
+  "sel": "isFishhooked",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLRiskInfo",
+  "sel": "isHooked",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLRiskInfo",
+  "sel": "mapInfo",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLRiskInfo",
+  "sel": "systemIsJailbreak",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DLRiskInfo",
+  "sel": "systemIsSimulator",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "DynamicRepostModel",
+  "sel": "is_hide_distance",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMChatSessionModel",
+  "sel": "distance",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMChatSessionModel",
+  "sel": "is_hide_last_operate",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMChatSessionModel",
+  "sel": "soulmate_enable",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMChatSessionModel",
+  "sel": "soulmate_stage1",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMChatSessionModel",
+  "sel": "soulmate_stage2",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMDBService",
+  "sel": "gji_deleteAMessageForSession:msgId:msgLocalId:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "GJIMDBService",
+  "sel": "gji_deleteAllTempMessagesForSessionWithToken:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "GJIMDBService",
+  "sel": "gji_deleteSessionWithToken:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "GJIMDBService",
+  "sel": "gji_insertForMessages:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "GJIMDBService",
+  "sel": "gji_insertForMessages:complete:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "GJIMDBService",
+  "sel": "gji_messageWithToken:msgId:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "GJIMDBService",
+  "sel": "gji_updateAllMessageFromId:fromAvatar:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "GJIMDBService",
+  "sel": "gji_updateMessage:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "GJIMDBService",
+  "sel": "gji_updateMessageReadedFromMaxMessage:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "GJIMDBService",
+  "sel": "p_deleteSessionWithToken:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMDBService",
+  "sel": "p_updateMessage:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMEngine",
+  "sel": "gji_deleteSessionWithSessionType:sessionId:completion:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "GJIMEngine",
+  "sel": "gji_requestDeletePackage:completion:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMEngine",
+  "sel": "handleingGRPCPrivatePackage:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMEngine",
+  "sel": "p_handleAMessageWithData:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMMessageModel",
+  "sel": "autoDestroy",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMMessageModel",
+  "sel": "destroyUrl",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMMessageModel",
+  "sel": "gji_msgExtraStr",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMMessageModel",
+  "sel": "initWithPushPackage:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMMessageModel",
+  "sel": "isExchangeOvertime",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMMessageModel",
+  "sel": "isExchangeSuccess",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMMessageModel",
+  "sel": "isIdentifyYellow",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMMessageModel",
+  "sel": "isShowTime",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMMessageModel",
+  "sel": "isSuperRecallTip",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMMessageModel",
+  "sel": "is_prohibit_chat_screenshot",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMMessageModel",
+  "sel": "msgExtra",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMMessageModel",
+  "sel": "recallType",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMMessageModel",
+  "sel": "setAutoDestroy:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMMessageModel",
+  "sel": "setDestroyUrl:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMMessageModel",
+  "sel": "setIsSuperRecallTip:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMMessageModel",
+  "sel": "setRecallType:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMMessageService",
+  "sel": "addMessage:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMMessageService",
+  "sel": "deleteMessage:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMMessageService",
+  "sel": "updateMessage:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMSessionService",
+  "sel": "addMessage:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMSessionService",
+  "sel": "addMessages:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMSessionService",
+  "sel": "deleteSessionWithToken:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMSessionService",
+  "sel": "p_fetchSyncMessagesWithType:syncLocalId:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMSessionService",
+  "sel": "p_handlePushPackage:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMSessionService",
+  "sel": "setSoulmate_enable:soulmate_stage1:soulmate_stage2:soulmate_type:byToken:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJIMSessionService",
+  "sel": "updateMessage:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GJPHPickerController",
+  "sel": "p_updateAlbumSelected:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GMNativeAdsManager",
+  "sel": "loadAdDataWithCount:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GMNativeAdsManager",
+  "sel": "loadAdDataWithMediaSlotConfigIDs:sign:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GMNativeExpressAdManager",
+  "sel": "loadAdDataWithCount:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GMSplashAd",
+  "sel": "loadAdData",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GMSplashAd",
+  "sel": "loadAdDataWithMediaSlotConfigIDs:sign:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GXWatchdog",
+  "sel": "checkConnectOrHeart",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GtkDbStore",
+  "sel": "cleanExpireData",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "GtkDbStore",
+  "sel": "cleanExpireDataInPaylodMsg:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "HPGrowingTextView",
+  "sel": "becomeFirstResponder",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "HomeDataProvider",
+  "sel": "fromSourse",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "LiveVideoAnchor",
+  "sel": "is_hide_distance",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "LivingUserCardUser",
+  "sel": "is_hide_distance",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "LoginData",
+  "sel": "device_safe",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "LoginData",
+  "sel": "vbadge",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "MKUserLocation",
+  "sel": "coordinate",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "NSFileManager",
+  "sel": "fileExistsAtPath:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "NSFileManager",
+  "sel": "fileExistsAtPath:isDirectory:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "NSFileManager",
+  "sel": "isExecutableFileAtPath:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "NSFileManager",
+  "sel": "isReadableFileAtPath:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "NSJSONSerialization",
+  "sel": "JSONObjectWithData:options:error:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "NSMutableURLRequest",
+  "sel": "setURL:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "NSURLCache",
+  "sel": "removeAllCachedResponses",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "NSURLCache",
+  "sel": "removeCachedResponsesSinceDate:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "NSURLSession",
+  "sel": "dataTaskWithRequest:completionHandler:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "NetworkWatchdog",
+  "sel": "checkConnectOrHeart",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "NewKeyBoard",
+  "sel": "p_configBtnStatus:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "NewKeyBoard",
+  "sel": "p_showKeyboardStateRecentPhoto",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "NewKeyBoard",
+  "sel": "setGiftButton:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "NewKeyBoard",
+  "sel": "sinaFaceBoardPressed:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "NewKeyBoardPhotoView",
+  "sel": "actionDes:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "NewKeyBoardPhotoView",
+  "sel": "p_systemPhotoVertify:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "NewKeyBoardPhotoView",
+  "sel": "p_vertifyItem",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "NewKeyBoardPhotoView",
+  "sel": "resetLoadData",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "PrivateChatViewController",
+  "sel": "p_ifShowMatchEmojiView",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "PrivateChatViewController",
+  "sel": "tableView:cellForRowAtIndexPath:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "RecentlyVisitorViewController",
+  "sel": "loadMoreVisitor",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "RecentlyVisitorViewController",
+  "sel": "p_needToBuyVip",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "RecentlyVisitorViewController",
+  "sel": "p_processWithNewVisitors:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "RecentlyVisitorViewController",
+  "sel": "p_processWithNewVisits:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "RecentlyVisitorViewController",
+  "sel": "refreshVisit",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "RecentlyVisitorViewController",
+  "sel": "refreshVisitor",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "RecentlyVisitorViewController",
+  "sel": "scrollViewDidScroll:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "RecentlyVisitorViewController",
+  "sel": "viewDidAppear:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "SDWebImageManager",
+  "sel": "loadImageWithURL:options:context:progress:completed:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "SDWebImageManager",
+  "sel": "loadImageWithURL:options:progress:completed:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "SVProgressHUD",
+  "sel": "showErrorWithStatus:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "SVProgressHUD",
+  "sel": "showImage:status:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "SVProgressHUD",
+  "sel": "showInfoWithStatus:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "SVProgressHUD",
+  "sel": "showNetwork02WithStatus:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "SVProgressHUD",
+  "sel": "showNetworkWithStatus:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "SVProgressHUD",
+  "sel": "showSuccessWithStatus:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "SVProgressHUD",
+  "sel": "showWithStatus:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "SceneDelegate",
+  "sel": "scene:willConnectToSession:options:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "SceneDelegate",
+  "sel": "sceneDidBecomeActive:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "SearchUsersData",
+  "sel": "distance",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "SearchUsersData",
+  "sel": "is_hide_distance",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "SearchUsersData",
+  "sel": "is_hide_last_operate",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "SearchUsersData",
+  "sel": "last_operate",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "SmAntiFraud",
+  "sel": "check:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "SmAntiFraud",
+  "sel": "getDeviceId",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "SmAntiFraud",
+  "sel": "getVdata",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "SmAntiFraud",
+  "sel": "startDetector:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "TXUGCLicenseChecker",
+  "sel": "isEnterpriseFunctionSupport",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "TXUGCLicenseChecker",
+  "sel": "isIMPluginFunctionSupport",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "TXUGCLicenseChecker",
+  "sel": "isSimpleFunctionSupport",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "TXUGCLicenseChecker",
+  "sel": "isStandardFunctionSupport",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 1
+ },
+ {
+  "class": "TXVodLicenseCheckManager",
+  "sel": "checkValid:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "TXVodLicenseCheckManager",
+  "sel": "checkValidForPlayerMonet",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UICollectionViewCell",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UITabBarController",
+  "sel": "setViewControllers:animated:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UITableView",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UITableView",
+  "sel": "setDataSource:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UITableView",
+  "sel": "setDelegate:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UITableViewCell",
+  "sel": "contentView",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UITableViewCell",
+  "sel": "layoutSubviews",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UIViewController",
+  "sel": "addChildViewController:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UIViewController",
+  "sel": "presentViewController:animated:completion:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UIViewController",
+  "sel": "viewDidAppear:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UIWindow",
+  "sel": "makeKeyAndVisible",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserAlbum",
+  "sel": "audit_status",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserAlbum",
+  "sel": "isBlank",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserAlbum",
+  "sel": "setAudit_status:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserAvatar",
+  "sel": "audit_status",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserAvatar",
+  "sel": "setAudit_status:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserBasic",
+  "sel": "is_hide_distance",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserBasic",
+  "sel": "is_hide_last_operate",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserBasic",
+  "sel": "soulmate_enable",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserBasic",
+  "sel": "soulmate_stage1",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserBasic",
+  "sel": "soulmate_stage2",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserInformation",
+  "sel": "distance",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserInformation",
+  "sel": "followed_count",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserInformation",
+  "sel": "followers_count",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserInformation",
+  "sel": "is_global_view_secretly",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserInformation",
+  "sel": "is_hide_followers_count",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserInformation",
+  "sel": "is_hide_follows_count",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserInformation",
+  "sel": "last_operate",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserInformation",
+  "sel": "setUid:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserInformation",
+  "sel": "setUnion_uid:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserSetting",
+  "sel": "is_global_view_secretly",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserSetting",
+  "sel": "is_prohibit_chat_screenshot",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserSetting",
+  "sel": "is_traceless_access",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "UserSettingModel",
+  "sel": "is_traceless_access",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "ZOAUHandler",
+  "sel": "loginPre:type:apiKey:RL:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "ZOAUHandler",
+  "sel": "loginPre:type:apiKey:RL:ifDebug:",
+  "tag_a": 16,
+  "tag_b": 32,
+  "flags": 0
+ },
+ {
+  "class": "ZOAUHandler",
+  "sel": "loginPre:ua:type:apiKey:RL:ifDebug:ifGM:",
+  "tag_a": 16,
+  "tag_b": 64,
+  "flags": 0
+ }
+]
