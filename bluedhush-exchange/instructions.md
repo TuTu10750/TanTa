@@ -16,11 +16,8 @@
 - 交换 watch 每 2 分钟扫 TanTa results/+builds/，永不停，无新结果静默。
 
 ---
-# EXP7（Arue 2026-12-15 14:21 真机视频+日志796a12cd）Tag 076ALBUMCITY7
-遗留全修，不许只做一项：
-1 相册点哪张都是第一张、不能滑动下一张：修索引传递+分页滑动。
-2 保存仍水印：对照原版找合成点。
-3 角标底色去掉。
-4 同城启动闪几秒消失：启动即无。
-5 截图确认：日志shot计数，真机截图不黑。
-清理低于80%报前后。Altare三件套TanTa results/album-city-7.md立即推。
+# EXP8 深挖对照先行（Arue 2026-12-15 15:09：不要乱推理乱猜，几轮没进展）
+Tag 076ALBUMCITY8。铁律：installed=0 的钩子不许交付；编码必须查 objc_meta 原文抄，不许猜 Q/q。
+先深挖原版注册表+原版日志+类表，写对照节进结果：水印合成点、照片索引/翻页、截图、同城启动时机，每项给证据锚点再动手。无证据不改。
+真机日志8feb874c：pif.setCurrentIndex sim_match=0 installed=0，索引钩根本没装上。
+清理低于80%报前后。Altare三件套TanTa results/album-city-8.md立即推，含对照证据。
