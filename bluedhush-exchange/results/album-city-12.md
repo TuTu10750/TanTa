@@ -411,3 +411,113 @@ plist       76 B  sha256 8c97ffce1adcec7c29106f5b4bcea8bbb633a6202b4eb52bef54217
 1. 闪视频转出来后**有没有首帧画面**
 2. 提示文案是不是「该视频由闪视频转换而成。」
 3. 闪照仍然正常（文案仍是「该照片由闪照转换而成。」）
+
+---
+
+## 14. 追加：闪退修复 + 本地永久缓存（076ALBUMCITY12i，23:17）
+
+### 14.1 闪退根因（.ips 实据，已闭合）
+
+`Blued-2026-12-15-231027.ips`：
+
+```
+exception: EXC_BAD_ACCESS / KERN_INVALID_ADDRESS at 0x0000000000000002
+pc = objc_retain   (libobjc.A.dylib, imageIndex 30)
+
+faulting thread 0 栈（截取）：
+  objc_retain +8
+  BluedHush.dylib +42408          ← imageIndex 26 = BluedHush.dylib
+  Blued +39753336 / +39751184 / +39588184 …
+  -[UITableView _createPreparedCellForGlobalRow:withIndexPath:willDisplay:]
+  -[UITableView _createPreparedCellForRowAtIndexPath:willDisplay:]
+  -[UITableView _heightForRowAtIndexPath:]        ← 关键：是**算行高**触发的
+  …
+  -[UITableView scrollToRowAtIndexPath:atScrollPosition:animated:]
+```
+
+映像表核对（`usedImages[26]`）：
+
+```
+26 /.../Frameworks/BluedHush.dylib  base 4620238848     ← 我们的插件
+25 /.../Frameworks/libFLEX.dylib
+27 /.../Frameworks/libsubstrate.dylib
+```
+
+**结论**：`BDChatVideoCell -setupData` 在 **`_heightForRowAtIndexPath:` 计算行高时就会被调用**
+（UIKit 通过 `_createPreparedCellForGlobalRow:` 预取 cell 来问高度）。
+12h 我在这条路径里做了两件危险事：
+
+1. 遍历整个 cell 子树（最多 300 个节点）找 `UIImageView`；
+2. 对找到的视图发起 `sd_setImageWithURL:completed:` 网络请求。
+
+此时 cell 尚未完成初始化，子树里存在非法指针，一层 `objc_retain` 就 `EXC_BAD_ACCESS at 0x2`。
+
+**修法**：整段删除（`video-cover refetch` 在 dylib 内 **0 命中**）。
+
+**沉淀成铁律**：
+
+> cell 的 `setupData:` / `willDisplay` 这类钩子会同时在**建 cell** 和**算高度**两个阶段被调用。
+> 在钩子里只允许改 message 数据（`msgExtra` / `content` / `type`），
+> **禁止遍历 subviews、禁止在钩子里发网络请求、禁止碰 frame/bounds**。
+
+旧视频首帧问题随之关闭：cover 早已解密成功（12g 日志 `video-cell cover fixed n=1`），
+画面为空是 `burn-chatfiles` 一次性文件被服务端清理（TTL），代码层无解。
+
+### 14.2 本地永久缓存（新功能）
+
+**问题**：`burn-chatfiles.bldimg.cn` 这类一次性文件有 TTL，聊天历史里的图片/视频过一段时间
+就被服务端清掉（12g 真机实证：旧视频封面 refetch 404），消息点开是空白。
+
+**做法**（`BHMediaCache` 模块，并入 Tweak.xm）：
+
+| 步骤 | 行为 |
+|---|---|
+| ① 触发点 | `p_handlePushPackage:` 里，普通 `type 2`/`type 5` 消息、以及闪照闪视频转换后的消息 |
+| ② 落盘 | 异步下载到 `Documents/BHCache/<msgId>.png` 或 `<msgId>.mp4` |
+| ③ 改指向 | 下载成功后 `updateMessage:` 把该消息 `content` 改成 `file://<沙盒路径>` |
+
+**保护措施**：
+
+- 单文件 **> 40MB 不缓存**（避免沙盒爆）
+- 只处理 `bldimg` / `chatfiles` / `burn` / `.mp4` / `.png` / `.jpg` 的媒体地址，普通网页链接不碰
+- **只有下载成功且文件真的写进去了**才改 `content`；失败一律原样不动
+- 已经是 `file://` 的直接跳过
+- 已存在且 > 1KB 的文件不重复下载，只补一次消息指向
+
+**开关**：`BHSwitch_local_cache`（面板「相册」球第 8 个「缓存」，默认开）
+
+**日志**：
+
+```
+[BHMediaCache] fetch msgId=… video=0/1 url=…
+[BHMediaCache] saved msgId=… bytes=… -> /…/Documents/BHCache/…
+[BHMediaCache] pointed msgId=… -> /…/…
+[BHMediaCache] fail msgId=… bytes=… err=…
+[BHMediaCache] skip msgId=… too-big bytes=…
+```
+
+**边界（如实写明）**：
+
+- 只对**装上 12i 之后新收到**的媒体生效；历史里已被服务器清掉的那些救不回来（文件已经不存在）
+- 缓存位于 App 沙盒，**卸载 App 即丢失**（这是"不被 app/服务器清理"的边界）
+- 改 `content` 为 `file://` 后，消息不再走网络下载；若用户手动清 App 数据，文件没了会显示空白（此时可把开关关掉重收消息）
+
+### 14.3 12i 产物
+
+```
+deb    646,362 B  sha256 fcec57e8059de170d1da47e47090bc367e77a665838aa212b22bb0b303049ec8
+dylib  466,708 B  sha256 9bd5791ca3b14502917bd06fb5a909e14b9a0b8b2b6016b2627f318f315d27e4
+plist       76 B  sha256 8c97ffce1adcec7c29106f5b4bcea8bbb633a6202b4eb52bef54217f727dd1b5
+架构：arm64 单架构
+代码 → main bf504ca
+关键符号：BHMediaCache] fetch / saved / pointed = 各 1；video-cover refetch = 0（已删净）
+```
+
+### 14.4 真机判据
+
+| 日志 | 判定 |
+|---|---|
+| 点进聊天**不再闪退** | §14.1 通过 |
+| `[BHMediaCache] saved` + `pointed` | 缓存链路通 |
+| 过一段时间回看同一条消息仍能显示 | 永久缓存生效 |
+| `[BHMediaCache] fail … err=` | 该 URL 已失效（太老的消息），属预期 |
