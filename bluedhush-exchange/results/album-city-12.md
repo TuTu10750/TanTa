@@ -79,6 +79,62 @@ static void sf_addSubview(id self, SEL _cmd, id v) {
 
 ---
 
+### 1.4 第二次真机（19:46）—— 还是点不了，dump 抓到了第二层根因
+
+Arue 装的 076ALBUMCITY12 首次实测：**还是点不了**，附 `BHOverlay.log` + `BHViewDump-20261215-194615.txt`。
+
+**安装侧全绿（日志实证）**：
+
+```
+[BHScreenshot] install shot.secure_addSubview expected=v@:@ actual=v24@0:8@16 sim_match=1 installed=1
+[BHScreenshot] install chat.prohibit(VM) expected=q@: actual=q16@0:8 sim_match=1 installed=1
+[BHScreenshot] install chat.prohibit(Mgr) expected=q@: actual=q16@0:8 sim_match=1 installed=1
+[BHScreenshot] tag=076ALBUMCITY12 chat-prohibit=0 (VM) n=1 orig=0
+```
+
+`addSubview blocked(hack)` **0 条** → 说明 §1.3 的修改生效了，内容视图没被吞。
+
+**但视图 dump 暴露了第二层**（`BHViewDump-20261215-194615.txt` 第 14–16 行、第 533 行）：
+
+```
+UIView                                   ← 聊天页根
+  ├─ UIView
+  │    ├─ UIImageView frame=@0.0,103.0
+  │    └─ BDMessageTableView frame=@0.0,103.0     ← 真正的聊天内容（cell 都在这里面）
+  └─ BDSecurityView frame=@0.0,0.0 alpha=1.00 hidden=0 interaction=1
+                                         ↑ 全屏、**无任何子视图**、盖在最上层
+```
+
+FLEX 复核它的 frame = `(0 0; 440 956)`，正好整屏。
+
+**一个 `userInteractionEnabled = 1` 的全屏空壳做 hitTest 时只会返回它自己**，把下层所有点击吞掉 —— 这就是"还是点不了"的第二层原因。
+
+为什么它是空壳：EXP6 让 `secure_updateSecure:` 直接 return，宿主那条「装 mHackView / 装配 mWeakContent」的路径整体没走，于是留下一个没内容的容器仍然挂在树里。
+
+**BDSecurityView 类表里没有 `hitTest:withEvent:` / `pointInside:withEvent:`**（继承 UIView）：
+
+```
+python3 /tmp/mdcls.py Blued BDSecurityView | grep -c "hitTest|pointInside"   → 0
+```
+
+所以必须 `class_addMethod` 只加在本类，**绝不能对 UIView 做 method_setImplementation**（那是 EXP5 踩过的坑）。
+
+**修法（§1b，已并入 076ALBUMCITY12 的第二次构建）**：
+
+```objc
+static BOOL sf_isEmptyShell(UIView *self);   // 子视图里只剩 Hack/Shield/Mask 类 → 判定空壳
+static UIView *sf_hitTest(...)  { 门控开 && 空壳 → return nil;  否则 orig }
+static BOOL sf_pointInside(...) { 门控开 && 空壳 → return NO;   否则 orig }
+```
+
+日志：`hitTest passthrough (empty shell) n=`（前 10 条 + 每 500 条）。
+
+> 这样点击直接落到下面的 `BDMessageTableView`；一旦宿主真的装了内容视图（不再是空壳），就自动走原实现，不会影响有内容的安全层。
+
+**顺带说明 `chat-prohibit orig=0`**：宿主原本就没在 `is_prohibit_chat_screenshot` 这条上禁（返回 0），所以「私聊禁截图」的真实表现应该来自 `BDSecurityView` 的遮挡，而不是这个 getter。§1b 修好空壳后，截图/录屏自然也不会被挡。本项仍保留 hook（宿主以后改动也能兜住）。
+
+---
+
 ## 2. §2 私聊禁截图 / 禁录像解禁
 
 ### 2.1 总闸锚点（实据）
@@ -202,8 +258,8 @@ case 10: {                                    // 10 = BurnVideo 候选，是否�
 ### 6.1 三件套
 
 ```
-deb    641,316 B  sha256 33c6372598a423979a370b02225ec9decef051e9351da644d057d7189a31c1e6
-dylib  450,028 B  sha256 dd23bd36d449e624e2df1eed5bffde6dc8741b23488fae6720364d7934f9d927
+deb    641,974 B  sha256 1b38d61143a5bb053a285740302c74f5f6c6b2532bda9786635bf931cdae74cf
+dylib  450,060 B  sha256 4f97524bc92b88f3113e240cc80dab8e8ec174278f20174645c6663c80b8751d
 plist       76 B  sha256 8c97ffce1adcec7c29106f5b4bcea8bbb633a6202b4eb52bef54217f727dd1b5
 架构：Mach-O 64-bit arm64（单架构）
 ```
@@ -211,7 +267,7 @@ plist       76 B  sha256 8c97ffce1adcec7c29106f5b4bcea8bbb633a6202b4eb52bef54217
 ### 6.2 tag / 符号
 
 ```
-076ALBUMCITY12 = 9
+076ALBUMCITY12 = 10
 076ALBUMCITY11 = 5      ← EXP11 画质模块日志，保留
 076ALBUMCITY10 = 39     ← 已通功能日志，保留
 074W109EXP12   = 10     ← 白块，保留
@@ -278,7 +334,7 @@ TanTa 已推：`builds/BluedHush.{deb,dylib,plist}`（deb `185edba0…`、dylib 
 
 ## 9. 铁律自查
 
-- [x] 证据锚点先行：§1 有 `secure_addSubview:` 的完整指令序列，§2 有 getter 反汇编 + 全部调用方，§4 有名字表原文
+- [x] 证据锚点先行：§1 有 `secure_addSubview:` 的完整指令序列；§1.4 有真机 dump 行号 + FLEX 截图复核，§2 有 getter 反汇编 + 全部调用方，§4 有名字表原文
 - [x] 原版对照如实：§2.2 明确写出「Hush 未登记这两个 replacement → 本项自研」
 - [x] 不猜编号：§4.2 把「推送编号 ≠ 名字表」这件事摆出来，改成按内容分流 + probe
 - [x] 已通功能不动（除了 §1 这条误伤本身）
