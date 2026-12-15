@@ -17,19 +17,9 @@
 
 ---
 
-# 任务书：角标+去水印 EXP3（Arue 2026-12-15 12:01 真机）
-
-Tag: `076ALBUMCITY3`
-基线：Ai-TuTu main 以 EXP2 合并后 HEAD 为准（9a0770f4 之后实查）；白块、相册解锁、同城去除已成功不动。
-真机：城市入口确实没了；角标还是没有；保存照片还是有水印（BLUED | ID 水印）。
-日志实证：badge locked=0 全程（判定读到解锁后的值）；save.watermark.strip install sim_match=0 installed=0，水印 hook 根本没装上。
-
-## §1 角标判定修正
-角标判定读宿主原始锁状态（updatePrivateAlbum 原始 islock/access 原值），不读解锁 hook 改后的值；有锁显示「隐私相册🔓」蓝色角标在照片行下方，无锁不显示。
-
-## §2 去水印 hook 装上
-查 objc_meta 核 bd_imageWithWaterImage 真实签名/类，修正编码装上；全局所有保存路径无水印；日志 watermark bypass 计数，installed=0 不许交付。
-
-## §3 清理与交付
-编译前沙盒清理：删 .theos 缓存/旧产物/临时文件，不删源码工具链未归档结果；目标低于配额 80%（18GiB），报告清理前后；每份任务书默认带清理节。
-Altare 编译三件套 TanTa builds/；results/album-city-3.md 立即推，写全哈希/SHA/清单（有锁角标显示无锁不显示、各处保存无水印、同城仍去除、白块相册不回退）。
+# 任务书 EXP4（Arue 2026-12-15 12:55 真机）
+Tag 076ALBUMCITY4，基线 EXP3 合并后实查。白块/解锁不动。
+1 角标只一个：相册居中下方单角标，不每张照片一个。
+2 去水印：删 bd_imageWithWaterImage 猜 selector 路线，改原版保存三闸门 album_ban_save/feed_pic_ban_save/is_open_pic_ban_save 开时恒返0/NO 并到去水印开关，全局保存无水印。
+3 同城启动不闪：启动即不显示城市页（之前直接消失），过几秒消失不行；左滑不进入保持。
+4 清理节：编译前删 .theos/旧产物，目标低于配额80%(18GiB)报前后。Altare 三件套 TanTa，results/album-city-4.md 立即推写清单哈希。
