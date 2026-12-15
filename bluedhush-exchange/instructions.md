@@ -16,9 +16,11 @@
 - 交换 watch 每 2 分钟扫 TanTa results/+builds/，永不停，无新结果静默。
 
 ---
-# EXP9 真值锚点（Arue FLEX 2026-12-15 15:52）
-Tag 076ALBUMCITY9。真值：BDPhotoBrowserController currentIndex=3（点第4张时），索引传递是对的，显示停第一张是 collection offset/cell 对齐问题，别再改索引传递。
-修显示对齐：浏览器出现时按 currentIndex scrollToItem 无动画，滑动翻页恢复。installed=0不许交付，编码抄类表。
-另修 save.gate.is_open_pic_ban_save installed=0（expected B@: actual q16，改对）。
-水印/同城闪/截图按EXP8证据继续，真机判定。
+# EXP9 全问题抓齐版（Arue 2026-12-15 15:57）
+Tag 076ALBUMCITY9。已通不动：水印无、截图不黑、角标底色对、相册解锁、白块。
+待修三项：
+1 照片滑动上下一张没实现；真值 currentIndex=3 索引对，显示对齐+翻页修。
+2 同城进去一直显示，操作点击/滑动才消失；启动即无。
+3 底下发现没有（底部发现入口/tab缺失，查去广误伤恢复）。
+另修 save.gate installed=0 编码。installed=0不许交付。
 清理低于80%报前后。Altare三件套TanTa results/album-city-9.md立即推。
