@@ -16,8 +16,9 @@
 - 交换 watch 每 2 分钟扫 TanTa results/+builds/，永不停，无新结果静默。
 
 ---
-# EXP8 深挖对照先行（Arue 2026-12-15 15:09：不要乱推理乱猜，几轮没进展）
-Tag 076ALBUMCITY8。铁律：installed=0 的钩子不许交付；编码必须查 objc_meta 原文抄，不许猜 Q/q。
-先深挖原版注册表+原版日志+类表，写对照节进结果：水印合成点、照片索引/翻页、截图、同城启动时机，每项给证据锚点再动手。无证据不改。
-真机日志8feb874c：pif.setCurrentIndex sim_match=0 installed=0，索引钩根本没装上。
-清理低于80%报前后。Altare三件套TanTa results/album-city-8.md立即推，含对照证据。
+# EXP9 真值锚点（Arue FLEX 2026-12-15 15:52）
+Tag 076ALBUMCITY9。真值：BDPhotoBrowserController currentIndex=3（点第4张时），索引传递是对的，显示停第一张是 collection offset/cell 对齐问题，别再改索引传递。
+修显示对齐：浏览器出现时按 currentIndex scrollToItem 无动画，滑动翻页恢复。installed=0不许交付，编码抄类表。
+另修 save.gate.is_open_pic_ban_save installed=0（expected B@: actual q16，改对）。
+水印/同城闪/截图按EXP8证据继续，真机判定。
+清理低于80%报前后。Altare三件套TanTa results/album-city-9.md立即推。
