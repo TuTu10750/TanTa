@@ -1,118 +1,72 @@
-# BluedHush 无缝衔接交接（2026-12-16 16:40 刷新）
+# BluedHush 无缝衔接交接（2026-12-16 17:00 刷新）
 
 ## 当前状态
-- 白块 EXP12 已真机拍板定版：彻底去除白块、筛选固定初始位置，不得回归；不得重引入 contentInset/contentOffset 改法。
-- 隐私相册解锁已真机确认（islock 保持 1、isAccessOpen 由 2 改 0、锁标志 getter 恒返 1，不要把 islock 改成 0）；角标只出现一个、居中下方、透明底蓝字；保存无水印、相册截图不黑屏、相册左右滑翻页、照片全屏、底栏三栏均已真机确认。照片保存为原画（!original.png），另有降级图重拉保险钩 BHSwitch_hi_quality。
-- 同城现状：进去一直显示、操作（点击或滑动）后才消失，Arue 说影响不大先放着，本轮不要动它。
-- 虚拟定位 EXP13–EXP19：应用层 BDLocationService 三钩子（latitude / longitude / p_saveLocationWithLot:lat:）设点生效；身边页顶部两行位置信息无底色；点按顶部信息出居中开/关弹窗；长按顶部信息进地图面板。
-- EXP19（076ALBUMCITY19）已编译交付并独立验收（0 fatal / 0 medium / 2 low，三件套 deb 672,762 B / dylib 553,780 B / plist 76 B）；Arue 真机报两回归：点菜单球、移动/点击取证球或 FLEX 球，顶部位置文字就飘到左上；定位面板周围全黑，他要面板出来时 App 画面仍正常可见。EXP19 初始居中是对的（日志 bar frame=({131},{70},{178},{34}) center=220、card=({20},{168},{400},{620}) glass=UIGlassEffect），坏的是球交互后顶部文字飘、面板周围黑。
-- EXP20（076ALBUMCITY20）已交付真机，Arue 2026-12-16 16:33 原话：「面板跟我们测试时差的太多了，而且开关按钮这些点都点不了，另外开菜单或移动球时，顶上位置文字还是会飘」。本轮 EXP21 一轮抓齐这三个问题，定版规格不变（见 §2–§8），先看定版参考图+真机失败图（§0）再动手。
-- 参考资料：TanTa 仓库 bluedhush-exchange/reference/（含 README 索引、future-features-comparison.md、hooks_final.json、Enhancer 材料、REV9 对照与深挖、fkj 映射、同城分析、聊天回归表等），Minis 可直接读。原版 dylib、老师源码本体、含 uid 的运行日志未推，也不要推。
+- 白块 EXP12 已真机拍板定版，不得回归；不得重引入 contentInset/contentOffset 改法。隐私相册解锁、角标、保存无水印、截图不黑屏、左右滑翻页、照片全屏、底栏三栏均已真机确认。同城现状 Arue 说影响不大先放着，不要动。
+- 虚拟定位：应用层 BDLocationService 三钩子设点生效；身边页顶部两行位置信息无底色居中；点按出开/关弹窗；长按进地图面板。
+- EXP20 真机三问题：面板白死、开关点不了、顶部文字飘。EXP21 修好后两项：Arue 2026-12-16 16:56 原话「文字不会飘了，面板还是不对，太死了，跟我们预览的差太多了」。开关真机可拨（视频+日志 hit 行齐）。
+- 本轮 EXP22 只攻面板材质+水面可见。bar 钉死与开关可点是回归红线，不许改坏（见 §1）。
+- 参考资料：TanTa `bluedhush-exchange/reference/`；原版 dylib、老师源码本体、含 uid 日志未推，也不要推。
 
 ## 铁律
-- 原版资料只作排错对照参考，不直接照抄原版；原版能做到、布局也完美的方法拿过来，融进我们自己的插件结构、按我们自己的运行时补丁机制重写。
-- 先把所有问题抓齐再推，不要为一个问题直接跑一轮；不要乱推理乱猜，查原版讲证据；installed=0 不许交付；新钩子首行入口日志；同一方法只装一套钩子；写 replacement 前核 type encoding（从类表抄，不许猜）。
-- bd_statusBar_H 是共享 getter，绝不修改/替换/拦截。
-- 结果文件执行完立即推 GitHub，不等审查；成品三件套命名只叫 BluedHush.deb / BluedHush.dylib / BluedHush.plist，覆盖不带版本号。
-- 删任何文件先问 Arue；密钥不存、不回显、不索要。
-- 任务书只写 Arue 让写的内容，不要擅自加他没让写的东西。
+- 原版资料只作排错对照，不直接照抄；融进我们自己的插件结构、按运行时补丁机制重写。
+- 先抓齐问题再推；不乱推理乱猜，讲证据；installed=0 不许交付；新钩子首行入口日志；同一方法只装一套钩子；写 replacement 前核 type encoding。
+- bd_statusBar_H 共享 getter，绝不修改/替换/拦截。
+- 结果文件立即推 GitHub；三件套只叫 BluedHush.deb/.dylib/.plist 同名覆盖不带版本号。
+- 删文件先问 Arue；密钥不存不回显不索要；任务书只写 Arue 让写的内容。
 
 ---
 
-# EXP20 虚拟定位面板定版重铸 + 顶部文字钉死 + 去黑边 + 仿真清水面
+# EXP22 面板材质换思路 + 水面可见（bar/开关不许回归）
 
-Tag：076ALBUMCITY20。基线为 EXP19 真机包。
+Tag：076ALBUMCITY22。基线 EXP21 真机包。两轮材质没进展，本轮按查证结论换路线，不许再反射挑方法碰运气。
 
-## §0 先看参考照片，再动手（Arue 2026-12-16 15:48 立规）
+## §0 先看照片，再动手
+定版九图在 TanTa `bluedhush-exchange/reference/exp20-panel/`（calm/ripple/entrance/detail-switch/detail-confirm/detail-top/detail-map-info/detail-edge/detail-bar，SVG 包裹内嵌原图，另有 exp20-panel.html 互动源码）。形态/材质/布局以照片为准。
+失败反例：`bluedhush-exchange/reference/exp21-fail/` 四图 + 本轮新增 `bluedhush-exchange/reference/exp22-fail/` 两图（Arue 真机视频抽帧）：
+- `exp22-fail-panel-white.svg`：EXP21 面板仍纯白不透明、无折射反射，背后列表完全看不到；顶部文字已居中可读、开关已拨动（这两项已修好）。
+- `exp22-fail-panel-white2.svg`：同上复现，海拔模拟已开，面板仍白死。
+做完逐张对照自检，结果文件逐项对照（定版图 vs 本轮实现 vs 失败图差异是否消除）。
 
-面板类任务书必须附带照片给 Minis 参考，不然只能靠文字猜、做出来四不像。本轮照片已推到 TanTa 仓库 `bluedhush-exchange/reference/exp20-panel/`。照片是定版互动预览的无头浏览器截图（3x 高清），因连接器推不了二进制 PNG，每张以 SVG 包裹内嵌原图推送，打开即是照片本身；同目录 `exp20-panel.html` 是定版预览的互动源码（?state=calm / ripple / entrance / bar 四态），可本地打开对照动效与参数。
+## §1 回归红线（已修好，不许动坏）
+- 顶部文字钉死：基准只认宿主主窗口，x=131/center=220（屏宽 440），开菜单/移球/FLEX 后不飘，深色字可读。EXP21 日志 bar frame 恒 ({131},{70},{178},{34}) center=220.0，无 reset。
+- 开关/按钮全部可点：wtap cancelsTouchesInView/delays 全 NO、shouldReceiveTouch 避开 UIControl，hit 日志齐（locSwitch/altSwitch/confirm/close 真机已打）。
+- dimAlpha=0、card 332×410、圆角 38、钩子 installed=1、功能不丢（收藏/关闭/搜索/手动坐标海拔/历史/收藏夹长按备注/长按选址/位置海拔模拟/确认存历史/弹窗原版文案）。
 
-逐张看什么：
-- `exp20-panel-calm.svg`：面板打开平静态全景——周围全透明、App 画面可见，近正方形玻璃窗，清水面平静不动，乙骨架底部。形态/布局/材质以这张为准。
-- `exp20-panel-ripple.svg`：开关拨动后水滴落下、波纹在面板玻璃面扩散态——水无蓝、清水珠、波纹只靠白高光+淡灰影显形。
-- `exp20-panel-entrance.svg`：呼出中途态——面板自灵动岛方向掉落展开中、高光扫过、尚未落定。
-- `exp20-detail-switch.svg`：开关特写——透明玻璃轨道、蓝色玻璃水滴旋钮、高光、位置模拟开/海拔模拟关两态。
-- `exp20-detail-confirm.svg`：确认位置胶囊特写——透明玻璃、蓝字、反射扫光。
-- `exp20-detail-top.svg`：面板顶部特写——标题「选择位置」、搜索图标、关闭图标、分段 坐标/海拔/历史/收藏。
-- `exp20-detail-map-info.svg`：地图+红图钉+信息行（地址、坐标、海拔）+收藏星特写，地图与信息不透明。
-- `exp20-detail-edge.svg`：玻璃边缘折射特写——边缘扭曲背景文字、色散边、高光、圆角 38 的弯曲幅度。
-- `exp20-detail-bar.svg`：身边页顶部位置文字特写——居中、无底色、绿点+「虚拟定位开」/地址两行。
-- `exp20-panel.html`：互动源码，四态参数与水面模拟算法都在里面，动效时序/弹性/水面参数以它为参照。
+## §2 EXP21 真机日志证据（BHOverlay-5a83c538.log，16:53–16:54）
+- 玻璃实际走了 UIGlassEffect：`v21 UIGlassEffect meta methods(3): supportsSecureCoding,effectWithGlass:,effectWithStyle:`；`v21 glass picked +effectWithStyle: effectCls=UIGlassEffect`；`card=({54},{273},{332},{410}) dimAlpha=0.0 glass=UIGlassEffect-effectWithStyle: water=cpu`；`cardBg=clear glassAlpha=1`。即不是降级 SystemMaterial、不是白 backing、不是 dim——UIGlassEffect 本体在真机渲染成纯白不透明。
+- 代码实查（Ai-TuTu main BHVLocPanel.m bhv_makeGlass）：候选反射挑中 effectWithStyle: 后以 `objc_msgSend(gCls, sel, 0L)` 调用——传的是 0。
+- 水面：hit locSwitch/altSwitch 多次、hit confirm/close 有，但全程无 `drop at switch`、无 `tap ripple`、无 `water stop (calm)`、无 entrance/exit 行。代码实查：playEnter/playExit/sweepHighlight 定义了但从未被调用（无 viewWillAppear/viewDidAppear 调用点）；splashOnSwitch/cardTapped/startIfNeeded 全被 bhv_reduceMotion() 门控且不打日志；BHVWaterView render 只画 heightfield 高光/灰影，水滴本体从未绘制（定版 html 是画清水珠的）。
 
-面板形态、材质、布局以照片为准，文字为辅；做完逐张对照照片自检，结果文件里写明对照结论。照片与文字冲突时先停下来在结果文件里报告，不要自己猜。
+## §3 查证结论（正确 API，证据链接）
+1. `+effectWithStyle:` 是 UIGlassEffect 唯一初始化入口；枚举 UIGlassEffectStyleRegular=0、UIGlassEffectStyleClear=1。EXP21 传 0 = Regular（磨砂重），定版要的是 Clear=1（高透明折射）。裸 init 材质未解析只出普通 blur。
+2. 玻璃形状取自 UIView.cornerConfiguration（UICornerConfiguration uniformRadius fixedRadius:38），不取 layer.cornerRadius；clipsToBounds=NO。EXP21 只设 layer.cornerRadius，形状没进玻璃。
+3. 内容放 effectView.contentView；interactive/tintColor 是 effect 属性。EXP21 内容是 card 的兄弟子视图、glass userInteractionEnabled=NO。
+4. 宿主兼容性（关键）：App 带 UIDesignRequiresCompatibility=YES 时，iOS 26 玻璃视图画成不透明填充；旧 SDK 构建的 App 玻璃路径不成立、只剩 blur 观感。宿主 Blued 为旧 SDK 构建，注入的 dylib 改不了宿主 linked SDK / Info.plist 兼容键——这与「UIGlassEffect 已取到却纯白」吻合。降低透明度（Reduce Transparency）开启时玻璃同样变实色。
+证据：
+- https://developer.apple.com/documentation/uikit/uiglasseffect
+- https://developer.apple.com/documentation/uikit/uiglasseffect/style
+- https://github.com/my-name-is-jeff/vitrine/blob/HEAD/.agents/skills/liquid-glass/references/uikit.md （iOS 27 SDK 头文件核对 + tweak 真机验证的 ObjC 用法）
+- https://jarx-concepts.github.io/react-native-platform-components/components/liquidglass （UIDesignRequiresCompatibility 时玻璃画不透明填充）
+- https://github.com/himanshu-lal4/react-native-liquid-glassmorphism/blob/HEAD/docs/ios-26-liquid-glass.md （Regular=0/Clear=1、旧 SDK 只剩 blur）
 
-真机失败图（反例，已推 TanTa `bluedhush-exchange/reference/exp21-fail/`，SVG 包裹内嵌 Arue 真机截图原图）：
-- `exp21-fail-bar-drift.svg`：开菜单后顶部位置文字飘到左上角状态栏下、被黄球盖住，只剩残字。错在 bar 没钉死。
-- `exp21-fail-panel-white.svg`：面板是白色不透明大卡，没有真透明液态玻璃、没有折射反射；周围不黑了但面板本体白死；顶部文字白字低对比看不清。错在材质。
-- `exp21-fail-switch-dead.svg`：同上白卡，开关/按钮点不了（Arue 原话），位置模拟开关旁有触摸指示但无响应。错在触摸拦截。
-- `exp21-fail-panel-white2.svg`：同上白卡复现，确认不是单次渲染偶发。
-形态以定版参考图为准、失败图为反例；做完对照自检，结果文件逐项对照说明（定版图 vs 本轮实现 vs 失败图差异是否消除）。
+## §4 确定路线（判定标准写死，不许碰运气）
+1. 先判定宿主玻璃可用性并打日志：读宿主 Info.plist UIDesignRequiresCompatibility、dyld 主程序 SDK 版本（dyld_get_program_sdk_version）、UIAccessibilityIsReduceTransparencyEnabled()、UIAccessibilityIsReduceMotionEnabled()，v22 日志一行打齐。
+2. 首选真玻璃（仅当兼容键不存在且宿主 SDK≥26 且降低透明度关）：effectWithStyle:1（Clear）、cornerConfiguration uniformRadius 38、clipsToBounds=NO、内容进 contentView、alpha=1、同窗采样（面板在宿主 key window/modal 路径，M-001）。
+3. 降级路线（宿主不满足上条时直接走，不许先试玻璃再白一轮）：UIBlurEffect SystemUltraThinMaterial（或 Light）+ white tint alpha≤0.10 + 色散边/内高光/高光扫过 + 清水面。判定标准：面板必须半透明、背后列表彩色头像/文字轮廓可见；纯白不透明即失败。绝不许 SystemMaterial、绝不许白 backing、绝不许 dim>0。
+4. 无论走哪条，日志打 glass 实际类、style 值、判定依据（compat/sdk/reduceTransparency）、各层 backgroundColor/alpha。
 
-EXP20 真机日志证据（BHOverlay-dc0f9253.log，16:31–16:32，逐项对账，不许猜）：
-- bar 飘根因已坐实：`v20 bar base updated W=440 -> 40` 后 `v20 bar reset from=({131},{70},{178},{34}) to=({-50},{8}) center=20.0`（16:31:36，取证球 dumpball 移动时）；菜单面板呈现时 `W=440 -> 56`、`reset to=({-42},{8}) center=28.0`（16:31:41、16:32:28 两次）。即 EXP20 的「基准更新」把球窗/菜单窗的小宽度（40/56）当成屏幕宽度变化，bar 被重算到左上。EXP20 结果文件声称「只有屏幕尺寸真的变了 |ΔW|>1 才更新基准、reset 正常不应出现」，与真机日志矛盾——reset 出现了且正是飘的成因。
-- 面板材质：日志 `v20 card=({54},{273},{332},{410}) dimAlpha=0.0 glass=UIGlassEffect-clear water=cpu`，尺寸对、dim 已去黑，但截图面板纯白不透明。EXP20 结果文件自认风险「effectWithStyle: 参数语义未求证，0/1 试 clear/regular，若 mode=clear 但视觉偏白下一轮改」——真机正是偏白到全白。本轮必须查清 effectWithStyle:0 实际是什么、玻璃层下是否还有白底（card/内容层 backgroundColor、列表页玻璃、tint），讲证据。
-- 开关点不了：日志只有 `v20 seg=2`、`v20 searchOpen=1`（分段/搜索有响应），全程无 `locSwitch/altSwitch`、无 `drop at switch`、无 `tap ripple`、无 `water stop (calm)`、无 entrance/exit 行。Arue 说开关按钮点不了。须查水面层/玻璃层/色散环/tag9000/9001/高光层/card tap 手势谁拦截或吞了触摸（userInteractionEnabled、层级顺序、gesture cancelsTouchesInView），定性后修，不许猜。
-- installed=0：日志 0 处，钩子没问题，不要动钩子。
-- 顶部文字对比度：面板打开截图里顶部文字白字在白底上看不清，须改深色字+浅阴影（对照 exp20-detail-bar.svg 的可读形态）。
+## §5 水面可见（对照 exp20-panel-ripple.svg）
+- playEnter/playExit 真正接上呈现/关闭路径：呼出灵动岛掉落展开反弹固定、高光扫过；关闭吸回灵动岛；结束 transform identity 不拉长。日志 entrance/exit 必须出现。
+- reduceMotion 门控打日志（v22 reduceMotion=0/1）；为 1 时水面/动效降级是预期，但日志要能证明是它关的，不许静默无日志。
+- 水滴本体要绘制：清水珠（白高光+淡灰影、无蓝）落下、溅起、落回砸小波，照 exp20-panel.html 参数；heightfield 波纹扩散衰减回平静停模拟。
+- 平时平静禁止环境涟漪；点/滑/拨开关才起波。开关落滴日志 drop at switch、点面板 tap ripple、平静 water stop 必须出现；v22 日志加 water 帧数（step 计数）证明模拟真跑。
+- 水面不拦截触摸（userInteractionEnabled=NO），开关可点红线不破。
 
-证据锚点：
-- EXP19 真机两回归（Arue 2026-12-16 14:44 原话）：「点击菜单球或者移动点击取证或flex球上面的位置信息文字就会飘，另外定位面板周围都成黑色了，正常是面板出来，app里的画面还是正常可以观看到的」
-- 设计定版过程（Arue 逐轮确认）：周围全透明、面板磨砂液态、地图/信息不透明；液态玻璃内元素仿真扭曲/反射；面板缩小近正方形、边角保持现有弯曲幅度、搜索只留图标、文字精简、上面不动只改底部；底部取「乙」极简骨架做玻璃液态反射化；开关拨动放出仿真水滴涟漪（不是假圈圈，他说仿真版效果很好）；水改纯透明清澈、一点蓝不要；没操作时水面平静，点击或滑动才起波；Q 弹但不乱晃；呼出从灵动岛掉落、由小到大、落地反弹固定，高光扫过是他确认的亮点。
-- Arue 2026-12-16 15:46 批准补充全加（见 §6）并新增收藏夹长按备注名称（见 §7）。
+## §6 日志与验收
+v22 日志至少含：判定行（compat/sdk/reduceTransparency/reduceMotion）、glass 实际类+style+alpha、card frame、dimAlpha=0、bar frame/center、hit 各控件、entrance/exit、drop/tap ripple/water stop/water 帧数。
+真机清单：顶部文字居中→开菜单/移球/FLEX 不飘→长按开面板灵动岛掉落高光扫过、周围透明、面板半透明背后列表可见（对照 calm 图）→静置水面平静→点/滑起清水波→拨两开关落滴溅滴触感→点地图图钉跳涟漪坐标滚动→搜索展开→坐标/海拔/历史/收藏玻璃清水→收藏长按备注→确认起波对勾吸回→关闭吸回。结果文件逐项对照九图+六张失败图，写明白面板已消除的日志证据。
 
-## 1. 修 EXP20 三个真机问题（一轮抓齐，证据见 §0）
-1. 面板材质形态对齐定版参考图：真透明液态玻璃（折射扭曲边缘背景、色散边、反射高光）、近正方形 332 宽、圆角 38、周围全透明 App 画面可见。查清为何变白不透明：glass mode 实际走了哪条、effectWithStyle 参数语义（查 SDK 头文件/原版资料讲证据，不许再试 0/1 碰运气）、backing/白底是否还在、是否独立窗口问题 M-001。日志打 glass 实际类与 style 值、card 与各层 backgroundColor/alpha。
-2. 开关按钮全部可点：查清触摸被谁拦截（水面/玻璃/色散环/高光层 userInteractionEnabled 与层级、card tap 手势是否吞触摸），修到位置模拟/海拔模拟开关、确认、搜索、关闭、分段、收藏星、地图全部可点，水面层不拦截。每个控件点击打命中日志（v21 hit locSwitch/altSwitch/confirm/...）。
-3. 顶部文字钉死：基准宽度只认宿主 App 主窗口（440），球窗/菜单窗/FLEX 窗的小宽度（40/56 等）绝不更新基准；开菜单/移动球/取证/FLEX/滚动/下拉/切页/弹窗面板后 frame/center 恒定（x=131、center=220，屏宽 440 时），reset 行正常不应出现，出现必须打明触发源。文字改深色+浅阴影保证可读。
-4. 其余定版规格不变（§2–§8），EXP20 已对的不要改坏：dimAlpha=0、card 332×410、seg/search 可点、钩子 installed=1。
-
-## 2. 面板形态（对照 exp20-panel-calm.svg）
-- 空间玻璃窗，近正方形、比 EXP19 小（mock 约 332 宽），圆角 38、边角保持现有弯曲幅度；深软阴影，浮在 App 画面前。
-- 真透明液态玻璃：折射扭曲边缘背景文字、色散边、反射高光（对照 exp20-detail-edge.svg）；地图与位置信息不透明可读。
-- 顶部：标题「选择位置」+ 搜索图标（只留图标，不要搜索框）+ 关闭图标；分段胶囊 坐标/海拔/历史/收藏，指示器弹性滑动（对照 exp20-detail-top.svg）。
-- 中部：不透明地图+红图钉；信息行地址+坐标+海拔+收藏星（对照 exp20-detail-map-info.svg）。
-- 底部乙骨架玻璃液态反射化：位置模拟/海拔模拟两个开关，透明玻璃轨道+蓝色玻璃水滴旋钮（开态蓝滴在右、关态清水滴在左，对照 exp20-detail-switch.svg）；确认位置透明玻璃胶囊、蓝字、反射扫光（对照 exp20-detail-confirm.svg）。
-
-## 3. 呼出/关闭动效
-- 呼出：从灵动岛处小胶囊掉落，由小到大展开，落地反弹一下再固定；展开自然精致，结束不得拉长——最终尺寸精确、transform 归 identity；落定后高光扫过面板（对照 exp20-panel-entrance.svg）。
-- Q 弹但不乱晃：弹性只在展开/收起/拖动回弹，收敛干净；Reduce Motion 时降级。
-- 关闭：反着吸回灵动岛，胶囊缩回去，有始有终。
-
-## 4. 仿真清水面（核心，对照 exp20-panel-ripple.svg）
-- 高度场水面模拟叠在玻璃层之上、不拦截触摸（userInteractionEnabled=NO）；双缓冲 heightfield 波动方程驱动高光/灰影渲染，算法参照 exp20-panel.html 里的实现（网格约 166×190、阻尼约 0.985、白高光+淡灰影着色）。
-- 水纯透明清澈，一点蓝都不要：只白色高光+淡淡灰影，水滴是清水珠。
-- 平时平静不动，禁止环境涟漪/自动流动；点击或滑动（拖拽面板、点面板任意处）才起波，波纹扩散、反射、衰减回平静后停模拟。
-- 开关开启/关闭时：一滴水落到旋钮落点砸出波纹，溅起小水滴、重力落回、落回点再砸小波。不是预制同心圈动画。
-- 原生路线：优先 Metal compute 高度场（运行时 makeLibraryWithSource 编译 shader 字符串）；注入环境运行时编译失败则降级 CPU 小网格高度场+CoreGraphics 高光渲染，视觉目标不变，日志写明走了哪条路，不许静默降级成假圈圈。
-- 性能护栏：水面平静即停模拟，关面板全停；低电量/Reduce Motion 时停水面只留落滴或全停；不得让宿主列表滚动掉帧。
-
-## 5. 选址动效
-点地图：图钉弧线跳到点选处、落地压扁回弹、双圈涟漪、坐标滚动更新到新值。长按地图选址原有行为不丢。
-
-## 6. 补充（Arue 2026-12-16 15:46 批准全加）
-1. 关闭动效吸回灵动岛（见 §3）。
-2. 确认键：按下水面起一圈波，文字变对勾，面板再吸回灵动岛，确认生效存历史。
-3. 搜索图标点开：图标展开成搜索框，玻璃形变，不跳页；收起反向形变。
-4. 历史/收藏/手动输入（坐标/海拔）：同款玻璃+清水面，点开也起波。
-5. 触感：落滴、开关、确认各配震动，轻重不同。
-6. 省电：水面平静停模拟、关面板全停（见 §4 护栏）。
-7. 顶部位置文字点击打开面板时起一圈小波，与面板呼应。
-
-## 7. 收藏夹长按备注名称（新增）
-收藏夹里的地址长按可备注名称：长按弹出输入，保存后列表显示备注名+地址，备注持久化（重启不丢）；无备注时显示原地址。原有收藏增删行为不丢。
-
-## 8. 功能不丢
-收藏、关闭/取消、搜索、手动输入位置、手动输入海拔、历史记录、收藏夹、长按地图选址、坐标/海拔/地址信息、位置模拟、海拔模拟、确认位置生效存历史，一个不少。开关弹窗照原版文案：开=「位置已更新 / 已按新坐标重新生效，身边列表正在刷新 / 好的」；关=「虚拟定位已关闭 / 是否自动刷新距离列表? / 取消 · 自动刷新」。身边页顶部：开=「虚拟定位开」+虚拟地址，关=「虚拟定位关」+真实实时地址，无底色、居中（对照 exp20-detail-bar.svg）。
-
-## 9. 原生材质
-动态系统玻璃透明样式优先（UIGlassEffect clear 优先、regular 兜底），守卫降级 material blur / 半透明 tint；去掉 EXP19 白 backing 与黑 dim。M-001 教训：UIVisualEffectView blur 只采样同窗内容，独立 UIWindow 装不了 blur、会出材质底色/白底——面板放宿主 key window / modal 路径同窗采样，圆角加在 effect view 本体，effect 与父层 alpha=1，不加祖先 clipsToBounds 截断折射边。玻璃在内容之下、userInteractionEnabled=NO。
-
-## 10. 日志与验收
-- 新钩子首行入口日志。v21 日志至少含：bar frame/center（球交互前后对照，含基准来源窗口）、card frame、glass mode 实际类+style 值、各层 backgroundColor/alpha、dim alpha=0、水面路线与启停、每个控件点击命中（hit locSwitch/altSwitch/confirm/search/close/seg/fav/map）。
-- 真机清单（逐项点名 UI）：身边页顶部文字居中 → 点菜单球展开收起、拖取证球、点 FLEX 球、滚动下拉刷新、切页返回，文字不飘 → 长按顶部文字，面板从灵动岛掉落展开、反弹固定、不拉长、高光扫过，周围 App 画面可见不黑、水面平静 → 点面板/滑动拖拽起清水波、衰减回平静 → 拨位置模拟/海拔模拟开关，落滴砸波+溅滴落回、触感 → 点地图图钉弧线跳+涟漪+坐标滚动 → 搜索图标展开搜索框 → 坐标/海拔/历史/收藏逐个打开（玻璃清水）→ 收藏夹长按地址备注名称、保存显示、重启不丢 → 确认位置起波变对勾吸回岛、生效存历史 → 关闭吸回灵动岛。
-- 做完对照 §0 九张定版照片+四张失败图逐张自检，结果文件逐项对照说明，失败图三处错误须逐条写明已消除的证据（日志行）。
-
-## 11. 编译与交付
-- 编译前先查 Altare 控制台现地址再连（旧 sg-sgp04 已失效；2026-12-16 实查 sg-sgp08.altare.global:32641，编译前再核，不要凭旧地址连）。
-- 沙盒清理：编译前清 .theos 缓存/旧产物/临时文件/旧日志，目标低于 18 GiB 配额的 80%，报清理前后数字；编译前磁盘超 85% 先清再编。按配额算，不要拿宿主机 df 数字充数。
-- Tag 076ALBUMCITY21 必须进 dylib strings，旧 tag 076ALBUMCITY20 不得残留。交付三件套 BluedHush.deb / BluedHush.dylib / BluedHush.plist 同名覆盖推 TanTa builds/，不带版本号；结果文件 results/album-city-21.md 执行完立即推，写明 TanTa 推送 commit、清理前后数字、照片对照结论、水面路线。installed=0 的钩子不许交付。
+## §7 编译与交付
+- 编译前查 Altare 控制台现地址（旧 sg-sgp04 失效；2026-12-16 实查 sg-sgp08:32641，再核）。
+- 沙盒清理：编译前清 .theos/旧产物/临时/旧日志，低于 18GiB 配额 80%，报清理前后数字（配额口径，不拿宿主 df 充数）；超 85% 先清。
+- Tag 076ALBUMCITY22 进 dylib strings，旧 tag 不残留。三件套同名覆盖推 TanTa builds/；结果 results/album-city-22.md 立即推，写明推送 commit、清理数字、照片对照、玻璃判定依据与实际路线。installed=0 不许交付。
