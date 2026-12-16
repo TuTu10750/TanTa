@@ -1,9 +1,9 @@
-# BluedHush 无缝衔接交接（2026-12-16 19:47 刷新）
+# BluedHush 无缝衔接交接（2026-12-16 21:15 刷新）
 
 ## 当前状态
 - 白块 EXP12 已真机拍板定版，不得回归；不得重引入 contentInset/contentOffset。隐私相册解锁、角标、保存无水印、截图不黑屏、左右滑翻页、照片全屏、底栏三栏均已真机确认。同城现状 Arue 说影响不大先放着，不要动。
-- 虚拟定位：应用层三钩子设点生效；bar 居中不飘、只在身边页显示；开关/按钮可点；主面板能打开、清透、水面动效已出现；五子卡已改悬浮卡形态（EXP25），但可读性与动效未过关（见下）。
-- EXP25 真机结论（Arue 2026-12-16 19:46 原话）：「顶上文字没了，变成了位置坐标，打开/收起动效更乱了，乱飘，选项的子卡片太透明了完全看不清」
+- 虚拟定位：应用层三钩子设点生效；bar 居中不飘、只在身边页显示、第二行地址已恢复；开关/按钮可点；主面板能打开、水面动效已出现；五子卡悬浮卡形态、子卡磨砂衬底已生效（EXP26）。
+- EXP26 真机结论（Arue 2026-12-16 21:14 原话）：「面板开启收起问题还是那样，面板要优化一下，现在太透了不方便观看内容，顶上发现问题了吗，不管开关都是显示的定位关，面板动效也有问题，太奇怪」
 - 参考资料 TanTa `bluedhush-exchange/reference/`；原版 dylib、老师源码本体、含 uid 日志未推，也不要推。
 
 ## 铁律
@@ -16,72 +16,72 @@
 
 ---
 
-# EXP26 bar 地址恢复 + 动效简化求稳 + 子卡可读性（红线不回归）
+# EXP27 bar 状态跟随开关 + 主面板可读性 + 动效再简化（红线不回归）
 
-Tag：076ALBUMCITY26。基线 EXP25 真机包。本轮三件事：①bar 第二行恢复地址文字；②打开/收起动效简化成单一动画通道，不许乱飘；③子卡加磨砂衬底到看得清。开关可点、主卡清透、水面不许回归。
+Tag：076ALBUMCITY27。基线 EXP26 真机包。本轮三件事：①bar 开/关状态跟随开关（单一数据源）；②主面板加适度磨砂衬底到看得清内容；③打开/收起动效再简化成一条淡入+缩放。开关可点、水面、bar 只身边页不许回归。
 
 ## §0 先看照片，再动手
-1. 主面板定版九图：TanTa `bluedhush-exchange/reference/exp20-panel/`（calm/ripple/entrance/detail-switch/detail-confirm/detail-top/detail-map-info/detail-edge/detail-bar，SVG 包裹内嵌原图 + exp20-panel.html）。其中 detail-bar/detail-top 是 bar 地址文字的定版形态。
-2. 子卡定版图：`reference/exp25-subcard/` 8 张 SVG + exp25-subcard.html（main/coord/alt/hist/fav/search/detail/keyboard）。子卡可读性以这组图为准：衬底透但文字、列表项一眼看清。
-3. 失败反例（本轮新增）：`reference/exp26-fail/` 4 张真机视频帧 SVG 包裹：
-   - `exp26-fail-bar-coords.svg` bar 第二行是坐标 31.229292, 121.4749，不是地址
-   - `exp26-fail-subcard-unreadable.svg` 海拔子卡与主卡、背后列表三层文字糊在一起，完全看不清
-   - `exp26-fail-entrance-drift.svg` 打开动效中卡片位置/尺寸乱飘
-   - `exp26-fail-exit-drift.svg` 收起动效中卡片乱飘留重影
-   另有旧反例 `reference/exp21-fail/`、`exp22-fail/`、`exp23-fail/`、`exp24-fail/`、`exp25-fail/`。
+1. 主面板定版九图：TanTa `bluedhush-exchange/reference/exp20-panel/`（calm/ripple/entrance/detail-switch/detail-confirm/detail-top/detail-map-info/detail-edge/detail-bar，SVG 包裹内嵌原图 + exp20-panel.html）。detail-bar/detail-top 是 bar 开/关文字+状态点+地址的定版形态；主面板衬底可读性以 calm 图为准（透但内容一眼看清）。
+2. 子卡定版图：`reference/exp25-subcard/` 8 张 SVG + exp25-subcard.html（main/coord/alt/hist/fav/search/detail/keyboard）。
+3. 失败反例（本轮新增）：`reference/exp27-fail/` 4 张真机视频帧 SVG 包裹：
+   - `exp27-fail-bar-always-off.svg` 开启弹窗「位置已更新」已弹，bar 仍灰点+「虚拟定位关」+虚拟地址
+   - `exp27-fail-main-too-clear.svg` 主面板太透，标题/分段/开关/确认与背后列表文字糊在一起
+   - `exp27-fail-subcard-ghost.svg` 子卡开着时主卡内容仍透出重影（副行叠字）
+   - `exp27-fail-panel-motion.svg` 面板开启/收起动效奇怪（整卡已全尺寸出现、无自然过渡感）
+   另有旧反例 `reference/exp21-fail/`、`exp22-fail/`、`exp23-fail/`、`exp24-fail/`、`exp25-fail/`、`exp26-fail/`。
 做完逐张对照自检，结果文件逐项对照（定版图 vs 实现 vs 失败差异是否消除），不许只写「一致」。
 
-## §1 EXP25 真机证据（日志 BHOverlay-0720d3e8.log 19:43–19:44 + 视频 40.9s 逐帧）
+## §1 EXP26 真机证据（日志 BHOverlay-67c98223.log 21:12–21:13 + 视频 42.3s 逐帧）
 ### 已成立（红线）
-- bar frame 恒 ({131},{70},{178},{34}) center=220，只身边页显示，无飘移；长按开面板两次 present ok=1。
-- 子卡形态已是悬浮卡：subcard open/close kind=0/1/2/3 多轮，hostScale=0.955 hostAlpha=0.38 有日志；hit seg/search/close/map 齐，开关可点。
-- 水面 tap ripple、frames 推进、关面板 water stop 有行。
+- bar frame 恒 ({131},{70},{178},{34}) center=220，只身边页显示；第二行地址已恢复「上海市 黄浦区 人民大道」，bar addr 回写行 6 条。
+- 子卡衬底生效：subcard glass blur=thick tint=0.55 三次，海拔/历史子卡文字可读；subcard open kind=1/2/3、close/closed 齐。
+- 开关可点：hit locSwitch 两次、drop at switch+haptic 两次；水面 frames 推进到 1132、关面板 water stop (calm)；「降级属预期」旧文案已删（0 行）。
 ### Bug 清单（逐项定性）
-1. **bar 地址变坐标**：视频全程 bar 第二行显示「31.229292, 121.4749」。但日志反地理是成功的——19:43:55、19:44:08 两次 `reverse geocode lat=31.229231 lng=121.474909 addr=上海市 黄浦区 人民大道`。定性：bar 标签在 install 时用目标坐标填了第二行，之后反地理结果只更新了面板信息、没回写 bar；或 bar 刷新路径又被坐标覆盖。不是反地理没跑，是 bar 没接上地址。
-2. **打开/收起乱飘**：视频帧显示呼出/收起过程中卡片中心和尺寸多段跳变、与子卡交叉重影。日志 entrance landed dur=859/886ms、exit dur=464ms，时长本身不离谱，但画面乱——定性为多段动画叠加同一 transform（掉落位移+生长缩放+Q 弹+高光+水面各自改 transform/alpha，锚点随尺寸变化漂移），子卡入场又与主卡退后动画交叉。Arue 原话「更乱了，乱飘」，本轮求稳优先于花哨。
-3. **子卡太透明看不清**：子卡沿用主卡 clear-tint-0.05 无衬底，hostAlpha=0.38 的主卡退后不够暗，子卡文字与主卡文字、背后列表三层叠在一起（失败图）。定版子卡图里是有衬底可读性的，实现把衬底省了。
-4. **搜索子卡无日志**：hit search 两次（19:44:33），全程无 subcard open kind=search 行；搜索子卡到底开没开、开的是什么形态，日志对不上账，本轮必须补齐。
-5. **旧文案残留**：日志仍有「reduceMotion=1 (若=1 水面/动效降级属预期)」，EXP24 已作废该口径，删掉（EXP25 任务书已要求，未执行）。
+1. **bar 不管开关都显示定位关**：开关值本身在变——bar 点按 toggle 0→1→0→1（21:12:34/37/39/41），面板内 locSwitch=0→1（21:13:01/03），开/关弹窗都正常弹（视频帧「位置已更新」「虚拟定位已关闭」）。但 bar 全程灰点+「虚拟定位关」。日志只有 bar addr 回写行，**没有任何 bar 状态（开/关文字+点色）回写行**；toggle=0 时连 addr 回写都没有（真实地址 21:12:29 已查到「深圳市 龙岗区 3号线/龙岗线」，从未写进 bar），toggle=1 才回写虚拟地址。定性：bar 状态文字/点色在建 bar 时写死为关，之后没有任何路径按开关值刷新；addr 刷新也只认虚拟地址。开关值与 bar 显示是两套数据源。
+2. **主面板太透看不清内容**：glass route=fallback clear-tint-0.05 alpha=0.05 无 blur，帧证据标题「选择位置」下透出列表用户名、分段/坐标副行/开关/确认按钮与背后列表文字叠字。EXP24–26 为治「白死」把清透推过头，Arue 本轮明确「太透了不方便观看内容」。子卡 thick tint=0.55 已证明中档衬底可读且仍有玻璃感，主卡照此档位靠。
+3. **打开/收起动效奇怪**：entrance landed dur=751ms、exit dur=465ms，时长不离谱，但帧里整卡接近全尺寸直接出现、内容与背后叠字，过渡不自然；子卡开着时主卡 hostAlpha=0.38 退后不够，副行文字透出与子卡叠字重影（失败图）。多轮掉落/生长/Q弹/吸回叠加仍未做出自然感，本轮按 Arue 要求再简化：只留淡入+轻微缩放一条动画，求稳求自然，不再追求掉落。
+4. **附带缺口**：本轮日志 search 0 行、keyboard 0 行、confirm 0 行（Arue 本轮未操作到，不算新 bug，但 v27 日志规格照旧保留，缺行按没实现报）。
 
-## §2 bar 地址恢复（写死）
-- bar 第二行永远优先显示地址文字（如「上海市 黄浦区 人民大道」），形态对照 exp20 detail-bar/detail-top 图；坐标只允许作反地理未返回前的临时兜底，且必须在反地理成功后立即回写替换，不许常驻。
-- 反地理触发点补齐：install 时若有已存目标点立即反地理回写 bar；设点/确认/子卡选点/开关切换后都回写 bar（开=虚拟地址，关=真实实时地址）；反地理失败自动重试（至少 3 次、间隔递增），全失败才保留坐标兜底并打日志说明。
-- bar 文案更新走单一入口函数，禁止其他路径直接写坐标进 bar；日志打 `v26 bar addr=<地址或coord-fallback> src=<install/confirm/pick/toggle/retry>`，真机日志能对账每一次 bar 文字变化。
+## §2 bar 状态单一数据源（写死）
+- 开关状态只有一个数据源（位置模拟开关的持久值），bar 文字、状态点、第二行地址全部由它派生，禁止建 bar 时写死、禁止各路径各写一份。
+- 单一刷新入口 `bhv_refreshBar(src)`：开→第一行「虚拟定位开」+绿点+第二行虚拟地址；关→「虚拟定位关」+灰点+第二行真实实时地址。所有触发点都走它：install、bar 点按切换、面板内 locSwitch 切换、确认位置、子卡选点、回到身边页（bar show 时）。
+- 切换后立即刷新（同一 runloop 内），不许等下一次 refresh；关时真实地址未返回前可暂显上次真实地址或坐标兜底，返回后立即回写，禁止关状态下常驻虚拟地址。
+- 日志每次刷新打 `v27 bar state=<on/off> dot=<green/gray> addr=<地址> src=<install/tap/switch/confirm/pick/show>`，真机日志能对账每一次开关切换与 bar 显示是否一致；开关值日志与 bar state 日志必须成对出现、值一致。
+- 面板内位置模拟开关初始态与 bar 状态同源：开面板时开关位置必须与 bar 显示一致，不许一边开一边关。
 
-## §3 动效简化求稳（单一通道，参数写死，reduceMotion 不门控）
-### 3.1 总原则
-- 任一时刻同一 view 的 transform/alpha 只允许一条动画在跑；新动画开始前先 removeAllAnimations 并从当前 presentation 值接续，不许叠加、不许跳变。
-- 锚点固定：主卡动画锚点固定为灵动岛中心到定版中心的直线路径，生长用 transform scale（定版 frame 先摆好、scale 从小到 1），禁止动画过程中改 frame/bounds 导致锚点漂移；终态 transform=identity、frame 精确等于定版值（332×410）。
-- 高光扫、水面只动自己的 layer，不碰卡片 transform；水面在落定后才启动，不与呼出动画抢帧。
-### 3.2 呼出（一条 spring，总时长约 0.7s）
-1. 定版 frame 先就位，初始 transform：scale 约 0.34（约胶囊宽）、中心对齐灵动岛中心、alpha 0→1 前 40% 完成。
-2. 单条 spring（damping 约 0.82）把中心移到定版中心、scale 到 1；Q 弹只靠 spring 本身的过冲，不再叠加第二段 scaleY/scaleX 动画；不乱晃、无横向漂移、内容随卡一起动不后蹦。
-3. 落定后高光扫一次（0.6s 内完成）；日志 `v26 entrance start`、`v26 entrance landed dur=<ms> frame=<定版frame>`、`v26 spec sweep done`（距 start ≤1.1s）。
-### 3.3 收起/确认（一条动画，约 0.45s）
-- 单条动画：中心移向灵动岛中心 + scale 缩到约 0.34 + alpha 后段淡出，结束才 dismiss；不许左滑、不许分段、不留残影；动画中途反向操作（连点开关/关闭）从当前值接续不跳。
-- 确认：水波+对勾（约 0.35s）后走同一条收起动画；日志 `v26 confirm check`、`v26 exit done dur=<ms>`。
-### 3.4 子卡进出（只淡入+轻微上浮）
-- 子卡入场：alpha 0→1 + translateY 14→0，0.35s 单条缓动，不缩放、不弹簧过冲；主卡退后同步单条动画到 scale 0.955、alpha 0.30（比 EXP25 更暗，衬托子卡），两者同一动画组、同一时长，不交叉重影。
-- 关子卡逆动画回主卡；切换子卡先关旧（0.2s 淡出）再开新，不叠卡；同一时刻只一张子卡。
-- 键盘弹出子卡上移照旧（底边距键盘顶 ≥12pt），与键盘同曲线同时长，日志 keyboard shift。
+## §3 主面板可读性（中档磨砂，子卡同档）
+- 主卡弃 clear-tint-0.05：改 blur + 白 tint 中档（参照子卡已验证的 thick tint≈0.55 档位，可微调 ±0.1），目标写死：背后列表只剩模糊色块、认不出字；面板标题/分段/地图信息/开关/确认一眼看清；仍透得出背后明暗与色块，保留玻璃感。
+- 边缘折射/色散/反射高光自绘层保留；水面保留（落滴/波纹/平静停），衬底不拦截触摸；dimAlpha 仍 0，面板外不压暗。
+- 子卡衬底与主卡同档（blur+tint 同参数），五子卡统一；文字加粗+轻阴影、输入框/列表项/按钮衬底胶囊照 EXP26 不退。
+- 日志打 `v27 glass route=<实值> blur=<值> tint=<值>` 与 `v27 subcard glass blur=<值> tint=<值>`，参数与画面一致，不许日志写一套画面另一套。
+- 纯白不透明=失败（EXP20/21 反例）；alpha 0.05 全透=失败（本轮反例）；验收标准是定版 calm 图的可读性。
 
-## §4 子卡可读性（对照 exp25-subcard 定版图）
-- 子卡加磨砂衬底：blur + 白 tint 适中（目标：背后列表只剩模糊色块、认不出字；子卡文字一眼看清），仍保留玻璃边缘折射/色散/高光；衬底参数写进日志 `v26 subcard glass blur=<值> tint=<值>`。主卡清透 alpha≤0.08 不变，不许把主卡也糊上。
-- 文字加粗一档并加轻微阴影；输入框、列表项、按钮各有衬底胶囊（alpha 约 0.55–0.7 白底+内高光），与子卡衬底拉开层次；副行坐标灰字也要看得清。
-- 五子卡（坐标/海拔/历史/收藏/搜索）同一套衬底与文字规格；搜索子卡必须真开、日志 `v26 subcard open kind=search`，结果项同列表胶囊。
-- 功能不丢：坐标校验落点、海拔更新、历史使用/清除/空态、收藏备注长按编辑持久化、搜索选点、原版弹窗文案、确认存历史、位置/海拔模拟开关语义照旧。
+## §4 动效再简化（一条动画，参数写死，reduceMotion 不门控）
+### 4.1 打开
+- 取消灵动岛掉落/生长/Q弹多段：定版 frame 先就位，初始 alpha=0、transform scale=0.94（锚点卡片中心），单条 spring（damping≈0.9、无明显过冲）0.45s 到 alpha=1、scale=1（identity）；内容随卡一起淡入，不后蹦、不分段出现。
+- 高光扫可保留在落定后 0.5s 内完成，只动自己 layer；水面落定后才启动。
+- 日志 `v27 entrance start`、`v27 entrance landed dur=<ms> frame=<定版frame>`，dur 应≈450ms。
+### 4.2 收起/确认
+- 关闭：同一条动画反向 alpha→0、scale→0.94，0.35s，结束才 dismiss；不吸回、不左滑、不留残影；中途反向操作从当前 presentation 值接续不跳。
+- 确认：水波+对勾（约 0.35s）后走同一条收起动画；日志 `v27 confirm check`、`v27 exit done dur=<ms>`。
+### 4.3 子卡进出（不重影）
+- 子卡入场 alpha 0→1 + translateY 14→0，0.3s 单条缓动；主卡内容在子卡打开期间隐藏（alpha=0 或 hidden，只留主卡衬底轮廓退后 scale 0.955），禁止主卡文字透出与子卡叠字；关子卡主卡内容淡回。
+- 切换子卡先关旧（0.2s 淡出）再开新，同一时刻只一张子卡；键盘上移照旧（底边距键盘顶 ≥12pt），日志 keyboard shift。
+### 4.4 总原则
+- 任一时刻同一 view 的 transform/alpha 只一条动画；新动画 removeAllAnimations 后从 presentation 值接续；动画中禁止改 frame/bounds；终态 transform=identity、frame 精确等于定版值（主卡 332×410）。
 
 ## §5 回归红线
-- bar 只身边页显示、居中不飘、深色可读；开关/按钮全可点 hit 日志齐；水面/衬底/子卡不拦截主面板外触摸。
-- 主卡 332×410、圆角 38、dimAlpha=0、清透 alpha≤0.08；长按地图选址、图钉、收藏星、bar 长按开面板照旧；钩子 installed=1。
-- 删「降级属预期」旧日志文案；reduceMotion 值照打，效果照做。
+- bar 只身边页显示、居中不飘、深色可读、长按开面板、点按切换弹窗文案照原版；开关/按钮全可点 hit 日志齐。
+- 主卡 332×410、圆角 38、dimAlpha=0；长按地图选址、图钉、收藏星照旧；钩子 installed=1。
+- 功能不丢：坐标校验落点、海拔更新、历史使用/清除/空态、收藏备注长按编辑持久化、搜索子卡真开、确认存历史、位置/海拔模拟开关语义照旧。
+- reduceMotion 值照打，效果照做，不许门控。
 
 ## §6 日志与验收
-v26 日志至少含：judge、glass route 实值、bar addr 回写行（src 齐）、panel present ok、entrance start/landed dur+frame、spec sweep done、exit done dur、confirm check、subcard open/close（kind=coord/alt/hist/fav/search 全）、subcard glass 参数、keyboard shift、drop at switch、water frames>0、water stop (calm)、bar show/hide reason+topVC、hit 各控件。缺一行按没实现报，不许用「代码存在」充数。
-真机清单：看 bar 第二行是地址不是坐标 → 长按开面板（单条 spring 掉落落定、不飘不跳）→ 依次开五子卡（衬底看得清、主卡明显退后变暗）→ 键盘上移 → 收藏长按备注 → 拨开关落滴 → 确认对勾吸回 → 再开关闭（不飘无残影）→ 进别人主页 bar 隐藏回身边恢复且仍是地址。
+v27 日志至少含：judge、glass route+blur/tint 实值、bar state 行（每次切换成对）、panel present ok、entrance start/landed dur+frame、exit done dur、confirm check、subcard open/close（kind=coord/alt/hist/fav/search 全）、subcard glass 参数、keyboard shift、drop at switch、water frames>0、water stop (calm)、bar show/hide reason+topVC、hit 各控件。缺一行按没实现报，不许用「代码存在」充数。
+真机清单：点 bar 切开（bar 变绿点「虚拟定位开」+虚拟地址）→ 再点切关（灰点「虚拟定位关」+真实地址）→ 长按开面板（淡入+轻缩放、内容看得清、开关位置与 bar 一致）→ 拨位置模拟开关（bar 同步变）→ 依次开五子卡（无重影叠字）→ 键盘上移 → 收藏长按备注 → 确认对勾收起 → 再开关闭（不飘无残影）→ 进别人主页 bar 隐藏回身边恢复且状态正确。
 结果文件逐项对照 §0 全部照片（九图+子卡 8 图+失败 4 图），写明每项日志证据行与动画时长实测值。
 
 ## §7 编译与交付
 - 编译前查 Altare 控制台现地址（旧 sg-sgp04 失效；2026-12-16 实查 sg-sgp08:32641，再核）。
 - 沙盒清理：编译前清 .theos/旧产物/临时/旧日志，低于 18GiB 配额 80%，报清理前后数字（配额口径）；超 85% 先清。
-- Tag 076ALBUMCITY26 进 dylib strings，旧 tag 不残留。三件套同名覆盖推 TanTa builds/；结果 results/album-city-26.md 立即推，写明推送 commit、清理数字、照片对照、每项日志证据。installed=0 不许交付。
+- Tag 076ALBUMCITY27 进 dylib strings，旧 tag 不残留。三件套同名覆盖推 TanTa builds/；结果 results/album-city-27.md 立即推，写明推送 commit、清理数字、照片对照、每项日志证据。installed=0 不许交付。
