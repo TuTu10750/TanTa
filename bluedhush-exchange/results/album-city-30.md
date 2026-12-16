@@ -12,6 +12,11 @@
 - Tag 核对（`strings -a BluedHush.dylib`）：`076ALBUMCITY30` = **2**（bar installed / panel install），`076ALBUMCITY29` = **0**。
 - 地球残留核对：dylib strings `globe` = **0**、`BHVGlobeView` = **0**；源码 `rg -i "globe|BHG_|地球"` = 0。
 - 沙盒清理（18 GiB 配额口径）：清理前 `/root` **5151 MB ≈ 27.9%** → `make clean` + 删旧 deb 后 **5144 MB ≈ 27.9%**（腾 7 MB；`.theos` 0 项、`rootless` 0 项），远低于 80%。
+- 推送 commit（TanTa main）：
+  - builds/BluedHush.deb `7b2c89c2be434d56ba91484c300ff00707b60835`
+  - builds/BluedHush.dylib `3307ccd9dd7411b2ab8675d59b34ce3edf6a4cd1`
+  - builds/BluedHush.plist `19038a842705a911432ea5c2cccaac0263f51c19`
+  - results/album-city-30.md 首次 `d6c513c4920de6e32dada99c64d38a9fd0f235e6`（本行回填提交在其后，均为 main 同名覆盖）
 - 水波纹冻结核对：`@implementation BHVWaterView` 与 EXP29 逐行 diff，仅 `v29→v30` 日志前缀与注释编号不同；算法/圈数/衰减/触发参数零改动。子卡水波直接 `new` 一个 BHVWaterView 实例并调用同一 `rippleAt:rings:`，未改其任何参数。
 
 ---
