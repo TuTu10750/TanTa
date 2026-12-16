@@ -129,7 +129,7 @@ clear.clipsToBounds = YES;
 
 ```
 BluedHush.deb      683,740 B   sha256 763ff35af95e74f3c1d9073675f0169a8734648c791d73c7ffd4f3fe2ac485f9
-BluedHush.dylib    571,684 B   sha256 eb89d44fb9a7fe68bac174058152b8c4c31495135f7174d7e088edfe2bdec3b9
+BluedHush.dylib    571,676 B   sha256 eb89d44fb9a7fe68bac174058152b8c4c31495135f7174d7e088edfe2bdec3b9
 BluedHush.plist         76 B   sha256 8c97ffce1adcec7c29106f5b4bcea8bbb633a6202b4eb52bef54217f727dd1b5
 架构：Mach-O 64-bit arm64（单架构）
 ```
