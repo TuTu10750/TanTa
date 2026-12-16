@@ -33,7 +33,8 @@ Tag：076ALBUMCITY31。基线 EXP30。本轮只做悄悄看两部分，不加新
 - **两个开关、相邻、隐私与特权分组**：原版验收图 06-privacy-privilege「悄悄查看」「悄悄看全部」相邻两行（§0 图 1，A 级照片证据）。r1 映射：悄悄查看=`switch_read_receipt`、悄悄看全部=`switch_secret_view_all`（E 级映射，与 key 名语义吻合：read_receipt=已读回执→看会话；secret_view_all=全部悄悄看→看主页/全局）。
 - **默认关**：原版 defaults 登记两 key 默认值均为 0（defaults_pairs index 32/33，HushDefaults.inc 同为 @(0)）。注意与我们面板「开关默认全开」惯例不同——本项照原版默认关，Arue 要用自己开；结果文件写明默认值实测。
 - **特权位根**：`BDVIPPrivilegeConfigModel is_global_view_secretly`（注册表 origImp 0x117398，encoding q16@0:8）与 `is_view_secretly`（0x118724）；重建曾接线 #11：`switch_secret_view_all` 或 `switch_read_receipt` 任一开→返回 1，否则透传 orig（仅接线+编译验过，真机行为未验）。`UserSetting/UserInformation is_global_view_secretly`、`is_traceless_access` 两处、`BDHomeTransparentNavView onTracelessButton:/noTraceButtonClick:`、`BDNewPrivacySettingViewController changeGlobalPeep:` 均为登记位点、行为未分析（D 级，J.2 表）。
-- **未证实项（不许猜）**：两 getter 在 7.50.3 是否存在、语义分工（global vs 单次）、已读回执上报出口方法名、访客记录是客户端上报还是服务端记、OR 耦合是原版设计还是重建抄错、traceless/peep 与 view_secretly 是否同一开关。原版日志里悄悄看零痕迹（hooo 仅 FanPai 访问计数一行），不能拿日志证明生效。
+- **7.50.3 类表实查（2026-12-17，objc_meta-7.50.3.txt）**：`BDVIPPrivilegeConfigModel` 类在（L45641），`is_global_view_secretly q16@0:8`（L45652）、`is_view_secretly q16@0:8`（L45654）、同类还有 `is_traceless_access q16@0:8`（L45668）；`UserSetting is_global_view_secretly Q16@0:8`、`is_traceless_access i16@0:8`、`UserSettingModel is_traceless_access i16@0:8`、`UserInformation is_global_view_secretly I16@0:8`、`BDHomeTransparentNavView onTracelessButton:/noTraceButtonClick: v24@0:8@16`、`BDNewPrivacySettingViewController changeGlobalPeep: v20@0:8B16` 全部存在。根存在，运行时仍须入口日志证明真被调用。
+- **未证实项（不许猜）**：语义分工（global vs 单次）、已读回执上报出口方法名、访客记录是客户端上报还是服务端记、OR 耦合是原版设计还是重建抄错、traceless/peep 与 view_secretly 是否同一开关。原版日志里悄悄看零痕迹（hooo 仅 FanPai 访问计数一行），不能拿日志证明生效。
 - fkj 起步源码无悄悄看（grep 0 命中），本项料来自原版注册表+验收图+Arue 定义。
 
 ## §2 第一步：探针/最小实验（证据不足处先探，带开关 A/B）
