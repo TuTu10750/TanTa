@@ -1,4 +1,4 @@
-# BluedHush 无缝衔接交接（2026-12-16 15:52 刷新）
+# BluedHush 无缝衔接交接（2026-12-16 16:40 刷新）
 
 ## 当前状态
 - 白块 EXP12 已真机拍板定版：彻底去除白块、筛选固定初始位置，不得回归；不得重引入 contentInset/contentOffset 改法。
@@ -6,7 +6,7 @@
 - 同城现状：进去一直显示、操作（点击或滑动）后才消失，Arue 说影响不大先放着，本轮不要动它。
 - 虚拟定位 EXP13–EXP19：应用层 BDLocationService 三钩子（latitude / longitude / p_saveLocationWithLot:lat:）设点生效；身边页顶部两行位置信息无底色；点按顶部信息出居中开/关弹窗；长按顶部信息进地图面板。
 - EXP19（076ALBUMCITY19）已编译交付并独立验收（0 fatal / 0 medium / 2 low，三件套 deb 672,762 B / dylib 553,780 B / plist 76 B）；Arue 真机报两回归：点菜单球、移动/点击取证球或 FLEX 球，顶部位置文字就飘到左上；定位面板周围全黑，他要面板出来时 App 画面仍正常可见。EXP19 初始居中是对的（日志 bar frame=({131},{70},{178},{34}) center=220、card=({20},{168},{400},{620}) glass=UIGlassEffect），坏的是球交互后顶部文字飘、面板周围黑。
-- 本轮 EXP20 面板形态已按 Arue 立规先做互动 UI 面板给他亲自体验并逐轮定版（见 §0），不是凭文字猜。参考照片已推 TanTa（见 §0 清单），先看照片再动手。
+- EXP20（076ALBUMCITY20）已交付真机，Arue 2026-12-16 16:33 原话：「面板跟我们测试时差的太多了，而且开关按钮这些点都点不了，另外开菜单或移动球时，顶上位置文字还是会飘」。本轮 EXP21 一轮抓齐这三个问题，定版规格不变（见 §2–§8），先看定版参考图+真机失败图（§0）再动手。
 - 参考资料：TanTa 仓库 bluedhush-exchange/reference/（含 README 索引、future-features-comparison.md、hooks_final.json、Enhancer 材料、REV9 对照与深挖、fkj 映射、同城分析、聊天回归表等），Minis 可直接读。原版 dylib、老师源码本体、含 uid 的运行日志未推，也不要推。
 
 ## 铁律
@@ -41,14 +41,30 @@ Tag：076ALBUMCITY20。基线为 EXP19 真机包。
 
 面板形态、材质、布局以照片为准，文字为辅；做完逐张对照照片自检，结果文件里写明对照结论。照片与文字冲突时先停下来在结果文件里报告，不要自己猜。
 
+真机失败图（反例，已推 TanTa `bluedhush-exchange/reference/exp21-fail/`，SVG 包裹内嵌 Arue 真机截图原图）：
+- `exp21-fail-bar-drift.svg`：开菜单后顶部位置文字飘到左上角状态栏下、被黄球盖住，只剩残字。错在 bar 没钉死。
+- `exp21-fail-panel-white.svg`：面板是白色不透明大卡，没有真透明液态玻璃、没有折射反射；周围不黑了但面板本体白死；顶部文字白字低对比看不清。错在材质。
+- `exp21-fail-switch-dead.svg`：同上白卡，开关/按钮点不了（Arue 原话），位置模拟开关旁有触摸指示但无响应。错在触摸拦截。
+- `exp21-fail-panel-white2.svg`：同上白卡复现，确认不是单次渲染偶发。
+形态以定版参考图为准、失败图为反例；做完对照自检，结果文件逐项对照说明（定版图 vs 本轮实现 vs 失败图差异是否消除）。
+
+EXP20 真机日志证据（BHOverlay-dc0f9253.log，16:31–16:32，逐项对账，不许猜）：
+- bar 飘根因已坐实：`v20 bar base updated W=440 -> 40` 后 `v20 bar reset from=({131},{70},{178},{34}) to=({-50},{8}) center=20.0`（16:31:36，取证球 dumpball 移动时）；菜单面板呈现时 `W=440 -> 56`、`reset to=({-42},{8}) center=28.0`（16:31:41、16:32:28 两次）。即 EXP20 的「基准更新」把球窗/菜单窗的小宽度（40/56）当成屏幕宽度变化，bar 被重算到左上。EXP20 结果文件声称「只有屏幕尺寸真的变了 |ΔW|>1 才更新基准、reset 正常不应出现」，与真机日志矛盾——reset 出现了且正是飘的成因。
+- 面板材质：日志 `v20 card=({54},{273},{332},{410}) dimAlpha=0.0 glass=UIGlassEffect-clear water=cpu`，尺寸对、dim 已去黑，但截图面板纯白不透明。EXP20 结果文件自认风险「effectWithStyle: 参数语义未求证，0/1 试 clear/regular，若 mode=clear 但视觉偏白下一轮改」——真机正是偏白到全白。本轮必须查清 effectWithStyle:0 实际是什么、玻璃层下是否还有白底（card/内容层 backgroundColor、列表页玻璃、tint），讲证据。
+- 开关点不了：日志只有 `v20 seg=2`、`v20 searchOpen=1`（分段/搜索有响应），全程无 `locSwitch/altSwitch`、无 `drop at switch`、无 `tap ripple`、无 `water stop (calm)`、无 entrance/exit 行。Arue 说开关按钮点不了。须查水面层/玻璃层/色散环/tag9000/9001/高光层/card tap 手势谁拦截或吞了触摸（userInteractionEnabled、层级顺序、gesture cancelsTouchesInView），定性后修，不许猜。
+- installed=0：日志 0 处，钩子没问题，不要动钩子。
+- 顶部文字对比度：面板打开截图里顶部文字白字在白底上看不清，须改深色字+浅阴影（对照 exp20-detail-bar.svg 的可读形态）。
+
 证据锚点：
 - EXP19 真机两回归（Arue 2026-12-16 14:44 原话）：「点击菜单球或者移动点击取证或flex球上面的位置信息文字就会飘，另外定位面板周围都成黑色了，正常是面板出来，app里的画面还是正常可以观看到的」
 - 设计定版过程（Arue 逐轮确认）：周围全透明、面板磨砂液态、地图/信息不透明；液态玻璃内元素仿真扭曲/反射；面板缩小近正方形、边角保持现有弯曲幅度、搜索只留图标、文字精简、上面不动只改底部；底部取「乙」极简骨架做玻璃液态反射化；开关拨动放出仿真水滴涟漪（不是假圈圈，他说仿真版效果很好）；水改纯透明清澈、一点蓝不要；没操作时水面平静，点击或滑动才起波；Q 弹但不乱晃；呼出从灵动岛掉落、由小到大、落地反弹固定，高光扫过是他确认的亮点。
 - Arue 2026-12-16 15:46 批准补充全加（见 §6）并新增收藏夹长按备注名称（见 §7）。
 
-## 1. 修 EXP19 两回归（一轮抓齐）
-1. 顶部位置文字钉死居中：菜单球展开/收起、分类球显隐、取证球移动点击、FLEX 球移动点击、滚动、下拉刷新、切页返回、开/关弹窗与面板呈现/消失后，frame/center 都不得漂移。先读自己代码找球交互为何带动 bar（窗口层级/transform/约束），讲证据再改，不许猜。v20 日志在每次球交互前后打 bar frame+center 对照。
-2. 面板周围全透明：去掉 EXP19 黑色 dim 与白色 backing（systemBackground 42% 那层），面板出现时宿主 App 画面正常可见，dim alpha 必须为 0 并打日志证明。
+## 1. 修 EXP20 三个真机问题（一轮抓齐，证据见 §0）
+1. 面板材质形态对齐定版参考图：真透明液态玻璃（折射扭曲边缘背景、色散边、反射高光）、近正方形 332 宽、圆角 38、周围全透明 App 画面可见。查清为何变白不透明：glass mode 实际走了哪条、effectWithStyle 参数语义（查 SDK 头文件/原版资料讲证据，不许再试 0/1 碰运气）、backing/白底是否还在、是否独立窗口问题 M-001。日志打 glass 实际类与 style 值、card 与各层 backgroundColor/alpha。
+2. 开关按钮全部可点：查清触摸被谁拦截（水面/玻璃/色散环/高光层 userInteractionEnabled 与层级、card tap 手势是否吞触摸），修到位置模拟/海拔模拟开关、确认、搜索、关闭、分段、收藏星、地图全部可点，水面层不拦截。每个控件点击打命中日志（v21 hit locSwitch/altSwitch/confirm/...）。
+3. 顶部文字钉死：基准宽度只认宿主 App 主窗口（440），球窗/菜单窗/FLEX 窗的小宽度（40/56 等）绝不更新基准；开菜单/移动球/取证/FLEX/滚动/下拉/切页/弹窗面板后 frame/center 恒定（x=131、center=220，屏宽 440 时），reset 行正常不应出现，出现必须打明触发源。文字改深色+浅阴影保证可读。
+4. 其余定版规格不变（§2–§8），EXP20 已对的不要改坏：dimAlpha=0、card 332×410、seg/search 可点、钩子 installed=1。
 
 ## 2. 面板形态（对照 exp20-panel-calm.svg）
 - 空间玻璃窗，近正方形、比 EXP19 小（mock 约 332 宽），圆角 38、边角保持现有弯曲幅度；深软阴影，浮在 App 画面前。
@@ -92,11 +108,11 @@ Tag：076ALBUMCITY20。基线为 EXP19 真机包。
 动态系统玻璃透明样式优先（UIGlassEffect clear 优先、regular 兜底），守卫降级 material blur / 半透明 tint；去掉 EXP19 白 backing 与黑 dim。M-001 教训：UIVisualEffectView blur 只采样同窗内容，独立 UIWindow 装不了 blur、会出材质底色/白底——面板放宿主 key window / modal 路径同窗采样，圆角加在 effect view 本体，effect 与父层 alpha=1，不加祖先 clipsToBounds 截断折射边。玻璃在内容之下、userInteractionEnabled=NO。
 
 ## 10. 日志与验收
-- 新钩子首行入口日志。v20 日志至少含：bar frame/center（球交互前后对照）、card frame、glass mode、dim alpha=0、水面路线（metal/cpu/off）与启停状态。
+- 新钩子首行入口日志。v21 日志至少含：bar frame/center（球交互前后对照，含基准来源窗口）、card frame、glass mode 实际类+style 值、各层 backgroundColor/alpha、dim alpha=0、水面路线与启停、每个控件点击命中（hit locSwitch/altSwitch/confirm/search/close/seg/fav/map）。
 - 真机清单（逐项点名 UI）：身边页顶部文字居中 → 点菜单球展开收起、拖取证球、点 FLEX 球、滚动下拉刷新、切页返回，文字不飘 → 长按顶部文字，面板从灵动岛掉落展开、反弹固定、不拉长、高光扫过，周围 App 画面可见不黑、水面平静 → 点面板/滑动拖拽起清水波、衰减回平静 → 拨位置模拟/海拔模拟开关，落滴砸波+溅滴落回、触感 → 点地图图钉弧线跳+涟漪+坐标滚动 → 搜索图标展开搜索框 → 坐标/海拔/历史/收藏逐个打开（玻璃清水）→ 收藏夹长按地址备注名称、保存显示、重启不丢 → 确认位置起波变对勾吸回岛、生效存历史 → 关闭吸回灵动岛。
-- 做完对照 §0 九张照片逐张自检，结果文件写对照结论。
+- 做完对照 §0 九张定版照片+四张失败图逐张自检，结果文件逐项对照说明，失败图三处错误须逐条写明已消除的证据（日志行）。
 
 ## 11. 编译与交付
 - 编译前先查 Altare 控制台现地址再连（旧 sg-sgp04 已失效；2026-12-16 实查 sg-sgp08.altare.global:32641，编译前再核，不要凭旧地址连）。
 - 沙盒清理：编译前清 .theos 缓存/旧产物/临时文件/旧日志，目标低于 18 GiB 配额的 80%，报清理前后数字；编译前磁盘超 85% 先清再编。按配额算，不要拿宿主机 df 数字充数。
-- Tag 076ALBUMCITY20 必须进 dylib strings。交付三件套 BluedHush.deb / BluedHush.dylib / BluedHush.plist 同名覆盖推 TanTa builds/，不带版本号；结果文件 results/album-city-20.md 执行完立即推，写明 TanTa 推送 commit、清理前后数字、照片对照结论、水面路线。installed=0 的钩子不许交付。
+- Tag 076ALBUMCITY21 必须进 dylib strings，旧 tag 076ALBUMCITY20 不得残留。交付三件套 BluedHush.deb / BluedHush.dylib / BluedHush.plist 同名覆盖推 TanTa builds/，不带版本号；结果文件 results/album-city-21.md 执行完立即推，写明 TanTa 推送 commit、清理前后数字、照片对照结论、水面路线。installed=0 的钩子不许交付。
