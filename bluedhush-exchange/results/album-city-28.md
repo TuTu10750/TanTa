@@ -14,7 +14,11 @@
   - `076ALBUMCITY28` = **2**（`bar installed build=076ALBUMCITY28`、`panel install build=076ALBUMCITY28`）
   - `076ALBUMCITY27` = **0**（旧 tag 不残留）
 - 沙盒清理（18 GiB 配额口径）：清理前 `/root` **5153 MB ≈ 27.9%** → `make clean` + 删旧 deb 后 **5143 MB ≈ 27.9%**（腾 10 MB；`.theos` 0 项、`rootless` 0 项），远低于 80%。
-- 推送 commit：首次推送见下文「TanTa 推送记录」。
+- 推送 commit（TanTa main）：
+  - builds/BluedHush.deb `c81813e4caece55a522d295b7fe76ecda2236b58`
+  - builds/BluedHush.dylib `58fddf93ea258016f701b177e591a8e874142e74`
+  - builds/BluedHush.plist `3a47392e108d4240d63a6a7ac95342754ff67490`
+  - results/album-city-28.md 首次 `11721b01074782f277e3fafaf0e91675c8735455`（本行回填提交在其后，均为 main 上同名文件覆盖）
 
 ---
 
