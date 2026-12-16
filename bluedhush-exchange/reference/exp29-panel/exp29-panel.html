@@ -1,0 +1,207 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;font-family:-apple-system,'PingFang SC',sans-serif;margin:0}
+body{background:#e8e8ec;display:flex;justify-content:center}
+.phone{position:relative;width:390px;height:844px;background:#fff;color:#111;overflow:hidden}
+.status{display:flex;justify-content:space-between;padding:14px 24px 4px;font-size:14px;font-weight:600;position:relative;z-index:70}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:112px;height:30px;border-radius:999px;background:#000;z-index:71}
+.head{display:flex;justify-content:space-between;align-items:center;padding:28px 18px 6px}.head b{font-size:28px}
+.bar{position:absolute;top:96px;left:50%;transform:translateX(-50%);width:220px;text-align:center;z-index:30}
+.bar .l1{font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:#22c55e}
+.bar .l2{font-size:12px;color:#666}
+.row{display:flex;gap:10px;padding:12px 18px;border-bottom:1px solid #f3f3f3}
+.av{width:50px;height:50px;border-radius:50%;flex:none}.row b{font-size:16px}.row small{display:block;color:#999;margin-top:3px}
+.dist{margin-left:auto;color:#aaa;font-size:12px;text-align:right}
+#main{position:absolute;left:50%;top:150px;width:332px;margin-left:-166px;border-radius:38px;padding:16px;z-index:60;overflow:hidden;
+background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.16) 45%,rgba(255,255,255,.26));
+backdrop-filter:blur(9px) saturate(2.2) brightness(1.06);-webkit-backdrop-filter:blur(9px) saturate(2.2) brightness(1.06);
+box-shadow:0 40px 80px rgba(15,30,70,.32),inset 0 2px 2px rgba(255,255,255,.95),inset 0 -2px 3px rgba(255,255,255,.6),inset 2px 0 3px rgba(255,255,255,.55),inset -2px 0 3px rgba(255,255,255,.55)}
+#main:before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+box-shadow:inset 0 0 0 2px rgba(255,110,110,.4),inset 0 0 0 4px rgba(110,190,255,.3),inset 0 26px 34px -22px rgba(255,255,255,.95),inset 0 -26px 34px -24px rgba(180,210,240,.7)}
+#main:after{content:'';position:absolute;top:-40%;left:-30%;width:75%;height:110%;transform:rotate(18deg);pointer-events:none;z-index:1;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent)}
+.water{position:absolute;inset:0;pointer-events:none;z-index:2}
+.pt{display:flex;align-items:center;gap:8px;position:relative;z-index:4}.pt b{font-size:17px;margin-right:auto;text-shadow:0 1px 6px rgba(255,255,255,.9)}
+.icbtn{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.45);font-size:15px;box-shadow:inset 0 1.5px 1.5px #fff}
+.seg{display:flex;background:rgba(255,255,255,.38);border-radius:999px;padding:4px;margin-top:12px;position:relative;z-index:4;box-shadow:inset 0 1.5px 1.5px rgba(255,255,255,.9)}
+.seg button{flex:1;border:0;background:transparent;font-size:12px;font-weight:700;padding:7px 0;border-radius:999px;text-shadow:0 1px 5px rgba(255,255,255,.9)}
+.seg button.sel{background:rgba(255,255,255,.82);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.map{height:140px;border-radius:26px;margin-top:12px;background:linear-gradient(160deg,#dff3d8,#eef7e6 45%,#cfe8f7 46%,#dff1fb);position:relative;overflow:hidden;z-index:2}
+.roads{position:absolute;inset:0;background:repeating-linear-gradient(28deg,transparent 0 46px,rgba(255,255,255,.9) 46px 52px),repeating-linear-gradient(112deg,transparent 0 58px,rgba(255,255,255,.85) 58px 64px)}
+.pin{position:absolute;width:24px;height:24px;border-radius:50% 50% 50% 0;background:linear-gradient(135deg,#ff5a4e,#d90f06);transform:rotate(-45deg);z-index:2}
+.pin:after{content:'';position:absolute;inset:7px;border-radius:50%;background:#fff}
+.expand{position:absolute;right:10px;bottom:10px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.6);font-size:17px;box-shadow:0 6px 18px rgba(0,0,0,.2),inset 0 1.5px 1.5px #fff;z-index:5}
+.info{padding:11px 2px 0;position:relative;z-index:4}.info b{font-size:13px;text-shadow:0 1px 6px rgba(255,255,255,.95)}.info small{display:block;color:#444;font-size:10.5px;margin-top:2px;text-shadow:0 1px 5px rgba(255,255,255,.95)}
+.swrow{display:flex;gap:18px;margin-top:14px;padding:0 4px;position:relative;z-index:4}
+.sw{flex:1;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;text-shadow:0 1px 6px rgba(255,255,255,.95)}
+.tgl{width:56px;height:33px;border-radius:999px;position:relative;background:rgba(255,255,255,.4);box-shadow:inset 0 0 0 1.5px rgba(120,130,140,.4),inset 0 2px 2px #fff}
+.knob{position:absolute;top:3px;right:3px;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff,rgba(255,255,255,.8) 45%,rgba(205,214,222,.7));box-shadow:0 3px 8px rgba(0,0,0,.16)}
+.tgl.off .knob{right:26px}
+.confirm{width:100%;border:0;background:rgba(255,255,255,.42);color:#222;font-size:16px;font-weight:800;letter-spacing:3px;padding:15px;border-radius:999px;margin-top:14px;box-shadow:inset 0 2px 2px #fff,inset 0 0 0 1.5px rgba(120,130,140,.4);position:relative;z-index:4}
+.bubble{position:absolute;width:292px;border-radius:28px;padding:14px;background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.4));backdrop-filter:blur(14px) saturate(2.1);box-shadow:0 28px 56px rgba(15,30,70,.36),inset 0 2px 2px #fff;z-index:65;display:none}
+.bubble.on{display:block}
+.arrow{position:absolute;top:-8px;width:18px;height:18px;background:rgba(255,255,255,.62);transform:rotate(45deg);border-radius:4px}
+.item{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.55);border-radius:18px;padding:11px 13px;margin-top:9px;box-shadow:inset 0 1.5px 1.5px #fff}
+.item b{font-size:13px}.item small{display:block;color:#555;font-size:10.5px;margin-top:2px}
+.btnrow{display:flex;gap:10px;margin-top:12px}
+.btn{flex:1;border:0;padding:12px;border-radius:999px;font-size:14px;font-weight:700;background:rgba(255,255,255,.55);color:#333;box-shadow:inset 0 1.5px 1.5px #fff}
+#bigmap{position:absolute;inset:0;z-index:66;display:none}
+#bigmap.on{display:block}
+.globeWrap{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:360px;height:360px}
+#globe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 30px 40px rgba(20,60,120,.35))}
+.glassCapsule{background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.28) 55%,rgba(255,255,255,.42));backdrop-filter:blur(18px) saturate(2.1);box-shadow:0 16px 36px rgba(15,30,70,.26),inset 0 2px 2px #fff,inset 0 -3px 5px rgba(255,255,255,.55)}
+.floatInfo{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);border-radius:999px;padding:8px 18px;text-align:center;white-space:nowrap}
+.floatInfo b{font-size:12.5px;display:block}.floatInfo small{font-size:10px;color:#555}
+.floatBtns{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);display:flex;gap:10px}
+.fbtn{border:0;padding:9px 22px;border-radius:999px;font-size:13.5px;font-weight:800;letter-spacing:2px;color:#333}
+.closeX{position:absolute;top:70px;right:18px;width:36px;height:36px;border-radius:50%;border:0;font-size:14px;color:#333;z-index:5}
+.hint{position:absolute;left:0;right:0;top:150px;text-align:center;font-size:12px;color:#888}
+.caption{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:13px;font-weight:700;color:#333;z-index:80;text-shadow:0 1px 4px #fff}
+</style>
+<div class="phone" id="phone">
+<div class="island"></div><div class="status"><span>23:56</span><span>5G ▰▰▰</span></div>
+<div class="head"><b>交友</b><span>◎ ☰</span></div>
+<div class="bar"><div class="l1"><span class="dot"></span><span>虚拟定位开</span></div><div class="l2">上海市 黄浦区 人民大道</div></div>
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#f6c,#fc6)"></div><div><b>barston</b><small>24 / 182CM / 85KG</small></div><div class="dist">6.58km</div></div>
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#69c,#9cf)"></div><div><b>随缘</b><small>18 / 180CM / 71KG</small></div><div class="dist">19.25km</div></div>
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#6c9,#cf9)"></div><div><b>Inhale</b><small>21 / 184CM / 86KG</small></div><div class="dist">6.83km</div></div>
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#c96,#fc9)"></div><div><b>78号星球</b><small>22 / 180CM / 66KG</small></div><div class="dist">0.70km</div></div>
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#96c,#ccf)"></div><div><b>呼吸介入</b><small>27 / 173CM / 55KG</small></div><div class="dist">0.77km</div></div>
+<div id="main">
+<canvas class="water" id="water" width="332" height="430"></canvas>
+<div class="pt"><b>选择位置</b><button class="icbtn">⌕</button><button class="icbtn">✕</button></div>
+<div class="seg" id="seg"><button>坐标</button><button>海拔</button><button>历史</button><button id="segFav">收藏</button></div>
+<div class="map"><div class="roads"></div><div class="pin" style="left:52%;top:34%"></div><button class="expand">⤢</button></div>
+<div class="info"><b>上海市 黄浦区 人民大道</b><small>31.229231, 121.474909 · 0.00 米</small></div>
+<div class="swrow">
+<div class="sw"><span>位置模拟</span><div class="tgl"><div class="knob"></div></div></div>
+<div class="sw"><span>海拔模拟</span><div class="tgl off"><div class="knob"></div></div></div>
+</div>
+<button class="confirm">确认位置</button>
+</div>
+<div class="bubble" id="bub"><div class="arrow" id="bubArrow"></div><div class="pt"><b>坐标收藏夹</b><button class="icbtn">✕</button></div>
+<div class="item"><div><b>公司</b><small>上海市 静安区 万航渡路</small></div></div>
+<div class="item"><div><b>上海市 黄浦区 人民大道</b><small>31.229231, 121.474909</small></div></div>
+<div class="btnrow"><button class="btn">清除</button><button class="btn">返回</button></div></div>
+<div id="bigmap">
+<div class="hint" id="hint">当前位置（最大）· 双指缩小看整球</div>
+<button class="closeX glassCapsule">✕</button>
+<div class="globeWrap"><canvas id="globe" width="360" height="360"></canvas></div>
+<div class="floatInfo glassCapsule"><b>上海市 黄浦区 人民大道</b><small>31.229231, 121.474909</small></div>
+<div class="floatBtns"><button class="fbtn glassCapsule">取消</button><button class="fbtn glassCapsule">确认</button></div>
+</div>
+<div class="caption" id="caption"></div>
+</div>
+<script>
+var scene=new URLSearchParams(location.search).get('scene')||'main';
+var main=document.getElementById('main'),cap=document.getElementById('caption');
+function drawRipple(){
+  var cv=document.getElementById('water'),c=cv.getContext('2d');
+  var cx=250,cy=330;
+  for(var i=0;i<4;i++){
+    var r=26+i*34;
+    c.beginPath();c.ellipse(cx,cy,r,r*0.62,0,0,Math.PI*2);
+    c.strokeStyle='rgba(255,255,255,'+(0.95-i*0.2)+')';c.lineWidth=3.4-i*0.6;
+    c.shadowColor='rgba(255,255,255,.95)';c.shadowBlur=8;c.stroke();
+    c.beginPath();c.ellipse(cx,cy+3,r,r*0.62,0,0,Math.PI*2);
+    c.strokeStyle='rgba(130,140,150,'+(0.5-i*0.1)+')';c.lineWidth=1.7;c.shadowBlur=0;c.stroke();
+  }
+}
+var g=document.getElementById('globe'),gx=g.getContext('2d');
+var pinLat=31.229231,pinLng=121.474909,zoom=7;
+function matMul(A,B){var C=[];for(var i=0;i<3;i++){C[i]=[];for(var j=0;j<3;j++)C[i][j]=A[i][0]*B[0][j]+A[i][1]*B[1][j]+A[i][2]*B[2][j]}return C}
+function rotX(a){var c=Math.cos(a),s=Math.sin(a);return[[1,0,0],[0,c,-s],[0,s,c]]}
+function rotY(a){var c=Math.cos(a),s=Math.sin(a);return[[c,0,s],[0,1,0],[-s,0,c]]}
+var M=matMul(rotX(pinLat*Math.PI/180),rotY(-pinLng*Math.PI/180));
+var land=[[35,105,26,17],[48,90,30,12],[22,78,12,13],[5,20,17,20],[-12,134,13,9],[40,-100,24,14],[55,-110,22,10],[-12,-60,13,17],[50,15,15,9],[36,138,7,8],[60,60,26,10],[18,45,11,9],[31,121,4,3],[30,120,5,4],[32,118,5,4],[29,113,5,4],[34,108,5,4],[39,116,4,3]];
+function R(){return 148*zoom}
+function proj(lat,lng){
+  var la=lat*Math.PI/180,lo=lng*Math.PI/180;
+  var v=[Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)];
+  var x=M[0][0]*v[0]+M[0][1]*v[1]+M[0][2]*v[2];
+  var y=M[1][0]*v[0]+M[1][1]*v[1]+M[1][2]*v[2];
+  var z=M[2][0]*v[0]+M[2][1]*v[1]+M[2][2]*v[2];
+  return{x:180+x*R(),y:180-y*R(),z:z};
+}
+function drawGlobe(){
+  gx.clearRect(0,0,360,360);var r=R();
+  if(zoom<2.2){
+    var halo=gx.createRadialGradient(180,180,r*0.9,180,180,r*1.16);
+    halo.addColorStop(0,'rgba(200,230,255,0)');halo.addColorStop(.86,'rgba(200,230,255,.35)');halo.addColorStop(1,'rgba(200,230,255,0)');
+    gx.fillStyle=halo;gx.beginPath();gx.arc(180,180,r*1.16,0,7);gx.fill();
+  }
+  var ocean=gx.createRadialGradient(180-r*0.4,180-r*0.45,16,180,180,r*1.05);
+  ocean.addColorStop(0,'rgba(235,248,255,.9)');ocean.addColorStop(.45,'rgba(168,216,246,.74)');
+  ocean.addColorStop(.8,'rgba(106,178,232,.68)');ocean.addColorStop(1,'rgba(70,140,205,.8)');
+  gx.fillStyle=ocean;
+  if(zoom>=2.2){gx.fillRect(0,0,360,360)}else{gx.beginPath();gx.arc(180,180,r,0,7);gx.fill()}
+  gx.save();
+  if(zoom>=2.2){gx.beginPath();gx.rect(0,0,360,360);gx.clip()}else{gx.beginPath();gx.arc(180,180,r,0,7);gx.clip()}
+  land.forEach(function(L){
+    for(var i=0;i<30;i++){
+      var la=L[0]+(Math.sin(i*12.9898)*.5)*L[3]*1.5,lo=L[1]+(Math.cos(i*78.233)*.5)*L[2]*1.5;
+      var p=proj(la,lo);if(p.z<0.02)continue;
+      if(p.x<-60||p.x>420||p.y<-60||p.y>420)continue;
+      var rr=(8+((i*37)%10))*zoom*Math.sqrt(Math.max(p.z,0.08));
+      gx.fillStyle='rgba(126,205,150,'+(0.34+0.4*p.z)+')';
+      gx.beginPath();gx.arc(p.x,p.y,rr,0,7);gx.fill();
+      gx.fillStyle='rgba(255,255,255,'+(0.16*p.z)+')';
+      gx.beginPath();gx.arc(p.x-rr*0.3,p.y-rr*0.35,rr*0.55,0,7);gx.fill();
+    }
+  });
+  gx.strokeStyle='rgba(255,255,255,.5)';gx.lineWidth=1;
+  var step=zoom>3?5:30;
+  for(var la2=-85;la2<=85;la2+=step){
+    gx.beginPath();var started=false;
+    for(var lo2=-180;lo2<=180;lo2+=2){var p2=proj(la2,lo2);if(p2.z<0){started=false;continue}if(!started){gx.moveTo(p2.x,p2.y);started=true}else gx.lineTo(p2.x,p2.y)}
+    gx.stroke();
+  }
+  for(var lo3=-180;lo3<180;lo3+=step){
+    gx.beginPath();var st2=false;
+    for(var la3=-85;la3<=85;la3+=2){var p3=proj(la3,lo3);if(p3.z<0){st2=false;continue}if(!st2){gx.moveTo(p3.x,p3.y);st2=true}else gx.lineTo(p3.x,p3.y)}
+    gx.stroke();
+  }
+  var frost=gx.createLinearGradient(40,30,320,340);
+  frost.addColorStop(0,'rgba(255,255,255,.42)');frost.addColorStop(.35,'rgba(255,255,255,.06)');frost.addColorStop(1,'rgba(120,170,220,.2)');
+  gx.fillStyle=frost;gx.fillRect(0,0,360,360);
+  if(zoom<2.2){
+    var spec=gx.createRadialGradient(118,96,4,118,96,86);
+    spec.addColorStop(0,'rgba(255,255,255,.95)');spec.addColorStop(.35,'rgba(255,255,255,.36)');spec.addColorStop(1,'rgba(255,255,255,0)');
+    gx.fillStyle=spec;gx.beginPath();gx.ellipse(122,102,86,52,-0.6,0,7);gx.fill();
+    var rim=gx.createRadialGradient(180,180,r*0.8,180,180,r);
+    rim.addColorStop(0,'rgba(255,255,255,0)');rim.addColorStop(.9,'rgba(255,255,255,.12)');rim.addColorStop(1,'rgba(255,255,255,.75)');
+    gx.fillStyle=rim;gx.fillRect(0,0,360,360);
+  }
+  gx.restore();
+  if(zoom<2.2){gx.strokeStyle='rgba(255,255,255,.95)';gx.lineWidth=2;gx.beginPath();gx.arc(180,180,r,0,7);gx.stroke()}
+  var pp=proj(pinLat,pinLng);
+  if(pp.z>0&&pp.x>-30&&pp.x<390&&pp.y>-30&&pp.y<390){
+    gx.fillStyle='rgba(0,0,0,.22)';gx.beginPath();gx.ellipse(pp.x,pp.y+3,7,3,0,0,7);gx.fill();
+    gx.fillStyle='#e8230f';gx.beginPath();gx.arc(pp.x,pp.y-13,10,0,7);gx.fill();
+    gx.beginPath();gx.moveTo(pp.x-7,pp.y-7);gx.lineTo(pp.x+7,pp.y-7);gx.lineTo(pp.x,pp.y+2);gx.closePath();gx.fill();
+    gx.fillStyle='#fff';gx.beginPath();gx.arc(pp.x,pp.y-13,4,0,7);gx.fill();
+  }
+}
+if(scene==='main'){cap.textContent='主面板微透折射：隐约透出后面、边缘折射、内容可读'}
+if(scene==='ripple'){drawRipple();cap.textContent='水波纹与 EXP28 一致，一点不要动'}
+if(scene==='bubble'){
+  document.getElementById('segFav').classList.add('sel');
+  var bub=document.getElementById('bub'),btn=document.getElementById('segFav');
+  var phone=document.getElementById('phone'),pr=phone.getBoundingClientRect(),br=btn.getBoundingClientRect();
+  var cx=br.left-pr.left+br.width/2;
+  var left=Math.max(16,Math.min(cx-146,pr.width-308));
+  bub.style.left=left+'px';bub.style.top=(br.bottom-pr.top+14)+'px';
+  document.getElementById('bubArrow').style.left=(cx-left-9)+'px';
+  bub.classList.add('on');
+  cap.textContent='气泡子卡从「收藏」选项冒出，箭头对准，主卡不消失';
+}
+if(scene.indexOf('globe')===0||scene==='capsules'){
+  main.style.display='none';
+  document.getElementById('bigmap').classList.add('on');
+  if(scene==='globe-max'){zoom=7;cap.textContent='地球打开：最大化当前位置（与小面板同一位置）'}
+  if(scene==='globe-mid'){zoom=2.6;document.getElementById('hint').textContent='中间缩放层级 · 双指捏合缩放';cap.textContent='地球中间缩放层级'}
+  if(scene==='globe-min'){zoom=1;document.getElementById('hint').textContent='整个地球（最小）· 双指放大回当前位置';cap.textContent='地球缩到最小：整个地球'}
+  if(scene==='capsules'){zoom=1;cap.textContent='底下小巧液态玻璃胶囊：位置信息 + 取消 / 确认'}
+  drawGlobe();
+}
+</script>
