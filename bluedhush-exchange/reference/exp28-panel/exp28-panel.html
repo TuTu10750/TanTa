@@ -1,0 +1,182 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;font-family:-apple-system,'PingFang SC',sans-serif;margin:0}
+body{background:#e8e8ec;display:flex;justify-content:center}
+.phone{position:relative;width:390px;height:844px;background:#fff;color:#111;overflow:hidden}
+.status{display:flex;justify-content:space-between;padding:14px 24px 4px;font-size:14px;font-weight:600}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:112px;height:30px;border-radius:999px;background:#000}
+.head{display:flex;justify-content:space-between;align-items:center;padding:28px 18px 8px}.head b{font-size:27px}
+.bar{position:absolute;top:92px;left:50%;transform:translateX(-50%);width:210px;text-align:center;z-index:30}
+.bar .l1{font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.dot.off{background:#bbb;box-shadow:none;transform:scale(.78)}
+.bar .l2{font-size:11.5px;color:#666;margin-top:2px}
+.row{display:flex;gap:10px;padding:11px 18px;border-bottom:1px solid #f3f3f3}
+.av{width:48px;height:48px;border-radius:50%;flex:none}.row b{font-size:15px}.row small{display:block;color:#999;margin-top:3px}
+.dist{margin-left:auto;color:#aaa;font-size:11px}
+#main{position:absolute;left:50%;top:150px;width:332px;margin-left:-166px;border-radius:38px;padding:16px;background:rgba(255,255,255,.58);backdrop-filter:blur(16px) saturate(1.9);box-shadow:0 40px 80px rgba(15,30,70,.35),inset 0 2px 2px #fff,inset 0 -2px 2px rgba(255,255,255,.6);z-index:60;overflow:hidden}
+#main:before{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px rgba(255,110,110,.32),inset 0 0 0 4px rgba(110,190,255,.24),inset 0 22px 30px -20px #fff;pointer-events:none}
+.pt{display:flex;align-items:center;gap:8px;position:relative;z-index:4}.pt b{font-size:17px;margin-right:auto}
+.icbtn{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.6);font-size:15px}
+.seg{position:relative;z-index:4;display:flex;background:rgba(255,255,255,.5);border-radius:999px;padding:4px;margin-top:12px;box-shadow:inset 0 1.5px 1.5px #fff}
+.seg button{flex:1;border:0;background:transparent;font-size:12.5px;font-weight:600;padding:8px 0;border-radius:999px}
+.seg button.sel{background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.13)}
+.map{height:140px;border-radius:26px;margin-top:12px;background:linear-gradient(160deg,#dff3d8,#eef7e6 45%,#cfe8f7 46%,#dff1fb);position:relative;overflow:hidden}
+.roads{position:absolute;inset:0;background:repeating-linear-gradient(28deg,transparent 0 46px,rgba(255,255,255,.9) 46px 52px),repeating-linear-gradient(112deg,transparent 0 58px,rgba(255,255,255,.85) 58px 64px)}
+.pin{position:absolute;width:24px;height:24px;border-radius:50% 50% 50% 0;background:linear-gradient(135deg,#ff5a4e,#d90f06);transform:rotate(-45deg);z-index:2}
+.pin:after{content:'';position:absolute;inset:7px;border-radius:50%;background:#fff}
+.expand{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:17px;box-shadow:0 6px 18px rgba(0,0,0,.22);z-index:5}
+.info{padding:11px 2px 0;position:relative;z-index:4}.info b{font-size:13.5px}.info small{display:block;color:#555;font-size:11px;margin-top:2px}
+.swrow{display:flex;gap:18px;margin-top:14px;padding:0 4px;position:relative;z-index:4}
+.sw{flex:1;display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:600}
+.tgl{width:56px;height:33px;border-radius:999px;position:relative;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1.5px rgba(120,130,140,.4),inset 0 2px 3px #fff;overflow:hidden}
+.tgl .fill{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.28))}
+.knob{position:absolute;top:3px;right:3px;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff,rgba(255,255,255,.82) 45%,rgba(205,214,222,.72));box-shadow:inset 0 1.5px 2px #fff,0 3px 8px rgba(0,0,0,.16)}
+.tgl.off .fill{transform:scaleX(0)}.tgl.off .knob{right:26px}
+.tgl.stretch .knob{width:36px;right:16px}
+.confirm{width:100%;border:0;background:rgba(255,255,255,.66);color:#333;font-size:16px;font-weight:800;letter-spacing:3px;padding:15px;border-radius:999px;margin-top:14px;box-shadow:inset 0 2px 2px #fff,inset 0 0 0 1.5px rgba(120,130,140,.45);position:relative;z-index:4}
+.bubble{position:absolute;width:292px;border-radius:28px;padding:14px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.9);box-shadow:0 28px 56px rgba(15,30,70,.38),inset 0 2px 2px #fff;z-index:65;display:none}
+.arrow{position:absolute;top:-8px;width:18px;height:18px;background:rgba(255,255,255,.82);transform:rotate(45deg);border-radius:4px}
+.item{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.72);border-radius:18px;padding:11px 13px;margin-top:9px}
+.item b{font-size:13px}.item small{display:block;color:#555;font-size:10.5px;margin-top:2px}
+.btnrow{display:flex;gap:10px;margin-top:12px}
+.btn{flex:1;border:0;padding:12px;border-radius:999px;font-size:14px;font-weight:700;background:rgba(255,255,255,.72);color:#333}
+#bigmap{position:absolute;inset:0;z-index:66;display:none}
+.globeWrap{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:340px;height:340px}
+#globe{filter:drop-shadow(0 30px 40px rgba(20,60,120,.35))}
+.glassCapsule{background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.28) 55%,rgba(255,255,255,.42));backdrop-filter:blur(18px) saturate(2.1);box-shadow:0 16px 36px rgba(15,30,70,.26),inset 0 2px 2px #fff,inset 0 -3px 5px rgba(255,255,255,.55)}
+.floatInfo{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);border-radius:999px;padding:8px 18px;text-align:center;white-space:nowrap}
+.floatInfo b{font-size:12.5px;display:block}.floatInfo small{font-size:10px;color:#555}
+.floatBtns{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);display:flex;gap:10px}
+.fbtn{border:0;padding:9px 22px;border-radius:999px;font-size:13.5px;font-weight:800;letter-spacing:2px;color:#333}
+.closeX{position:absolute;top:72px;right:18px;width:36px;height:36px;border-radius:50%;border:0;font-size:14px;color:#333}
+.caption{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:13px;font-weight:700;color:#333;z-index:80}
+.rippleRing{position:absolute;border-radius:50%;border:3px solid rgba(255,255,255,.98);box-shadow:0 0 0 2px rgba(140,150,160,.5),inset 0 0 14px rgba(255,255,255,.9);pointer-events:none;z-index:3}
+</style>
+<div class="phone" id="phone">
+<div class="island"></div><div class="status"><span>22:33</span><span>5G ▰▰▰</span></div>
+<div class="head"><b>交友</b><span>◎ ☰</span></div>
+<div class="bar"><div class="l1"><span class="dot" id="dot"></span><span id="barState">虚拟定位开</span></div><div class="l2" id="barAddr">上海市 黄浦区 人民大道</div></div>
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#f6c,#fc6)"></div><div><b>barston</b><small>24 / 182CM / 85KG</small></div><div class="dist">6.58km</div></div>
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#69c,#9cf)"></div><div><b>随缘</b><small>18 / 180CM / 71KG</small></div><div class="dist">19.25km</div></div>
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#6c9,#cf9)"></div><div><b>Inhale</b><small>21 / 184CM / 86KG</small></div><div class="dist">6.83km</div></div>
+<div id="main">
+<div class="pt"><b>选择位置</b><button class="icbtn">⌕</button><button class="icbtn">✕</button></div>
+<div class="seg" id="seg"><button data-k="coord">坐标</button><button data-k="alt">海拔</button><button data-k="hist">历史</button><button data-k="fav">收藏</button></div>
+<div class="map"><div class="roads"></div><div class="pin" style="left:52%;top:34%"></div><button class="expand">⤢</button></div>
+<div class="info"><b>上海市 黄浦区 人民大道</b><small>31.229231, 121.474909 · 0.00 米</small></div>
+<div class="swrow">
+<div class="sw"><span>位置模拟</span><div class="tgl" id="tgl1"><div class="fill"></div><div class="knob"></div></div></div>
+<div class="sw"><span>海拔模拟</span><div class="tgl off"><div class="fill"></div><div class="knob"></div></div></div>
+</div>
+<button class="confirm">确认位置</button>
+</div>
+<div class="bubble" id="bub"><div class="arrow" id="arrow"></div><div class="pt"><b>坐标收藏夹</b><button class="icbtn">✕</button></div>
+<div class="item"><div><b>公司</b><small>上海市 静安区 万航渡路</small></div><span>使用</span></div>
+<div class="item"><div><b>上海市 黄浦区 人民大道</b><small>31.229231, 121.474909</small></div><span>使用</span></div>
+<div class="btnrow"><button class="btn">清除</button><button class="btn">返回</button></div></div>
+<div id="bigmap">
+<button class="closeX glassCapsule">✕</button>
+<div class="globeWrap"><canvas id="globe" width="340" height="340"></canvas></div>
+<div class="floatInfo glassCapsule"><b>上海市 黄浦区 人民大道</b><small>31.229231, 121.474909</small></div>
+<div class="floatBtns"><button class="fbtn glassCapsule">取消</button><button class="fbtn glassCapsule">确认</button></div>
+</div>
+<div class="caption" id="cap"></div>
+</div>
+<script>
+var q=new URLSearchParams(location.search),scene=q.get('scene')||'main';
+var main=document.getElementById('main'),cap=document.getElementById('cap');
+function setBar(on){
+  document.getElementById('dot').className='dot'+(on?'':' off');
+  document.getElementById('barState').textContent=on?'虚拟定位开':'虚拟定位关';
+  document.getElementById('barAddr').textContent=on?'上海市 黄浦区 人民大道':'深圳市 龙岗区 龙岗线';
+  document.getElementById('tgl1').className='tgl'+(on?'':' off');
+}
+function ripples(cx,cy){
+  [46,86,132,184].forEach(function(d,i){
+    var r=document.createElement('div');r.className='rippleRing';
+    r.style.width=d+'px';r.style.height=(d*0.62)+'px';
+    r.style.left=(cx-d/2)+'px';r.style.top=(cy-d*0.31)+'px';
+    r.style.opacity=0.95-i*0.2;main.appendChild(r);
+  });
+}
+var caps={main:'主面板 · 中档磨砂可读 · 地图右下放大图标键（无文字）',
+'bar-on':'顶栏开：绿点脉冲 + 状态文字翻转 + 虚拟地址（互动动态）',
+'bar-off':'顶栏关：灰点收缩 + 状态文字翻转 + 真实地址（互动动态）',
+ripple:'纯透明水波纹：白高光 + 淡灰影，一点蓝不要，不是水滴',
+bubble:'气泡子卡从「收藏」选项正下方冒出，箭头对准选项中心，主卡不消失',
+returned:'子卡返回后主卡全不透明、无淡化残留、无顿挫',
+'map-expand':'小地图右下放大图标键（只要图标，不要文字）',
+globe:'无边框磨砂液态玻璃地球悬浮 · 360° 自由旋转带惯性',
+'globe-capsules':'地球选址图钉 + 底下液态玻璃胶囊（取消 / 确认）',
+'switch-detail':'开关细节：玻璃旋钮拉伸滑动 + 水面透明波纹荡开'};
+cap.textContent=caps[scene]||'';
+if(scene==='bar-off'){setBar(false);main.style.display='none'}
+if(scene==='bar-on'){main.style.display='none'}
+if(scene==='ripple'||scene==='switch-detail'){
+  document.getElementById('tgl1').classList.add('stretch');
+  ripples(196,318);
+}
+if(scene==='bubble'){
+  var btn=document.querySelector('[data-k=fav]');btn.classList.add('sel');
+  var bub=document.getElementById('bub');bub.style.display='block';
+  var pr=document.getElementById('phone').getBoundingClientRect(),br=btn.getBoundingClientRect();
+  var cx=br.left-pr.left+br.width/2,left=Math.max(16,Math.min(cx-146,pr.width-308));
+  bub.style.left=left+'px';bub.style.top=(br.bottom-pr.top+14)+'px';
+  document.getElementById('arrow').style.left=(cx-left-9)+'px';
+}
+if(scene==='map-expand'){main.style.transform='scale(1.0)'}
+if(scene==='globe'||scene==='globe-capsules'){
+  main.style.display='none';document.getElementById('bigmap').style.display='block';drawGlobe();
+}
+function matMul(A,B){var C=[];for(var i=0;i<3;i++){C[i]=[];for(var j=0;j<3;j++)C[i][j]=A[i][0]*B[0][j]+A[i][1]*B[1][j]+A[i][2]*B[2][j]}return C}
+function rotX(a){var c=Math.cos(a),s=Math.sin(a);return[[1,0,0],[0,c,-s],[0,s,c]]}
+function rotY(a){var c=Math.cos(a),s=Math.sin(a);return[[c,0,s],[0,1,0],[-s,0,c]]}
+var M=matMul(rotX(31.23*Math.PI/180),rotY(-121.47*Math.PI/180));
+var land=[[35,105,26,17],[48,90,30,12],[22,78,12,13],[5,20,17,20],[-12,134,13,9],[40,-100,24,14],[55,-110,22,10],[-12,-60,13,17],[50,15,15,9],[36,138,7,8],[60,60,26,10],[18,45,11,9]];
+function proj(lat,lng){var la=lat*Math.PI/180,lo=lng*Math.PI/180;
+  var v=[Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)];
+  var x=M[0][0]*v[0]+M[0][1]*v[1]+M[0][2]*v[2],y=M[1][0]*v[0]+M[1][1]*v[1]+M[1][2]*v[2],z=M[2][0]*v[0]+M[2][1]*v[1]+M[2][2]*v[2];
+  return{x:170+x*148,y:170-y*148,z:z};}
+function drawGlobe(){
+  var gx=document.getElementById('globe').getContext('2d');
+  var halo=gx.createRadialGradient(170,170,132,170,170,170);
+  halo.addColorStop(0,'rgba(200,230,255,0)');halo.addColorStop(.86,'rgba(200,230,255,.35)');halo.addColorStop(1,'rgba(200,230,255,0)');
+  gx.fillStyle=halo;gx.beginPath();gx.arc(170,170,170,0,7);gx.fill();
+  var ocean=gx.createRadialGradient(112,98,16,170,170,155);
+  ocean.addColorStop(0,'rgba(235,248,255,.88)');ocean.addColorStop(.45,'rgba(168,216,246,.72)');
+  ocean.addColorStop(.8,'rgba(106,178,232,.66)');ocean.addColorStop(1,'rgba(70,140,205,.78)');
+  gx.fillStyle=ocean;gx.beginPath();gx.arc(170,170,148,0,7);gx.fill();
+  gx.save();gx.beginPath();gx.arc(170,170,148,0,7);gx.clip();
+  land.forEach(function(L){for(var i=0;i<30;i++){
+    var la=L[0]+(Math.sin(i*12.9898)*.5)*L[3]*1.5,lo=L[1]+(Math.cos(i*78.233)*.5)*L[2]*1.5;
+    var p=proj(la,lo);if(p.z<0.04)continue;
+    var r=(8+((i*37)%10))*Math.sqrt(Math.max(p.z,0.08));
+    gx.fillStyle='rgba(126,205,150,'+(0.34+0.4*p.z)+')';
+    gx.beginPath();gx.arc(p.x,p.y,r,0,7);gx.fill();
+    gx.fillStyle='rgba(255,255,255,'+(0.16*p.z)+')';
+    gx.beginPath();gx.arc(p.x-r*0.3,p.y-r*0.35,r*0.55,0,7);gx.fill();
+  }});
+  gx.strokeStyle='rgba(255,255,255,.5)';gx.lineWidth=1;
+  for(var la2=-60;la2<=60;la2+=30){gx.beginPath();var st=false;
+    for(var lo2=-180;lo2<=180;lo2+=4){var p2=proj(la2,lo2);if(p2.z<0){st=false;continue}if(!st){gx.moveTo(p2.x,p2.y);st=true}else gx.lineTo(p2.x,p2.y)}gx.stroke();}
+  for(var lo3=-180;lo3<180;lo3+=30){gx.beginPath();var st2=false;
+    for(var la3=-85;la3<=85;la3+=4){var p3=proj(la3,lo3);if(p3.z<0){st2=false;continue}if(!st2){gx.moveTo(p3.x,p3.y);st2=true}else gx.lineTo(p3.x,p3.y)}gx.stroke();}
+  var frost=gx.createLinearGradient(40,30,300,320);
+  frost.addColorStop(0,'rgba(255,255,255,.5)');frost.addColorStop(.35,'rgba(255,255,255,.08)');
+  frost.addColorStop(.7,'rgba(255,255,255,.02)');frost.addColorStop(1,'rgba(120,170,220,.22)');
+  gx.fillStyle=frost;gx.fillRect(0,0,340,340);
+  var spec=gx.createRadialGradient(108,86,4,108,86,86);
+  spec.addColorStop(0,'rgba(255,255,255,.95)');spec.addColorStop(.35,'rgba(255,255,255,.38)');spec.addColorStop(1,'rgba(255,255,255,0)');
+  gx.fillStyle=spec;gx.beginPath();gx.ellipse(112,92,86,52,-0.6,0,7);gx.fill();
+  var rim=gx.createRadialGradient(170,170,118,170,170,150);
+  rim.addColorStop(0,'rgba(255,255,255,0)');rim.addColorStop(.9,'rgba(255,255,255,.12)');rim.addColorStop(1,'rgba(255,255,255,.75)');
+  gx.fillStyle=rim;gx.fillRect(0,0,340,340);gx.restore();
+  gx.strokeStyle='rgba(255,255,255,.95)';gx.lineWidth=2;
+  gx.beginPath();gx.arc(170,170,148,0,7);gx.stroke();
+  var pp=proj(31.229231,121.474909);
+  gx.fillStyle='rgba(0,0,0,.22)';gx.beginPath();gx.ellipse(pp.x,pp.y+3,7,3,0,0,7);gx.fill();
+  gx.fillStyle='#e8230f';gx.beginPath();gx.arc(pp.x,pp.y-13,10,0,7);gx.fill();
+  gx.beginPath();gx.moveTo(pp.x-7,pp.y-7);gx.lineTo(pp.x+7,pp.y-7);gx.lineTo(pp.x,pp.y+2);gx.closePath();gx.fill();
+  gx.fillStyle='#fff';gx.beginPath();gx.arc(pp.x,pp.y-13,4,0,7);gx.fill();
+}
+</script>
