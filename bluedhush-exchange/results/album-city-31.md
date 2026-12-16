@@ -1,6 +1,6 @@
 # 076ALBUMCITY31 — 悄悄看：对照原版实现（看会话不发已读直到主动发消息 + 看主页不留访问记录）
 
-- 代码仓：`TuTu10750/Ai-TuTu`，基线 EXP30（`d3d6114`），分支 `albumcity31` 最新 commit **`0acd2e7`**
+- 代码仓：`TuTu10750/Ai-TuTu`，基线 EXP30（`d3d6114`），分支 `albumcity31` → main 最新 **`6c36bd1`**（主体 `0acd2e7` + `6c36bd1` 日志文本 ASCII）
   - 新增 `BHSecret.h/.m`（悄悄看全部实现与探针）
   - `BHSettingsKeys.h` / `BHSettings.m`（两个 key、默认关）
   - `BHOverlay.m`（隐私与特权分组两个相邻开关 + 切换回调）
