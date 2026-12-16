@@ -1,13 +1,15 @@
-# BluedHush 无缝衔接交接（2026-12-16 18:01 刷新）
+# BluedHush 无缝衔接交接（2026-12-16 18:33 刷新）
 
 ## 当前状态
 - 白块 EXP12 已真机拍板定版，不得回归；不得重引入 contentInset/contentOffset。隐私相册解锁、角标、保存无水印、截图不黑屏、左右滑翻页、照片全屏、底栏三栏均已真机确认。同城现状 Arue 说影响不大先放着，不要动。
-- 虚拟定位：应用层三钩子设点生效；bar 居中不飘、只在身边页显示（EXP23 真机已确认，Arue 原话「文字正常了」）；开关/按钮可点；面板能打开。
-- EXP23 真机结论（Arue 2026-12-16 18:01 原话）：「只有一点点半透磨砂，其他效果都没有实现，文字正常了」
+- 虚拟定位：应用层三钩子设点生效；bar 居中不飘、只在身边页显示、文字正常；开关/按钮可点；主面板能打开、清透、水面动效已出现（EXP24）。
+- EXP24 真机结论（Arue 2026-12-16 18:21 原话）：「动效动态有了，但是其他面板比如海拔，收藏夹这些面板也要做成悬浮卡片才行，而且风格跟我们现在的液态动效不一样，还有掉落动效啥的没优化好，很多bug」
+- Arue 2026-12-16 18:33 已定版子卡悬浮玻璃卡形态（互动预览确认），本轮连掉落优化一起做。
 - 参考资料 TanTa `bluedhush-exchange/reference/`；原版 dylib、老师源码本体、含 uid 日志未推，也不要推。
 
 ## 铁律
 - 原版资料只作排错对照，不直接照抄；融进我们自己的插件结构、按运行时补丁机制重写。
+- 面板类任务书必须附参考照片+细节图，形态/材质/布局以照片为准，文字为辅；做完逐张对照自检。
 - 先抓齐问题再推；不乱推理乱猜，讲证据；installed=0 不许交付；新钩子首行入口日志；同一方法只装一套钩子；写 replacement 前核 type encoding。
 - bd_statusBar_H 共享 getter，绝不修改/替换/拦截。
 - 结果文件立即推 GitHub；三件套只叫 BluedHush.deb/.dylib/.plist 同名覆盖不带版本号。
@@ -15,56 +17,85 @@
 
 ---
 
-# EXP24 效果全实现（bar 文字/开关可点红线不回归）
+# EXP25 子卡悬浮玻璃卡 + 掉落动效优化（红线不回归）
 
-Tag：076ALBUMCITY24。基线 EXP23 真机包。本轮只攻效果：透明、折射反射、水面、呼出吸回、Q弹、搜索展开、确认对勾、触感。bar 与开关已真机正常，不许动坏。
+Tag：076ALBUMCITY25。基线 EXP24 真机包。本轮两件事：①坐标/海拔/历史/收藏/搜索五个子面板全改悬浮玻璃卡，与主面板同款液态风格；②呼出掉落/关闭吸回动效优化到定版参数。bar 文字、开关可点、清透、水面不许回归。
 
 ## §0 先看照片，再动手
-定版九图：TanTa `bluedhush-exchange/reference/exp20-panel/`（calm/ripple/entrance/detail-switch/detail-confirm/detail-top/detail-map-info/detail-edge/detail-bar，SVG 包裹内嵌原图 + exp20-panel.html）。形态/材质/布局/动效以照片与 html 为准。
-失败反例：`reference/exp21-fail/`、`exp22-fail/`、`exp23-fail/`，本轮新增 `reference/exp24-fail/exp24-fail-panel-milky.svg`：面板只有一点点半透磨砂、奶白发雾，背后列表几乎看不清，无折射边、无反射高光、无水。做完逐张对照自检，结果文件逐项对照（定版图 vs 实现 vs 失败差异是否消除）。
+1. 主面板定版九图：TanTa `bluedhush-exchange/reference/exp20-panel/`（calm/ripple/entrance/detail-switch/detail-confirm/detail-top/detail-map-info/detail-edge/detail-bar，SVG 包裹内嵌原图 + exp20-panel.html）。
+2. 子卡定版图（本轮新增）：`reference/exp25-subcard/`，共 8 张 SVG 包裹内嵌原图 + exp25-subcard.html：
+   - `exp25-subcard-main.svg` 主面板（子卡关闭时形态）
+   - `exp25-subcard-coord.svg` 坐标子卡（纬度/经度玻璃输入框 + 取消/确认玻璃按钮，主面板退后变暗缩放）
+   - `exp25-subcard-alt.svg` 海拔子卡
+   - `exp25-subcard-hist.svg` 历史子卡（玻璃胶囊列表项 + 清除/返回）
+   - `exp25-subcard-fav.svg` 收藏子卡（备注名在前、地址坐标在后、长按备注）
+   - `exp25-subcard-search.svg` 搜索子卡（搜索框 + 结果胶囊项）
+   - `exp25-subcard-detail.svg` 细节放大（列表胶囊/按钮/边缘色散高光）
+   - `exp25-subcard-keyboard.svg` 键盘弹出时子卡上移不被遮
+3. 失败反例（本轮新增）：`reference/exp25-fail/` 4 张真机截图 SVG 包裹：
+   - `exp25-fail-favorites-fullscreen.svg` 收藏夹全屏白页
+   - `exp25-fail-history-fullscreen.svg` 已保存的位置全屏白页
+   - `exp25-fail-altitude-alert.svg` 手动输入海拔系统弹窗+键盘遮挡
+   - `exp25-fail-coord-alert.svg` 手动输入位置系统弹窗+键盘遮挡
+   另有旧反例 `reference/exp21-fail/`、`exp22-fail/`、`exp23-fail/`、`exp24-fail/`。
+做完逐张对照自检，结果文件逐项对照（定版图 vs 实现 vs 失败差异是否消除），不许只写「一致」。
 
-## §1 EXP23 真机日志证据（BHOverlay-40c86961.log，17:59–18:00）
-### 已修好（红线）
-- bar：show reason=top-is-nearby(tab0) topVC=BDNearbyBViewController；hide reason=top-is-other(tab1) topVC=BDSessionPageController、(tab0) BDHomeViewController；回身边恢复 show。frame 恒 ({131},{70},{178},{34}) center=220，无 reset。文字正常，Arue 已确认。
-- 面板能打开：三次 present ok=1 topVC=BDNearbyBViewController；hit seg0/1/2、close、locSwitch×2、confirm 齐，开关可点。
-### 效果全没实现，根因两条
-1. **reduceMotion=1 把效果全门控掉了**：judge compat=1 sdk=26 reduceTransparency=0 reduceMotion=1；每次 entrance reduceMotion=1。全程 water frames / drop at switch / tap ripple / water stop / exit / suck / searchOpen / haptic **全部 0 行**——拨了两次 locSwitch、点了 confirm，没有一滴水、没有对勾、没有吸回。Arue 真机开着减弱动态效果，这是他的常态环境，效果必须在这个环境下照样实现。前几轮任务书写的「reduceMotion=1 降级属预期」作废——那是把没实现说成预期，Arue 已明确判不合格。
-2. **材质奶白发雾**：glass route=fallback mode=blur-ultrathin-11 tint=0.06。ultraThinMaterial 本身就是奶白磨砂，tint 再低也透不出去；截图背后列表头像只剩色块轮廓。定版 calm 图是真透明：背后文字头像清晰可辨，靠边缘折射+高光勾形。blur 路线达不到，必须换。
-### 结果文件声称 vs 真机
-- results/album-city-23.md §5 声称水面 heightfield+8 颗清水珠+帧数日志 ✅、呼出 playEnter ✅、色散边保留 ✅。真机相关日志 0 行、画面无水无边——声称的是代码存在，不是真机跑出来。reduceMotion 门控在结果文件里被写成预期降级，未当问题报。
-- 声称面板半透明背后可见：真机只有一点点半透，Arue 判差太多。
+## §1 EXP24 真机证据（日志 BHOverlay-3d8cf842.log 18:18–18:20 + 视频 17.75s 逐帧 + 截图 4 张）
+### 已成立（红线）
+- bar：show reason=top-is-nearby(tab0) topVC=BDNearbyBViewController，frame 恒 ({131},{70},{178},{34}) center=220，无 reset、无飘移。
+- 主面板：四次 present ok=1；glass route=fallback clear-tint-0.05 alpha=0.05；card 332×410 dimAlpha=0；hit seg0–3/search/close/locSwitch/fav/map 齐，开关可点。
+- 水面：tap ripple、drop at switch×4（haptic=light）、water frames 持续推进、water stop (calm) 有行——动效动态确实有了。
+### Bug 清单（逐项定性）
+1. **子面板风格断层**：坐标/海拔是系统 UIAlertController 弹窗（截图），历史/收藏是全屏白页 UITableView（截图），与主面板液态玻璃完全两套风格。Arue 原话点名。日志侧：seg=0–3 只有 seg 行，没有任何子卡 present/形态日志。
+2. **呼出没有掉落**：视频逐帧（10fps 抽帧）显示面板在约 0.1s 内以接近定版尺寸整卡淡入，内容（地图/开关/确认）分段蹦出；没有灵动岛小胶囊、没有由小到大生长、没有落地回弹。日志 entrance 只有 start/drop-from-island 两行，无阶段/时长/尺寸日志，spec sweep 在呼出后约 1.5–2s 才 done，高光扫与落定脱节。
+3. **关闭不是吸回**：视频逐帧显示面板向左上滑走并留残影消失，不是缩小吸回灵动岛。日志 exit suck-to-island done 与画面不符——声称的是意图，不是实际动画。
+4. **转场重影**：进/出历史、收藏全屏页时与主面板交叉淡化，画面双重曝光（视频约 9.5s、11.5s 帧）。
+5. **键盘遮挡**：坐标/海拔/搜索输入时键盘弹出，确认按钮与面板下半被键盘盖住，卡片不上移（截图+视频约 5s、6.5s、14s 帧）；日志无 keyboard 相关行。
+6. **水面停不下来**：water frames 一路涨到 4836 才 stop，关闭面板后仍继续跑约 10s（18:19:56 exit 后 18:20:06 才 water stop frames=1193）；平静衰减太慢、关面板不停模拟，费电且拖帧。日志里还有旧文案「reduceMotion=1 (若=1 水面/动效降级属预期)」残留——EXP24 已作废该口径，删掉。
+7. **确认对勾未验证**：本轮日志 confirm 0 行（Arue 未点确认），确认水波+对勾+吸回链路仍无真机证据，本轮日志必须能对账。
 
-## §2 修法（一轮抓齐，参数写死）
-### 2.1 更透：fallback 弃 blur，改清透层
-- compat=1 的 fallback 不再用任何 UIVisualEffectView blur（ultraThin/thin/regular 全弃）。card 本体 backgroundColor = white alpha 0.05（上限 0.08），dimAlpha=0，周围全透明。
-- 判定标准（真机截图）：面板背后列表的头像、昵称文字清晰可辨（对照 calm 图），不是色块轮廓。达不到 = 失败。
-- 真玻璃路线（compat 不存在时）保留 Clear style=1；本机 compat=1 走清透层，不要再试玻璃。
-### 2.2 边缘折射/色散/反射高光：自绘层
-- card 边缘加自绘层（CALayer/CAGradientLayer，userInteractionEnabled=NO，不拦截触摸）：内描边高光（上/左亮、下/右淡）、红/蓝两条 1–2pt 色散 fringe 沿圆角 38 内侧、左上到右下对角反射渐变（白 alpha 0.18→0→0.10）。
-- 呼出落定后反射高光扫过一次（渐变层位置动画，约 0.9s），日志 `v24 spec sweep done`。
-### 2.3 水面真可见
-- 水面/落滴/波纹**不许被 reduceMotion 门控**（本插件自有动效，Arue 环境常开减弱动态，效果照做；最多缩短时长，不许关）。
-- 开关拨动：清水珠（无蓝，白高光+淡灰影）从旋钮上方落下砸波、溅滴落回再砸小波；点面板/滑动起波；平时平静，衰减后停模拟。heightfield 高光+灰影双通道，水滴本体必须绘制（不只画波纹）。
-- 日志：每次 `v24 drop at switch x= y=`、`v24 water frames=<n> maxA=<值> drops=<n>`（frames 必须 >0）、平静 `v24 water stop (calm) frames=<n>`。frames=0 或无 drop 行 = 没实现。
-### 2.4 呼出掉落/关闭吸回/Q弹（不被 reduceMotion 门控）
-- 呼出：灵动岛小胶囊掉落由小到大、落地反弹一次固定、结束尺寸精确 transform 归 identity 不拉长、高光扫过。日志 `v24 entrance drop-from-island done`。
-- 关闭/确认：面板吸回灵动岛。日志 `v24 exit suck-to-island done`。
-- Q弹不乱晃：落地纵向呼吸回弹两次衰减，无随机摆动。拖拽倾斜回弹保留。
-### 2.5 搜索展开/确认对勾/触感
-- 搜索图标点开玻璃形变展开成搜索框（不跳页），日志 `v24 searchOpen=1`；收起 `searchOpen=0`。
-- 确认按下：水面起波、文字变对勾、吸回岛，日志 `v24 confirm check`。
-- 触感：落滴/开关/确认各一下震动轻重不同（UIImpactFeedbackGenerator），日志 `v24 haptic <kind>`。
-- 选址图钉弧线跳+双圈涟漪+坐标滚动、收藏夹长按备注、功能不丢（收藏/关闭/手动坐标海拔/历史/收藏夹/长按选址/位置海拔模拟/确认存历史/弹窗原版文案）照旧。
-### 2.6 回归红线
+## §2 子卡悬浮玻璃卡（形态以 exp25-subcard 图为准）
+### 2.1 通用形态（五子卡一致）
+- 子卡从主面板上方浮起：宽 332、圆角 38、清透层 white alpha 0.05（上限 0.08）、自绘折射边/色散 fringe/反射高光与主面板同一套绘制；周围全透明、无黑幕、无全屏白页、无系统弹窗。
+- 主面板退后：scale 0.955、alpha 0.38、降饱和，0.45s 缓动；子卡入场 translateY 26→0 + scale 0.92→1，弹簧曲线（damping 约 0.72），不拉伸、终态 transform 归 identity。
+- 关子卡（✕/返回/取消/确认完成）逆动画回主面板，主面板恢复 scale 1/alpha 1；同一时刻只开一张子卡，切换子卡先关旧再开新，不叠卡、不重影。
+- 标题左、✕ 玻璃圆钮右；输入框玻璃胶囊（alpha 约 0.35 底+内高光）；列表项玻璃胶囊（备注/地址主行+坐标副行+右侧「使用/选择」）；清除/返回/取消/确认玻璃胶囊按钮（确认蓝字、次要灰字）。点按起水波（复用水面），触感轻震。
+- 键盘弹出：子卡整体上移至键盘上方完整可见（底边距键盘顶 ≥12pt），收键盘回原位，动画与键盘同曲线同时长；日志打 keyboard shift 值。
+### 2.2 各子卡功能（功能不丢）
+- 坐标：纬度/经度两输入框预填当前值，确认校验范围后落点+逆地理更新主面板信息，取消不改。
+- 海拔：海拔输入框（米），确认更新海拔模拟值与主面板信息行。
+- 历史：已保存位置列表，点项使用（落点回主面板），清除清空历史（保留原版文案/确认逻辑），空列表显示空态文案不白屏。
+- 收藏：坐标收藏夹列表，备注名优先显示、地址+坐标副行；长按备注名称可新增/编辑、持久化、列表即时刷新；点项使用；清除清空收藏。
+- 搜索：搜索框输入出结果胶囊项，点项落点回主面板；无结果空态；不跳页。
+- 原版弹窗文案（位置已更新/虚拟定位已关闭等）与确认存历史、位置/海拔模拟开关语义照旧。
+
+## §3 掉落/吸回动效优化（参数写死，reduceMotion 不门控）
+### 3.1 呼出（总时长约 0.85s，一条连续动画，不许分段蹦内容）
+1. 起点：灵动岛位置小胶囊（约 112×30，圆角全圆），alpha 1。
+2. 掉落+生长（0–0.45s）：中心从灵动岛移到定版中心（card 332×410、圆角 38 的定版位置），尺寸同步生长；内容随卡一起缩放淡入（alpha 0→1 在前 60% 完成），地图/开关/确认不许后蹦。
+3. 落地 Q 弹（0.45–0.85s）：纵向 scaleY 1.03→0.985→1.008→1 两次衰减回弹，scaleX 反相小幅（0.99→1.006→1），不乱晃、无横向漂移；终态 transform=identity、frame 精确等于定版值，不拉长不变形。
+4. 高光扫：落定瞬间（约 0.5s 起）反射高光扫过一次，0.6s 完成，与回弹重叠进行，不许拖到 1.5s 后。
+5. 日志：`v25 entrance start`、`v25 entrance landed dur=<ms> frame=<定版frame>`、`v25 spec sweep done`（sweep done 距 start ≤1.2s）。
+### 3.2 关闭/确认吸回（约 0.45s）
+- 卡片缩小并移向灵动岛、圆角收成胶囊、alpha 后段淡出；不许左滑、不许只淡出、不留残影；动画结束才 dismiss。
+- 确认：先水波+文字变对勾（约 0.35s），再吸回。
+- 日志：`v25 exit suck-to-island done dur=<ms>`、`v25 confirm check`。
+### 3.3 水面收尾
+- 平静判定收紧：maxA 低于阈值连续约 0.5s 即停；关面板/关子卡立即停模拟并清画布；日志 `v25 water stop (calm) frames=<n>`，关面板后 1s 内必须有 stop 行。
+- 删掉「降级属预期」旧日志文案；reduceMotion 值照打，效果照做。
+
+## §4 回归红线
 - bar：只身边页显示、居中不飘、深色可读，判定逻辑不许改。
-- 开关/按钮全可点，hit 日志齐；水面/自绘层不拦截触摸。
-- card 332×410、圆角 38、dimAlpha=0、钩子 installed=1。
+- 开关/按钮全可点，hit 日志齐；水面/自绘层/子卡遮罩不拦截主面板外触摸（点空白收起逻辑照旧）。
+- 主面板 card 332×410、圆角 38、dimAlpha=0、清透 alpha≤0.08；钩子 installed=1。
+- 长按地图选址、图钉、收藏星、位置/海拔模拟、确认存历史、bar 长按开面板照旧。
 
-## §3 日志与验收
-v24 日志至少含：judge、glass route 实值（fallback 应为 clear-tint 并打 alpha 值）、card built、panel present ok、entrance drop-from-island done、spec sweep done、drop at switch、water frames>0、water stop (calm)、exit suck-to-island done、searchOpen、confirm check、haptic、bar show/hide reason+topVC、hit 各控件。reduceMotion 值照打，但不许出现「降级属预期」式跳过——效果行缺一行就是没实现。
-真机清单：长按 bar 面板从灵动岛掉落展开反弹高光扫 → 静置水面平静、背后列表清晰 → 点/滑面板起波 → 拨两开关落滴溅滴 → 搜索图标展开收起 → 点地图选址 → 确认对勾吸回 → 再开关闭吸回 → 进别人主页 bar 隐藏回身边恢复。结果文件逐项对照九图+exp24-fail 图，写明每项日志证据行。
+## §5 日志与验收
+v25 日志至少含：judge、glass route 实值、panel present ok、entrance start/landed dur+frame、spec sweep done、exit suck-to-island done dur、confirm check、subcard open/close（kind=coord/alt/hist/fav/search）、keyboard shift、drop at switch、water frames>0、water stop (calm)、bar show/hide reason+topVC、hit 各控件。缺一行按没实现报，不许用「代码存在」充数。
+真机清单：长按 bar 看小胶囊掉落生长回弹高光扫（内容不蹦）→ 依次开坐标/海拔/历史/收藏/搜索子卡（悬浮玻璃、主面板退后、关回主面板）→ 键盘弹出子卡上移 → 收藏长按备注 → 拨开关落滴 → 确认对勾吸回 → 再开关闭吸回（不左滑无残影）→ 进别人主页 bar 隐藏回身边恢复。
+结果文件逐项对照 §0 全部照片（九图+子卡 8 图+失败 4 图），写明每项日志证据行与动画时长实测值。
 
-## §4 编译与交付
+## §6 编译与交付
 - 编译前查 Altare 控制台现地址（旧 sg-sgp04 失效；2026-12-16 实查 sg-sgp08:32641，再核）。
 - 沙盒清理：编译前清 .theos/旧产物/临时/旧日志，低于 18GiB 配额 80%，报清理前后数字（配额口径）；超 85% 先清。
-- Tag 076ALBUMCITY24 进 dylib strings，旧 tag 不残留。三件套同名覆盖推 TanTa builds/；结果 results/album-city-24.md 立即推，写明推送 commit、清理数字、照片对照、每项效果的日志证据。installed=0 不许交付。
+- Tag 076ALBUMCITY25 进 dylib strings，旧 tag 不残留。三件套同名覆盖推 TanTa builds/；结果 results/album-city-25.md 立即推，写明推送 commit、清理数字、照片对照、每项日志证据。installed=0 不许交付。
