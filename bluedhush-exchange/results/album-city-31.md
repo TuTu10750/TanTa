@@ -13,6 +13,11 @@
   - `BluedHush.dylib` 671,424 B，sha256 `76df5eb9220fe01ad208e85c1d71c1f579c45210387093e422508483563a4699`（Mach-O arm64）
   - `BluedHush.plist` 76 B，sha256 `8c97ffce1adcec7c29106f5b4bcea8bbb633a6202b4eb52bef54217f727dd1b5`
 - Tag 核对：`076ALBUMCITY31` = **3**（`secret install`、`panel install`、`bar installed`），`076ALBUMCITY30` = **0**。
+- 推送 commit（TanTa main）：
+  - builds/BluedHush.deb `f8edb5f37bd4a987d37ab9bf45562301a0c91846`
+  - builds/BluedHush.dylib `fed39602ee8200046fb7e00c1b3424322d88366a`
+  - builds/BluedHush.plist `c8baced07c16065831116960c15c2f3854da01b5`
+  - results/album-city-31.md 首次 `55b72ec9f59f3353d8d3b7b2c8a455a355ed1af7`（本行回填提交在其后，均为 main 同名覆盖）
 - 沙盒清理（18 GiB 配额口径）：清理前 `/root` **5152 MB ≈ 27.9%** → `make clean` + 删旧 deb 后 **5144 MB ≈ 27.9%**（腾 8 MB；`.theos` 0 项、`rootless` 0 项），远低于 80%。
 
 ---
