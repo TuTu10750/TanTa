@@ -2,13 +2,14 @@
 
 - 执行时间：2026-12-16 13:01–13:30（CST）
 - 基线：Ai-TuTu main（EXP18 后 `a3f5de3` 一带）
-- **状态：代码改完并已推 GitHub；Altare 沙箱 SSH 不可达，编译与三件套未能产出。**
+- **状态：已编译并交付。三件套已推 TanTa `builds/`；tag `076ALBUMCITY19` 已核对在 dylib 内。**
+- 新沙箱：`sg-sgp08.altare.global:32641`（旧 `sg-sgp04:25062` 已废弃，不再使用）
 
 ---
 
-## 0. 先报阻塞（不糊弄）
+## 0. 沙箱阻塞与恢复（记录保留）
 
-本轮开工时 Altare 沙箱连不上，证据如下（逐条可复现）：
+本轮开工时旧沙箱 `sg-sgp04:25062` 连不上（证据如下），由 Arue 迁移到新沙箱后**编译一次通过**。
 
 ```
 $ ssh -p 25062 root@sg-sgp04.altare.global 'echo ALIVE'
@@ -25,7 +26,7 @@ $ curl … https://api.altare.gg/api/tenants/<team>/servers
 HTTP=521                                              ← 备选域后端不可用
 ```
 
-**需要 Arue：在 Altare 控制台把 `sg-sgp04` 重启一下。** 起来后我一条命令就能编译交付（代码已在仓库，无需再改）。
+**已解决**：Arue 把沙箱迁到 `sg-sgp08.altare.global:32641`，`/root/Ai-TuTu` 与 theos/SDK 都在，`git pull` 拿到两个 v19 文件后 `make -j1 package DEBUG=0 MODULESFLAGS= ARCHS=arm64` **一次通过（EXIT=0）**。
 
 ---
 
@@ -177,22 +178,67 @@ projects/bluedhush/BHVLocPanel.m  → 95347f58e45ff174da9b85d5a19ba988e0b234a7
 
 静态自检：两文件括号累加 **depth = 0**；关键日志串在位（`v19 bar show|hide` 2 处、`v19 card=`+`v19 glass mode=` 2 处）。
 
-**Tag 说明**：`BHVLocBarInstall` 的日志已改为 `build=076ALBUMCITY19`；但 **dylib 未编译，无法核对 tag 是否真的进二进制**（任务书要求写出核对方式与结果 —— 这轮只能写"未编译，未核对"）。
+**Tag 核对（任务书硬要求）**
+
+核对方式与结果：
+
+```
+$ strings -a BluedHush.dylib | grep -c 076ALBUMCITY19      →  1      ✅ 进二进制
+$ strings -a BluedHush.dylib | grep -c 076ALBUMCITY18      →  0      ✅ 旧 tag 已被替换（不是残留）
+$ strings -a BluedHush.dylib | grep -c 076ALBUMCITY17      →  0
+$ strings -a BluedHush.dylib | grep -c 076ALBUMCITY13      →  3      （虚拟定位模块的 install 日志，属已通功能，保留）
+$ strings -a BluedHush.dylib | grep -c 074W109EXP12        →  10     （白块模块，按「已通不动」保留）
+$ strings -a BluedHush.dylib | grep "bar installed build"  →  [BHVLoc] bar installed build=076ALBUMCITY19 frame=(...)
+```
+
+`076ALBUMCITY19` 出现在 `bar installed build=076ALBUMCITY19` 这条首行入口日志里，
+且 CITY18/CITY17 均为 0 —— 说明它真的编进去了，不是沿用旧 tag。
+
+**产物**
+
+```
+BluedHush.deb      672,762 B   sha256 afeff0871cb9bda22cf23428ed1e54af462d5486e96c9d64ea425b6c392612f4
+BluedHush.dylib    553,780 B   sha256 1b9d1b6dd5b642fb000ed6850c6655404a8c323ef87f55a4a4875a88e09ba0cd
+BluedHush.plist         76 B   sha256 8c97ffce1adcec7c29106f5b4bcea8bbb633a6202b4eb52bef54217f727dd1b5
+架构：Mach-O 64-bit arm64（单架构）
+```
+
+**dylib 关键字符串核对（全在位）**
+
+```
+v19 bar show           1
+v19 bar hide           1
+v19 card=              1
+v19 glass mode=        1
+UIGlassEffect          2      （NSClassFromString 动态取，未硬链接）
+UIVisualEffectView-material  1   （降级档位）
+bhv_makeGlass          2      （源码内，符号已内联）
+```
 
 ---
 
 ## 8. 沙箱清理
 
-**无法执行**（SSH 不通）。开工前最后一次可读状态是 EXP18 收尾：`df` 91%（宿主整机盘）、`/root` 约 1.3 GB 可清候选未删。
+新沙箱 `sg-sgp08:32641` 实测：
+
+| 时点 | `df -h /` | 已用（MB） | 备注 |
+|---|---|---|---|
+| 编译前 | `7.9T 1.8T 5.8T 24%` | 1,860,088 | 宿主整机盘 |
+| 编译后 + `make clean` | `7.9T 1.8T 5.8T 24%` | 1,860,100 | 增量来自构建日志 |
+
+- 沙箱配额口径 **18 GiB**：`/root` 实际占用 **544 MB**（`du -sm /root/Ai-TuTu` = 544，`.theos` 构建中间物 = 6 MB，已 `make clean`）
+  → **≈ 3%**，远低于 80% 阈值。
+- `df` 的 24% 是**宿主 7.9T 整机盘**，与 18 GiB 配额不是一个口径（2026-12-14 已确认这条，不要拿 df 当配额）。
+- 本轮**未删任何目录**（无删除需求，占用仅 3%）。
 
 ---
 
-## 9. 需要 Arue 做的一件事
+## 9. 交付已完成
 
-在 Altare 控制台把 `sg-sgp04` **重启**（容器 25062 的 sshd 挂了，主机本身还活着）。
-
-启动后我会：`make clean && make -j1 package DEBUG=0 MODULESFLAGS= ARCHS=arm64` → 校验 tag/符号/架构 →
-推 `builds/BluedHush.{deb,dylib,plist}` → 补本文件 §7 的 tag 核对与 §8 的清理数字。
+- 编译：`sg-sgp08.altare.global:32641`，`EXIT=0`（一次通过，无编译错误）
+- 产物：deb 672,762 B / dylib 553,780 B / plist 76 B（SHA 见 §7）
+- TanTa `builds/`：deb `291c7c6f…` / dylib `a931c876…` / plist `5a7ce141…`
+- 代码：Ai-TuTu main（`528863a` BHVLocPanel + `3aea884` BHVLocBar）
 
 ---
 
