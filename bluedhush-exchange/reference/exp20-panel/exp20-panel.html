@@ -1,0 +1,129 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;font-family:'Noto Sans CJK SC',sans-serif}
+body{margin:0;background:#e8e8ec;display:flex;justify-content:center;padding:20px}
+.phone{position:relative;width:380px;height:640px;border-radius:36px;overflow:hidden;background:#fff;color:#111;box-shadow:0 12px 32px rgba(0,0,0,.18);flex:none}
+.status{display:flex;justify-content:space-between;padding:12px 20px 4px;font-size:13px;font-weight:600;position:relative;z-index:70}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:112px;height:30px;border-radius:999px;background:#000;z-index:71}
+.head{display:flex;justify-content:space-between;align-items:center;padding:22px 16px 6px}.head b{font-size:26px}.icons{color:#999;letter-spacing:8px}
+.bar{position:absolute;top:80px;left:50%;transform:translateX(-50%);width:178px;text-align:center;z-index:30}
+.bar .l1{font-size:12px;color:#333}.bar .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:5px}.bar .l2{font-size:11px;color:#666}
+.tabs{padding:2px 16px;color:#888;font-size:14px}.tabs span{background:#eee;border-radius:14px;padding:3px 12px;color:#111;margin-left:8px}
+.row{display:flex;gap:10px;padding:10px 16px;border-bottom:1px solid #f3f3f3}
+.av{width:46px;height:46px;border-radius:50%;flex:none}.row b{font-size:15px}.row small{display:block;color:#999;margin-top:3px}
+.dist{margin-left:auto;color:#aaa;font-size:11px;text-align:right}
+.show .row,.show .head,.show .tabs{filter:blur(2.5px) saturate(.85)}
+.ball{position:absolute;width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid #111;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;z-index:40}
+#menu{right:14px;top:330px}
+.stage{position:absolute;inset:0;z-index:60;opacity:0}
+.show .stage{opacity:1}
+.shadow{position:absolute;left:60px;right:60px;top:492px;height:30px;border-radius:50%;background:radial-gradient(ellipse,rgba(15,30,70,.42),transparent 70%);filter:blur(10px);opacity:0}
+.win{position:absolute;left:50%;top:112px;width:332px;margin-left:-166px;border-radius:38px;padding:16px;background:rgba(255,255,255,.05);backdrop-filter:blur(3px) saturate(2) brightness(1.1);box-shadow:0 54px 90px rgba(15,30,70,.42),0 14px 30px rgba(15,30,70,.22),inset 0 2.5px 2.5px rgba(255,255,255,1),inset 0 -2.5px 2.5px rgba(255,255,255,.55),inset 2.5px 0 2.5px rgba(255,255,255,.6),inset -2.5px 0 2.5px rgba(255,255,255,.6);opacity:0;overflow:hidden}
+#water{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.inner{opacity:0;position:relative;z-index:2}
+.refract{position:absolute;inset:-34px;pointer-events:none;transform:scale(1.13);filter:blur(.6px) saturate(1.85);-webkit-mask-image:radial-gradient(ellipse 66% 60% at 50% 50%,transparent 50%,#000 82%);mask-image:radial-gradient(ellipse 66% 60% at 50% 50%,transparent 50%,#000 82%)}
+.refract .row{filter:none}
+.fringe{position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 2px rgba(255,110,110,.42),inset 0 0 0 4px rgba(110,190,255,.32),inset 0 22px 30px -20px rgba(255,255,255,1),inset 0 -24px 32px -22px rgba(150,195,255,.75),inset 20px 0 28px -20px rgba(255,255,255,.85),inset -20px 0 28px -20px rgba(255,255,255,.85)}
+.spec{position:absolute;inset:-40%;pointer-events:none;background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.7) 48%,rgba(255,255,255,.16) 54%,transparent 66%);transform:translateX(-58%);mix-blend-mode:screen;z-index:6}
+.pt{display:flex;align-items:center;gap:8px}.pt b{font-size:17px;text-shadow:0 1px 5px rgba(255,255,255,.95);margin-right:auto}
+.icbtn{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.2);backdrop-filter:blur(5px) saturate(1.9);display:flex;align-items:center;justify-content:center;color:#222;font-size:15px;box-shadow:inset 0 1.5px 1.5px rgba(255,255,255,.98),0 8px 18px rgba(15,30,70,.22)}
+.seg{position:relative;display:flex;background:rgba(255,255,255,.12);backdrop-filter:blur(5px) saturate(1.9);border-radius:999px;padding:4px;margin-top:12px;box-shadow:inset 0 1.5px 1.5px rgba(255,255,255,.95)}
+.ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(25% - 8px);border-radius:999px;background:rgba(255,255,255,.5);box-shadow:inset 0 1.5px 1.5px #fff,0 8px 20px rgba(15,30,70,.22)}
+.seg button{flex:1;border:0;background:transparent;color:#222;font-size:12px;font-weight:600;padding:7px 0;position:relative;z-index:1;text-shadow:0 1px 4px rgba(255,255,255,.9)}
+.map{position:relative;height:140px;border-radius:26px;margin:12px 0 0;overflow:hidden;background:linear-gradient(160deg,#dff3d8,#eef7e6 45%,#cfe8f7 46%,#dff1fb);box-shadow:0 16px 34px rgba(15,30,70,.26),inset 0 0 0 1px rgba(255,255,255,.9)}
+.map:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(35deg,transparent 0 32px,rgba(255,255,255,.85) 32px 36px),repeating-linear-gradient(-55deg,transparent 0 42px,rgba(255,255,255,.7) 42px 45px)}
+.pinwrap{position:absolute;left:53%;top:48%;width:0;height:0;z-index:3}
+.pin{position:absolute;left:-11px;top:-26px;width:22px;height:22px;border-radius:50% 50% 50% 0;background:linear-gradient(135deg,#ff5a4e,#d90f06);transform:rotate(-45deg);box-shadow:0 10px 16px rgba(0,0,0,.32),inset 0 1.5px 1.5px rgba(255,255,255,.8)}
+.pin:after{content:'';position:absolute;left:6px;top:6px;width:8px;height:8px;border-radius:50%;background:#fff}
+.pindot{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #d90f06}
+.info{display:flex;justify-content:space-between;align-items:center;padding:11px 2px 0;gap:8px}
+.info b{font-size:13px;text-shadow:0 1px 5px rgba(255,255,255,.95)}
+.info small{display:block;color:#444;margin-top:2px;font-size:10.5px}
+.fav{border:0;background:rgba(255,255,255,.22);backdrop-filter:blur(5px) saturate(1.9);color:#1677ff;border-radius:50%;width:34px;height:34px;font-size:15px;flex:none;box-shadow:inset 0 1.5px 1.5px rgba(255,255,255,.98),0 10px 22px rgba(15,30,70,.18)}
+.swrow{display:flex;gap:18px;margin-top:16px;padding:0 4px}
+.sw{flex:1;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:#1c2b3a;text-shadow:0 1px 4px rgba(255,255,255,.9)}
+.tgl{width:54px;height:32px;border-radius:999px;position:relative;flex:none;background:rgba(255,255,255,.14);backdrop-filter:blur(5px) saturate(2) brightness(1.08);box-shadow:inset 0 1.5px 1.5px rgba(255,255,255,.95),inset 0 -1.5px 2px rgba(255,255,255,.4),inset 0 0 0 1.5px rgba(22,119,255,.4),inset 0 0 0 2.5px rgba(255,150,150,.18),0 8px 18px rgba(15,30,70,.16)}
+.tgl:before{content:'';position:absolute;inset:0;border-radius:999px;background:linear-gradient(115deg,rgba(255,255,255,.55),transparent 42%,transparent 70%,rgba(255,255,255,.3));mix-blend-mode:screen}
+.knob{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff,rgba(170,215,255,.85) 42%,rgba(22,119,255,.75) 78%);box-shadow:inset 0 1.5px 2px #fff,inset 0 -2px 3px rgba(0,70,180,.5),0 7px 15px rgba(22,119,255,.42);z-index:2}
+.knob:after{content:'';position:absolute;left:5px;top:4px;width:9px;height:6px;border-radius:50%;background:rgba(255,255,255,.95);transform:rotate(-24deg);filter:blur(.4px)}
+.tgl.off{box-shadow:inset 0 1.5px 1.5px rgba(255,255,255,.95),inset 0 -1.5px 2px rgba(255,255,255,.4),inset 0 0 0 1.5px rgba(90,110,130,.35),0 8px 18px rgba(15,30,70,.12)}
+.tgl.off .knob{right:25px;background:radial-gradient(circle at 32% 26%,#fff,rgba(255,255,255,.6) 45%,rgba(200,208,218,.55) 80%);box-shadow:inset 0 1.5px 2px #fff,inset 0 -2px 3px rgba(90,100,115,.4),0 7px 15px rgba(15,30,70,.24)}
+.confirm{position:relative;width:100%;border:0;overflow:hidden;background:rgba(255,255,255,.16);backdrop-filter:blur(7px) saturate(2.1) brightness(1.08);color:#1677ff;font-size:16px;font-weight:800;letter-spacing:3px;padding:15px;border-radius:999px;margin-top:16px;text-shadow:0 1px 5px rgba(255,255,255,.9);box-shadow:inset 0 2px 2px rgba(255,255,255,.98),inset 0 -2px 3px rgba(22,119,255,.28),inset 0 0 0 1.5px rgba(22,119,255,.5),inset 0 0 0 2.5px rgba(255,150,150,.22),0 18px 38px rgba(15,30,70,.2)}
+.confirm:before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.65),transparent 40%,transparent 68%,rgba(255,255,255,.4));mix-blend-mode:screen}
+.confirm .cspec{position:absolute;inset:-60% -20%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%);transform:translateX(-20%);mix-blend-mode:screen}
+.grabbar{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:130px;height:7px;border-radius:99px;background:rgba(255,255,255,.85);box-shadow:0 16px 30px rgba(15,30,70,.45);opacity:0}
+.show .grabbar{opacity:1}
+</style></head><body>
+<div class="phone" id="phone">
+<div class="island" id="island"></div>
+<div class="status"><span>14:42</span><span>5G ▰▰▰</span></div>
+<div class="head"><b>交友</b><span class="icons">◎ ☰</span></div>
+<div class="bar" id="bar"><div class="l1"><span class="dot"></span>虚拟定位开</div><div class="l2">上海市 黄浦区 人民大道</div></div>
+<div class="tabs">距离<span>在线</span></div>
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#f6c,#fc6)"></div><div><b>细水长流</b><small>18 / 175CM / 54KG · 双子座</small></div><div class="dist">12.01km<br>2分钟前</div></div>
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#69c,#9cf)"></div><div><b>iGzkukg</b><small>27 / 180CM / 67KG · 天秤座</small></div><div class="dist">保密<br>刚刚</div></div>
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#6c9,#cf9)"></div><div><b>chen</b><small>21 / 173CM / 61KG · 匀称</small></div><div class="dist">4.43km<br>刚刚</div></div>
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#c96,#fc9)"></div><div><b>布布</b><small>20 / 173CM / 45KG · 白羊座</small></div><div class="dist">1.48km<br>5分钟前</div></div>
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#96c,#c9f)"></div><div><b>Kouuuu</b><small>18 / 165CM / 45KG · 金牛座</small></div><div class="dist">7.25km<br>刚刚</div></div>
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#fc6,#f96)"></div><div><b>MuscleWave</b><small>27 / 181CM / 81KG · 巨蟹座</small></div><div class="dist">0.28km<br>刚刚</div></div>
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#9cf,#6c9)"></div><div><b>阿哲</b><small>24 / 178CM / 70KG · 狮子座</small></div><div class="dist">2.10km<br>3分钟前</div></div>
+<div class="ball" id="menu">菜单</div>
+<div class="stage"><div class="shadow" id="shadow"></div>
+<div class="win" id="win">
+<div class="refract">
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#69c,#9cf)"></div><div><b>iGzkukg</b><small>27 / 180CM / 67KG</small></div><div class="dist">保密</div></div>
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#6c9,#cf9)"></div><div><b>chen</b><small>21 / 173CM / 61KG</small></div><div class="dist">4.43km</div></div>
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#c96,#fc9)"></div><div><b>布布</b><small>20 / 173CM / 45KG</small></div><div class="dist">1.48km</div></div>
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#96c,#c9f)"></div><div><b>Kouuuu</b><small>18 / 165CM / 45KG</small></div><div class="dist">7.25km</div></div>
+</div>
+<div class="fringe"></div><canvas id="water"></canvas><div class="spec" id="spec"></div>
+<div class="inner" id="inner">
+<div class="pt"><b>选择位置</b><button class="icbtn">⌕</button><button class="icbtn">✕</button></div>
+<div class="seg"><div class="ind"></div><button>坐标</button><button>海拔</button><button>历史</button><button>收藏</button></div>
+<div class="map"><div class="pinwrap"><div class="pindot"></div><div class="pin"></div></div></div>
+<div class="info"><div><b>黄浦区 人民大道</b><small>31.229231, 121.474909 · 0.00 米</small></div><button class="fav">★</button></div>
+<div class="swrow">
+<div class="sw"><span>位置模拟</span><div class="tgl" id="tgl1"><div class="knob"></div></div></div>
+<div class="sw"><span>海拔模拟</span><div class="tgl off"><div class="knob"></div></div></div>
+</div>
+<button class="confirm"><span class="cspec"></span>确认位置</button>
+</div></div><div class="grabbar"></div></div>
+</div>
+<script>
+var phone=document.getElementById('phone'),win=document.getElementById('win'),inner=document.getElementById('inner'),spec=document.getElementById('spec'),shadow=document.getElementById('shadow');
+var cv=document.getElementById('water'),ctx=cv.getContext('2d');
+var GW=166,GH=190,cur=new Float32Array(GW*GH),prev=new Float32Array(GW*GH),drops=[],waterRaf=null;
+function sizeWater(){cv.width=win.clientWidth;cv.height=win.clientHeight}
+function disturb(cx,cy,radius,strength){var gx=Math.round(cx/win.clientWidth*GW),gy=Math.round(cy/win.clientHeight*GH);
+for(var y=-radius;y<=radius;y++)for(var x=-radius;x<=radius;x++){var d=Math.sqrt(x*x+y*y);if(d>radius)continue;var px=gx+x,py=gy+y;if(px<1||py<1||px>=GW-1||py>=GH-1)continue;prev[py*GW+px]+=strength*Math.cos(d/radius*Math.PI/2)}runWater()}
+function runWater(){if(waterRaf)return;function step(){var maxA=0;
+for(var y=1;y<GH-1;y++)for(var x=1;x<GW-1;x++){var i=y*GW+x;var v=((prev[i-1]+prev[i+1]+prev[i-GW]+prev[i+GW])/2-cur[i])*0.985;cur[i]=v;var av=Math.abs(v);if(av>maxA)maxA=av}
+var tmp=prev;prev=cur;cur=tmp;
+var img=ctx.createImageData(GW,GH),data=img.data;
+for(var y2=1;y2<GH-1;y2++)for(var x2=1;x2<GW-1;x2++){var i2=y2*GW+x2;var dx=prev[i2-1]-prev[i2+1],dy=prev[i2-GW]-prev[i2+GW];var shade=dx*1.5+dy*2.1;var o=i2*4;
+if(shade>0){data[o]=255;data[o+1]=255;data[o+2]=255;data[o+3]=Math.min(165,shade*125)}else{data[o]=120;data[o+1]=120;data[o+2]=120;data[o+3]=Math.min(52,-shade*46)}}
+var off=document.createElement('canvas');off.width=GW;off.height=GH;off.getContext('2d').putImageData(img,0,0);
+ctx.clearRect(0,0,cv.width,cv.height);ctx.imageSmoothingEnabled=true;ctx.drawImage(off,0,0,cv.width,cv.height);
+drops=drops.filter(function(d){return d.life>0});
+drops.forEach(function(d){d.vy+=0.55;d.x+=d.vx;d.y+=d.vy;d.life--;
+if(d.vy>0&&d.y>=d.floor&&!d.splashed){d.splashed=true;d.life=0;disturb(d.x,d.floor,4,1.8)}
+var g=ctx.createRadialGradient(d.x-2,d.y-2,0.5,d.x,d.y,d.r);
+g.addColorStop(0,'rgba(255,255,255,.98)');g.addColorStop(.5,'rgba(255,255,255,.38)');g.addColorStop(1,'rgba(210,210,210,.18)');
+ctx.beginPath();ctx.ellipse(d.x,d.y,d.r*.82,d.r*1.15,0,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+ctx.beginPath();ctx.ellipse(d.x-d.r*.3,d.y-d.r*.42,d.r*.3,d.r*.18,-.5,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,.98)';ctx.fill()});
+if(maxA>0.012||drops.length)waterRaf=requestAnimationFrame(step);else{waterRaf=null;ctx.clearRect(0,0,cv.width,cv.height)}}
+waterRaf=requestAnimationFrame(step)}
+function openFull(){phone.classList.add('show');win.style.opacity=1;win.style.clipPath='inset(0 0 0 0 round 38px)';inner.style.opacity=1;shadow.style.opacity=.95;sizeWater()}
+var state=new URLSearchParams(location.search).get('state')||'calm';
+if(state==='calm'){openFull()}
+else if(state==='ripple'){openFull();
+var knob=document.querySelector('#tgl1 .knob');var kr=knob.getBoundingClientRect(),wr=win.getBoundingClientRect();
+var cx=kr.left-wr.left+kr.width/2,cy=kr.top-wr.top+kr.height/2;
+drops.push({x:cx,y:cy-30,vx:0,vy:1.2,r:7,life:80,floor:cy,splashed:false});
+for(var i=0;i<7;i++){var ang=-Math.PI/2+(i-3)*.32,sp=2.6+(i%3);drops.push({x:cx,y:cy-6,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,r:2.6+(i%4)*.8,life:70,floor:cy+4,splashed:false})}
+disturb(cx,cy,8,7.5);disturb(cx-40,cy-90,9,4.5);disturb(win.clientWidth/2,win.clientHeight/2,9,3.5);runWater()}
+else if(state==='entrance'){phone.classList.add('show');win.style.opacity=1;
+win.style.clipPath='inset(0 8% 22% 8% round 52px)';win.style.transform='translateY(-44px) scale(.99,1.03)';
+inner.style.opacity=1;shadow.style.opacity=.5;shadow.style.transform='scale(.75)';
+spec.style.transform='translateX(-6%)';spec.style.opacity=.45;document.getElementById('island').style.transform='translateX(-50%) scale(1.14,1.22)'}
+else if(state==='bar'){/* nearby page only */}
+</script></body></html>
