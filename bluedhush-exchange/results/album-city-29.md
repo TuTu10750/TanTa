@@ -11,6 +11,11 @@
   - `BluedHush.plist` 76 B，sha256 `8c97ffce1adcec7c29106f5b4bcea8bbb633a6202b4eb52bef54217f727dd1b5`
 - Tag 核对（`strings -a BluedHush.dylib`）：`076ALBUMCITY29` = **2**（bar installed / panel install），`076ALBUMCITY28` = **0**。
 - 沙盒清理（18 GiB 配额口径）：清理前 `/root` **5151 MB ≈ 27.9%** → `make clean` + 删旧 deb 后 **5144 MB ≈ 27.9%**（腾 7 MB；`.theos` 0 项、`rootless` 0 项），远低于 80%。
+- 推送 commit（TanTa main）：
+  - builds/BluedHush.deb `fa0e330ba923fffea571556993cf31f8fed3752b`
+  - builds/BluedHush.dylib `abc62fd68e9a4e37af103fe2eb5d97b4ca9b6fda`
+  - builds/BluedHush.plist `c36723d940d41a4406da5a215ac1749ed1c4af0f`
+  - results/album-city-29.md 首次 `e1b068b148e65153aa301a97f65000b953725d43`（本行回填提交在其后，均为 main 同名覆盖）
 - 水波纹冻结核对：`@implementation BHVWaterView` 整段与 EXP28 逐行 diff，**仅注释/日志前缀 28→29 不同**，算法/圈数/衰减/触发点/参数完全一致。
 
 ---
