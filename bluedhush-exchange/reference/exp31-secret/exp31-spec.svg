@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" font-family="PingFang SC, sans-serif">
+<rect width="900" height="560" fill="#f7f7fa"/>
+<text x="40" y="52" font-size="30" font-weight="700">悄悄看原版规格（示意图，按原版验收图与 Arue 定义）</text>
+<rect x="40" y="80" width="820" height="120" rx="20" fill="#fff"/>
+<text x="64" y="122" font-size="24" font-weight="700">隐私与特权分组 · 两个相邻开关（默认关）</text>
+<text x="64" y="162" font-size="22">悄悄查看（switch_read_receipt）　　悄悄看全部（switch_secret_view_all）</text>
+<rect x="40" y="224" width="400" height="200" rx="20" fill="#fff"/>
+<text x="64" y="266" font-size="24" font-weight="700">① 看会话</text>
+<text x="64" y="306" font-size="20">开：进会话看消息</text>
+<text x="64" y="340" font-size="20">对方不收已读回执</text>
+<text x="64" y="374" font-size="20">主动发消息后已读恢复</text>
+<rect x="460" y="224" width="400" height="200" rx="20" fill="#fff"/>
+<text x="484" y="266" font-size="24" font-weight="700">② 看主页</text>
+<text x="484" y="306" font-size="20">开：看对方主页</text>
+<text x="484" y="340" font-size="20">不留访问记录</text>
+<text x="484" y="374" font-size="20">对方访客列表无本账号</text>
+<text x="40" y="478" font-size="20" fill="#555">关开关恢复正常：已读照常发送、访问照常记录。双账号真机验收为准。</text>
+</svg>
