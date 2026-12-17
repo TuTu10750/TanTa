@@ -12,6 +12,12 @@
 
 ---
 
+- 推送 commit（TanTa main）：
+  - builds/BluedHush.deb `a2893d6f7e92c4831ea17cfb16902b6c2b470a26`
+  - builds/BluedHush.dylib `deb7f5729861919d7400a69356493176c262e0b1`
+  - builds/BluedHush.plist `ecd9db49d968dc6768933963effe89e0409166d8`
+  - results/album-city-34.md 首次 `7c050091c370cc6c8e768cdbf2b5f47667398f4e`（本行回填提交在其后）
+
 ## §0 失败证据 → 换路修复
 
 | 失败点（EXP33 真机） | 根因 | EXP34 换路 |
