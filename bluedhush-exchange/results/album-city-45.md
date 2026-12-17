@@ -10,6 +10,12 @@
 - Tag：`076ALBUMCITY45`=4、`076ALBUMCITY44`=0。
 - 清理（本轮实测）：**5159 → 5151 MB ≈ 28.0%**。
 
+- 推送 commit（TanTa main）：
+  - builds/BluedHush.deb `1b72da41549f54921904042b15648bb6b2042952`
+  - builds/BluedHush.dylib `0f6aa392d4468c0fa9c5c4936a672c9d23db5006`
+  - builds/BluedHush.plist `2b1d11733be8439ba1d810651d8ed103692a3281`
+  - results/album-city-45.md 首次 `bf051b5e1cededeba1a586cb89383a4138748ef9`（回填在其后）
+
 ## 两挂载 ls 确认（只看不写）
 
 - 插件沙盒 `/var/minis/mounts/82775BB2-CF34-403A-B4A2-EF3F5D9E5F2D`：**本轮检查时未挂载（路径不存在）**，如实报，未做任何写入。
