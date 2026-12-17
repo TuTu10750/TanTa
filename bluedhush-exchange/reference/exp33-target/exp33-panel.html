@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<title>EXP33 痒了么？定型面板</title><style>
+*{box-sizing:border-box;font-family:-apple-system,'PingFang SC',sans-serif;margin:0}
+body{background:#222;display:flex;justify-content:center}
+.phone{width:390px;min-height:560px;background:linear-gradient(180deg,#1a1d24,#101216);padding:16px 14px;position:relative;color:#eee}
+.top{display:flex;justify-content:space-between;font-size:12px;color:#aab}.top b{font-size:19px;color:#fff}
+.bar{display:flex;align-items:center;gap:8px;margin:16px 0 2px}
+.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:5px 12px;font-size:13px;color:#ccd}
+.entry{flex:1;text-align:center;font-size:14px;color:#9aa}.entry.run{color:#fff}
+.sub{text-align:center;font-size:11px;color:#9ab;height:16px;white-space:nowrap}
+.row{display:flex;gap:10px;align-items:center;padding:10px 2px;border-top:1px solid rgba(255,255,255,.06)}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#5b7fa6,#2e4a66);flex:none}
+.nm{font-size:14px}.ds{margin-left:auto;font-size:12px;color:#99a;text-align:right}
+.glass{position:absolute;left:50%;top:96px;transform:translateX(-50%);width:278px;aspect-ratio:1/1.20;border-radius:26px;padding:13px 14px;
+background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.06) 45%,rgba(255,255,255,.14));
+border:1px solid rgba(255,255,255,.35);box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.55);
+backdrop-filter:blur(18px) saturate(1.5);overflow:hidden;display:flex;flex-direction:column}
+.glass:before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 45%,transparent 60%);pointer-events:none}
+.glass h3{font-size:15px;color:#fff;text-align:center;position:relative}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:42px;gap:7px 14px;margin-top:10px;position:relative;padding:0 6px}
+.cell{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:6px 8px;font-size:11.5px;color:#e8ecf4;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.cell small{display:block;color:rgba(255,255,255,.55);font-size:10px;margin-top:2px}
+.cell.on{background:rgba(255,255,255,.88);color:#0a3d99}.cell.on small{color:rgba(10,61,153,.6)}
+.cell>input{width:100%;background:transparent;border:0;outline:none;color:#fff;font-size:13px;font-weight:600;padding:0}
+.wide{grid-column:1/3;height:36px}
+.lab{display:flex;align-items:center;gap:3px;white-space:nowrap}
+.lab input{width:26px;background:rgba(10,61,153,.10);border:1px solid rgba(10,61,153,.25);border-radius:6px;padding:1px 2px;color:#0a3d99;font-size:11.5px;font-weight:700;text-align:center;outline:none}
+.cell:not(.on) .lab input{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.unit{font-size:11px;font-weight:700}
+.btns{display:flex;gap:8px;margin-top:auto;padding-top:8px;position:relative}
+.btns button{flex:1;padding:7px;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.10);color:#fff;font-size:13px}
+.btns .go{background:rgba(255,255,255,.92);color:#0a3d99;font-weight:700}
+</style></head><body><div class="phone">
+<div class="top"><span><b>交友</b> 深圳</span><span>虚拟定位关</span></div>
+<div class="bar"><span class="pill">距离</span><span class="pill">在线</span><div class="entry" id="entry">痒了么？</div><span class="pill">⚙</span></div>
+<div class="sub" id="sub"></div>
+<div class="row"><div class="av"></div><div class="nm">恋恋红尘<div style="font-size:11px;color:#889">61 / 170cm / 73kg</div></div><div class="ds">0.62km<br>刚刚</div></div>
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#a65b5b,#66302e)"></div><div class="nm">期待有趣的灵魂<div style="font-size:11px;color:#889">43 / 179cm / 72kg</div></div><div class="ds">0.95km<br>1分钟前</div></div>
+<div class="row"><div class="av" style="background:linear-gradient(135deg,#5ba67a,#2e6646)"></div><div class="nm">西北汉子<div style="font-size:11px;color:#889">53 / 180cm / 82kg</div></div><div class="ds">1.41km<br>1分钟前</div></div>
+<div class="glass" id="panel">
+<h3>痒了么？</h3>
+<div class="grid">
+<div class="cell">人数上限<input value="100000"></div>
+<div class="cell">间隔毫秒<input value="1500"></div>
+<div class="cell on"><span class="lab">跳过已访<input value="24"><span class="unit">时</span></span><small>该时段内已访 531人</small></div>
+<div class="cell on">跳过 🚫<small>标记的人 · 1人</small></div>
+<div class="cell">跳过手动访<small>手动访问过 · 660人</small></div>
+<div class="cell on">静默运行<small>关则每100人弹窗</small></div>
+<div class="cell">跳过影子人<small>分身定位</small></div>
+<div class="cell"><span class="lab">仅在线<input value="30"><span class="unit">分</span></span><small>内上线过才访问</small></div>
+<div class="cell wide on"><span class="lab">自动点赞<input value="1"><span class="unit">天</span><small style="display:inline;margin-left:4px">已点赞 0 · 冷却中 0</small></span></div>
+</div>
+<div class="btns"><button>取消</button><button class="go">开始</button></div>
+</div></div>
+<script>
+if(new URLSearchParams(location.search).get('state')==='run'){
+document.getElementById('panel').style.display='none';
+const e=document.getElementById('entry');e.textContent='好痒啊！';e.classList.add('run');
+document.getElementById('sub').textContent='访问 USERzOwQID 成功-22.78 km（1/100000）· ♥点赞成功';
+}
+</script></body></html>
