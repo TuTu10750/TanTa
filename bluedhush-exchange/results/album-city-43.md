@@ -9,6 +9,12 @@
 - Tag：`076ALBUMCITY43`=4、`076ALBUMCITY42`=0。
 - 清理（本轮实测）：**5157 → 5149 MB ≈ 27.9%**。
 
+- 推送 commit（TanTa main）：
+  - builds/BluedHush.deb `82d39340c4ba1fd4e5e99305a2e8fb611d56eb5e`
+  - builds/BluedHush.dylib `72af31ad4a261ead07c168ba8cb8330b6c0b8558`
+  - builds/BluedHush.plist `f85dcb436322c5fca5df04c0a65a073d2fc0a504`
+  - results/album-city-43.md 首次 `9b4937589672a4117fff7683da765f695c5b3040`（回填在其后）
+
 ## §1 我的页闪退
 
 ### offset 符号化（本轮实测手段与结论）
