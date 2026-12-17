@@ -6,10 +6,10 @@
 - Tag：`076ALBUMCITY47`=4、`076ALBUMCITY46`=0。清理：**5161 → 5153 MB ≈ 28.0%**（本轮实测）。
 
 - 推送 commit（TanTa main）：
-  - builds/BluedHush.deb `PLACE_DEB`
-  - builds/BluedHush.dylib `PLACE_DYLIB`
-  - builds/BluedHush.plist `PLACE_PLIST`
-  - results/album-city-47.md 首次 `PLACE_RES`（回填在其后）
+  - builds/BluedHush.deb `fa7c694c22f886676e4a5e654e668708e438bdfd`
+  - builds/BluedHush.dylib `3bc0b7a4b90672c3b7849fbe6837a4485fc767af`
+  - builds/BluedHush.plist `8f38788b5fb24d7c3f452d96992f1fb9c025baf5`
+  - results/album-city-47.md 首次 `ca1bc8b7304a943c7889854a6d0a20dcf5eefd96`（回填在其后）
 
 ## 两沙盒认领（按内容标记，不靠旧名）
 
