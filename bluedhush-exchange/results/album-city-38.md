@@ -8,6 +8,12 @@
 - Tag：`076ALBUMCITY38`=4、`076ALBUMCITY37`=0。
 - 清理（本轮实测）：**5155 → 5147 MB ≈ 27.9%**（.theos/rootless 已清）。
 
+- 推送 commit（TanTa main）：
+  - builds/BluedHush.deb `ba5ae78a84e2afb653323b0e16fb326438db6551`
+  - builds/BluedHush.dylib `dba10b3e583c6d480084a493b8ff684d23c2e584`
+  - builds/BluedHush.plist `52c6eb3c3921b518ed5721135b4f05e2f6d96043`
+  - results/album-city-38.md 首次 `981e2e90157d124686f1f3271b9e8b9b99e8851b`（回填在其后）
+
 ## §1 闪退：逐组开关 + 签名审计（证据来自 EXP37 日志/ips）
 
 ### 逐组开关表（本轮新增，默认态见下）
