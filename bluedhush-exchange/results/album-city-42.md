@@ -9,6 +9,12 @@
 - Tag：`076ALBUMCITY42`=4、`076ALBUMCITY41`=0。
 - 清理（本轮实测）：**5156 → 5149 MB ≈ 27.9%**。
 
+- 推送 commit（TanTa main）：
+  - builds/BluedHush.deb `f000107bc27bc6372bc0b64efeb35ea8376da4a1`
+  - builds/BluedHush.dylib `ed9cd44504d0ca74d8ed252e8dd838e8bf7601bf`
+  - builds/BluedHush.plist `2f33951787428f1ab8ce5be6620cd0fdb893c874`
+  - results/album-city-42.md 首次 `719c0e4fa98b399de982da5a1fe421cf41fe3850`（回填在其后）
+
 ## §1 计数每开始从 0（已修，证据：EXP42 日志 done 起始 97）
 
 - 删除处：`TGStart` 中 `gDone=(NSInteger)[TGD(kVisitedAuto) count];` → **`gDone=0;`**。历史已访 dict 仅保留两用：跳过判定、面板「该时段内已访 N人」；不再初始化本轮 done。
