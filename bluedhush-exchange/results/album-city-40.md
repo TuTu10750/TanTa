@@ -9,6 +9,12 @@
 - Tag：`076ALBUMCITY40`=4、`076ALBUMCITY39`=0。
 - 清理（本轮实测）：**5156 → 5148 MB ≈ 27.9%**。
 
+- 推送 commit（TanTa main）：
+  - builds/BluedHush.deb `1d30412a11609466f27451197df47405d19357ec`
+  - builds/BluedHush.dylib `26408e0887d65033001da4272d74dc42ad6ed3fb`
+  - builds/BluedHush.plist `21b749f32e89024fdab30f7159a2e87071ca2983`
+  - results/album-city-40.md 首次 `e77d8a241e9e122b999b7d3848c3c662b8c72ba7`（回填在其后）
+
 ## §1 回滚基线 + 逐项二分状态
 
 | EXP39 新增项 | 处置 | 开关/证据 |
