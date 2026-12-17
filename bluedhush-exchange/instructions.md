@@ -1,15 +1,15 @@
-# BluedHush 无缝衔接交接 / 对接信息（2026-12-17 EXP42）
+# BluedHush 无缝衔接交接 / 对接信息（2026-12-17 EXP43）
 
 > **最高铁律（Arue 2026-12-17 13:24 + 15:09 + 15:15 CST）**：「有原版对照，不要猜不要推理」；「先补齐证据再动，不要再做无用功」。逐项对照原版完美实现；无证据不写修法、只写探针；不许把推理写成结论。每实现点标证据出处（原版资料键名/orig-log/类表 encoding/原版录屏转录/本轮真机日志行号/ips 字段）。需要 Arue 补的证据 §8 单列。
 > 原版资料本体不推仓；任务书/结果脱敏（uid/昵称/内容/精确坐标不进）。
 
 ## 给 Minis 的对接信息
-- 本任务 EXP42，tag `076ALBUMCITY42`，基线 EXP41（分支 `albumcity41` 头 `89d9e22`）。Arue 2026-12-17 16:50 CST 真机反馈原话：「开启后刷新不闪退，用户主页未闪退，点击我的页闪退，另外原版是每次开始时用户数应该是从0开始算起，这个怎么一开始就是几十个」。无截图，本轮无附图，证据转录见 §0；日志/ips/sqlite/data 本体不推仓。
-- 范围：原版已实现功能对照仿制 + 已定版面板/虚拟定位规格。**自动点赞继续完全冻结**（横卡禁用、计数 0、单位保持「天」、不弹提醒）。翻牌子/在线按距离排序/抓特务不在本轮。
+- 本任务 EXP43，tag `076ALBUMCITY43`，基线 EXP42（分支 `albumcity42` 头 `c1e4b99`，结果 `results/album-city-42.md`）。Arue 2026-12-17 17:12 CST 真机反馈原话：「点击我的页还是闪退，查看他人主页未退回」。无截图，本轮无附图，证据转录见 §0；日志/ips/sqlite 本体不推仓。
+- 范围：原版已实现功能对照仿制 + 已定版面板/虚拟定位规格。**自动点赞继续完全冻结**（横卡禁用、计数 0、单位保持「天」、不弹提醒、不探动态 ID）。翻牌子/在线按距离排序/抓特务不在本轮。
 - 项目：Ai-TuTu `projects/bluedhush/`；交换仓 TanTa `bluedhush-exchange/`。宿主 Blued 7.50.3，自签注入。
-- 编译：Altare Theos arm64（-j1/-j2，地址编译前查控制台，结果写地址/命令/EXIT）→ 三件套只叫 `BluedHush.deb/.dylib/.plist` 同名覆盖推 `builds/`；结果 `results/album-city-42.md` 立即推写明 commit；installed=0 不许交付。
-- 红线：白块 EXP12 定版栈（277→140、header 透明、筛选钉位、不重引入 contentInset/contentOffset、`bd_statusBar_H` 不碰）；悄悄看 EXP32 逻辑不改；虚拟定位 EXP30 形态/水波纹 EXP28 冻结（只动启动注入时序）；隐私相册 islock=1/isAccessOpen=0；聊天闪图 REV23F1 冻结；黄圆点 touch_trail 不动。
-- 参考：`reference/exp33-target/` 定型面板与原版八图、`reference/exp40-original/` 原版冷启动四帧、`reference/exp41-fail/`、类表 `bluedhush-exchange/tables/objc_meta-7.50.3.txt`、EXP33–41 规格，冲突以本任务书 §0 证据为准。
+- 编译：Altare Theos arm64（-j1/-j2，地址编译前查控制台，结果写地址/命令/EXIT）→ 三件套只叫 `BluedHush.deb/.dylib/.plist` 同名覆盖推 `builds/`；结果 `results/album-city-43.md` 立即推写明 commit；installed=0 不许交付。
+- 红线：白块 EXP12 定版栈（277→140、header 透明、筛选钉位、不重引入 contentInset/contentOffset、`bd_statusBar_H` 不碰）；悄悄看 EXP32 逻辑不改（二分关停验证后恢复原样）；虚拟定位 EXP30 形态/水波纹 EXP28 冻结（只动启动注入时序）；隐私相册 islock=1/isAccessOpen=0；聊天闪图 REV23F1 冻结；黄圆点 touch_trail 不动。
+- 参考：`reference/exp33-target/` 定型面板与原版八图、`reference/exp40-original/` 原版冷启动四帧、`reference/exp41-fail/`、类表 `bluedhush-exchange/tables/objc_meta-7.50.3.txt`、EXP33–42 规格，冲突以本任务书 §0 证据为准。
 
 ## 铁律
 - 有原版对照，不要猜不要推理；无证据项写「原版无此证据，本轮不做/只探针验证」；结论与推测分开。
@@ -21,50 +21,48 @@
 
 ---
 
-# EXP42「痒了么？」计数归零 + 我的页闪退根治轮（点赞冻结）
+# EXP43 我的页闪退根治轮（计数保持、点赞冻结）
 
-Tag：076ALBUMCITY42。优先级：①计数每开始从 0 ②我的页闪退根治 ③启动定位宿主层 ④面板细节。
+Tag：076ALBUMCITY43。优先级：①我的页闪退根治（延迟回调逐处审计+带开关二分）②离开身边页 UI 全停补全 ③启动定位宿主层 ④面板细节。计数每开始从 0 已真机成立，本轮保持不回归。
 
 ## §0 失败证据锚点（脱敏）
 
-### Arue 反馈转录（16:50 CST，无截图）
-开启后刷新不闪退；用户主页未闪退；点击我的页闪退；原版每次开始用户数从 0 算起，我们一开始就是几十个。
+### Arue 反馈转录（17:12 CST，无截图）
+点击我的页还是闪退；查看他人主页未退回。
 
-### 真机日志（BHOverlay-f4e593b0.log，3656 行，16:48:01–16:48:22；不推仓）
-- 基线：L869 `v41 install build=076ALBUMCITY41`；L890 `hooksw setUser=1 list=0 insert=0 setList=0 feed=0 nearby=1 like=1 block=1 actual=00100011` 安全态。actual 位序仍未标注，本轮结果必须写明。
-- 计数证据（核心）：L1966（16:48:08）`v41 start limit=100000 … setUser=41 users=27`；首个访问 L1983 `done=97/100000`，首 success L1984 `done=98`；本进程共 visit request/success 各 7 次、failure 0，done 97→104。**开始瞬间 done 已是 97**——EXP38 起 `gDone=BHFindVisitedAuto.count` 重启续上把历史已访总数当本轮计数，与原版每开始从 0（见下）不符，Arue 指出成立。
-- 主页：topVC BDHomeViewController 出现 3 次（L2061/L2217/L2364）均回到身边；L2110 `v41 nav pop hit=1 our=1` 一次（16:48:11），其余无 pop/dismiss/tabselect 命中。Arue 本轮报主页未闪退；our=1 的归因方法日志未标注（手动返回还是我们触发不能判定），本轮探针须打调用栈我们帧+topVC 前后，不许只打 our 布尔。
-- 启动定位：首 builder L1638（16:48:05）`latMatch=0 lngMatch=0 hasTarget=1`，L2580（16:48:15）起 =1 共 3 次——首请求仍真实坐标，约 10 秒后对齐，宿主层未修成立（EXP41 未动）。
-- 我的页：全日志无 BDMine topVC 转换记录；末行前 L3644（16:48:22）trail 点按 {347,917}（底栏右侧「我的」量级坐标）后日志在 walk purge 中戛然而止（L3656），无后续——与「点击我的页闪退」时点吻合，但日志进程崩溃 ips 未随附（见下），触发点未证实。
-- 面板 L1781 open 278×320；逐卡核字/约束仍无证据。
+### 真机日志（BHOverlay-a579c67a.log，3988 行，17:10:55–17:12:01；不推仓）
+- 基线：L869 `v42 install build=076ALBUMCITY42`；L890 `hooksw setUser=1 list=0 insert=0 setList=0 feed=0 nearby=1 like=1 block=1 actual=00100011` 安全态（actual 位序结果仍须标注）。
+- **计数 1 起成立**：三次开始 L1698/L3062/L3228 均 `v42 start done=0 skipVisited=102/104/104 limit=100000`；首 success 分别 done=1（L1717/L3078/L3245），本轮 success 共 26 次、failure 0，末次 L3988 done=16。EXP42 计数归零真机通过，保持。
+- 主页未退回（Arue）；但 nav 探针 L1576/L1740/L2274/L3133/L3263/L3619/L3725/L3831 共 8 次 `v42 nav pop hit=N ourFrames=1 topBefore=BDHomeViewController`——ourFrames=1 与 Arue「未退回」并存，归因方法仍未标注（手动返回栈含我们帧不能判定是我们触发），探针须打完整调用栈我们帧 offset+topVC 前后，不许只打布尔/计数。`no auto-pop silent visit` 25 次。
+- **离开身边 UI 未全停成立**：`v42 sweep skip not-nearby` 仅 5 次且全在启动期 top=(null)（L966–L1149，17:10:56）；其后 topVC 多次 BDHomeViewController（L1563 起共 17 条 bar show/hide）期间 `walk purge` 仍 953 条持续到 L3953（17:11:48）——sweep 门控只挡了一条路径，walk purge 在非身边页照常高频动作。因果未证，但「UI 全停未做」是事实。
+- 启动定位：首 builder L1959（17:11:07）`latMatch=0 lngMatch=0 hasTarget=1`，L2694（17:11:15）起 =1——首请求仍真实坐标，约 8 秒后对齐，宿主层未修成立。
+- 我的页：全日志无 BDMine topVC 转换、无底栏点按记录，末行 L3988（17:12:01）visit success done=16 后戛然而止。Arue 报点我的页闪退；日志进程那次崩溃的同进程 ips 未随附（见下），触发点未证实。
 
-### 崩溃 ips（Blued-2026-12-17-164800.ips；不推仓）
-- **是上一进程**：procLaunch 16:47:00、captureTime 16:47:59；日志进程 16:48:01 才 install。两进程不能混算；日志进程（点我的页戛然而止）那次崩溃的 ips 本轮未拿到，§8 列缺。
-- 上一进程：EXC_BAD_ACCESS/SIGSEGV、KERN_INVALID_ADDRESS at 0x2、主线程；栈顶 objc_retain ← BluedHush.dylib offset 431272 ← 宿主三帧 ← __NSFireDelayedPerform（延迟 perform 定时器回调）。我们帧在栈、offset 与 EXP39 SIGABRT 的 431396 相邻量级——同一区域嫌疑成立，但无符号不能定性到函数；不写无关、不猜元凶。§2 须符号化/审计延迟 perform 与 timer 回调里对可能已释放对象的 retain（只写审计证据）。
-- sqlite/data：Statistics（Client 35/Event 0/Apm 18）、gciopdb（applife 5/eventtrack 1374 埋点）、SocialModuleConfig.data（NSKeyedArchiver 配置）——无计数/我的页/导航证据，不推理、本体不推仓。
+### 崩溃 ips（Blued-2026-12-17-171023.ips；不推仓）
+- **仍是上一进程**：procLaunch 17:10:17、captureTime 17:10:21；日志进程 17:10:55 才 boot。两进程不能混算；同进程 ips 连续两轮缺失，是当前最大证据缺口（§8）。
+- 上一进程：EXC_BAD_ACCESS/SIGSEGV、KERN_INVALID_ADDRESS at 0x2、主线程；栈 objc_retain ← BluedHush.dylib offset 432264 ← 宿主三帧（497512/495156/493792）← __NSFireDelayedPerform ← CFRunLoop timer 回调。offset 与 EXP42 上一进程 431272、EXP39 SIGABRT 431396 同量级——延迟 perform 回调里 retain 无效地址、我们帧在栈，嫌疑区域一致成立；无符号不能定性到函数，不写无关、不猜元凶。§1 须符号化该 offset（本地 dylib 符号表/atos 等价手段）并逐处审计。
+- sqlite：Statistics（Client 0/Event 0/Apm 2）、gciopdb（applife 5/eventtrack 1388 埋点）——无我的页/导航/计数证据，不推理、本体不推仓。
 
 ### 原版对照（exp40-evidence-original.md + 冷启动录屏）
-- **计数从 0**：原版录屏开始提示后进度「访问成功 1–5」逐个从 1 推进；面板跳过 1 小时内 1370 人、手动 665 人另行显示——本轮访问数与历史已访跳过人数是两个数。存储三键 runtime_nt_auto_visit_times 86417 条（跳过判定用）、runtime_nt_visit_times 666 条、runtime_skip_list 1 条。
-- 冷启动：状态行 0.78 秒虚拟定位生效、首批 58 人定位后量级、宿主坐标层生效；可离开列表页自动访问；详情请求产生访客记录；收集跳过判定、宿主页脚补页、静默 API data=0 兜底、队列顺序访问（无由近到远）。
+- 冷启动状态行 0.78 秒虚拟定位生效、首批 58 人定位后量级、宿主坐标层生效；可离开列表页自动访问（运行中进主页/来访不被返回不闪退）；计数每开始从 1 推进、跳过人数另显（本轮已对齐）；详情请求产生访客记录；收集时跳过判定、宿主页脚补页、静默 API data=0 兜底、队列顺序访问（无由近到远）。
 
 ### 根因定性（只写证据成立的）
-1. 计数错误成立：done 起始 97 = 历史已访数被当本轮计数（EXP38 续上设计与原版不符）。修法方向证据充分：本轮计数每开始归 0，历史已访只作跳过判定与面板人数另显。
-2. 我的页闪退：Arue 报告 + 日志点按后戛然而止成立；上一进程 ips 我们帧+延迟 perform+objc_retain 无效地址成立；两者是否同一根因未证实（缺日志进程 ips）。逐组二分+延迟回调审计定位。
-3. 主页未闪退（Arue）；nav pop our=1 一次归因未明，探针补栈。
+1. 计数 1 起、主页未退回：Arue+日志成立，保持。
+2. 我的页闪退：Arue 报告成立；上一进程 ips 延迟 perform+objc_retain 0x2+我们帧成立；日志进程同进程 ips 缺，触发点未证实。逐处审计+带开关二分定位，不许再只加门控交差。
+3. 离开身边 UI 未全停成立（walk purge 953 条非身边页持续）；与闪退因果未证。
 4. 启动定位首请求 latMatch=0 成立，宿主层时序未修。
 
-## §1 计数改每开始从 0（第一优先级，证据充分直接修）
-- 本轮访问计数（进度小字 `(done/limit)`、入口副文案、日志 done）：每次点开始归 0，success 才 +1（EXP38 已成立保留）；暂停/恢复不清零；长按清除后下次开始归 0；杀进程重启未开始显示 0/待开始，不续历史数。
-- 历史已访持久化保留只作两用：跳过已访判定、面板「该时段内已访 N人」实时人数（分/时/天重算）。两数日志分开打：`v42 start done=0 skipVisited=N`、每次 success `done=` 本轮数。禁止再用已访总数初始化 done（结果文件写明删除处）。
-- 上限判定用本轮 done（达 limit 停）；跳过人数不计入 limit（对照原版目标 100000 与跳过 1370 分开）。
-- 验证点：开始首个 success 显示 (1/limit)；重启再开始仍从 1；面板跳过人数与改前量级一致不归零。
+## §1 我的页闪退根治（第一优先级，逐处审计带开关二分）
+- 符号化：用本轮/EXP42 dylib 符号定位 offset 432264/431272/431396 对应函数，结果写函数名+证据；符号化不了写明手段与失败原因，不许跳过。
+- 逐处审计表进结果：全代码搜 performSelector:afterDelay:、NSTimer、CADisplayLink、dispatch_after、延迟 block——每处列：位置/触发条件/捕获对象强弱（weak/strong/assign）/目标释放后行为/开关名。我的页相关钩（BDMineViewController2/3、BDMineHeaderView3 collection/header/layout，日志 L679–691 安装清单）逐处 encoding 核对。结论与探针分开。
+- 带开关二分补齐（默认全开=现行态，各可单独关、关停打日志）：寻找目标组 / BHRemove walk 组 / 白块组 / 虚拟定位条组（含 bar timer）/ 面板 displaylink 组 / 悄悄看组 / no_mine_vip+no_mine_service 组 / nav 探针组。真机逐组关点我的页定位到组修到组；不许全关交差；悄悄看二分后恢复原样。
+- 延迟回调修复原则（证据驱动）：目标/捕获对象改 weak 并判空、离开页面取消未触发延迟任务（cancelPreviousPerformRequests/invalidate）、回调先判 topVC 与对象存活；每处改动标审计表行号，不许无审计批量改。
+- nav 探针补全：pop/dismiss/tabselect 打调用栈我们帧 offset+topVC 前后类名，替代 ourFrames 计数归因。
+- 验证点：运行中与未运行各点我的页停留 10 秒、来访 10 秒、主页 10 秒、聊天 10 秒不闪退不被返回；刷新十次不崩；崩了 ips 与日志同进程且定位到组已修（证据说话）。
 
-## §2 我的页闪退根治（逐组二分）
-- 先审计：全代码搜延迟 perform（performSelector:afterDelay:）、NSTimer/CADisplayLink 回调、dispatch_after 里捕获的 VC/view/model 强弱引用与已释放风险；我的页相关钩（BDMineViewController2/3、BDMineHeaderView3 collection/header/layout，日志 L679–691 安装清单）逐处列 encoding 核对结果。审计表进结果文件，结论与探针分开。
-- 逐组二分开关补齐：寻找目标组 / BHRemove walk 组 / 白块组 / 虚拟定位条组 / 悄悄看组 / no_mine_vip+no_mine_service 组 / nav 探针组，各可单独关（默认全开=现行态）；真机逐组关点我的页验证，定位到组修到组，不许全关交差。不改悄悄看逻辑（二分关停验证后恢复原样）。
-- 离开身边页暂停 UI 动作补全（EXP41 只停 pop/footer）：topVC 非身边时 sweep/walk purge/入口定位条重排/白块校验/列表刷新全部停，只留访问请求与计数持久化；回身边恢复。UI 动作先判 topVC。
-- nav 探针补栈：pop/dismiss/tabselect 打调用栈我们帧有无+topVC 前后类名，替代 our 布尔归因。
-- 验证点：运行中与未运行各点我的页停留 10 秒、来访 10 秒、主页 10 秒、聊天 10 秒不闪退不被返回；刷新十次不崩；崩了 ips 栈无我们帧或定位到组已修（证据说话）。
+## §2 离开身边页 UI 全停补全
+- topVC 非身边时全部停：sweep、walk purge、入口/定位条重排、面板 displaylink、白块校验、列表刷新/footer 补页；只留访问请求、计数、持久化。回身边恢复。UI 动作先判 topVC 并打 skip 日志（类名+计数，不刷屏：同类每秒至多一条汇总）。
+- 验证点：进主页/我的/聊天期间 walk purge/sweep 日志为 0（或只有 skip 汇总），访问计数继续推进；回身边入口定位条正常、白块不回归。
 
 ## §3 启动定位宿主坐标层（多轮未修，本轮必须动）
 - 对照原版时序：查虚拟定位启动写入/触发宿主重新定位刷新与首屏请求先后，启动即写入并触发，冷启动首 builder latMatch=1、首批定位后量级；参数 builder 只读探针保留不改入参（默认态结果写明）。
@@ -76,18 +74,18 @@ Tag：076ALBUMCITY42。优先级：①计数每开始从 0 ②我的页闪退根
 - 缺口同轮：静默关每 100 人提示、划线/隐藏、名单完整形态（总数/移除/导入导出/清空/关闭、三键含 avatar_url），无原版证据标注。
 
 ## §5 非回归与验收
-- 基线：刷新不崩、能访问、success 才计数、hooksw 安全态（actual 位序写明）。
+- 基线保持：计数 1 起、刷新不崩、能访问、success 才计数、hooksw 安全态（actual 位序写明）、主页未退回。
 - 回归：白块/筛选、悄悄看、虚拟定位条/面板/水波、隐私相册/角标/无水印、聊天闪图、黄圆点；双账号 B 访客出现 A。无逐项证据不报通过。
-- Arue 验收：①开始计数 1 起、重启再开始仍 1 起、面板跳过人数不归零；②我的/来访/主页/聊天各停 10 秒不崩不返回（运行中+未运行）；③冷启动首屏定位后、首 builder latMatch=1；④刷新十次不崩；⑤面板核字/开闭/特效可见、点赞卡点不动天；⑥回归四项。
+- Arue 验收：①我的/来访/主页/聊天各停 10 秒不崩不返回（运行中+未运行）；②开始计数仍 1 起、跳过人数不归零；③冷启动首屏定位后、首 builder latMatch=1；④刷新十次不崩；⑤面板核字/开闭/特效可见、点赞卡点不动天；⑥回归四项。
 
 ## §6 沙盒清理与交付
-编译前清 .theos/旧产物/临时/旧日志，目标 <18GiB 的 80%，前后数字本轮实测不沿用旧数，超 85% 先清。Altare 查现地址，结果写地址/命令/EXIT。结果 `results/album-city-42.md` 立即推写 commit；三件套同名覆盖；tag 076ALBUMCITY42 在位、41 不残留；计数改动处、延迟回调审计表、二分逐组表、四时刻表、字段表、九键表、逐卡核字表、每点证据标注、§8 状态进结果；未证实不报全功能完成。
+编译前清 .theos/旧产物/临时/旧日志，目标 <18GiB 的 80%，前后数字本轮实测不沿用旧数，超 85% 先清。Altare 查现地址，结果写地址/命令/EXIT。结果 `results/album-city-43.md` 立即推写 commit；三件套同名覆盖；tag 076ALBUMCITY43 在位、42 不残留；offset 符号化结果、延迟回调审计表、二分逐组表、UI 全停日志证据、四时刻表、字段表、九键表、逐卡核字表、每点证据标注、§8 状态进结果；未证实不报全功能完成。
 
 ## §7 交接刷新
-HANDOFF 以 §0 为准：EXP41 刷新/主页不崩成立，计数起始 97 错误、我的页闪退（上一进程 ips 我们帧、日志进程 ips 缺）、启动定位首请求未对齐、面板欠账。旧状态不带入。
+HANDOFF 以 §0 为准：EXP42 计数 1 起/主页未退回成立，我的页仍闪退（上一进程 ips 延迟 perform 我们帧、同进程 ips 连续两轮缺）、离开身边 walk purge 未停、启动定位首请求未对齐、面板欠账。旧状态不带入。
 
 ## §8 需要 Arue 补充的证据
-已拿到：EXP41 日志+上一进程 ips+sqlite/data。仍缺：
-1. **EXP42 真机日志**（冷启动→开始看计数 1 起→刷新→我的停 10 秒→来访→主页）：判计数/二分/四时刻只能看日志。
-2. 若我的页再闪退：**该次崩溃 ips**（注意时间与日志同进程）+崩前操作一句话——本轮 ips 是上一进程、与日志对不上，这是当前最大证据缺口。
+已拿到：EXP42 日志+上一进程 ips+sqlite。仍缺：
+1. **EXP43 真机日志**（冷启动→开始计数 1 起→我的停 10 秒→来访→主页→聊天）：判二分/UI 全停/四时刻只能看日志。
+2. 若我的页再闪退：**该次崩溃 ips**（注意时间与日志同进程）+崩前操作一句话——连续两轮 ips 都是上一进程，这是当前最大证据缺口；导出时请确认 ips 时间在日志时段内。
 其余暂不需要；Minis 不许以缺证据停工，缺口结果逐项标注。
