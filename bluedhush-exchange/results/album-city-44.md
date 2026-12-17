@@ -10,6 +10,12 @@
 - Tag：`076ALBUMCITY44`=4、`076ALBUMCITY43`=0。
 - 清理（本轮实测）：**5159 → 5151 MB ≈ 28.0%**。
 
+- 推送 commit（TanTa main）：
+  - builds/BluedHush.deb `7c53f2bf4affec33f4f850c6aafa3315fe21341d`
+  - builds/BluedHush.dylib `4411d485fd21ff68c4574398e68aea06772e69fc`
+  - builds/BluedHush.plist `22df99727d9b76e9d0ed5af1b5b7d891db342fc8`
+  - results/album-city-44.md 首次 `38a52f1e2775ebc71fd2036144396740bfce7fcd`（回填在其后）
+
 ## 两挂载 ls 确认（只读比对，不改不删）
 
 - 插件沙盒 `/var/minis/mounts/82775BB2-CF34-403A-B4A2-EF3F5D9E5F2D`（Documents）：**可读**。顶层含 `BHOverlay-*.log` 多份、`BHCache/`、`Blued-2026-12-01-005532.ips`（旧）等；全目录未找到 17:37:22 的第二次闪退 ips（只此一份 12-01 ips）。
