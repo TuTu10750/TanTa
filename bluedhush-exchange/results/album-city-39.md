@@ -10,6 +10,12 @@
 - Tag：`076ALBUMCITY39`=4、`076ALBUMCITY38`=0。
 - 清理（本轮实测）：**5155 → 5147 MB ≈ 27.9%**。
 
+- 推送 commit（TanTa main）：
+  - builds/BluedHush.deb `8553f03f52143be947d2d767818ed48ecea63426`
+  - builds/BluedHush.dylib `1f58dd304ec430692d6f7609268b5f38bffaebb2`
+  - builds/BluedHush.plist `b1964f1b544a887ade35b3dddeeddacc0d0d1528`
+  - results/album-city-39.md 首次 `d8a86f4275c14d27bd4262aecc52b48f58f4b51c`（回填在其后）
+
 ## §1 虚拟定位启动即生效（对照日志 L3505/L4324 时间线）
 
 | 证据（EXP38 日志） | 本轮修复 |
