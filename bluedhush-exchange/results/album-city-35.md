@@ -9,6 +9,12 @@
 - Tag：`076ALBUMCITY35`=4、`076ALBUMCITY34`=0。
 - 清理（本轮实测，18 GiB 口径）：**5154 → 5146 MB ≈ 27.9%**（`.theos`/`rootless` 已清）。
 
+- 推送 commit（TanTa main）：
+  - builds/BluedHush.deb `416a783ead0ab1a3b41b8c240e219769495313b0`
+  - builds/BluedHush.dylib `4997a03d315145f858724b86712c53c4c27c0eb6`
+  - builds/BluedHush.plist `1807e8cac45460795201c3944e6616b595437d77`
+  - results/album-city-35.md 首次 `9655f853ae5cd8764f33ea59af1cf22d322aab33`（本行回填提交在其后）
+
 ## §0 失败图 → 本轮处置
 
 | 失败点 | 处置 |
