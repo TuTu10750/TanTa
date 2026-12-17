@@ -42,3 +42,10 @@
 
 ## §8 证据状态
 缺 EXP49 真机日志与冷启动首屏截图；三件首屏是否成立真机判，不报已修。再崩只发日志+崩前操作，ips 不再索要。
+
+## 补推备份（2026-12-17 21:36 Arue 定：沙盒随时可能被删，资料工程备 GitHub，不要漏）
+- 今天做的凭证是 Muse VM 公钥进 Altare 沙盒的 SSH 凭证，不是沙盒 GitHub 凭据；沙盒 git push 仍无凭据。
+- 代码：Ai-TuTu 新建分支 albumcity49（基线 albumcity48 8b4e3f3e），7 改动文件 + EXP49-BACKUP-MANIFEST.md 经连接器 snapshot 推送，commit 1c4d3d8af93580079ce7d88fd8cd97ee4f2b5f22，8 文件远端 blob 与本地逐一一致。工程源全量在 albumcity48（跟踪 403 文件），本分支叠加改动，无遗漏。
+- 三件套二进制原样推 builds/ 同名覆盖：连接器做不到（snapshot 实测拒绝 BluedHush.deb is not UTF-8；create_or_update_file content 为字符串、明说不收 base64）。builds/ 仍为 EXP48 二进制（deb 730232 / dylib 722488），plist 76 B 远端已与 EXP49 同内容。
+- 替代备份：TanTa bluedhush-exchange/backup-exp49/ base64 文本（deb.b64 910282 B / dylib.b64 976620 B / plist / README），commit 900dc7e4f8530eb023ec2cab2a44495587f5b67f，读回 blob 一致，base64 -d 还原 sha256 与原三件套一致。
+- 符号文件 symbols/BluedHush.unstripped.dylib 与交付 dylib 同内容同 sha256，dylib.b64 一份覆盖。
