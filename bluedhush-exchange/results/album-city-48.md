@@ -5,6 +5,12 @@
 - 三件套：deb 730,232 B `3fc6052ba0aabe8e637e3cc4c9eb4c34f9813292dca8404d285a7a3bb8d77583`；dylib 722,488 B `26e4eef0bc93729e866aed74c83d920e7622d223ddf58897b2e946cc2dc36895`；plist 76 B `8c97ffce…`
 - Tag：`076ALBUMCITY48`=4、`076ALBUMCITY47`=0。清理：**5164 → 5155 MB ≈ 28.0%**（本轮实测）。
 
+- 推送 commit（TanTa main）：
+  - builds/BluedHush.deb `7024594f8140cb69d7fde088a3e54b12d52757e1`
+  - builds/BluedHush.dylib `dea7420d21313881ccc4c4369630d73d0797cd4c`
+  - builds/BluedHush.plist `43fd16e8f37ff754f2c2416d94fc65b65b059158`
+  - results/album-city-48.md 首次 `c68e4008…`（回填在其后）
+
 ## 两沙盒认领（按内容标记）
 
 - `ls /var/minis/mounts/` 后逐个看内容：
