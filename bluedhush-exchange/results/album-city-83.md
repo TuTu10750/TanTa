@@ -9,6 +9,12 @@
 - Tag：`076ALBUMCITY83`=1（dylib strings 实测）、`076ALBUMCITY82`=0。
 - 清理：`/root` 5302→5211 MB（≈28%）。
 
+- 推送 commit（TanTa main）：
+  - builds/BluedHush.deb `71270bf64cb72cb7d3fce99236f9380c8475f855`
+  - builds/BluedHush.dylib `7bd188d966460f95bf0838f05a02a78f1fed0a35`
+  - builds/BluedHush.plist `d35171f7f61656251ff868f75ec4758b5782d567`
+  - results/album-city-83.md 首次 `247e53d6e123e702ad30a4893acf6f572ab0493e`（回填在其后）
+
 ## 本轮实现（只动 BHVLocPanel.m，UI 壳保持 EXP82）
 
 1. **主页按钮接真实流程**：`homeBtnTapped` 从 `BDHomePageHeaderView` 的 `userInfo` 读 uid 与宿主距离（`target_uid/uid`、`distance`），无 uid 则 toast 不发起。
