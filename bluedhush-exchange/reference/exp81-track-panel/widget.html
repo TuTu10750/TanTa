@@ -1,0 +1,107 @@
+<style>
+.ts4{box-sizing:border-box;font-family:-apple-system,'PingFang SC',sans-serif;-webkit-tap-highlight-color:transparent}
+.ts4 *{box-sizing:border-box;margin:0}
+.ts4-phone{position:relative;width:100%;max-width:380px;height:640px;margin:0 auto;overflow:hidden;background:#fff;color:#111;border-radius:28px;box-shadow:0 12px 40px rgba(15,30,70,.18)}
+.ts4-status{display:flex;justify-content:space-between;padding:12px 20px 4px;font-size:13px;font-weight:600;position:relative;z-index:70}
+.ts4-island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:112px;height:30px;border-radius:999px;background:#000;z-index:71}
+.ts4-head{display:flex;justify-content:space-between;align-items:center;padding:24px 16px 2px}.ts4-head b{font-size:26px}.ts4-head small{color:#888;font-size:13px;margin-left:4px}
+.ts4-bar{position:absolute;top:82px;left:50%;transform:translateX(-50%);width:220px;text-align:center;z-index:30;padding:6px 0;cursor:pointer}
+.ts4-bar .l1{font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.ts4-dot{width:9px;height:9px;border-radius:50%;background:#bbb}
+.ts4-bar .l2{font-size:11px;color:#666}
+.ts4-chips{display:flex;gap:8px;padding:8px 16px 4px}
+.ts4-chip{font-size:12px;font-weight:600;background:#f2f2f5;border-radius:999px;padding:6px 14px}
+.ts4-row{display:flex;gap:10px;padding:10px 16px;border-bottom:1px solid #f3f3f3}
+.ts4-av{width:46px;height:46px;border-radius:50%;flex:none}.ts4-row b{font-size:15px}.ts4-row small{display:block;color:#999;margin-top:3px}
+.ts4-dist{margin-left:auto;color:#aaa;font-size:11px;text-align:right}
+.ts4-tabs{position:absolute;left:0;right:0;bottom:0;height:56px;background:rgba(255,255,255,.92);border-top:1px solid #eee;display:flex;z-index:40}
+.ts4-tabs div{flex:1;text-align:center;font-size:11px;color:#999;padding-top:10px}.ts4-tabs .on{color:#111;font-weight:700}
+.ts4-ball{position:absolute;right:18px;bottom:76px;width:52px;height:52px;border-radius:50%;z-index:45;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;color:#333;background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.3) 55%,rgba(255,255,255,.45));backdrop-filter:blur(12px) saturate(2.2);-webkit-backdrop-filter:blur(12px) saturate(2.2);box-shadow:0 16px 36px rgba(15,30,70,.26),inset 0 2px 2px #fff,inset 0 -3px 5px rgba(255,255,255,.55);transition:transform .08s,opacity .08s}
+.ts4-ball:active{transform:scale(.94);opacity:.86}
+/* 展开: BHVLocPanel playEnter scale .94->1 alpha 0->1, .42s spring damping .88 vel .25, origin center */
+.ts4-main{position:absolute;left:50%;top:168px;width:300px;max-width:calc(100% - 20px);margin-left:-150px;border-radius:38px;padding:16px;z-index:60;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.16) 45%,rgba(255,255,255,.26));backdrop-filter:blur(9px) saturate(2.2) brightness(1.06);-webkit-backdrop-filter:blur(9px) saturate(2.2) brightness(1.06);box-shadow:0 40px 80px rgba(15,30,70,.32),inset 0 2px 2px rgba(255,255,255,.95),inset 0 -2px 3px rgba(255,255,255,.6);transform-origin:50% 50%;transform:scale(.94);opacity:0;pointer-events:none}
+@media(max-width:340px){.ts4-main{margin-left:calc(-50vw + 10px)}}
+.ts4-main.ts4-enter{transition:transform .42s cubic-bezier(.25,1.18,.4,1),opacity .42s cubic-bezier(.25,1.18,.4,1);transform:scale(1);opacity:1;pointer-events:auto}
+/* 收起: playExit .35s easeIn scale->.94 alpha->0 */
+.ts4-main.ts4-exit{transition:transform .35s ease-in,opacity .35s ease-in;transform:scale(.94);opacity:0;pointer-events:none}
+.ts4-main:before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;box-shadow:inset 0 0 0 2px rgba(255,110,110,.4),inset 0 0 0 4px rgba(110,190,255,.3),inset 0 26px 34px -22px rgba(255,255,255,.95)}
+/* 高光: sweepOnce 入场完成后, 宽=卡宽50%, left -50%->100%, 渐变 0/.16/0, .5s 默认 easeInOut */
+.ts4-sweep{position:absolute;top:0;bottom:0;width:50%;left:-50%;z-index:3;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0),rgba(255,255,255,.16),rgba(255,255,255,0))}
+.ts4-sweep.go{transition:left .5s ease-in-out;left:100%}
+.ts4-pt{display:flex;align-items:center;gap:8px;position:relative;z-index:4}.ts4-pt b{font-size:17px;margin-right:auto;text-shadow:0 1px 6px rgba(255,255,255,.9)}
+.ts4-icbtn{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.45);font-size:15px;box-shadow:inset 0 1.5px 1.5px #fff;cursor:pointer;transition:transform .08s,opacity .08s}
+.ts4-icbtn:active{transform:scale(.94);opacity:.86}
+.ts4-swcol{margin-top:16px;padding:0 4px;position:relative;z-index:4;display:flex;flex-direction:column;gap:8px}
+.ts4-sw{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+/* 开关: track 白 .26->.42 (无绿), knob .30s spring damping .66 vel .6, 按压拉伸 1.36x .12s easeOut */
+.ts4-tgl{width:56px;height:33px;border-radius:999px;position:relative;background:rgba(255,255,255,.26);box-shadow:inset 0 0 0 1.5px rgba(120,130,140,.4),inset 0 2px 2px #fff;cursor:pointer;transition:background .30s cubic-bezier(.3,1.3,.4,1)}
+.ts4-tgl.on{background:rgba(255,255,255,.42)}
+.ts4-knob{position:absolute;top:3px;left:3px;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff,rgba(255,255,255,.8) 45%,rgba(205,214,222,.7));box-shadow:0 3px 8px rgba(0,0,0,.16);transition:left .30s cubic-bezier(.3,1.3,.4,1),width .12s ease-out}
+.ts4-tgl.on .ts4-knob{left:26px}
+.ts4-tgl.pressing .ts4-knob{width:36.7px}
+.ts4-tgl.on.pressing .ts4-knob{left:16.3px}
+.ts4-badge{font-size:10.5px;font-weight:700;color:#b25b00;background:rgba(255,180,84,.35);border-radius:999px;padding:3px 9px;box-shadow:inset 0 1px 1px rgba(255,255,255,.9)}
+.ts4-sub{margin-top:5px;font-size:11.5px;color:#444;position:relative;z-index:4;text-shadow:0 1px 6px rgba(255,255,255,.95)}
+.ts4-sw{transition:transform .08s,opacity .08s;border-radius:14px;padding:2px 0}
+.ts4-sw:active{transform:scale(.94);opacity:.86}
+/* 水波纹: rippleAt rings 点按3/开关确认4, d0=26+i*6 d1=148+i*34 dur=.72+i*.12 delay=i*.06 alpha .95-i*.12->0 边3px白.95 */
+.ts4-ring{position:absolute;border-radius:50%;pointer-events:none;z-index:2;border:3px solid rgba(255,255,255,.95);box-shadow:0 1px 3px rgba(82,82,82,.55),inset 0 0 14px rgba(255,255,255,.85);transform:translate(-50%,-50%)}
+.ts4-toast{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);z-index:80;background:rgba(20,22,28,.88);color:#fff;font-size:12px;font-weight:600;border-radius:999px;padding:8px 16px;opacity:0;transition:opacity .22s;pointer-events:none;white-space:nowrap}
+.ts4-toast.on{opacity:1}
+.ts4-hint{position:absolute;left:0;right:0;bottom:62px;text-align:center;font-size:11px;color:#aaa;z-index:5}
+</style>
+<div class="ts4 ts4-phone" id="ts4root">
+<div class="ts4-island"></div><div class="ts4-status"><span>18:02</span><span>5G ▰▰▰</span></div>
+<div class="ts4-head"><div><b>交友</b><small>深圳</small></div><span>◎ ☰</span></div>
+<div class="ts4-bar" data-act="open"><div class="l1"><span class="ts4-dot"></span><span>虚拟定位关</span></div><div class="l2">点这里打开追踪面板（空壳）</div></div>
+<div class="ts4-chips"><span class="ts4-chip">距离</span><span class="ts4-chip">在线</span></div>
+<div class="ts4-row"><div class="ts4-av" style="background:linear-gradient(135deg,#f6c,#fc6)"></div><div><b>iccty</b><small>19 / 162CM / 42KG</small></div><div class="ts4-dist">0.88km<br>刚刚</div></div>
+<div class="ts4-row"><div class="ts4-av" style="background:linear-gradient(135deg,#69c,#9cf)"></div><div><b>胖胖</b><small>25 / 176CM / 105KG</small></div><div class="ts4-dist">18.24km<br>5分钟前</div></div>
+<div class="ts4-row"><div class="ts4-av" style="background:linear-gradient(135deg,#6c9,#cf9)"></div><div><b>KAYINMAK</b><small>30 / 175CM / 60KG</small></div><div class="ts4-dist">1.34km<br>12分钟前</div></div>
+<div class="ts4-row"><div class="ts4-av" style="background:linear-gradient(135deg,#c96,#fc9)"></div><div><b>呼吸介入</b><small>27 / 173CM / 55KG</small></div><div class="ts4-dist">0.77km<br>31分钟前</div></div>
+<div class="ts4-row"><div class="ts4-av" style="background:linear-gradient(135deg,#96c,#ccf)"></div><div><b>南风知我意</b><small>44 / 178CM / 75KG</small></div><div class="ts4-dist">3.40km<br>1小时前</div></div>
+<div class="ts4-hint">点顶部文字或悬浮球开面板 · 点空白收起</div>
+<div class="ts4-ball" data-act="open">◎</div>
+<div class="ts4-tabs"><div class="on">身边</div><div>直播</div><div>消息</div><div>动态</div><div>我的</div></div>
+<div class="ts4-main" data-main>
+<div class="ts4-sweep" data-sweep></div>
+<div class="ts4-pt"><b>追踪</b><span class="ts4-badge">未接入</span><button class="ts4-icbtn" data-act="cancel" title="取消">✕</button></div>
+<div class="ts4-sub">空壳面板 · 只记本地偏好 · 不发请求 · 不算坐标</div>
+<div class="ts4-swcol">
+<div class="ts4-sw"><span>位置追踪</span><div class="ts4-tgl" data-m="0"><div class="ts4-knob"></div></div></div>
+<div class="ts4-sw"><span>物理追踪</span><div class="ts4-tgl" data-m="1"><div class="ts4-knob"></div></div></div>
+<div class="ts4-sw"><span>快速定位</span><div class="ts4-tgl" data-m="2"><div class="ts4-knob"></div></div></div>
+<div class="ts4-sw"><span>fold 精确坐标（试验）</span><div class="ts4-tgl" data-fold="1"><div class="ts4-knob"></div></div></div>
+</div>
+</div>
+<div class="ts4-toast" data-toast></div>
+</div>
+<script>
+(function(){
+var root=document.getElementById('ts4root');if(!root)return;
+var main=root.querySelector('[data-main]'),toast=root.querySelector('[data-toast]'),sweep=root.querySelector('[data-sweep]');
+var names=['位置追踪','物理追踪','快速定位'],cur=-1,timer=null,open=false,foldOn=false;
+function showToast(t){toast.textContent=t;toast.classList.add('on');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('on')},1300)}
+function ripple(x,y,n){for(var i=0;i<n;i++){(function(i){var d=document.createElement('div');d.className='ts4-ring';var d0=26+i*6,d1=148+i*34;
+d.style.width=d0+'px';d.style.height=d0+'px';d.style.left=x+'px';d.style.top=y+'px';d.style.opacity=(0.95-i*0.12);
+d.style.transition='width '+(0.72+i*0.12)+'s ease-out '+(i*0.06)+'s,height '+(0.72+i*0.12)+'s ease-out '+(i*0.06)+'s,opacity '+(0.72+i*0.12)+'s ease-out '+(i*0.06)+'s';
+main.appendChild(d);requestAnimationFrame(function(){requestAnimationFrame(function(){d.style.width=d1+'px';d.style.height=d1+'px';d.style.opacity='0'})});
+setTimeout(function(){d.remove()},(0.72+i*0.12+i*0.06)*1000+80)})(i)}}
+function rel(e,el){var r=el.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+function openPanel(){if(open)return;open=true;main.classList.remove('ts4-exit');void main.offsetWidth;main.classList.add('ts4-enter');
+setTimeout(function(){if(!open)return;sweep.classList.remove('go');void sweep.offsetWidth;sweep.classList.add('go')},420)}
+function closePanel(){if(!open)return;open=false;main.classList.remove('ts4-enter');void main.offsetWidth;main.classList.add('ts4-exit')}
+root.querySelectorAll('[data-act="open"]').forEach(function(el){el.addEventListener('click',function(e){e.stopPropagation();openPanel()})});
+root.querySelector('[data-act="cancel"]').addEventListener('click',function(e){e.stopPropagation();closePanel()});
+root.addEventListener('click',function(e){if(open&&!main.contains(e.target))closePanel()});
+main.addEventListener('click',function(e){if(e.target.closest('.ts4-tgl')||e.target.closest('[data-act="cancel"]'))return;var c=rel(e,main);ripple(c[0],c[1],3)});
+function setMode(m){cur=(cur===m)?-1:m;
+root.querySelectorAll('.ts4-tgl[data-m]').forEach(function(t){t.classList.toggle('on',+t.dataset.m===cur)});
+showToast(cur<0?'已全部关闭 · 未接入':'「'+names[cur]+'」已记偏好 · 未接入')}
+root.querySelectorAll('.ts4-tgl').forEach(function(t){
+t.addEventListener('pointerdown',function(){t.classList.add('pressing')});
+t.addEventListener('pointerup',function(e){t.classList.remove('pressing');var r=t.getBoundingClientRect(),m=main.getBoundingClientRect();ripple(r.left-m.left+r.width/2,r.top-m.top+r.height/2,4);if(t.dataset.fold){foldOn=!foldOn;t.classList.toggle('on',foldOn);showToast('「fold 精确坐标」'+(foldOn?'已记偏好':'已关闭')+' · 未接入')}else setMode(+t.dataset.m)});
+t.addEventListener('pointerleave',function(){t.classList.remove('pressing')})});
+if(location.search.indexOf('scene=open')>-1){openPanel()}
+})();
+</script>
