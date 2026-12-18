@@ -4,9 +4,9 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-18 18:27，EXP81 追踪面板已编译交付待 Arue 真机确认；EXP77–81 源码已备份 Ai-TuTu albumcity77–81 分支）
+## 1. 当前状态（最后更新：2026-12-18 19:15，EXP82 追踪两面板已编译交付待 Arue 真机确认；EXP77–82 源码已备份 Ai-TuTu albumcity77–82 分支）
 
-### 最新进展（EXP77–81，2026-12-18；本节为进度同步，Minis 接手先读本节）
+### 最新进展（EXP77–82，2026-12-18；本节为进度同步，Minis 接手先读本节）
 
 - **EXP77**：来访页底部白块已没（Arue 真机确认）。
 - **EXP78**：来访页波形图识别（父类链/子树含 `WKCompositingView`）+ 访客链合并恢复（快照最大列表、宿主缩表按 uid 合并、末页/停滞停链）。
@@ -18,11 +18,16 @@
   - `albumcity79` 头 `a3b42b527002754c07129f678dea052af905efe7`（含 `MANIFEST-exp79.md`）
   - `albumcity80` 头 `ab4a8a0273b629cbf03b3ec9e3ed3e9198b68ae5`（含 `MANIFEST-exp80.md`）
   - `albumcity81` 头 `ec1dae94c164f77150df30cf9a562fba31e04883`（含 `MANIFEST-exp81.md`）
-- **三件套**：在 Muse 侧 `your_files/album-city-77/` 至 `your_files/album-city-81/`（每轮 `BluedHush.deb` / `.dylib` / `.plist`，不带版本号）。
+  - `albumcity82` 头 `0733f74f46d95793c6ae476f88759c2b45b908d3`（含 `MANIFEST-exp82.md`）
+- **三件套**：在 Muse 侧 `your_files/album-city-77/` 至 `your_files/album-city-82/`（每轮 `BluedHush.deb` / `.dylib` / `.plist`，不带版本号）。
 - **EXP81 追踪面板（空壳，已编译交付，待 Arue 真机确认）**：这是追踪面板。v6 预览 Arue 已确认「齐了」，已编译进插件（076ALBUMCITY81，沙盒提交 34d47f17）。入口：定位分类第二项「追踪›」（与「虚拟」并排，BHKeyTrackPanel 只开面板不作功能开关）。布局为追踪自己的：标题「追踪」+橙色「未接入」徽标+✕、状态副文「空壳面板 · 只记本地偏好 · 不发请求 · 不算坐标」、底部四行开关 位置追踪/物理追踪/快速定位（三模式互斥）+ fold 精确坐标（试验）（独立、默认关）；开关只存本地偏好（BHTrackModeLocation/Physical/Instant、BHTrackFoldCoord）并 toast 提示未接入，点空白/✕收起。实现：BHVLocPanel.m 新增 BHTrackPanelShow/BHTrackPanelController，BHOverlay.m 加入口，BHSettingsKeys.h/BHSettings.m 登记入口 key 默认关；其余模块未动。
 - **追踪面板材质制作（Minis 必读，防走样）**：虚拟定位面板是 Minis 经手制作的，材质参照锚点就是它——直接复用 BHVLocPanel.m 的 bhv_makeGlass / bhv_applyEdgeFringe / BHVWaterView / BHVGlassSwitch / BHVLocSweepOnce。痒了么面板 Minis 没接触过，不要拿它当参照。只仿材质、面板动效、触摸动效，布局不照抄虚拟定位面板（无搜索行/地图区/信息卡/大确认按钮）。参数：玻璃渐变 rgba(255,255,255,.34→.16→.26)+ultraThin blur alpha 0.62+斜向反射带，边缘红 1.6px/蓝 3.2px 色散+白内高光 1.2px，卡宽 300 圆角 38；展开 .42s spring damping .88/vel .25 scale .94→1 origin 中心，收起 .35s easeIn，高光入场后 .5s 扫过 alpha .16；触摸水波纹点按 3 环/开关 4 环，逐环 d0=26+i·6→d1=148+i·34、dur=.72+i·.12s、delay=i·.06s；开关 56×33 knob .30s spring .66/.6、按压拉伸 1.36×、track 白 .26→.42 无绿；toast .22s 停 1.3s；动效无视减弱动态。
 - **追踪面板参考图**：TanTa `bluedhush-exchange/reference/exp81-track-panel/`（commit 0905ec52）：track-open.svg 展开态看布局、track-on.svg 开关态看 fold 独立+toast、track-closed.svg 收起态、widget.html 互动源码看动效节奏、README.md 每张说明+材质参数表。形态/材质/布局以参考图为准、文字为辅。
 - **EXP81 备份与三件套**：源码 Ai-TuTu `albumcity81` 头 `ec1dae94c164f77150df30cf9a562fba31e04883`（含 MANIFEST-exp81.md，读回一致）；三件套 Muse 侧 `your_files/album-city-81/`（deb 802,424 B sha256 e2161215…、dylib 973,704 B sha256 9f81d092… strings 含 076ALBUMCITY81、plist 76 B）。
+
+- **EXP82 追踪两面板（空壳，已编译交付，待 Arue 真机确认）**：076ALBUMCITY82，沙盒提交 4c16ad5f。主页按钮：个人主页只出现开启模式那一项的按钮（位置追踪/物理追踪/快速定位三模式互斥，读 EXP81 偏好；无开启则无按钮），在关注按钮左侧同行（hook `BDHomePageHeaderView layoutSubviews`，入口日志首行，同一 selector 一套钩；追踪面板开关变化后刷新主页按钮）。点按钮出小悬浮窗（300×246 玻璃卡：标题=模式名、副文「隐藏距离处理 · UID ——」、菊花、「正在验证候选位置…」、大「取消」），约 1.6s 切结果悬浮面板（四边留边玻璃卡宽 min(348,屏宽−20) 高 440：标题「◎ 对方位置 · 模式名」+关闭胶囊、地图占位区示意路网、状态/坐标胶囊占位、底部三按钮 定位到此/空降地图/重新解算 toast 未接入、重新解算重演落钉）。果冻落钉：展开后延迟 .30s、1.15s、原点钉尖，下落拉伸 scale(.94,1.10)、46% 触地、54% 压扁 scale(1.18,.72)、回弹衰减、阴影同步；落地推水（触地帧）：地图 4 圈涟漪逐环 d0=26+i·6→d1=148+i·34、dur=.72+i·.12、delay=i·.06，面板水面涟漪+高光环扩散+高光扫过，地图轻晃 .85s 衰减，面板不动。材质/动效/触摸复用虚拟定位面板同源函数（bhv_makeGlass/bhv_applyEdgeFringe/BHVWaterView/BHVLocSweepOnce，展开 .42s scale .94→1、收起 .35s、高光 .5s alpha .16、按钮按压 .94），痒了么不作参照。两面板为 UI 壳占位：不发请求、不算坐标。实现：BHVLocPanel.m 新增 BHTrackFlowController + BHTrackResultInstall，BHVLocPanel.h 声明，Tweak.xm ctor 调用；其余模块未动。
+- **EXP82 图纸说明**：TanTa `bluedhush-exchange/reference/exp82-track-result-panel/`（commit 4c698e2d）：annot-home.svg 主页单按钮标注图、annot-loading.svg 小悬浮窗标注图、annot-result.svg 结果悬浮面板标注图（标号逐部分对应 README 说明）、state-home/state-loading/state-result 三态原图、widget.html 互动源码、README.md 图纸说明（各是哪部分的面板、尺寸材质动效参数、对应源码文件函数、果冻落钉时序与落地推水参数）。形态以标注图为准、文字为辅。
+- **EXP82 备份与三件套**：源码 Ai-TuTu `albumcity82` 头 `0733f74f46d95793c6ae476f88759c2b45b908d3`（含 MANIFEST-exp82.md，读回一致）；三件套 Muse 侧 `your_files/album-city-82/`（deb 814,302 B sha256 7c434e34…、dylib 1,023,904 B sha256 26b33138… UTF-16 字符串含 076ALBUMCITY82、plist 76 B）。待 Arue 真机确认：主页只出现开启模式按钮、小悬浮窗→结果悬浮面板流程、果冻落钉与落地推水、材质动效与虚拟定位面板一致、旧功能无回归。
 
 ### 历史交付（076ALBUMCITY12i，2026-12-15 23:17）
 
