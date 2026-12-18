@@ -4,9 +4,23 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-15 23:25，EXP12i 已交付：私聊媒体点不了已修、私聊禁截图/禁录像已解禁、闪视频转普通已通、本地永久缓存已加；三件套 + 结果全部推齐）
+## 1. 当前状态（最后更新：2026-12-18 17:51，EXP80 已交付、Arue 真机反馈「差不多了」；EXP77–80 源码已备份 Ai-TuTu albumcity77–80 分支）
 
-### 最新交付（076ALBUMCITY12i，2026-12-15 23:17）
+### 最新进展（EXP77–80，2026-12-18；本节为进度同步，Minis 接手先读本节）
+
+- **EXP77**：来访页底部白块已没（Arue 真机确认）。
+- **EXP78**：来访页波形图识别（父类链/子树含 `WKCompositingView`）+ 访客链合并恢复（快照最大列表、宿主缩表按 uid 合并、末页/停滞停链）。
+- **EXP79**：来访页整块顶部（`BDVisitorTopView` 三卡+波形图+筛选行）源头去除、进入第一帧即无不闪（创建即 hidden、`setHidden:`/`setFrame:` 强制零高、`viewWillAppear` 前同步收拢）。
+- **EXP80**：访客链串行化（每表同时只一个 `loadMore` 在飞）+ 重复页退避重试不判死 + 刷新重武装；查看页推广卡整块（`BDVisitHeaderView` 会员专属/无痕访问+筛选行）源头去除进入不闪。Arue 真机反馈「差不多了」。
+- **源码备份（GitHub `TuTu10750/Ai-TuTu`，`projects/bluedhush/` 源码+MANIFEST）**：
+  - `albumcity77` 头 `d7920466e078cb803bf24be3387e8b2859741cd4`（含 `MANIFEST-exp77.md`）
+  - `albumcity78` 头 `de8a0ac6fd62695af6092555c86f18155b95f456`（含 `MANIFEST-exp78.md`）
+  - `albumcity79` 头 `a3b42b527002754c07129f678dea052af905efe7`（含 `MANIFEST-exp79.md`）
+  - `albumcity80` 头 `ab4a8a0273b629cbf03b3ec9e3ed3e9198b68ae5`（含 `MANIFEST-exp80.md`）
+- **三件套**：在 Muse 侧 `your_files/album-city-77/` 至 `your_files/album-city-80/`（每轮 `BluedHush.deb` / `.dylib` / `.plist`，不带版本号）。
+- **追踪空壳面板**：互动预览已出——定位组第二子卡「追踪 ›」、位置追踪/物理追踪/快速定位三模式互斥开关只存本地偏好并提示未接入、材质玻璃水波高光跟虚拟定位面板看齐、不要锦鲤；待 Arue 确认形态后才编译，未进插件。
+
+### 历史交付（076ALBUMCITY12i，2026-12-15 23:17）
 
 - 代码：Ai-TuTu main `bf504ca`（分支 `albumcity12`）。TanTa `builds/` 三件套已是最新。
 - 产物：
