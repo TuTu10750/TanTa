@@ -1,0 +1,3 @@
+# EXP70
+Chat cards+heart source removal (dump BDChatSafeTipCell/BDMsgSafetyTipView/BDChatInfoCardView/BDPagView@378,100/NewKeyBoard gift@301.5,59; original purify getSafetyTipViewHeight/setGiftButton:): SafeTipCell fitting height 0 + layout hide subviews, safety tip height 0 + hide, info card hide, heart PAG didMove+layout hide, gift button set+layout hide. Ctor install, no periodic sweep (root cause: heart only in sweep walk, sweep install early-return since EXP48/49, chat page never swept).
+Trio deb 782910 / dylib 923000 / plist 76, tag 076ALBUMCITY70=8, 69=0. Awaiting device: chat page no platform tip/info card/my-card/pink heart/bottom red heart, no blank gap; koi panel/function no regression. Log v70 install/hidden lines.
