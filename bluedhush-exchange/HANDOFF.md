@@ -4,9 +4,9 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-18 17:51，EXP80 已交付、Arue 真机反馈「差不多了」；EXP77–80 源码已备份 Ai-TuTu albumcity77–80 分支）
+## 1. 当前状态（最后更新：2026-12-18 18:27，EXP81 追踪面板已编译交付待 Arue 真机确认；EXP77–81 源码已备份 Ai-TuTu albumcity77–81 分支）
 
-### 最新进展（EXP77–80，2026-12-18；本节为进度同步，Minis 接手先读本节）
+### 最新进展（EXP77–81，2026-12-18；本节为进度同步，Minis 接手先读本节）
 
 - **EXP77**：来访页底部白块已没（Arue 真机确认）。
 - **EXP78**：来访页波形图识别（父类链/子树含 `WKCompositingView`）+ 访客链合并恢复（快照最大列表、宿主缩表按 uid 合并、末页/停滞停链）。
@@ -17,8 +17,12 @@
   - `albumcity78` 头 `de8a0ac6fd62695af6092555c86f18155b95f456`（含 `MANIFEST-exp78.md`）
   - `albumcity79` 头 `a3b42b527002754c07129f678dea052af905efe7`（含 `MANIFEST-exp79.md`）
   - `albumcity80` 头 `ab4a8a0273b629cbf03b3ec9e3ed3e9198b68ae5`（含 `MANIFEST-exp80.md`）
-- **三件套**：在 Muse 侧 `your_files/album-city-77/` 至 `your_files/album-city-80/`（每轮 `BluedHush.deb` / `.dylib` / `.plist`，不带版本号）。
-- **追踪空壳面板**：互动预览已出——定位组第二子卡「追踪 ›」、位置追踪/物理追踪/快速定位三模式互斥开关只存本地偏好并提示未接入、材质玻璃水波高光跟虚拟定位面板看齐、不要锦鲤；待 Arue 确认形态后才编译，未进插件。
+  - `albumcity81` 头 `ec1dae94c164f77150df30cf9a562fba31e04883`（含 `MANIFEST-exp81.md`）
+- **三件套**：在 Muse 侧 `your_files/album-city-77/` 至 `your_files/album-city-81/`（每轮 `BluedHush.deb` / `.dylib` / `.plist`，不带版本号）。
+- **EXP81 追踪面板（空壳，已编译交付，待 Arue 真机确认）**：这是追踪面板。v6 预览 Arue 已确认「齐了」，已编译进插件（076ALBUMCITY81，沙盒提交 34d47f17）。入口：定位分类第二项「追踪›」（与「虚拟」并排，BHKeyTrackPanel 只开面板不作功能开关）。布局为追踪自己的：标题「追踪」+橙色「未接入」徽标+✕、状态副文「空壳面板 · 只记本地偏好 · 不发请求 · 不算坐标」、底部四行开关 位置追踪/物理追踪/快速定位（三模式互斥）+ fold 精确坐标（试验）（独立、默认关）；开关只存本地偏好（BHTrackModeLocation/Physical/Instant、BHTrackFoldCoord）并 toast 提示未接入，点空白/✕收起。实现：BHVLocPanel.m 新增 BHTrackPanelShow/BHTrackPanelController，BHOverlay.m 加入口，BHSettingsKeys.h/BHSettings.m 登记入口 key 默认关；其余模块未动。
+- **追踪面板材质制作（Minis 必读，防走样）**：虚拟定位面板是 Minis 经手制作的，材质参照锚点就是它——直接复用 BHVLocPanel.m 的 bhv_makeGlass / bhv_applyEdgeFringe / BHVWaterView / BHVGlassSwitch / BHVLocSweepOnce。痒了么面板 Minis 没接触过，不要拿它当参照。只仿材质、面板动效、触摸动效，布局不照抄虚拟定位面板（无搜索行/地图区/信息卡/大确认按钮）。参数：玻璃渐变 rgba(255,255,255,.34→.16→.26)+ultraThin blur alpha 0.62+斜向反射带，边缘红 1.6px/蓝 3.2px 色散+白内高光 1.2px，卡宽 300 圆角 38；展开 .42s spring damping .88/vel .25 scale .94→1 origin 中心，收起 .35s easeIn，高光入场后 .5s 扫过 alpha .16；触摸水波纹点按 3 环/开关 4 环，逐环 d0=26+i·6→d1=148+i·34、dur=.72+i·.12s、delay=i·.06s；开关 56×33 knob .30s spring .66/.6、按压拉伸 1.36×、track 白 .26→.42 无绿；toast .22s 停 1.3s；动效无视减弱动态。
+- **追踪面板参考图**：TanTa `bluedhush-exchange/reference/exp81-track-panel/`（commit 0905ec52）：track-open.svg 展开态看布局、track-on.svg 开关态看 fold 独立+toast、track-closed.svg 收起态、widget.html 互动源码看动效节奏、README.md 每张说明+材质参数表。形态/材质/布局以参考图为准、文字为辅。
+- **EXP81 备份与三件套**：源码 Ai-TuTu `albumcity81` 头 `ec1dae94c164f77150df30cf9a562fba31e04883`（含 MANIFEST-exp81.md，读回一致）；三件套 Muse 侧 `your_files/album-city-81/`（deb 802,424 B sha256 e2161215…、dylib 973,704 B sha256 9f81d092… strings 含 076ALBUMCITY81、plist 76 B）。
 
 ### 历史交付（076ALBUMCITY12i，2026-12-15 23:17）
 
