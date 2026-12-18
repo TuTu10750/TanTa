@@ -1,0 +1,244 @@
+<style>
+.tr{box-sizing:border-box;font-family:-apple-system,'PingFang SC',sans-serif;-webkit-tap-highlight-color:transparent}
+.tr *{box-sizing:border-box;margin:0}
+.tr-phone{position:relative;width:100%;max-width:380px;height:640px;margin:0 auto;overflow:hidden;background:#f4f5f7;color:#111;border-radius:28px;box-shadow:0 12px 40px rgba(15,30,70,.18)}
+.tr-hero{height:300px;background:linear-gradient(165deg,#3f7fe0,#2b5cb8 55%,#1d3f7e);color:#fff;padding:14px 18px;position:relative;overflow:hidden}
+.tr-hero:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;border:1px solid rgba(255,255,255,.18);right:-140px;top:-170px}
+.tr-hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;border:1px solid rgba(255,255,255,.12);left:-120px;bottom:-170px}
+.tr-status{display:flex;justify-content:space-between;font-size:13px;font-weight:600;position:relative;z-index:2}
+.tr-island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:112px;height:30px;border-radius:999px;background:#000;z-index:3}
+.tr-nav{display:flex;justify-content:space-between;margin-top:26px;font-size:18px;position:relative;z-index:2}
+.tr-av{width:74px;height:74px;border-radius:50%;margin-top:26px;background:linear-gradient(145deg,#cfd9e8,#8fa5c4);border:3px solid #fff;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff}
+.tr-name{font-size:22px;font-weight:700;margin-top:12px;position:relative;z-index:2}
+.tr-meta{font-size:12px;opacity:.85;margin-top:6px;position:relative;z-index:2}
+.tr-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:2}
+.tr-btns button{border:0;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer;background:rgba(255,255,255,.28);color:#fff;transition:transform .08s,opacity .08s}
+.tr-btns button:active{transform:scale(.94);opacity:.86}
+.tr-btns .chat{background:#4a90e2}
+.tr-body{padding:16px}
+.tr-card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px}
+.tr-card b{font-size:15px}.tr-card p{font-size:12px;color:#999;margin-top:6px;line-height:1.6}
+.tr-photos{display:flex;gap:8px}.tr-photos div{flex:1;height:74px;border-radius:12px;background:linear-gradient(145deg,#dfe6f0,#b9c7dc)}
+.tr-tabs{position:absolute;left:0;right:0;bottom:0;height:54px;background:rgba(255,255,255,.94);border-top:1px solid #eee;display:flex;z-index:20}
+.tr-tabs div{flex:1;text-align:center;font-size:11px;color:#999;padding-top:10px}.tr-tabs .on{color:#111;font-weight:700}
+.tr-dim{position:absolute;inset:0;z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.tr-dim.on{opacity:1;pointer-events:auto}
+.tr-panel{position:absolute;left:50%;z-index:60;overflow:hidden;border-radius:38px;padding:18px;background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.16) 45%,rgba(255,255,255,.26));backdrop-filter:blur(9px) saturate(2.2) brightness(1.06);-webkit-backdrop-filter:blur(9px) saturate(2.2) brightness(1.06);box-shadow:0 40px 80px rgba(15,31,69,.42),inset 0 2px 2px rgba(255,255,255,.9),inset 1.6px 0 0 rgba(255,90,90,.35),inset -3.2px 0 0 rgba(90,140,255,.35),inset 0 -3px 6px rgba(255,255,255,.5);opacity:0;pointer-events:none;transform:scale(.94);transform-origin:center}
+.tr-panel.show{opacity:1;pointer-events:auto;transform:scale(1);transition:transform .42s cubic-bezier(.25,1.18,.4,1),opacity .42s}
+.tr-panel.hide{opacity:0;transform:scale(.94);transition:transform .35s ease-in,opacity .35s ease-in}
+.tr-sweep{position:absolute;top:0;bottom:0;width:50%;left:-50%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent)}
+.tr-panel.show .tr-sweep{animation:trsweep .5s ease-in-out .42s forwards}
+@keyframes trsweep{to{left:100%}}
+.tr-rip{position:absolute;border-radius:50%;border:3px solid rgba(255,255,255,.95);pointer-events:none;transform:translate(-50%,-50%);z-index:5}
+.tr-load{top:190px;width:300px;max-width:calc(100% - 24px);margin-left:-150px;text-align:center}
+.tr-load h3{font-size:19px}
+.tr-load .sub{font-size:12px;color:#555;margin-top:7px}
+.tr-spin{width:34px;height:34px;margin:22px auto 14px;border-radius:50%;border:3px solid rgba(0,0,0,.12);border-top-color:rgba(0,0,0,.55);animation:trspin .9s linear infinite}
+@keyframes trspin{to{transform:rotate(360deg)}}
+.tr-load .st{font-size:14px;color:#222}
+.tr-bigbtn{display:block;width:100%;margin-top:20px;border:1px solid rgba(90,160,255,.55);background:rgba(255,255,255,.55);border-radius:999px;padding:14px;font-size:16px;font-weight:600;cursor:pointer;transition:transform .08s,opacity .08s}
+.tr-bigbtn:active{transform:scale(.94);opacity:.86}
+.tr-result{top:86px;width:348px;max-width:calc(100% - 20px);margin-left:-174px;padding:16px}
+.tr-rhead{display:flex;align-items:center;justify-content:space-between}
+.tr-rhead h3{font-size:17px;white-space:nowrap}
+.tr-close{border:1px solid rgba(90,160,255,.55);background:rgba(255,255,255,.55);border-radius:999px;padding:7px 20px;font-size:14px;font-weight:600;cursor:pointer;transition:transform .08s,opacity .08s}
+.tr-close:active{transform:scale(.94);opacity:.86}
+.tr-map{position:relative;height:300px;border-radius:26px;overflow:hidden;margin-top:14px;background:#e9efe2}
+.tr-map svg{width:100%;height:100%;display:block}
+.tr-pill{position:absolute;background:rgba(255,255,255,.88);border:1px solid rgba(90,160,255,.4);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;color:#222}
+.tr-pill.stat{top:10px;left:10px}
+.tr-pill.coord{left:10px;bottom:10px}
+.tr-pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);text-align:center;z-index:4}
+.tr-pin-shadow{position:absolute;left:50%;bottom:16px;width:46px;height:13px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(30,40,60,.42),rgba(30,40,60,0) 70%);transform:translateX(-50%) scale(.4);opacity:.25}
+.tr-pin-body{transform-origin:50% 100%;opacity:0}
+.tr-pin .dot{width:34px;height:34px;margin:0 auto;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:radial-gradient(circle at 35% 35%,#ff8a8e,#e5484d 65%);border:3px solid #fff;box-shadow:inset -3px -4px 7px rgba(140,10,20,.35),inset 3px 4px 6px rgba(255,255,255,.45)}
+.tr-pin span{display:block;margin-top:5px;font-size:12px;font-weight:700;color:#333;text-shadow:0 1px 0 #fff}
+.tr-pin.drop .tr-pin-body{animation:trjelly 1.15s linear var(--drop-delay,.3s) both}
+.tr-pin.drop .tr-pin-shadow{animation:trpinshadow 1.15s linear var(--drop-delay,.3s) both}
+@keyframes trjelly{
+ 0%{transform:translateY(-196px) scale(.92,1.12);opacity:0}
+ 14%{opacity:1}
+ 24%{transform:translateY(-158px) scale(.93,1.11);opacity:1}
+ 36%{transform:translateY(-84px) scale(.94,1.10);opacity:1}
+ 46%{transform:translateY(0) scale(.94,1.10);opacity:1}
+ 54%{transform:translateY(3px) scale(1.18,.72);opacity:1}
+ 66%{transform:translateY(-17px) scale(.96,1.06);opacity:1}
+ 76%{transform:translateY(0) scale(1.08,.88);opacity:1}
+ 86%{transform:translateY(-6px) scale(.99,1.02);opacity:1}
+ 93%{transform:translateY(0) scale(1.03,.96);opacity:1}
+ 100%{transform:translateY(0) scale(1,1);opacity:1}
+}
+@keyframes trpinshadow{
+ 0%{transform:translateX(-50%) scale(.35);opacity:.18}
+ 36%{transform:translateX(-50%) scale(.55);opacity:.28}
+ 46%{transform:translateX(-50%) scale(.92);opacity:.5}
+ 54%{transform:translateX(-50%) scale(1.25);opacity:.55}
+ 66%{transform:translateX(-50%) scale(.8);opacity:.4}
+ 76%{transform:translateX(-50%) scale(1.08);opacity:.5}
+ 86%{transform:translateX(-50%) scale(.94);opacity:.45}
+ 100%{transform:translateX(-50%) scale(1);opacity:.48}
+}
+.tr-map .tr-rip{border-color:rgba(255,255,255,.9);box-shadow:0 0 0 2px rgba(80,150,240,.35),inset 0 0 12px rgba(120,180,255,.35);z-index:3}
+.tr-map.wobble svg{animation:trmapwobble .85s ease-out}
+@keyframes trmapwobble{
+ 0%{transform:translateY(0) scale(1)}
+ 22%{transform:translateY(2.5px) scale(1.006)}
+ 45%{transform:translateY(-1.6px) scale(1.003)}
+ 68%{transform:translateY(1px) scale(1.001)}
+ 100%{transform:translateY(0) scale(1)}
+}
+.tr-push{position:absolute;border-radius:50%;pointer-events:none;z-index:6;transform:translate(-50%,-50%);background:radial-gradient(circle,transparent 52%,rgba(255,255,255,.5) 68%,rgba(160,205,255,.28) 80%,transparent 92%)}
+.tr-actions{display:flex;gap:8px;margin-top:14px}
+.tr-actions button{flex:1;border:1px solid rgba(90,160,255,.5);background:rgba(255,255,255,.6);border-radius:999px;padding:13px 4px;font-size:14px;font-weight:600;cursor:pointer;transition:transform .08s,opacity .08s}
+.tr-actions button:active{transform:scale(.94);opacity:.86}
+.tr-actions .blue{color:#1c6fe0}
+.tr-toast{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);z-index:90;background:rgba(20,24,32,.88);color:#fff;font-size:13px;border-radius:999px;padding:9px 18px;opacity:0;pointer-events:none;transition:opacity .22s;white-space:nowrap}
+.tr-toast.on{opacity:1}
+.tr-demo{max-width:380px;margin:0 auto 10px;display:flex;align-items:center;gap:6px;font-size:12px;color:#666}
+.tr-demo button{border:1px solid #ccc;background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;cursor:pointer}
+.tr-demo button.on{background:#1c6fe0;border-color:#1c6fe0;color:#fff;font-weight:700}
+</style>
+<div class="tr">
+<div class="tr-demo"><span>已开启：</span><button data-enable="位置追踪">位置</button><button data-enable="物理追踪" class="on">物理</button><button data-enable="快速定位">快速</button><button data-enable="">无</button></div>
+<div class="tr-phone" id="trPhone">
+  <div class="tr-hero">
+    <div class="tr-status"><span>18:52</span><span>5G ▰▰▰</span></div><div class="tr-island"></div>
+    <div class="tr-nav"><span>‹</span><span>☆ ⋮</span></div>
+    <div class="tr-av">◎</div>
+    <div class="tr-name">占位用户</div>
+    <div class="tr-meta">年龄 —— · 身高 —— · 距离 —— · ——前在线</div>
+    <div class="tr-btns"><button class="tr-mode" id="trModeBtn">物理追踪</button><button data-toast="关注 · 占位">关注</button><button class="chat" data-toast="聊天 · 占位">聊天</button></div>
+  </div>
+  <div class="tr-body">
+    <div class="tr-card"><b>个人资料</b><p>占位简介，占位标签，占位信息。预览只看面板形态与动效。</p></div>
+    <div class="tr-card"><div class="tr-photos"><div></div><div></div><div></div></div></div>
+    <div class="tr-card"><b>动态</b><p>占位动态内容 ——</p></div>
+  </div>
+  <div class="tr-tabs"><div class="on">身边</div><div>直播</div><div>消息</div><div>动态</div><div>我的</div></div>
+  <div class="tr-dim" id="trDim"></div>
+  <div class="tr-panel tr-load" id="trLoad">
+    <div class="tr-sweep"></div>
+    <h3 id="trLoadTitle">物理追踪</h3>
+    <div class="sub">隐藏距离处理 · UID ——</div>
+    <div class="tr-spin"></div>
+    <div class="st">正在验证候选位置…</div>
+    <button class="tr-bigbtn" id="trCancel">取消</button>
+  </div>
+  <div class="tr-panel tr-result" id="trResult">
+    <div class="tr-sweep"></div>
+    <div class="tr-rhead"><h3 id="trResTitle">◎ 对方位置 · 物理追踪</h3><button class="tr-close" id="trClose">关闭</button></div>
+    <div class="tr-map">
+      <svg viewBox="0 0 320 300" preserveAspectRatio="none">
+        <rect width="320" height="300" fill="#e9efe2"/>
+        <rect x="18" y="18" width="70" height="52" rx="6" fill="#f3e8cf"/><rect x="104" y="14" width="58" height="44" rx="6" fill="#e4ecd8"/>
+        <rect x="196" y="22" width="86" height="58" rx="6" fill="#f3e8cf"/><rect x="24" y="96" width="52" height="70" rx="6" fill="#e4ecd8"/>
+        <rect x="216" y="104" width="70" height="64" rx="6" fill="#efe3c8"/><rect x="36" y="196" width="84" height="62" rx="6" fill="#f3e8cf"/>
+        <rect x="196" y="198" width="92" height="66" rx="6" fill="#e4ecd8"/>
+        <path d="M0 84 H320 M0 182 H320 M92 0 V300 M182 0 V300 M262 0 V300" stroke="#fff" stroke-width="13"/>
+        <path d="M0 84 H320 M0 182 H320 M92 0 V300 M182 0 V300 M262 0 V300" stroke="#d8d2bd" stroke-width="1.4" stroke-dasharray="7 6"/>
+        <path d="M0 262 C90 240 210 286 320 252" stroke="#bcd7f2" stroke-width="15" fill="none"/>
+      </svg>
+      <div class="tr-pill stat">✓ 精确收敛 · 残余—— · 东—— 北——</div>
+      <div class="tr-pin" id="trPin"><div class="tr-pin-shadow"></div><div class="tr-pin-body"><div class="dot"></div><span>目标位置</span></div></div>
+      <div class="tr-pill coord">——, ——</div>
+    </div>
+    <div class="tr-actions">
+      <button class="blue" data-toast="定位到此 · 未接入">定位到此</button>
+      <button data-toast="空降地图 · 未接入">空降地图</button>
+      <button id="trRedo" data-toast="重新解算 · 未接入">重新解算</button>
+    </div>
+  </div>
+  <div class="tr-toast" id="trToast"></div>
+</div></div>
+<script>
+(function(){
+var dim=document.getElementById('trDim'),load=document.getElementById('trLoad'),res=document.getElementById('trResult'),toast=document.getElementById('trToast'),timer=null,tt=null,landTimer=null;
+var pin=document.getElementById('trPin'),mapEl=res.querySelector('.tr-map');
+function landPush(){
+  var mr=mapEl.getBoundingClientRect(),pr=pin.getBoundingClientRect();
+  var mx=pr.left+pr.width/2-mr.left,my=pr.bottom-18-mr.top;
+  ripple(mapEl,mx,my,4);
+  mapEl.classList.remove('wobble');void mapEl.offsetWidth;mapEl.classList.add('wobble');
+  var rr=res.getBoundingClientRect();
+  var push=document.createElement('div');push.className='tr-push';
+  push.style.left=(pr.left+pr.width/2-rr.left)+'px';
+  push.style.top=(pr.bottom-18-rr.top)+'px';
+  push.style.width='40px';push.style.height='40px';push.style.opacity='.85';
+  push.style.transition='width .95s cubic-bezier(.2,.7,.3,1),height .95s cubic-bezier(.2,.7,.3,1),opacity .95s ease-out';
+  res.appendChild(push);
+  requestAnimationFrame(function(){push.style.width='620px';push.style.height='620px';push.style.opacity='0'});
+  setTimeout(function(){push.remove()},1050);
+  var sweep=res.querySelector('.tr-sweep');
+  sweep.style.animation='none';void sweep.offsetWidth;sweep.style.animation='trsweep .65s ease-in-out forwards';
+}
+function playDrop(delayMs){
+  clearTimeout(landTimer);
+  pin.style.setProperty('--drop-delay',(delayMs/1000)+'s');
+  pin.classList.remove('drop');void pin.offsetWidth;pin.classList.add('drop');
+  /* 落地时刻 = 延迟 + 果冻动画 46% 触地帧（1.15s×.46≈529ms） */
+  landTimer=setTimeout(landPush,delayMs+529);
+}
+function showToast(s){toast.textContent=s;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1300)}
+function ripple(panel,x,y,n){
+  for(var i=0;i<n;i++){(function(i){
+    var r=document.createElement('div');r.className='tr-rip';
+    var d0=26+i*6,d1=148+i*34;
+    r.style.left=x+'px';r.style.top=y+'px';r.style.width=d0+'px';r.style.height=d0+'px';
+    r.style.opacity=(0.95-i*0.12);
+    r.style.transition='width '+(0.72+i*0.12)+'s ease-out '+(i*0.06)+'s,height '+(0.72+i*0.12)+'s ease-out '+(i*0.06)+'s,opacity '+(0.72+i*0.12)+'s ease-out '+(i*0.06)+'s';
+    panel.appendChild(r);
+    requestAnimationFrame(function(){r.style.width=d1+'px';r.style.height=d1+'px';r.style.opacity='0'});
+    setTimeout(function(){r.remove()},1100+i*200);
+  })(i)}
+}
+function openPanel(p){p.classList.remove('hide');void p.offsetWidth;p.classList.add('show');dim.classList.add('on')}
+function closePanel(p){p.classList.remove('show');p.classList.add('hide')}
+function closeAll(){clearTimeout(timer);clearTimeout(landTimer);closePanel(load);closePanel(res);dim.classList.remove('on');document.body.dataset.state='closed'}
+function start(mode){
+  document.getElementById('trLoadTitle').textContent=mode;
+  document.getElementById('trResTitle').textContent='◎ 对方位置 · '+mode;
+  document.body.dataset.mode=mode;
+  closePanel(res);openPanel(load);document.body.dataset.state='loading';
+  clearTimeout(timer);
+  timer=setTimeout(function(){closePanel(load);openPanel(res);document.body.dataset.state='result';playDrop(300)},1600);
+}
+var enabled='物理追踪',modeBtn=document.getElementById('trModeBtn');
+function setEnabled(m){
+  enabled=m||'';
+  document.querySelectorAll('[data-enable]').forEach(function(b){
+    b.classList.toggle('on',b.getAttribute('data-enable')===enabled);
+  });
+  modeBtn.style.display=enabled?'':'none';
+  if(enabled)modeBtn.textContent=enabled;
+  document.body.dataset.enabled=enabled||'none';
+}
+document.querySelectorAll('[data-enable]').forEach(function(b){
+  b.addEventListener('click',function(){setEnabled(b.getAttribute('data-enable'))});
+});
+modeBtn.addEventListener('click',function(){if(enabled)start(enabled)});
+setEnabled('物理追踪');
+document.getElementById('trCancel').addEventListener('click',function(){closeAll();showToast('已取消')});
+document.getElementById('trClose').addEventListener('click',closeAll);
+dim.addEventListener('click',closeAll);
+[load,res].forEach(function(p){
+  p.addEventListener('pointerdown',function(e){
+    var r=p.getBoundingClientRect();ripple(p,e.clientX-r.left,e.clientY-r.top,3);
+  });
+});
+document.getElementById('trRedo').addEventListener('click',function(){playDrop(60)});
+document.querySelectorAll('[data-toast]').forEach(function(b){
+  b.addEventListener('click',function(){showToast(b.getAttribute('data-toast'))});
+});
+var em=decodeURIComponent(location.hash||'').match(/^#enabled-(位置追踪|物理追踪|快速定位|无)$/);
+if(em)setEnabled(em[1]==='无'?'':em[1]);
+var hm=decodeURIComponent(location.hash||'').match(/^#(loading|result)(?:-(位置追踪|物理追踪|快速定位))?$/);
+if(hm){
+  var mode=hm[2]||'物理追踪';
+  document.getElementById('trLoadTitle').textContent=mode;
+  document.getElementById('trResTitle').textContent='◎ 对方位置 · '+mode;
+  document.body.dataset.mode=mode;
+  if(hm[1]==='loading'){openPanel(load);document.body.dataset.state='loading'}
+  else{openPanel(res);document.body.dataset.state='result';playDrop(300)}
+}
+})();
+</script>
