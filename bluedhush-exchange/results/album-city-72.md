@@ -1,0 +1,4 @@
+# EXP72
+Home page two guides source removal (screenshot BDHomeViewController 设置此刻状态 button 222x42; BDHomeDynamicController 主页吸引力20%/查看攻略 card). No dedicated class in objc_meta, orig log silent: event hooks HomeVC viewWillAppear/viewDidLayoutSubviews exact-copy scan hide+collapse, HomeDynamic cellForRow/willDisplayCell record attract row + heightForRow=0. Gate BHSwitch_no_mine_vip, no periodic sweep.
+Trio deb 785668 sha256 a11292634fcc44481dc25a642673f71a47e400c193bb7df443dbb947ed04662f / dylib 923256 sha256 2a7962f16f28d0fa2c135947a55751539b9d045ee22ccc6b71b6dbec3898c05a / plist 76, tag 076ALBUMCITY72=8, 71=0. Ai-TuTu albumcity72 ec0a62532ba19b5288b24331fae818cab076ef0a.
+Awaiting device: home 设置此刻状态 button gone, 主页吸引力 card gone, no blank gap; koi panel/function/chat/mine no regression. Log [BHChatFix] v72 install/home lines.
