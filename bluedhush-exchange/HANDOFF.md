@@ -4,7 +4,10 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-19 EXP124 已编译交付待 Arue 真机确认；基线 albumcity123 a473933d）
+## 1. 当前状态（最后更新：2026-12-19 EXP125 已编译交付待 Arue 真机确认；基线 albumcity124 4b0288a1）
+
+### 最新进展（EXP125，2026-12-19）
+- **EXP125**（076ALBUMCITY125，源码备份 Ai-TuTu albumcity125 `262e1fa4`，沙盒提交 `8b821dc2`，delivery_check 全过）：身边页已真机定版。顶部字（虚拟定位条+痒了么入口）主页侧滑返回转场中途提前出现，根因=pop 转场开始 nav top 已是身边页，willAppear 立即 top show（日志 de4b3ff6 多次 top show src=willAppear）+ EXP122 底下即显示保活/layout 路径转场期重显。修：TGNearWill animated=YES 延到 viewDidAppear 才显示（非动画 willAppear 冷启动/tab 不变）；TGRefreshEntryIn 与 bhv_visibility 在 transitionCoordinator 活跃期隐藏（自家浮层除外），BHVLocBarShowInWindow 无条件路径同门控；返回完成 appear 立即显示。只动 BHTarget.m 入口段、BHVLocBar.m 判据、BHChatLiveFix/BHWhite109Fix tag，核心与定版段未动。来访证据：v124 snap restore empty 一次（首次新格式）后 snap persisted n=6..60 成功，本日志无 restored 命中，来访仍加载未强修。待真机：转场中途顶部字不出现、返回完成立即出现不延迟、身边页常驻不闪、旧功能无回归。
 
 ### 最新进展（EXP124，2026-12-19）
 - **EXP124**（076ALBUMCITY124，源码备份 Ai-TuTu albumcity124 `4b0288a1`，delivery_check 全过）：EXP123 真机无白块不裁切。①宿主「设置动态+筛选」图标（BDNearbyTopFixAtTheMomentView_V2 @341,108）滚动重现=扫藏被宿主滚动逻辑撤销；源头去除：setHidden: 强制 YES、layout/didMove 隐藏兜底、isAtTheMomentState_show_V2 门控返 NO，开关 BHSwitch_no_dating_banner。②来访加载根因实锤（日志 a06ac5eb）：UserVisitorData 无 encodeWithCoder:，NSKeyedArchiver 快照每次失败 Code=4866、恢复恒空；改 runtime 导出 plist-safe ivar 手工序列化存 Documents/BHVisitorSnap124.plist，恢复 KVC 重建，空状态视图源头隐藏。只动 BHChatLiveFix.m、BHWhite109Fix.m（tag），定版段未动。待真机：图标任何滚动不出现、来访进入即缓存列表无空闪（首次装后进一次生成缓存）、旧功能无回归。
