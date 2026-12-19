@@ -8,6 +8,8 @@
 
 ## 1. 当前状态（最后更新：2026-12-20 **EXP152 聊天截图采集抹除已修（secureTextEntry）待真机**；源码 Ai-TuTu `albumcity152`）
 
+> **EXP153 探针（Minis 2026-12-20）**：EXP152 真机显示 `realHack=UITextField`、`secureTextEntry` 已 NO 但截图仍白；本版试隐藏真 hack view（UITextField 遮挡层）`hidden/alpha`。builds/ 已更新为 153。若屏幕变白=隐藏到内容，需回退。
+
 ### 🔴 最新（EXP152，2026-12-20）— 聊天页系统截图空白：找到真机制并修
 - **EXP152**（076ALBUMCITY152，源码 Ai-TuTu `albumcity152`，基于 albumcity150 探针线）：证据=原版插件 `BluedHush_unlocked.dylib` 含字符串 `isSecureTextEntry`/`setSecureTextEntry:`/`BDSecurityView`/`mHackView` → **原版靠 secureTextEntry 关掉安全文本框**解除截图。我们旧实现错在：`mHackView` getter 恒返 nil（蒙眼）从没拿到真 hack view；窗口 sweep 只认 UITextField 且 secureTF_off=0。修=`object_getIvar` 直读 `BDSecurityView` 的 `_mHackView/_mWeakContent/_mRootLayer` 及所有对象 ivar，递归对 `isSecureTextEntry==YES` 的对象 `setSecureTextEntry:NO`；hook `setup/secure_updateSecure:/layoutSubviews`。日志 `tag=076ALBUMCITY152 realHack=… secureTextEntry OFF`。三件套 deb 887304 sha `a9e3282e…`、dylib 1259856 sha `da66fe69…`、plist 76；`builds/` 已更新。待真机：截图有内容、无回归。详见 `results/album-city-152.md`。
 
