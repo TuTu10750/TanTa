@@ -4,9 +4,12 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-19 13:30，EXP117 四问题修复已编译交付待 Arue 真机确认；基线 EXP116 Ai-TuTu main c24885e9）
+## 1. 当前状态（最后更新：2026-12-19 13:45，EXP118 修复已编译交付待 Arue 真机确认；基线 albumcity117 31ce819d）
 
-### 最新进展（EXP117，2026-12-19；本节为进度同步，Minis 接手先读本节）
+### 最新进展（EXP118，2026-12-19）
+- **EXP118**（076ALBUMCITY118，基线 albumcity117 `31ce819d`，源码备份 albumcity118 `c37db8e0`）：①在线排序根因=setListArray/setGridArray 从未被调用（日志 d14774b0），改 parse 后原地排 manager listDataSources/gridDataSources + inputWithArray 参数排序；②启动减负=访客链 delay 0.08→0.22、BH77FixVisitor 扫描 0.6s 节流；③查看刷新=v117 可见性门未触发，改 willAppear+1s 强制 refreshVisit（8s 节流）；④结果面板图钉换用户头像（BHVLocPanel 图钉段+主页按钮捕获头像，UI 层）。delivery_check 118 全过，三件套 ~/workspace/your_files/album-city-118/。待真机确认。
+
+### 此前进展（EXP117，2026-12-19；本节为进度同步，Minis 接手先读本节）
 
 - **EXP117**（076ALBUMCITY117，基线 EXP116 main `c24885e9`，只动 `BHChatLiveFix.m`/`Tweak.xm`）：①身边页在线筛选按距离近到远（记录 sortType，online 时 list/grid 按 distance 稳定排序）；②来访页链提速（分列表节流 0.12s、chain delay 0.08s）；③我查看过的人 visitTable 首次可见强制 `refreshVisit`；④相册小图叠大图根源修复（HQ 不再把原图灌进 48x48 缩略图，选最大 imageView、小图隐藏）。
 - **源码备份**：Ai-TuTu `albumcity117` 头 `31ce819d24b21f298da69f8825d86e90a5474a3c`（含 `MANIFEST-exp117.md`），读回验证。
