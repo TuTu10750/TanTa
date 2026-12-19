@@ -4,9 +4,12 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-> **详细进展文档（最新）**：`bluedhush-exchange/docs/DETAILED-PROGRESS-EXP138.md`（EXP133→EXP138：瞅你咋滴监控引擎/你瞅啥后台/浮窗进主页/位置格式、根因与代码锚点、已知限制）；旧版 `DETAILED-PROGRESS-EXP133.md`（双面板/虚拟定位同参）。源码 **Ai-TuTu `albumcity138` 分支**（最新定版）。
+> **详细进展文档（最新）**：`bluedhush-exchange/docs/DETAILED-PROGRESS-EXP138.md`（EXP133→EXP138：瞅你咋滴监控引擎/你瞅啥后台/浮窗进主页/位置格式、根因与代码锚点、已知限制）；旧版 `DETAILED-PROGRESS-EXP133.md`（双面板/虚拟定位同参）。源码 **Ai-TuTu `albumcity139` 分支**（EXP139 待真机，EXP138 已定版）。
 
-## 1. 当前状态（最后更新：2026-12-19 **EXP138 已定版**；源码 Ai-TuTu `albumcity138`，只动 `BHSpyWatch.m`）
+## 1. 当前状态（最后更新：2026-12-19 **EXP139 待真机**；源码 Ai-TuTu `albumcity139` ebbc4f3e，只动 `BHSpyWatch.m`）
+
+### 🔴 最新（EXP139，2026-12-19 待真机）
+- **EXP139**（076ALBUMCITY139）：列表相册闪退修（日志3b434f53：fetch ok NSArray descLen=260 但 urls=0→page1/page0重试风暴、日志中途截断；修安全URL提取/相对URL/非空未解析标空不重试/inflight2/decorate跳扫描）+ 聊天资料小字v5（昵称旁三行紫字无卡、点开浮窗头像+三行+媒体库、右侧悬浮球避让、属性开关门控）。三件套 deb 884838 sha `47db368e…`、dylib 1259648 sha `a0d101b9…`、plist 76；delivery_check 139 全过。截图空白未碰（爸爸另行处理）。待真机：相册开身边页不闪退且出图/日志 album unparsed elemCls、小字位置、浮窗媒体。
 
 ### 🔴 最新最重要（EXP138，2026-12-19 定版）
 - **EXP138**（076ALBUMCITY138，源码 Ai-TuTu `albumcity138`，只改 `BHSpyWatch.m`）：**新增「瞅你咋滴」监控引擎 + 「你瞅啥」后台累计 + 历史浮窗（可进主页） + 位置变化记录**。三件套 deb 880942 sha `6cbc78df…`、dylib 1243176 sha `4eb348a8…`、plist 76；tag `076ALBUMCITY138`。详见 `docs/DETAILED-PROGRESS-EXP138.md`、结果 `results/album-city-138.md`。
