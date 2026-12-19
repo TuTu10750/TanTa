@@ -26,3 +26,16 @@
 - 结果 0.00（fold）或 0.01（argo 下限）
 
 若出现 `fold raw no auth keys=0`：说明捕获发生在宿主尚未发请求时，先进身边页下拉一次再点追踪。
+
+## 最终结论（真机 2026-12-19）
+
+```
+13:05:23 fold raw add code=200
+13:05:24 fold raw list code=200 lat=31.241957 lng=121.447052
+13:05:24 fold raw del code=200
+13:05:24 fold hit exact
+13:05:25 locate sync server target
+13:05:25 flow solve ok=1 residual=0.0000 probes=0
+```
+
+fold 精确通道 add/list/del 全部 200，0 探针，残余 0.0000；argo 兜底为 0.01（服务端 10m 量化）。功能通过真机验收，交付版本 076ALBUMCITY116。
