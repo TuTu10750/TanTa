@@ -4,7 +4,10 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-19 EXP131 已编译交付待 Arue 真机确认；基线 albumcity130 6a718e14）
+## 1. 当前状态（最后更新：2026-12-19 EXP132 已编译交付待 Arue 真机确认；基线 albumcity131 ab3ef847）
+
+### 最新进展（EXP132，2026-12-19）
+- **EXP132**（076ALBUMCITY132，源码备份 Ai-TuTu albumcity132 `9012c48b`，沙盒提交 `630b8943`，delivery_check 全过，只动 BHSpyWatch.m）：修 EXP131 真机两问题，日志 f01e51ee 证据 switch state attr=1 album=0 spy=0 stalk=0（相册开关仍关、fetch 零命中，非拉取失败）、身边 longpress menu show 后 state=3 紧跟 BDHomePageHeaderView layout（松手穿透 cell 选中进主页）、主页 header layout 命中但无 home attach 日志。①误触根因：手势 cancelsTouchesInView=NO+同时识别，松手宿主 cell 收到 touch-ended 选中；改 cancelsTouchesInView=YES、delaysTouchesEnded=YES、同时识别仅限 pan，菜单显示期间冻结宿主 table allowsSelection+userInteraction（点项/点外 backdrop/超时关闭恢复），全屏透明 backdrop 接点外关闭。②主页没菜单：头像门控 UIImageView w>=56 且 frame.x<60 从未匹配 + attach 日志共享计数被 cell 吃掉；改选 header 内最大图片承载视图（UIImageView/UIButton w,h>=40、header y<220），header zone+头像 superview zone+头像本身三处挂手势，attach 日志按 src 分计数，无头像打候选数诊断日志。待真机：身边长按松手不进主页、菜单点项/点外正常、主页长按头像出菜单（日志 longpress attached src=home/homeAvatar、suppress table selection）、相册分类球开开关后出图、旧功能无回归。
 
 ### 最新进展（EXP131，2026-12-19）
 - **EXP131**（076ALBUMCITY131，源码备份 Ai-TuTu albumcity131 `ab3ef847`，沙盒提交 `6ca62eaf`，delivery_check 全过，只动 BHSpyWatch.m）：修 EXP130 真机四问题，日志 e5dffd4c 证据 switch state attr=1 album=0 spy=0 stalk=0、长按零日志、相册 fetch 零命中。①面板开关移到标题右侧，删下面重复名称开关行，卡高 -42。②身边页标签行 emoji 表情 pill 隐藏（复用恢复）。③长按头像没菜单：原手势只挂头像 UIImageView 被宿主吞且无日志；改挂 cell contentView+主页 header、头像区 zone 门控、同时识别 delegate、attach/handler 入口日志，主页 uid 经 profile 缓存或 header/VC ivar 扫描。④相册开关日志为关（未开）；开开关清空缓存+reload 身边 VC 即时拉取，fetch page1 空重试 page0（objc_meta enc v44 i16）。待真机：标题开关、表情标签没、长按菜单出（日志 longpress attached/entry）、相册开后出图（日志 album fetch/urls）、旧功能无回归。
