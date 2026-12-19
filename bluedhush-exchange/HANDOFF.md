@@ -8,6 +8,12 @@
 
 ## 1. 当前状态（最后更新：2026-12-19 **EXP144「截图」功能球已放进消息分类（待真机）**；源码 Ai-TuTu `albumcity144` 254b48d7，基于 `albumcity143`）
 
+### 🔴 最新最重要（EXP147，2026-12-19）— 从 EXP144 基线重做，只加不删
+- **EXP147**（076ALBUMCITY147，源码 Ai-TuTu `albumcity147` c40d3b0f，基线 EXP144 `254b48d7`）：只融合新增、禁止移除，diff 对账 BHSpyWatch.m +135/-0、MANIFEST-exp147.md 新增，零删除；BHScreenshotFix.m 原样不动不在 diff。
+- 新增列表相册原版嗅探：回包 personal_card_album/pics 入库、刷新可见行、行高+64、签名下 6 张 56 高条。
+- 新增聊天资料小字 v7：昵称块下方左侧三行紫字，点开方形居中浮窗（旧 v5 代码保留，新增调整段覆盖位置/形状）。
+- 三件套 deb 887186 sha 3839b9db…、dylib 1259768 sha 81a6029b…、plist 76；delivery_check147 全过。待真机：相册出图不闪退、聊天小字位置、方形居中浮窗、旧功能无回归。
+
 ### 🔴 最新最重要（EXP144，2026-12-19）— 「截图」功能球放进消息分类
 - **EXP144**（076ALBUMCITY144，源码 Ai-TuTu `albumcity144` 254b48d7，基于 albumcity143；只改 `BHOverlay.m`，另 `BHSpyWatch.m` 仅 SWTAG 143→144）：把「截图」功能球从「相册」分类**移到「消息」分类**。消息组 items 追加 `{key:BHKeyScreenshotOff, short:截图}`，相册组删除该重复项。开关=`BHSwitch_screenshot_off`（解除截图保护 + EXP143 聊天页空壳 BDSecurityView 遮罩修复，默认开）。三件套 deb 884202 sha `2d31ea32…`、dylib 1259672 sha `7a0d8ddc…`、plist 76；tag `076ALBUMCITY144`。待真机：消息分类球出现「截图」功能球可切换、相册球不再重复、旧功能无回归。详见 `results/album-city-144.md`、`docs/DETAILED-PROGRESS-EXP144.md`。
 
