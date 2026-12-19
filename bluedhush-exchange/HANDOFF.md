@@ -8,7 +8,7 @@
 
 ## 1. 当前状态（最后更新：2026-12-19 **EXP144「截图」功能球已放进消息分类（待真机）**；源码 Ai-TuTu `albumcity144` 254b48d7，基于 `albumcity143`）
 
-> **交付说明（Minis，2026-12-19 22:5x）空白修复构建**：基线 EXP144 + 「仅聊天页隐藏空壳 BDSecurityView」(源码分支 Ai-TuTu `albumcity145-chatscope` aff340b9)。修 EXP143 `sf_fixEmpty` 一刀切隐藏导致 身边/聊天列表/我的 全空白的回归；此构建列表恢复正常且聊天页截图仍不空白。`builds/` 已更新为本构建：deb 886824 sha `b2dce94f…`、dylib 1259768 sha `4414322b…`、plist 76。注：Ai-TuTu 另有并行 `albumcity145`(移除 sf_fixEmpty)/146/147，取向不同，请以 `builds/` 实际三件套为准。
+> **交付说明（Minis，2026-12-19 23:0x 稳定版）**：回滚 EXP143 `sf_fixEmpty`（隐藏空壳 BDSecurityView）——它导致 身边/聊天/我的 全空白 + 聊天页白块。此稳定版移除该函数（源码=上游 `albumcity145` ffd3740a），列表与聊天恢复正常；聊天页「系统截图仍空白」属宿主安全层采集限制，需深度逆向另解。`builds/` 已更新：deb 884400 sha `621898a2…`、dylib 1259648 sha `eb7d5cab…`、plist 76。
 
 ### 🔴 最新最重要（EXP147，2026-12-19）— 从 EXP144 基线重做，只加不删
 - **EXP147**（076ALBUMCITY147，源码 Ai-TuTu `albumcity147` c40d3b0f，基线 EXP144 `254b48d7`）：只融合新增、禁止移除，diff 对账 BHSpyWatch.m +135/-0、MANIFEST-exp147.md 新增，零删除；BHScreenshotFix.m 原样不动不在 diff。
