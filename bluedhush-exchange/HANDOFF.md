@@ -4,7 +4,10 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-19 EXP128 已编译交付待 Arue 真机确认；基线 albumcity127 ae50e2e0）
+## 1. 当前状态（最后更新：2026-12-19 EXP129 已编译交付待 Arue 真机确认；基线 albumcity128 b71fc428）
+
+### 最新进展（EXP129，2026-12-19）
+- **EXP129**（076ALBUMCITY129，源码备份 Ai-TuTu albumcity129 `df0993b6`，沙盒提交 `a123f65e`，delivery_check 全过，只动 BHSpyWatch.m）：修 EXP128 真机五问题。①入口根因：日志 willAppear 从未命中、TopVC 门控失败，图标安装 4 秒后才建（滑动/点击才出现）；改按钮挂身边 VC 自身 view（willAppear/layout 同步，定时器仅兜底），日志打 src。②双面板整体垂直居中、高度再压紧凑（空名单单卡约 166）。③属性 `_role` 负值 -1/-2 映射「其他」不裸显。④属性开启时隐藏「X条动态」标签（盖住属性段），关时恢复。⑤身边相册：模型 dump 无照片 URL（_photos_count=0），原 strip y>60 条件行高约 80 永不成立；改宿主 `+[BDHomeAlbumManager fecthAllPhotosWithPage:userId:success:failure:]`（objc_meta 证据）逐可见用户节流拉取（3 并发、正负缓存），签名下缩略图条+点大图，无相册保持原样；日志 [BHSpy] v129 album fetch/urls。待真机：入口进页即在、面板居中紧凑、无 -1、动态标签消失、相册条出图、旧功能无回归。
 
 ### 最新进展（EXP128，2026-12-19）
 - **EXP128**（076ALBUMCITY128，源码备份 Ai-TuTu albumcity128 `b71fc428`，delivery_check 全过）：修 EXP127 真机四问题，只动 BHSpyWatch.m。①面板高度自适应（空名单紧凑、名单上限 3 行滚动、两卡一屏内离底栏），原固定 252×2 撑高。②材质改虚拟定位同构（透明卡+玻璃子视图 frame=bounds 自适应+色散边+水面置顶、遮罩全透明），原把玻璃视图当卡片本体+黑遮罩 0.18 致奶白看不清。③属性字段定口径：日志 dump 实锤 SearchUsersData `_role`=str1，原值形扫描误命中 `_adm_type_source=0`；改只取 `_role/role`，自家小标签贴体型标签后，宿主标签不改宽不截断；开关切换即时 reload 列表。④警察入口改 BDNearbyBViewController willAppear/layout 同步常驻，原只靠 0.6s 定时器+topVC 判断致滑动才出现。日志标记 [BHSpy] v128。待真机：面板紧凑与材质、属性段完整、入口常驻、旧功能无回归。
