@@ -8,6 +8,8 @@
 
 ## 1. 当前状态（最后更新：2026-12-20 **EXP152 聊天截图采集抹除已修（secureTextEntry）待真机**；源码 Ai-TuTu `albumcity152`）
 
+> **EXP157 复刻 EXP6 防截图机制（Minis 2026-12-20）**：按 `album-city-6.md` 原样：secure_updateSecure return + mHackView nil + secure_addSubview 全不转发 + is_prohibit=0。base 145。测截图：不白=机制有效(精修③放内容)；仍白=旧锚点失效需换锚。builds/=157。
+
 > **EXP156 完全空壳（Minis 2026-12-20）**：155 仍白但含 3 个自安装构造函数(BHRemoveDelegateInstall/BHInstallREV12Targets/BHRegisterSwitchDefaults)未停；156 把这些也 return → 100% 裸测。装 156 截图白=环境/宿主(插件无解,用145)；不白=那3构造函数。builds/=156。
 
 > **EXP155 空壳隔离（Minis 2026-12-20）**：`%ctor` 顶部 return，不装任何模块（插件在但零 hook）。装 155 截图：能截=某模块；仍白=dylib 注入/环境。builds/ 已更新 155。注：之前 deb cat 传回有截断，已改 base64 校验。
