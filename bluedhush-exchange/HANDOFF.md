@@ -8,6 +8,8 @@
 
 ## 1. 当前状态（最后更新：2026-12-20 **EXP152 聊天截图采集抹除已修（secureTextEntry）待真机**；源码 Ai-TuTu `albumcity152`）
 
+> **EXP153/154（Minis 2026-12-20）**：EXP153 真机 `hide realHack cls=UITextField frame={{0,0},{0,0}}` → hack view 是零尺寸哑 UITextField，非遮挡层；secureTextEntry 全 0，截图仍白。**EXP154=隔离测试**：BHScreenshotFix 完全被动(不 hook BDSecurityView)。装 154 截图：能截=BHScreenshotFix 元凶；仍白=非它。builds/ 已更新 154。
+
 > **EXP153 探针（Minis 2026-12-20）**：EXP152 真机显示 `realHack=UITextField`、`secureTextEntry` 已 NO 但截图仍白；本版试隐藏真 hack view（UITextField 遮挡层）`hidden/alpha`。builds/ 已更新为 153。若屏幕变白=隐藏到内容，需回退。
 
 ### 🔴 最新（EXP152，2026-12-20）— 聊天页系统截图空白：找到真机制并修
