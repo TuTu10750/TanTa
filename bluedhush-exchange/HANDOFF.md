@@ -6,7 +6,10 @@
 
 > **详细进展文档（最新）**：`bluedhush-exchange/docs/DETAILED-PROGRESS-EXP138.md`（EXP133→EXP138：瞅你咋滴监控引擎/你瞅啥后台/浮窗进主页/位置格式、根因与代码锚点、已知限制）；旧版 `DETAILED-PROGRESS-EXP133.md`（双面板/虚拟定位同参）。源码 **Ai-TuTu `albumcity139` 分支**（EXP139 待真机，EXP138 已定版）。
 
-## 1. 当前状态（最后更新：2026-12-19 **EXP143 聊天页截图空白已修（待真机）**；源码 Ai-TuTu `albumcity143` 2b989929，基于 `albumcity142`）
+## 1. 当前状态（最后更新：2026-12-19 **EXP144「截图」功能球已放进消息分类（待真机）**；源码 Ai-TuTu `albumcity144` 254b48d7，基于 `albumcity143`）
+
+### 🔴 最新最重要（EXP144，2026-12-19）— 「截图」功能球放进消息分类
+- **EXP144**（076ALBUMCITY144，源码 Ai-TuTu `albumcity144` 254b48d7，基于 albumcity143；只改 `BHOverlay.m`，另 `BHSpyWatch.m` 仅 SWTAG 143→144）：把「截图」功能球从「相册」分类**移到「消息」分类**。消息组 items 追加 `{key:BHKeyScreenshotOff, short:截图}`，相册组删除该重复项。开关=`BHSwitch_screenshot_off`（解除截图保护 + EXP143 聊天页空壳 BDSecurityView 遮罩修复，默认开）。三件套 deb 884202 sha `2d31ea32…`、dylib 1259672 sha `7a0d8ddc…`、plist 76；tag `076ALBUMCITY144`。待真机：消息分类球出现「截图」功能球可切换、相册球不再重复、旧功能无回归。详见 `results/album-city-144.md`、`docs/DETAILED-PROGRESS-EXP144.md`。
 
 ### 🔴 最新最重要（EXP143，2026-12-19）— 聊天页截图空白修复
 - **EXP143**（076ALBUMCITY143，源码 Ai-TuTu `albumcity143` 2b989929，基于 `albumcity142`；只改 `BHScreenshotFix.m`，另 `BHSpyWatch.m` 仅 SWTAG 142→143）：修**聊天页系统截图空白**。FLEX 视图层级实锤=聊天页有个**全屏空壳 `BDSecurityView`**（secure 层、无子视图、frame 0,0,440,956 盖在最上层），截图时被渲染成空白遮住聊天。新增 `sf_fixEmpty`：hook `BDSecurityView layoutSubviews / didMoveToWindow / secure_updateSecure:`，截图开关(`BHSwitch_screenshot_off`，BHAllKeys 默认 @YES)开时若空壳则 `hidden=YES;alpha=0`；若之后有真实内容(私密照片/视频容器)则恢复，不误伤。三件套 deb 885420 sha `5fc3ee5e…`、dylib 1259720 sha `c415084d…`、plist 76；tag `076ALBUMCITY143`(143=3/142=0)。待真机：聊天页截图有内容、私聊图片视频仍可点、私密相册正常。详见 `results/album-city-143.md`、`docs/DETAILED-PROGRESS-EXP143.md`。
