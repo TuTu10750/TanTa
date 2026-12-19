@@ -4,7 +4,10 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-19 EXP129 已编译交付待 Arue 真机确认；基线 albumcity128 b71fc428）
+## 1. 当前状态（最后更新：2026-12-19 EXP130 已编译交付待 Arue 真机确认；基线 albumcity129 df0993b6）
+
+### 最新进展（EXP130，2026-12-19）
+- **EXP130**（076ALBUMCITY130，源码备份 Ai-TuTu albumcity130 `6a718e14`，沙盒提交 `6f0bd9c8`，delivery_check 全过；动 BHSpyWatch.m + BHVLocPanel.h/.m 仅新增导出）：修 EXP129 真机三问题。①面板逐项同参虚拟定位定版：卡宽 332（钳 W-32）、圆角 38、玻璃/色散/水面/高光同源函数、渐变层 bhvTintGrad/bhvReflect 跟随 bounds（此前固定 332×410 不缩放是质感不对主因）、标题 18 Bold+白字阴影、关闭圆钮 34、seg 胶囊、确认键样式、玻璃开关 54×32（新导出 BHVLocMakeGlassSwitch/BHVLocApplyTextShadow）、展开弹簧 0.42/damping0.88/vel0.25 scale0.94 落地扫高光、收起 0.35 easeIn、按压 0.10/0.20、点卡水波 3 环/开关 4 环；卡高放舒展（空名单单卡约 286、双卡居中一屏内）。②属性标签飞：日志 chipX=104 锚到昵称行；改 contentView+layoutIfNeeded 后锚定+锚点合理性校验（拒绝昵称行）、prepareForReuse/layoutSubviews 本类方法钩（非本类不钩防误伤全 cell）清除与每 layout 重锚、动态 pill 复用恢复。③相册日志 album fetch 零命中（开关状态未记），install 日志打四开关状态；并发满改排队重试不丢用户。待真机：面板质感动效贴虚拟定位、高度舒展、属性标签不飞、相册开关开后出图（日志 [BHSpy] v130 switch state/album fetch）、旧功能无回归。
 
 ### 最新进展（EXP129，2026-12-19）
 - **EXP129**（076ALBUMCITY129，源码备份 Ai-TuTu albumcity129 `df0993b6`，沙盒提交 `a123f65e`，delivery_check 全过，只动 BHSpyWatch.m）：修 EXP128 真机五问题。①入口根因：日志 willAppear 从未命中、TopVC 门控失败，图标安装 4 秒后才建（滑动/点击才出现）；改按钮挂身边 VC 自身 view（willAppear/layout 同步，定时器仅兜底），日志打 src。②双面板整体垂直居中、高度再压紧凑（空名单单卡约 166）。③属性 `_role` 负值 -1/-2 映射「其他」不裸显。④属性开启时隐藏「X条动态」标签（盖住属性段），关时恢复。⑤身边相册：模型 dump 无照片 URL（_photos_count=0），原 strip y>60 条件行高约 80 永不成立；改宿主 `+[BDHomeAlbumManager fecthAllPhotosWithPage:userId:success:failure:]`（objc_meta 证据）逐可见用户节流拉取（3 并发、正负缓存），签名下缩略图条+点大图，无相册保持原样；日志 [BHSpy] v129 album fetch/urls。待真机：入口进页即在、面板居中紧凑、无 -1、动态标签消失、相册条出图、旧功能无回归。
