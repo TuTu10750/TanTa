@@ -6,6 +6,11 @@
 
 > **详细进展文档（最新）**：`bluedhush-exchange/docs/DETAILED-PROGRESS-EXP138.md`（EXP133→EXP138：瞅你咋滴监控引擎/你瞅啥后台/浮窗进主页/位置格式、根因与代码锚点、已知限制）；旧版 `DETAILED-PROGRESS-EXP133.md`（双面板/虚拟定位同参）。源码 **Ai-TuTu `albumcity139` 分支**（EXP139 待真机，EXP138 已定版）。
 
+## 1. 当前状态（最后更新：2026-12-20 **EXP152 聊天截图采集抹除已修（secureTextEntry）待真机**；源码 Ai-TuTu `albumcity152`）
+
+### 🔴 最新（EXP152，2026-12-20）— 聊天页系统截图空白：找到真机制并修
+- **EXP152**（076ALBUMCITY152，源码 Ai-TuTu `albumcity152`，基于 albumcity150 探针线）：证据=原版插件 `BluedHush_unlocked.dylib` 含字符串 `isSecureTextEntry`/`setSecureTextEntry:`/`BDSecurityView`/`mHackView` → **原版靠 secureTextEntry 关掉安全文本框**解除截图。我们旧实现错在：`mHackView` getter 恒返 nil（蒙眼）从没拿到真 hack view；窗口 sweep 只认 UITextField 且 secureTF_off=0。修=`object_getIvar` 直读 `BDSecurityView` 的 `_mHackView/_mWeakContent/_mRootLayer` 及所有对象 ivar，递归对 `isSecureTextEntry==YES` 的对象 `setSecureTextEntry:NO`；hook `setup/secure_updateSecure:/layoutSubviews`。日志 `tag=076ALBUMCITY152 realHack=… secureTextEntry OFF`。三件套 deb 887304 sha `a9e3282e…`、dylib 1259856 sha `da66fe69…`、plist 76；`builds/` 已更新。待真机：截图有内容、无回归。详见 `results/album-city-152.md`。
+
 ## 1. 当前状态（最后更新：2026-12-19 **EXP144「截图」功能球已放进消息分类（待真机）**；源码 Ai-TuTu `albumcity144` 254b48d7，基于 `albumcity143`）
 
 > **交付说明（Minis，2026-12-19 23:0x 稳定版）**：回滚 EXP143 `sf_fixEmpty`（隐藏空壳 BDSecurityView）——它导致 身边/聊天/我的 全空白 + 聊天页白块。此稳定版移除该函数（源码=上游 `albumcity145` ffd3740a），列表与聊天恢复正常；聊天页「系统截图仍空白」属宿主安全层采集限制，需深度逆向另解。`builds/` 已更新：deb 884400 sha `621898a2…`、dylib 1259648 sha `eb7d5cab…`、plist 76。
