@@ -4,7 +4,10 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-19 EXP119 修复已编译交付待 Arue 真机确认；基线 albumcity118 c37db8e0）
+## 1. 当前状态（最后更新：2026-12-19 EXP120 热修已编译交付待 Arue 真机确认；基线 albumcity119 42debb01）
+
+### 最新进展（EXP120，2026-12-19）
+- **EXP120**（076ALBUMCITY120，源码备份 Ai-TuTu albumcity120 `26bcbb66`，delivery_check 全过）：热修 EXP119 身边页闪退——显示层 getter 返回不可变排序副本，宿主 removeAllObjects 崩（日志 1dcb9872）；改底层可变数组原地整表排序返回本体、不可变输入返回全新 NSMutableArray 副本。在线排序全量全局：翻页追加后缓存失效整表重排，下滑多页严格近到远（原版锁服务端 sort_by 只有首几页有序）。排序日志打前三距离 %.3f。待真机：不闪退、在线严格近到远、翻页不乱、旧功能无回归。
 
 ### 最新进展（EXP119，2026-12-19）
 - **EXP119**（076ALBUMCITY119，源码备份 Ai-TuTu albumcity119 `42debb01`，delivery_check 全过）：在线距离排序改显示层 adapter listArray/gridArray getter + objectsForListAdapter 排序副本（setListArray 已有他钩、入口未触发）；白块 p_totalHeight 任意 >140 钳 140（321 漏钳）；来访缓存优先合并快照不闪空；图钉头像全窗口左上圆形捕获；相册 PhotoHQ 只重拉降级图不碰加载中图（消加载失败 toast）。待真机确认五项与旧功能无回归。
