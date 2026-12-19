@@ -4,7 +4,10 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-19 EXP125 已编译交付待 Arue 真机确认；基线 albumcity124 4b0288a1）
+## 1. 当前状态（最后更新：2026-12-19 EXP126 已编译交付待 Arue 真机确认；基线 albumcity125 262e1fa4）
+
+### 最新进展（EXP126，2026-12-19）
+- **EXP126**（076ALBUMCITY126，源码备份 Ai-TuTu albumcity126 `166c6587`，delivery_check 全过）：EXP125 真机顶部字过窄（进主页未到先消失、返回顿一下才冒），Arue 定做动画。顶部条（虚拟定位条+痒了么入口）改跟随导航转场同步渐变+收缩：push willDisappear animated 经 transitionCoordinator animateAlongsideTransition alpha 1->0、scale 1->0.92、translateY 0->-8；pop willAppear animated 反向渐显恢复，侧滑手势跟手 scrub、取消回弹恢复转场前状态；无 coordinator 兜底 0.35s ease-in-out。动画期保活/layout/硬显隐路径全部让行（gTopAnim/gBarAnim），冷启动/切 tab 直接显示不动画，无视减弱动态。只动 BHTarget.m 入口段、BHVLocBar.m（BHVLocBarAnimateTop+守卫），BHChatLiveFix/BHWhite109Fix 仅 tag 125->126，核心文件与身边页定版段未动。日志标记 v126 entry/bar anim fade-in/out + done cancelled。待真机：进主页渐隐不提前消失、返回渐显不顿、侧滑中途跟手取消回弹、不压主页、身边页常驻、旧功能无回归。
 
 ### 最新进展（EXP125，2026-12-19）
 - **EXP125**（076ALBUMCITY125，源码备份 Ai-TuTu albumcity125 `262e1fa4`，沙盒提交 `8b821dc2`，delivery_check 全过）：身边页已真机定版。顶部字（虚拟定位条+痒了么入口）主页侧滑返回转场中途提前出现，根因=pop 转场开始 nav top 已是身边页，willAppear 立即 top show（日志 de4b3ff6 多次 top show src=willAppear）+ EXP122 底下即显示保活/layout 路径转场期重显。修：TGNearWill animated=YES 延到 viewDidAppear 才显示（非动画 willAppear 冷启动/tab 不变）；TGRefreshEntryIn 与 bhv_visibility 在 transitionCoordinator 活跃期隐藏（自家浮层除外），BHVLocBarShowInWindow 无条件路径同门控；返回完成 appear 立即显示。只动 BHTarget.m 入口段、BHVLocBar.m 判据、BHChatLiveFix/BHWhite109Fix tag，核心与定版段未动。来访证据：v124 snap restore empty 一次（首次新格式）后 snap persisted n=6..60 成功，本日志无 restored 命中，来访仍加载未强修。待真机：转场中途顶部字不出现、返回完成立即出现不延迟、身边页常驻不闪、旧功能无回归。
