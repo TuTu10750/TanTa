@@ -4,9 +4,16 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-18 19:15，EXP82 追踪两面板已编译交付待 Arue 真机确认；EXP77–82 源码已备份 Ai-TuTu albumcity77–82 分支）
+## 1. 当前状态（最后更新：2026-12-19 13:30，EXP117 四问题修复已编译交付待 Arue 真机确认；基线 EXP116 Ai-TuTu main c24885e9）
 
-### 最新进展（EXP77–82，2026-12-18；本节为进度同步，Minis 接手先读本节）
+### 最新进展（EXP117，2026-12-19；本节为进度同步，Minis 接手先读本节）
+
+- **EXP117**（076ALBUMCITY117，基线 EXP116 main `c24885e9`，只动 `BHChatLiveFix.m`/`Tweak.xm`）：①身边页在线筛选按距离近到远（记录 sortType，online 时 list/grid 按 distance 稳定排序）；②来访页链提速（分列表节流 0.12s、chain delay 0.08s）；③我查看过的人 visitTable 首次可见强制 `refreshVisit`；④相册小图叠大图根源修复（HQ 不再把原图灌进 48x48 缩略图，选最大 imageView、小图隐藏）。
+- **源码备份**：Ai-TuTu `albumcity117` 头 `31ce819d24b21f298da69f8825d86e90a5474a3c`（含 `MANIFEST-exp117.md`），读回验证。
+- **三件套**：Muse 侧 `your_files/album-city-117/`，delivery_check.py 117 全过。
+- **待真机确认**：在线排序日志 `[BHNearbySort] sorted`、访客进入即全、查看页实时刷新、相册翻页无小图、旧功能无回归。
+
+### 此前进展（EXP77–82，2026-12-18；本节为进度同步，Minis 接手先读本节）
 
 - **EXP77**：来访页底部白块已没（Arue 真机确认）。
 - **EXP78**：来访页波形图识别（父类链/子树含 `WKCompositingView`）+ 访客链合并恢复（快照最大列表、宿主缩表按 uid 合并、末页/停滞停链）。
