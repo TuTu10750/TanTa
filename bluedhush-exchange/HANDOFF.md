@@ -4,7 +4,10 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-19 EXP126 已编译交付待 Arue 真机确认；基线 albumcity125 262e1fa4）
+## 1. 当前状态（最后更新：2026-12-19 EXP127 已编译交付待 Arue 真机确认；基线 albumcity126 166c6587）
+
+### 最新进展（EXP127，2026-12-19）
+- **EXP127**（076ALBUMCITY127，源码备份 Ai-TuTu albumcity127 `ae50e2e0`，沙盒提交 `2d5b9170`，delivery_check 全过）：四功能按证据档 four-features-evidence.md + v13 预览实现，新模块 BHSpyWatch.m。①双面板上「你瞅啥？」下「瞅你咋滴！」独立玻璃卡 Q 弹错落弹入、无粉色、下卡离底栏，警察小人线条图标入口在顶部原同城位置（交友旁）。②你瞅啥真数据：访客页 willAppear 后读 visitorArray 累计频次账本 Documents/BHSpyLedger127.plist（20s 防重复、500 人上限），分/时/天自定义窗口+次数阈值，名单次数降序、点行进主页（路由探针）、左滑移除、一键清空。③瞅你咋滴只做面板壳+名单本地增删，长按头像（身边列表+主页）玻璃菜单「瞅他（加入名单）/瞅你咋滴列表」，不接定时访问/距离上下线监控。④显示对方属性（开关进增强分类）：列表标签行体型后补属性段（其他/1/0/0.5/side 等宿主隐藏值，运行时 ivar 值形扫描+dump 探针日志，不猜字段名），聊天页顶部紫色三行资料卡（属性·年龄/身高体重/日期时间，按昵称匹配身边缓存）。⑤身边列表显示相册（开关进相册分类）：签名下方横排缩略图条点大图，无相册保持原样。4 开关默认全关。只动 BHSpyWatch 新文件、BHOverlay 分类子项、BHSettingsKeys/BHSettings、Tweak.xm 安装点、Makefile，BHChatLiveFix/BHWhite109Fix 仅 tag，爸爸核心文件与定版段未动。日志标记 [BHSpy] v127。待真机：警察入口位置、双面板形态 Q 弹、访客累计与名单、长按加入、属性段、相册条大图、聊天资料卡、旧功能无回归；字段 dump 日志回传定口径。
 
 ### 最新进展（EXP126，2026-12-19）
 - **EXP126**（076ALBUMCITY126，源码备份 Ai-TuTu albumcity126 `166c6587`，delivery_check 全过）：EXP125 真机顶部字过窄（进主页未到先消失、返回顿一下才冒），Arue 定做动画。顶部条（虚拟定位条+痒了么入口）改跟随导航转场同步渐变+收缩：push willDisappear animated 经 transitionCoordinator animateAlongsideTransition alpha 1->0、scale 1->0.92、translateY 0->-8；pop willAppear animated 反向渐显恢复，侧滑手势跟手 scrub、取消回弹恢复转场前状态；无 coordinator 兜底 0.35s ease-in-out。动画期保活/layout/硬显隐路径全部让行（gTopAnim/gBarAnim），冷启动/切 tab 直接显示不动画，无视减弱动态。只动 BHTarget.m 入口段、BHVLocBar.m（BHVLocBarAnimateTop+守卫），BHChatLiveFix/BHWhite109Fix 仅 tag 125->126，核心文件与身边页定版段未动。日志标记 v126 entry/bar anim fade-in/out + done cancelled。待真机：进主页渐隐不提前消失、返回渐显不顿、侧滑中途跟手取消回弹、不压主页、身边页常驻、旧功能无回归。
