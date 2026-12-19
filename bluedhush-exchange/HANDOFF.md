@@ -4,7 +4,10 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-19 EXP121 紧急修复已编译交付待 Arue 真机确认；基线 albumcity120 26bcbb66）
+## 1. 当前状态（最后更新：2026-12-19 EXP122 已编译交付待 Arue 真机确认；基线 albumcity121 a2b3a97e）
+
+### 最新进展（EXP122，2026-12-19）
+- **EXP122**（076ALBUMCITY122，源码备份 Ai-TuTu albumcity122 `474b3013`，delivery_check 全过）：定位不飘与相册无失败已真机定版、未动。①白块 67 空段（FLEX UIView 0,109,440,67 白底）=p_footerHeight 段含在钳 140 内；footer 归零、header 目标 140→73、440x67 白视图逐帧塌陷零高。②来访仍加载=快照异步落盘/恢复只试一次/orig willAppear 重置；改同步落盘带错误日志、每次进入重试恢复、orig 后再合并、缓存时藏菊花。③「痒了么？」闪现=topVC 变面板被判非身边页+位置跟筛选条滚动；改身边 tab 在底下即显示、y 钳制、0.5s 保活重申层级。待真机：白块没列表贴筛选、来访进入即列表、痒了么常驻、旧功能无回归。
 
 ### 最新进展（EXP121，2026-12-19）
 - **EXP121**（076ALBUMCITY121，源码备份 Ai-TuTu albumcity121 `a2b3a97e`，delivery_check 全过）：①虚拟定位漂移根因=只钩 latitude/longitude/save，真实 GPS 经 BDLocationService locationManager:didUpdateLocations:/p_getCacheLatitude/Longitude/CLLocationManager.location 渗入（原版 HushLocation 注册表有 didUpdate 条目）；补齐应用层全链（didUpdate 换虚拟 loc、cache getter 虚拟、reverseGeocode 虚拟输入、manager.location 委托为 BDLocationService 时虚拟），选定坐标恒定。②相册加载失败 toast=PhotoHQ sd_setImage 取消宿主加载，宿主已加载原图，停重拉保留小图隐藏。③来访快照落盘 Documents 并 willAppear 缓存优先恢复，冷进入即列表。距离排序 EXP120 已真机完成。待真机：定位不飘、相册无弹窗、来访进入即列表、旧功能无回归。
