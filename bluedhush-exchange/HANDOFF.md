@@ -4,7 +4,10 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-19 EXP130 已编译交付待 Arue 真机确认；基线 albumcity129 df0993b6）
+## 1. 当前状态（最后更新：2026-12-19 EXP131 已编译交付待 Arue 真机确认；基线 albumcity130 6a718e14）
+
+### 最新进展（EXP131，2026-12-19）
+- **EXP131**（076ALBUMCITY131，源码备份 Ai-TuTu albumcity131 `ab3ef847`，沙盒提交 `6ca62eaf`，delivery_check 全过，只动 BHSpyWatch.m）：修 EXP130 真机四问题，日志 e5dffd4c 证据 switch state attr=1 album=0 spy=0 stalk=0、长按零日志、相册 fetch 零命中。①面板开关移到标题右侧，删下面重复名称开关行，卡高 -42。②身边页标签行 emoji 表情 pill 隐藏（复用恢复）。③长按头像没菜单：原手势只挂头像 UIImageView 被宿主吞且无日志；改挂 cell contentView+主页 header、头像区 zone 门控、同时识别 delegate、attach/handler 入口日志，主页 uid 经 profile 缓存或 header/VC ivar 扫描。④相册开关日志为关（未开）；开开关清空缓存+reload 身边 VC 即时拉取，fetch page1 空重试 page0（objc_meta enc v44 i16）。待真机：标题开关、表情标签没、长按菜单出（日志 longpress attached/entry）、相册开后出图（日志 album fetch/urls）、旧功能无回归。
 
 ### 最新进展（EXP130，2026-12-19）
 - **EXP130**（076ALBUMCITY130，源码备份 Ai-TuTu albumcity130 `6a718e14`，沙盒提交 `6f0bd9c8`，delivery_check 全过；动 BHSpyWatch.m + BHVLocPanel.h/.m 仅新增导出）：修 EXP129 真机三问题。①面板逐项同参虚拟定位定版：卡宽 332（钳 W-32）、圆角 38、玻璃/色散/水面/高光同源函数、渐变层 bhvTintGrad/bhvReflect 跟随 bounds（此前固定 332×410 不缩放是质感不对主因）、标题 18 Bold+白字阴影、关闭圆钮 34、seg 胶囊、确认键样式、玻璃开关 54×32（新导出 BHVLocMakeGlassSwitch/BHVLocApplyTextShadow）、展开弹簧 0.42/damping0.88/vel0.25 scale0.94 落地扫高光、收起 0.35 easeIn、按压 0.10/0.20、点卡水波 3 环/开关 4 环；卡高放舒展（空名单单卡约 286、双卡居中一屏内）。②属性标签飞：日志 chipX=104 锚到昵称行；改 contentView+layoutIfNeeded 后锚定+锚点合理性校验（拒绝昵称行）、prepareForReuse/layoutSubviews 本类方法钩（非本类不钩防误伤全 cell）清除与每 layout 重锚、动态 pill 复用恢复。③相册日志 album fetch 零命中（开关状态未记），install 日志打四开关状态；并发满改排队重试不丢用户。待真机：面板质感动效贴虚拟定位、高度舒展、属性标签不飞、相册开关开后出图（日志 [BHSpy] v130 switch state/album fetch）、旧功能无回归。
