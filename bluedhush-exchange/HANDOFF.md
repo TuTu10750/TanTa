@@ -4,7 +4,10 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-19 EXP132 已编译交付待 Arue 真机确认；基线 albumcity131 ab3ef847）
+## 1. 当前状态（最后更新：2026-12-19 EXP133 已编译交付待 Arue 真机确认；基线 albumcity132 9012c48b）
+
+### 最新进展（EXP133，2026-12-19）
+- **EXP133**（076ALBUMCITY133，源码备份 Ai-TuTu albumcity133 `8e746ca6`，沙盒提交 `532cee3f`，delivery_check 全过，只动 BHSpyWatch.m）：修身边页表情动态 pill 还在。爸爸 17:01 截图实锤标签行体型后是图片型表情 pill（黄脸图、无文字标签），EXP131 只藏文字 emoji 标签故漏。改 SWHideEmojiPills 扫 cell 子树：只认标签行带（y22-70、h12-32、x>=70、右缘排除 Hi 钮），候选=小 UIImageView（<=36 有图）或 emoji/附件-only 标签，上溯 pill 容器（w<=96、h<=34、不越标签行容器），容器内无有意义文字（数字/字母/汉字）才藏——信息 pill、属性 chip、动态数 pill 不误伤，签名行（y>70）与昵称徽标（y<22）排除。复用先恢复标记 pill 再按当前内容判定，prepareForReuse 恢复，layoutSubviews 宿主布局后再藏；日志 `emoji pill hidden cls= frame= img=`。待真机：表情 pill 消失、属性/动态数/签名标签不误伤、滚动复用不串、旧功能无回归。
 
 ### 最新进展（EXP132，2026-12-19）
 - **EXP132**（076ALBUMCITY132，源码备份 Ai-TuTu albumcity132 `9012c48b`，沙盒提交 `630b8943`，delivery_check 全过，只动 BHSpyWatch.m）：修 EXP131 真机两问题，日志 f01e51ee 证据 switch state attr=1 album=0 spy=0 stalk=0（相册开关仍关、fetch 零命中，非拉取失败）、身边 longpress menu show 后 state=3 紧跟 BDHomePageHeaderView layout（松手穿透 cell 选中进主页）、主页 header layout 命中但无 home attach 日志。①误触根因：手势 cancelsTouchesInView=NO+同时识别，松手宿主 cell 收到 touch-ended 选中；改 cancelsTouchesInView=YES、delaysTouchesEnded=YES、同时识别仅限 pan，菜单显示期间冻结宿主 table allowsSelection+userInteraction（点项/点外 backdrop/超时关闭恢复），全屏透明 backdrop 接点外关闭。②主页没菜单：头像门控 UIImageView w>=56 且 frame.x<60 从未匹配 + attach 日志共享计数被 cell 吃掉；改选 header 内最大图片承载视图（UIImageView/UIButton w,h>=40、header y<220），header zone+头像 superview zone+头像本身三处挂手势，attach 日志按 src 分计数，无头像打候选数诊断日志。待真机：身边长按松手不进主页、菜单点项/点外正常、主页长按头像出菜单（日志 longpress attached src=home/homeAvatar、suppress table selection）、相册分类球开开关后出图、旧功能无回归。
