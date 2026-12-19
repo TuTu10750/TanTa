@@ -4,7 +4,10 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-19 EXP123 已编译交付待 Arue 真机确认；基线 albumcity122 474b3013）
+## 1. 当前状态（最后更新：2026-12-19 EXP124 已编译交付待 Arue 真机确认；基线 albumcity123 a473933d）
+
+### 最新进展（EXP124，2026-12-19）
+- **EXP124**（076ALBUMCITY124，源码备份 Ai-TuTu albumcity124 `4b0288a1`，delivery_check 全过）：EXP123 真机无白块不裁切。①宿主「设置动态+筛选」图标（BDNearbyTopFixAtTheMomentView_V2 @341,108）滚动重现=扫藏被宿主滚动逻辑撤销；源头去除：setHidden: 强制 YES、layout/didMove 隐藏兜底、isAtTheMomentState_show_V2 门控返 NO，开关 BHSwitch_no_dating_banner。②来访加载根因实锤（日志 a06ac5eb）：UserVisitorData 无 encodeWithCoder:，NSKeyedArchiver 快照每次失败 Code=4866、恢复恒空；改 runtime 导出 plist-safe ivar 手工序列化存 Documents/BHVisitorSnap124.plist，恢复 KVC 重建，空状态视图源头隐藏。只动 BHChatLiveFix.m、BHWhite109Fix.m（tag），定版段未动。待真机：图标任何滚动不出现、来访进入即缓存列表无空闪（首次装后进一次生成缓存）、旧功能无回归。
 
 ### 最新进展（EXP123，2026-12-19）
 - **EXP123**（076ALBUMCITY123，源码备份 Ai-TuTu albumcity123 `a473933d`，delivery_check 全过）：EXP122 真机白块没、「痒了么？」解决，但首个用户被挡大半。根因=header 目标钳 73 后首行 cell y=73，顶部固定区（backing 102-140、筛选行 108-135）盖住 67。修：WHITE_BLOCK_TARGET 73→140 恢复（首行贴筛选行下方），p_footerHeight 归零与 440x67 白视图塌陷保留，白块不回来；BHChatLiveFix 仅 tag 升 123。定位/相册定版段与核心文件未动。本轮日志无来访快照 persisted/restored 命中（未进/无证据）。待真机：首行完整、白块不回、滑动筛选不闪、痒了么常驻、旧功能无回归。
