@@ -4,7 +4,10 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-19 13:45，EXP118 修复已编译交付待 Arue 真机确认；基线 albumcity117 31ce819d）
+## 1. 当前状态（最后更新：2026-12-19 EXP119 修复已编译交付待 Arue 真机确认；基线 albumcity118 c37db8e0）
+
+### 最新进展（EXP119，2026-12-19）
+- **EXP119**（076ALBUMCITY119，源码备份 Ai-TuTu albumcity119 `42debb01`，delivery_check 全过）：在线距离排序改显示层 adapter listArray/gridArray getter + objectsForListAdapter 排序副本（setListArray 已有他钩、入口未触发）；白块 p_totalHeight 任意 >140 钳 140（321 漏钳）；来访缓存优先合并快照不闪空；图钉头像全窗口左上圆形捕获；相册 PhotoHQ 只重拉降级图不碰加载中图（消加载失败 toast）。待真机确认五项与旧功能无回归。
 
 ### 最新进展（EXP118，2026-12-19）
 - **EXP118**（076ALBUMCITY118，基线 albumcity117 `31ce819d`，源码备份 albumcity118 `c37db8e0`）：①在线排序根因=setListArray/setGridArray 从未被调用（日志 d14774b0），改 parse 后原地排 manager listDataSources/gridDataSources + inputWithArray 参数排序；②启动减负=访客链 delay 0.08→0.22、BH77FixVisitor 扫描 0.6s 节流；③查看刷新=v117 可见性门未触发，改 willAppear+1s 强制 refreshVisit（8s 节流）；④结果面板图钉换用户头像（BHVLocPanel 图钉段+主页按钮捕获头像，UI 层）。delivery_check 118 全过，三件套 ~/workspace/your_files/album-city-118/。待真机确认。
