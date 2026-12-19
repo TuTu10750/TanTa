@@ -4,7 +4,10 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
-## 1. 当前状态（最后更新：2026-12-19 EXP120 热修已编译交付待 Arue 真机确认；基线 albumcity119 42debb01）
+## 1. 当前状态（最后更新：2026-12-19 EXP121 紧急修复已编译交付待 Arue 真机确认；基线 albumcity120 26bcbb66）
+
+### 最新进展（EXP121，2026-12-19）
+- **EXP121**（076ALBUMCITY121，源码备份 Ai-TuTu albumcity121 `a2b3a97e`，delivery_check 全过）：①虚拟定位漂移根因=只钩 latitude/longitude/save，真实 GPS 经 BDLocationService locationManager:didUpdateLocations:/p_getCacheLatitude/Longitude/CLLocationManager.location 渗入（原版 HushLocation 注册表有 didUpdate 条目）；补齐应用层全链（didUpdate 换虚拟 loc、cache getter 虚拟、reverseGeocode 虚拟输入、manager.location 委托为 BDLocationService 时虚拟），选定坐标恒定。②相册加载失败 toast=PhotoHQ sd_setImage 取消宿主加载，宿主已加载原图，停重拉保留小图隐藏。③来访快照落盘 Documents 并 willAppear 缓存优先恢复，冷进入即列表。距离排序 EXP120 已真机完成。待真机：定位不飘、相册无弹窗、来访进入即列表、旧功能无回归。
 
 ### 最新进展（EXP120，2026-12-19）
 - **EXP120**（076ALBUMCITY120，源码备份 Ai-TuTu albumcity120 `26bcbb66`，delivery_check 全过）：热修 EXP119 身边页闪退——显示层 getter 返回不可变排序副本，宿主 removeAllObjects 崩（日志 1dcb9872）；改底层可变数组原地整表排序返回本体、不可变输入返回全新 NSMutableArray 副本。在线排序全量全局：翻页追加后缓存失效整表重排，下滑多页严格近到远（原版锁服务端 sort_by 只有首几页有序）。排序日志打前三距离 %.3f。待真机：不闪退、在线严格近到远、翻页不乱、旧功能无回归。
