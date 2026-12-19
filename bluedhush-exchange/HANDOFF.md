@@ -8,6 +8,8 @@
 
 ## 1. 当前状态（最后更新：2026-12-20 **EXP152 聊天截图采集抹除已修（secureTextEntry）待真机**；源码 Ai-TuTu `albumcity152`）
 
+> **EXP155 空壳隔离（Minis 2026-12-20）**：`%ctor` 顶部 return，不装任何模块（插件在但零 hook）。装 155 截图：能截=某模块；仍白=dylib 注入/环境。builds/ 已更新 155。注：之前 deb cat 传回有截断，已改 base64 校验。
+
 > **EXP153/154（Minis 2026-12-20）**：EXP153 真机 `hide realHack cls=UITextField frame={{0,0},{0,0}}` → hack view 是零尺寸哑 UITextField，非遮挡层；secureTextEntry 全 0，截图仍白。**EXP154=隔离测试**：BHScreenshotFix 完全被动(不 hook BDSecurityView)。装 154 截图：能截=BHScreenshotFix 元凶；仍白=非它。builds/ 已更新 154。
 
 > **EXP153 探针（Minis 2026-12-20）**：EXP152 真机显示 `realHack=UITextField`、`secureTextEntry` 已 NO 但截图仍白；本版试隐藏真 hack view（UITextField 遮挡层）`hidden/alpha`。builds/ 已更新为 153。若屏幕变白=隐藏到内容，需回退。
