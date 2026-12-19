@@ -4,6 +4,8 @@
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
+> **详细进展文档**：`bluedhush-exchange/docs/DETAILED-PROGRESS-EXP133.md`（EXP116 接手→EXP133 逐轮功能/根因/真机状态、双面板规格与虚拟定位同参表、代码锚点、待验清单）；面板参考图 `bluedhush-exchange/reference/exp133-panel/`；源码 Ai-TuTu `albumcity133` 分支。
+
 ## 1. 当前状态（最后更新：2026-12-19 EXP133 已编译交付待 Arue 真机确认；基线 albumcity132 9012c48b）
 
 ### 最新进展（EXP133，2026-12-19）
