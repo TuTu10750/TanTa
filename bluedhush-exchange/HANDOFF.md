@@ -6,13 +6,15 @@
 
 > **详细进展文档（最新）**：`bluedhush-exchange/docs/DETAILED-PROGRESS-EXP138.md`（EXP133→EXP138：瞅你咋滴监控引擎/你瞅啥后台/浮窗进主页/位置格式、根因与代码锚点、已知限制）；旧版 `DETAILED-PROGRESS-EXP133.md`（双面板/虚拟定位同参）。源码 **Ai-TuTu `albumcity139` 分支**（EXP139 待真机，EXP138 已定版）。
 
-## 1. 当前状态（最后更新：2026-12-20 **EXP152 聊天截图采集抹除已修（secureTextEntry）待真机**；源码 Ai-TuTu `albumcity152`）
+## 1. 当前状态（最后更新：2026-12-20 **EXP162 列表相册刷新自激循环最小修复待真机**；源码 Ai-TuTu `albumcity162`）
 
 > **★定版 FINAL（EXP159，076ALBUMCITY159，Minis 2026-12-20）**：全功能 + 截图解除沿用 EXP12 良性版(图片可点)。聊天「系统截图白」=宿主 Blued 7.50.3 窗口/compositor 级，用户已确认**原版装 iPhone 也白**(之前原版能截是因装在 LiveContainer)。插件层(155/156/157/158)全套皆白→非插件可解，定版。builds/=159，结果 results/album-city-159.md，源码 albumcity159。
 
 > **EXP160（2026-12-20，爸爸令以159为基础继续）**：基线 albumcity159 233f16ec，只加不删 BHSpyWatch.m +151/-0（Ai-TuTu albumcity160 60e1e9d7）。融合 EXP147 列表相册嗅探（personal_card_album/pics 入库+刷新可见行）+ 静默取数触发（既有 BDHomeAlbumManager 节流）+ 行高+64 改 class_addMethod 覆盖 table delegate 类（147 SWHookOwn 非自有方法没装上；继承 IMP 作 orig、父类不动）。聊天小字保留已确认 v5，v7 未确认未加。截图空白已结案不碰。delivery_check160 全过，deb 889000/dylib 1276224/plist 76，备份 backup-exp160/。待真机：相册出图不闪退、行高不重叠、日志 AlbumSniff hit/fetch urls/rowHeight+64/refreshVisible、小字 v5 不变、无回归。
 
 > **EXP161（2026-12-20，EXP160真机三项未出）**：日志 BHOverlay-64189b12 定性 AlbumSniff零命中、album fetch urls=0（BDOpenedPrivacyAlbum未解析、model _listSuper_call_album=arr1空数组）、聊天页无资料命中、动态pill图片+数字还在。基线 albumcity160，只加不删 BHSpyWatch.m +271/-0（Ai-TuTu albumcity161 ce9afe70）。修：①相册 fetch161 全 ivar URL 提取 + JSON 层嗅探161（构造同步装钩防早期回包漏过）；②聊天卡 peer uid 解析+资料拉取，PrivateChatViewController appear/disappear 事件驱动（class_addMethod，父类不动）；③动态pill setUser 源头切断（爸爸明令），链在 decorate 钩之后、root 尺寸守卫防误伤信息行。截图线结案不碰。delivery_check161 全过，deb 893464/dylib 1292736/plist 76，备份 backup-exp161/。待真机：相册出图、聊天卡出、动态pill消失；日志 v161 AlbumSniff161 hit/fetch161 urls+http/chat card uidHash prof/dynamic pill hidden。
+
+> **EXP162（2026-12-20，EXP161真机闪退）**：日志 BHOverlay-8142a3d4 11:03:56-11:04:00 四秒 refreshVisible=14/15 共6次、setUser 86次、fetch触发10次、fetch161 13次、strip 9次，循环=fetch回包→photos updated→刷新全部可见行→setUser重装饰→无图行再触发fetch→再刷新，自激至闪退。原版 hooo NearbyAlbum 仅5行：返回列表重配可见行9个、照片已更新刷新可见行0个（只刷匹配uid行，不在可见区刷0）、行高表更新→增量64请表格重算。基线 albumcity161 ce9afe70，最小守卫改 BHSpyWatch.m +111/-14（14改行全是守卫/调用参数，无功能删除，SWRefreshVisible160保留标unused）。修一比一原版：①SWRefreshUid162只刷匹配uid可见行、去掉1秒节拍全刷、store同urls早退；②fetch同uid只触发一次（含空结果负缓存gAlbumReq162），inflight满进队列完成时drain不再靠setUser重触发，开关重开清req/queue；③decorate strip/chip幂等（cleanup/prepareForReuse保留、uid+urls与uid+attr+锚点key复用、不匹配才删），cell复用不先删后加闪烁。截图线/聊天卡/动态pill未碰。delivery_check162全过，deb 895616/dylib 1292768/plist 76，备份 backup-exp162/，结果 results/album-city-162.md。待真机：身边列表不闪退不闪烁、相册strip出图、日志 v162 album loop-fix on + NearbyAlbum uidHash photos updated refreshVisible=0/1（不再14/15）、fetch同uid只触发一次、无回归。
 
 > **EXP158 屏蔽截图告警/白遮罩（Minis 2026-12-20）**：从挂载沙盒扒到原版 `OriginalHush.dylib`（含 p_screenshotTip/Warning/checkSendScreenshotTip）；据此 hook BDMessageViewController 这些告警方法 no-op（+ EXP6 机制）。测截图不白=找到真元凶。builds/=158。
 
