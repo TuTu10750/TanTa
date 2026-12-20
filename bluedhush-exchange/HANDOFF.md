@@ -1,5 +1,8 @@
 # 档案：BluedHush 逆向作业 — 新会话接手总纲（每次任务完成后更新）
 
+## EXP171 (2026-12-20) proactive album fetch + multilevel blank collapse, pending device
+Ai-TuTu albumcity171 d3c3d6b2; results/album-city-171.md. Log3b0da50f: base=1 persisted but retrigger=0 fetch=0 (170 retrigger hangs off capture only; persisted base => capture never fires), decorate fetch silent-fail (Req162 marked pre-dispatch, exception swallowed, no retry/log), blank collapse x8 but pillW 107-286 (only highest ancestor shrank). Fixes: proactive visible-row scan on willAppear + 1s tick clearing stale marks, fetch trigger/skip/exception logs, headers snapshot+type guard, multi-level blank collapse + sibling shift. Trio deb911212/dylib1326040/plist76 delivery_check171 pass.
+
 ## EXP170 (2026-12-20) base-retrigger + first-frame height + blank collapse, pending device
 Ai-TuTu albumcity170; results/album-city-170.md. Log5edd213a: base captured but photowall fetch=0 (pre-capture rows marked done, never retried; profile-visit sniff filled strips) -> capture/derive base retriggers visible, base derived from any /ticktocks/ host (orig hooo template), no profile visit. Thin strip first-frame -> cellForRow row map + deferred height. Blank segment placeholder -> collapse parent pill; signature empty segments cleaned. Crash dict-mutated -> persist copies. Trio deb907180/dylib1325992/plist76 delivery_check170 pass.
 
