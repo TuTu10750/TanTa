@@ -1,5 +1,12 @@
 # 档案：BluedHush 逆向作业 — 新会话接手总纲（每次任务完成后更新）
 
+## EXP174 (2026-12-20) crash guard, pending device
+Ai-TuTu albumcity174 2c8c3679 (base albumcity173 916adb76).
+Log BHOverlay-d3a6d8db: boot->4s crash at nearby list load, inflight=8 saturated, header log flood 104/4s, no exception, no viewer log. Layer: 173 strip full-original image loads had no concurrency cap (album inflight counts JSON only) + inflight 8 = download/decode storm, jetsam/watchdog suspect.
+Fix, features kept: image-load cap 4 + same-url dedupe + no big-original full-decode fallback + album inflight 8->4 + header log throttle. Budget180/uniform height/strip y116/orig quality/paging viewer kept.
+Trio your_files/album-city-174: deb 911706 b30431c3, dylib 1343068 86558568, plist 76 8c97ffce; delivery_check 174 pass, tag 076ALBUMCITY174.
+Device criteria: nearby entry/scroll no crash, album loads, strip clear no overlap, tap fullscreen swipe paging. Log v174 imgcap4.
+
 ## EXP173 (2026-12-20) uniform height + orig quality paging, pending device
 Ai-TuTu albumcity173 916adb76; results/album-city-173.md. Dad 6 items log5e1769b2: uneven spacing (only cache rows +88), slow, strip/signature overlap y108, !Head lowest thumb, tap no swipe, crash. Fixes: flat +88 all rows, strip y116 h48, strip orig-url 336 decode, fullscreen original paging viewer, budget180 inflight8, persist debounce, image reuse guard. Trio deb910808 7274b650/dylib1343036 7d6084f7/plist76 delivery_check173 pass.
 
