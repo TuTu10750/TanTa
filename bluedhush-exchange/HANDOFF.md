@@ -1,5 +1,11 @@
 # 档案：BluedHush 逆向作业 — 新会话接手总纲（每次任务完成后更新）
 
+## EXP175 (2026-12-20) album-height-only + crash guards, pending device
+Ai-TuTu albumcity175 7ef3a482 (base albumcity174 2c8c3679); results/album-city-175.md.
+Dad: no-album original spacing, album rows only +88 (orig ref img). Crash log b8132bc8 ends fetch161 record; extraction shared-state race JSON-sniff vs main + per-uid refresh burst. Fix: height cache/locked only, extraction lock, refresh batch one begin/end, img jobs outside lock. 173/174 kept.
+Trio your_files/album-city-175: deb 912096 bef55e91, dylib 1343092 eb38126e, plist 76 8c97ffce; delivery_check 175 pass, tag 076ALBUMCITY175.
+Device: no-album compact, album strip under signature, no crash, paging. Log v175 album-height-only.
+
 ## EXP174 (2026-12-20) crash guard, pending device
 Ai-TuTu albumcity174 2c8c3679 (base albumcity173 916adb76).
 Log BHOverlay-d3a6d8db: boot->4s crash at nearby list load, inflight=8 saturated, header log flood 104/4s, no exception, no viewer log. Layer: 173 strip full-original image loads had no concurrency cap (album inflight counts JSON only) + inflight 8 = download/decode storm, jetsam/watchdog suspect.
