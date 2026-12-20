@@ -1,3 +1,10 @@
+## EXP186 (2026-12-20) pending device
+Base albumcity185 (taskbook 72e18f55); Ai-TuTu albumcity186 cf74eb23 (Minis). Strip-ok row height + inline attr tag.
+Measure (2 current 22:43 + 3 original 22:03/22:04 refs): current spacing 237-242px ~79-81pt even (185 misjudge-reserve mostly converged), one +34px real album row; tags off vertical +25px (~8pt) horizontal +125-142px (~42-47pt). Original same-line inline 42/ 174cm/ 80kg/body/ 0.5, dynamic separate pill.
+Fix: row +72pt only when strip really built (g186StripOk), else 80pt no blank reserve, first build add+refresh once, log v186 strip-ok; attr inline into info-line text (...kg/other) switch default on, no floating chip, prepareForReuse restores text.
+Trio: deb 921410 cd8b5660, dylib 1360172 f93673a4, plist 76 8c97ffce; delivery_check 186 PASS tag 076ALBUMCITY186. Local your_files/album-city-186/. backup-exp186 base64 pending Arue release (execution-risk notice).
+Device verify: no-pic 80pt compact, album v186 strip-ok cellH~152, inline tags no floating pill, photowall urls>0 http=200 (-1202 zero).
+
 ## EXP185 (2026-12-20) pending device
 Base albumcity184 (taskbook 337a6b60); Ai-TuTu albumcity185 5003c399 (Minis). Session-reuse + row72 + chip tight.
 Four-layer (184 log): sniff hooked didRecv=84 didComplete=105 hit=6 AlbumSniff hit=0; background fetch all errCode=-1202 cert untrusted (sharedSession default ATS); pics_v2 load 26 pos/0 neg; strip y=92 cellH=80 outside cell invisible. Two breakpoints pinned.
