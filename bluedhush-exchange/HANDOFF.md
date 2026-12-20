@@ -1,5 +1,8 @@
 # 档案：BluedHush 逆向作业 — 新会话接手总纲（每次任务完成后更新）
 
+## EXP173 (2026-12-20) uniform height + orig quality paging, pending device
+Ai-TuTu albumcity173 916adb76; results/album-city-173.md. Dad 6 items log5e1769b2: uneven spacing (only cache rows +88), slow, strip/signature overlap y108, !Head lowest thumb, tap no swipe, crash. Fixes: flat +88 all rows, strip y116 h48, strip orig-url 336 decode, fullscreen original paging viewer, budget180 inflight8, persist debounce, image reuse guard. Trio deb910808 7274b650/dylib1343036 7d6084f7/plist76 delivery_check173 pass.
+
 ## EXP172 (2026-12-20) album speed+stability, pending device
 Ai-TuTu albumcity172 65bdfcc9; results/album-city-172.md. Logb22b6b2e proactive works but slow+crash: queue=23 inflight=0 fetch=0 repeated, 30/min budget shared pw+pv+page0 (3req/user) exhausted ~5s, visible starved behind backlog full window, inflight2 serial dual. Fixes: budget90/min, inflight4, visible-first queue pull, drain reentry+pop cap, thumbnail decode+cache cap, inflight clamp. Trio deb911788 0a2dfa3b/dylib1326636 dddf15ed/plist76 delivery_check172 pass.
 
