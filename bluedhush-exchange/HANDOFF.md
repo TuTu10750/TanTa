@@ -1,5 +1,8 @@
 # 档案：BluedHush 逆向作业 — 新会话接手总纲（每次任务完成后更新）
 
+## EXP168 (2026-12-20) height-no-cellquery crash fix, pending device
+Ai-TuTu albumcity168 b100ff06; results/album-city-168.md. Log22a963fd: dual done x2 then crash, no refresh/strip log. 167 heightForRow called cellForRowAtIndexPath during begin/endUpdates height recalc -> host setUser reentry. Removed cell query from height (row->uid map only), stale-row guard moved to refresh strip step, v168 step logs. Dual/badge/strip/height default ON, zero feature deletion. delivery_check 168 PASS.
+
 ## EXP167 (2026-12-20) album crash guard, pending device
 Ai-TuTu albumcity167 94e607a2; results/album-city-167.md. Log930a3efe crash ~3s after fetch161 urls=4, no record/dual/badge logs: extraction guard (visited+budget+album-shaped ivars), main-serial extract, refresh coalesce/defer, base=0 Decide completion, dual A/B switch default ON, row-height orig rule (orig80, cache-cell hit only, cell uid verify). Dad 12:09 Panel/Purify log = original build, not ours.
 
