@@ -1,5 +1,8 @@
 # 档案：BluedHush 逆向作业 — 新会话接手总纲（每次任务完成后更新）
 
+## EXP165 (2026-12-20) album strip-y108 +88 photowall silent-fetch no-reloadRows, pending device
+Ai-TuTu albumcity165 aef82034; results/album-city-165.md. Strip below signature (info bottom102.7), photowall public-album fetch (privacy fetch urls=0 15/16 wrong source), crash reloadRows->setUser removed. delivery_check 165 PASS.
+
 ## EXP164 (2026-12-20) album missing-pics + flash fix, pending device
 Ai-TuTu albumcity164 87288d16; results/album-city-164.md. Budget/queue defer, true-empty-only negative persist, 1h negative expiry, sniff broaden, no-animation row update. delivery_check 164 PASS.
 
