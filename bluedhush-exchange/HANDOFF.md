@@ -8,6 +8,8 @@
 
 ## 1. 当前状态（最后更新：2026-12-20 **EXP152 聊天截图采集抹除已修（secureTextEntry）待真机**；源码 Ai-TuTu `albumcity152`）
 
+> **★定版 FINAL（EXP159，076ALBUMCITY159，Minis 2026-12-20）**：全功能 + 截图解除沿用 EXP12 良性版(图片可点)。聊天「系统截图白」=宿主 Blued 7.50.3 窗口/compositor 级，用户已确认**原版装 iPhone 也白**(之前原版能截是因装在 LiveContainer)。插件层(155/156/157/158)全套皆白→非插件可解，定版。builds/=159，结果 results/album-city-159.md，源码 albumcity159。
+
 > **EXP158 屏蔽截图告警/白遮罩（Minis 2026-12-20）**：从挂载沙盒扒到原版 `OriginalHush.dylib`（含 p_screenshotTip/Warning/checkSendScreenshotTip）；据此 hook BDMessageViewController 这些告警方法 no-op（+ EXP6 机制）。测截图不白=找到真元凶。builds/=158。
 
 > **EXP157 复刻 EXP6 防截图机制（Minis 2026-12-20）**：按 `album-city-6.md` 原样：secure_updateSecure return + mHackView nil + secure_addSubview 全不转发 + is_prohibit=0。base 145。测截图：不白=机制有效(精修③放内容)；仍白=旧锚点失效需换锚。builds/=157。
