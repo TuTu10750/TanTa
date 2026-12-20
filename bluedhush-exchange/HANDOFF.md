@@ -1,3 +1,10 @@
+## EXP181 (2026-12-20) pending device
+Base albumcity180 edff2938 (device log proved 180); Ai-TuTu albumcity181 858a0996 (Minis).
+Root (compare table): original passive-sniffs host responses (photowall/timeline feed_pics, profile album pid/url/audit_status, feed_pics_width) -> hush_album_pics_v2 persist 300 cap + u=[] negative; ours wait-template no-fetch -> only visited profiles showed.
+Fix A zero-deletion BHSpyWatch.m: sniff 3 response kinds, persist Documents/hush_album_pics_v2.json {f,t,u} 300 cap neg, load at launch, AlbumSniff hit logs. B UI (row height/pill anchor/strip size) unchanged, no original values yet.
+Trio deb 917908 sha2340f3d5 dylib 1359804 sha9bb722a1 plist 76; delivery_check 181 PASS (re-verified main thread, trio fetched from sandbox build, exact sha match Minis report).
+Device: cold start nearby, unvisited users with public album auto strip; AlbumSniff hit feed_pics vs screenshot.
+
 ## EXP180 (2026-12-20) pending device
 Base albumcity179 d6f8d54b; Ai-TuTu albumcity180 724b4013.
 Evidence log BHOverlay-3aa84efe: photowall done x42 ALL err=1 http=0 urls=0, both-sources-empty x37 (err misjudged negative), strip built n=1/3/4 only profile-sniff cache. Orig hooo.1 census: photowall feed_pics x29 + pics x21, ticktocks/users/<uid>/photowall?page=1&size=20 host success; pics_v2 300 entries f/u/t, badge 6370 keys. Root: EXP170 derived base from ANY /ticktocks/ host persisted forever; headers=BHTarget global accumulation (irisgw /users + every setValue, 14/20/2 varying).
