@@ -1,5 +1,8 @@
 # 档案：BluedHush 逆向作业 — 新会话接手总纲（每次任务完成后更新）
 
+## EXP170 (2026-12-20) base-retrigger + first-frame height + blank collapse, pending device
+Ai-TuTu albumcity170; results/album-city-170.md. Log5edd213a: base captured but photowall fetch=0 (pre-capture rows marked done, never retried; profile-visit sniff filled strips) -> capture/derive base retriggers visible, base derived from any /ticktocks/ host (orig hooo template), no profile visit. Thin strip first-frame -> cellForRow row map + deferred height. Blank segment placeholder -> collapse parent pill; signature empty segments cleaned. Crash dict-mutated -> persist copies. Trio deb907180/dylib1325992/plist76 delivery_check170 pass.
+
 ## EXP169 (2026-12-20) base-capture delegate + pill container, pending device
 Ai-TuTu albumcity169 19ef9359; results/album-city-169.md. Log44324432: no crash, zero pics, emoji pill shown, blank pill. photowall base=0 (capture hooks missed delegate-style dataTaskWithRequest:), persist pics=11 zero strip/rowHeight, emoji pill hidden inner 19x15 only. Fixes: capture on delegate entry points, cached-pics decorate deferred height recalc, pill hide whole container + blank-pill pass. delivery_check 169 PASS.
 
