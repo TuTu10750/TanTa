@@ -1,12 +1,13 @@
 # 档案：BluedHush 逆向作业 — 新会话接手总纲（每次任务完成后更新）
 
 > 这是本项目的唯一接手档案。**档案规则：每做完一次任务（结果回 + GPT 审查 + 下一任务书推上 GitHub），就把本文件第 1 节“当前状态”更新到最新，随同一推送上 GitHub。** 任何新会话、任何电脑端工具，只需一条指令——“读 TanTa 仓库 `bluedhush-exchange/HANDOFF.md`，按它接手”——就能无缝衔接，不需要旧会话的上下文。
+> **EXP163 待真机**：162 不出图进页几秒闪退（refreshVisible=0 循环已修，fetch 洪流+入库跨线程+行匹配0）。163：相册组三开关取图/相册条/行高默认开可A/B、fetch 30/min+队列16封顶、入库主线程、可见行uid兜底、持久化对齐原版 hush_album_pics_v2（300上限/空结果落盘）。结果 results/album-city-163.md。
 >
 > 你是接手执行的 agent。先按下面顺序读文件，读完向 Arue 复述“当前任务 + 阶段 + 三条铁规则”确认无误，再执行。不要凭旧会话的记忆猜，不要跳过这份档案直接动手。
 
 > **详细进展文档（最新）**：`bluedhush-exchange/docs/DETAILED-PROGRESS-EXP138.md`（EXP133→EXP138：瞅你咋滴监控引擎/你瞅啥后台/浮窗进主页/位置格式、根因与代码锚点、已知限制）；旧版 `DETAILED-PROGRESS-EXP133.md`（双面板/虚拟定位同参）。源码 **Ai-TuTu `albumcity139` 分支**（EXP139 待真机，EXP138 已定版）。
 
-## 1. 当前状态（最后更新：2026-12-20 **EXP162 列表相册刷新自激循环最小修复待真机**；源码 Ai-TuTu `albumcity162`）
+## 1. 当前状态（最后更新：2026-12-20 **EXP163 列表相册A/B开关+限流+原版持久化待真机**；源码 Ai-TuTu `albumcity163`）
 
 > **★定版 FINAL（EXP159，076ALBUMCITY159，Minis 2026-12-20）**：全功能 + 截图解除沿用 EXP12 良性版(图片可点)。聊天「系统截图白」=宿主 Blued 7.50.3 窗口/compositor 级，用户已确认**原版装 iPhone 也白**(之前原版能截是因装在 LiveContainer)。插件层(155/156/157/158)全套皆白→非插件可解，定版。builds/=159，结果 results/album-city-159.md，源码 albumcity159。
 
