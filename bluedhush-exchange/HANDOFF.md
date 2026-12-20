@@ -1,3 +1,10 @@
+## EXP183 (2026-12-20) pending device
+Base albumcity182 cde566c4; Ai-TuTu albumcity183 591641ab (Minis). Emergency host-safety round.
+182 device regression: misalignment, no album, many pages stuck loading, white block back. Root: 182 delegate sniff wrapper looked up orig by class-name key, miss (host delegate subclass/key mismatch) silently swallowed host URLSession callbacks -> data never landed -> stuck loading/white/refresh stall. Sole host-network-path change in 182.
+Fix P0 zero-deletion: orig resolved via class chain (superclass fallback), always called first unchanged order/params/thread; bounded copy only photowall//users//ticktocks/users/ URLs, 2MB cap drop, image/binary bypass; didComplete only copy+dispatch_async private serial queue, JSON/census/persist off callback thread; @try guard; A/B switches BHSwitch_182_delegate_sniff (panel album group, default on) + BHSwitch_163_album_fetch independent; log v183 sniff hit/drop/pass every 20. White-block final values/bd_statusBar_H/header/contentInset untouched; row-height/pill/strip unchanged (Q4 values not extracted).
+Trio deb 919360 sha256 cf5ddf15f16d7cdb47319c3d6eaa53423d16a448f428f6c44ecb2e7a53303ee4; dylib 1360132 sha256 80f157d424d4a33327e04bceba28f603cf6202469e2d644e49c794da25f3a825; plist 76 sha256 8c97ffce1adcec7c29106f5b4bcea8bbb633a6202b4eb52bef54217f727dd1b5. delivery_check 183 PASS re-verified main thread (trio fetched sandbox /tmp/out183, exact sha match Minis report, tag 076ALBUMCITY183).
+Device: nearby refresh/home dynamics/chat list no stuck loading, white block gone; log v183 sniff hit>0; sniff switch off = host equals 181 (layer proof); album strip first-time (AlbumSniff hit feed_pics / photowall active).
+
 ## EXP182 (2026-12-20) pending device
 Base albumcity181 858a0996; Ai-TuTu albumcity182 cde566c4 (Minis).
 Deep-dive Q1/Q3: sniff only hooked completion-style dataTask, host responses use delegate didReceiveData/didCompleteWithError -> body never sniffed, AlbumSniff hit x0 in 181 log; original = passive sniff + active batch photowall fetch (pics_v2 t bursts), ours wait-template -> only visited profiles showed.
