@@ -1,5 +1,8 @@
 # 档案：BluedHush 逆向作业 — 新会话接手总纲（每次任务完成后更新）
 
+## EXP167 (2026-12-20) album crash guard, pending device
+Ai-TuTu albumcity167 94e607a2; results/album-city-167.md. Log930a3efe crash ~3s after fetch161 urls=4, no record/dual/badge logs: extraction guard (visited+budget+album-shaped ivars), main-serial extract, refresh coalesce/defer, base=0 Decide completion, dual A/B switch default ON, row-height orig rule (orig80, cache-cell hit only, cell uid verify). Dad 12:09 Panel/Purify log = original build, not ours.
+
 ## EXP166 (2026-12-20) dual-source album public+privacy merge locked badge, pending device
 Ai-TuTu albumcity166 d48664d2; results/album-city-166.md. Photowall public + BDHomeAlbumManager privacy both fetch sequential, merge dedupe cap6, negative only both truly empty, locked badge single centered (orig hush_album_locked/actual keys). delivery_check 166 PASS.
 
