@@ -1,5 +1,8 @@
 # 档案：BluedHush 逆向作业 — 新会话接手总纲（每次任务完成后更新）
 
+## EXP172 (2026-12-20) album speed+stability, pending device
+Ai-TuTu albumcity172 65bdfcc9; results/album-city-172.md. Logb22b6b2e proactive works but slow+crash: queue=23 inflight=0 fetch=0 repeated, 30/min budget shared pw+pv+page0 (3req/user) exhausted ~5s, visible starved behind backlog full window, inflight2 serial dual. Fixes: budget90/min, inflight4, visible-first queue pull, drain reentry+pop cap, thumbnail decode+cache cap, inflight clamp. Trio deb911788 0a2dfa3b/dylib1326636 dddf15ed/plist76 delivery_check172 pass.
+
 ## EXP171 (2026-12-20) proactive album fetch + multilevel blank collapse, pending device
 Ai-TuTu albumcity171 d3c3d6b2; results/album-city-171.md. Log3b0da50f: base=1 persisted but retrigger=0 fetch=0 (170 retrigger hangs off capture only; persisted base => capture never fires), decorate fetch silent-fail (Req162 marked pre-dispatch, exception swallowed, no retry/log), blank collapse x8 but pillW 107-286 (only highest ancestor shrank). Fixes: proactive visible-row scan on willAppear + 1s tick clearing stale marks, fetch trigger/skip/exception logs, headers snapshot+type guard, multi-level blank collapse + sibling shift. Trio deb911212/dylib1326040/plist76 delivery_check171 pass.
 
