@@ -12,6 +12,8 @@
 
 > **EXP160（2026-12-20，爸爸令以159为基础继续）**：基线 albumcity159 233f16ec，只加不删 BHSpyWatch.m +151/-0（Ai-TuTu albumcity160 60e1e9d7）。融合 EXP147 列表相册嗅探（personal_card_album/pics 入库+刷新可见行）+ 静默取数触发（既有 BDHomeAlbumManager 节流）+ 行高+64 改 class_addMethod 覆盖 table delegate 类（147 SWHookOwn 非自有方法没装上；继承 IMP 作 orig、父类不动）。聊天小字保留已确认 v5，v7 未确认未加。截图空白已结案不碰。delivery_check160 全过，deb 889000/dylib 1276224/plist 76，备份 backup-exp160/。待真机：相册出图不闪退、行高不重叠、日志 AlbumSniff hit/fetch urls/rowHeight+64/refreshVisible、小字 v5 不变、无回归。
 
+> **EXP161（2026-12-20，EXP160真机三项未出）**：日志 BHOverlay-64189b12 定性 AlbumSniff零命中、album fetch urls=0（BDOpenedPrivacyAlbum未解析、model _listSuper_call_album=arr1空数组）、聊天页无资料命中、动态pill图片+数字还在。基线 albumcity160，只加不删 BHSpyWatch.m +271/-0（Ai-TuTu albumcity161 ce9afe70）。修：①相册 fetch161 全 ivar URL 提取 + JSON 层嗅探161（构造同步装钩防早期回包漏过）；②聊天卡 peer uid 解析+资料拉取，PrivateChatViewController appear/disappear 事件驱动（class_addMethod，父类不动）；③动态pill setUser 源头切断（爸爸明令），链在 decorate 钩之后、root 尺寸守卫防误伤信息行。截图线结案不碰。delivery_check161 全过，deb 893464/dylib 1292736/plist 76，备份 backup-exp161/。待真机：相册出图、聊天卡出、动态pill消失；日志 v161 AlbumSniff161 hit/fetch161 urls+http/chat card uidHash prof/dynamic pill hidden。
+
 > **EXP158 屏蔽截图告警/白遮罩（Minis 2026-12-20）**：从挂载沙盒扒到原版 `OriginalHush.dylib`（含 p_screenshotTip/Warning/checkSendScreenshotTip）；据此 hook BDMessageViewController 这些告警方法 no-op（+ EXP6 机制）。测截图不白=找到真元凶。builds/=158。
 
 > **EXP157 复刻 EXP6 防截图机制（Minis 2026-12-20）**：按 `album-city-6.md` 原样：secure_updateSecure return + mHackView nil + secure_addSubview 全不转发 + is_prohibit=0。base 145。测截图：不白=机制有效(精修③放内容)；仍白=旧锚点失效需换锚。builds/=157。

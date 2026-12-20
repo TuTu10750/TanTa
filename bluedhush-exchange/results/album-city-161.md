@@ -1,0 +1,8 @@
+# EXP161 (076ALBUMCITY161)
+Baseline EXP160 albumcity160, additions only zero deletions (BHSpyWatch.m +271/-0, Ai-TuTu albumcity161 ce9afe70).
+Device log BHOverlay-64189b12: AlbumSniff 0 hits, album fetch urls=0 (BDOpenedPrivacyAlbum unparsed; model _listSuper_call_album arr1 empty), chat page no profile hit, dynamic pill image+digit still shown.
+Fixes: (1) album fetch161 full object-ivar URL extraction + JSON-layer sniff161, constructor-synchronous hooks so early nearby response cannot slip past; (2) chat card peer-uid resolve + profile fetch, event-driven PrivateChatViewController viewDidAppear/viewWillDisappear via class_addMethod (inherited IMP orig, superclass untouched), fetch callback re-tick; (3) dynamic-count pill hidden at source in setUser (dad explicit), chained after baseline decorate hook with root-size/other-text guard against hiding info row.
+Review gaps closed vs first 227-line draft: unused-function compile error, double setUser hook order race, new periodic timer removed, pill root-climb overreach, fetch http-count logging (store drops non-http).
+Screenshot-blank closed host-level, untouched. Chat small text v5 form retained.
+Trio deb 893464 sha256 35b29ee2119bf9c63b6b450dbe19c4aa732c8be0760c581b141f9c5baff3c63b / dylib 1292736 sha256 dcffb80220ada0fb7f41fa71443005b6d8c5bb94ee4b48f28db502a870662b83 / plist 76 sha256 8c97ffce1adcec7c29106f5b4bcea8bbb633a6202b4eb52bef54217f727dd1b5. delivery_check 161 pass.
+Awaiting device: album strip images, chat card shows, dynamic pill gone; log v161 AlbumSniff161 hit / fetch161 urls+http / chat card uidHash prof=1 / dynamic pill hidden; no regression.
