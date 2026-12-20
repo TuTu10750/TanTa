@@ -1,3 +1,11 @@
+## EXP187 (2026-12-20) pending device
+Base albumcity186 cf74eb23 (taskbook ae76ff38); Ai-TuTu albumcity187 ad3451db (Minis). Restore tags + album self-lock fix.
+Root1 tag swallow: SWAnchorChip split info-line text on " / " and wrote back first segment, truncating body/role/number (host keeps whole row in one Label). 23:44 screenshots 18 rows only age/height/weight.
+Root2 no album self-lock: 186 row height only when strip built, but strip needs reserved height to build; restored hasPics (cached pics +72 reserve).
+Fix: inline mode no truncation/no append/no chip, host native ...kg/body/other full row; A/B off also host layout tags intact.
+Trio: deb 921106 ca4c3343, dylib 1360180 3fd34c93, plist 76 8c97ffce; delivery_check 187 PASS tag 076ALBUMCITY187. Local your_files/album-city-187/. backup-exp187 base64 pending Arue release (execution-risk notice).
+Device verify: body/attr/number tags back same row, album strip shows, no-pic compact.
+
 ## EXP186 (2026-12-20) pending device
 Base albumcity185 (taskbook 72e18f55); Ai-TuTu albumcity186 cf74eb23 (Minis). Strip-ok row height + inline attr tag.
 Measure (2 current 22:43 + 3 original 22:03/22:04 refs): current spacing 237-242px ~79-81pt even (185 misjudge-reserve mostly converged), one +34px real album row; tags off vertical +25px (~8pt) horizontal +125-142px (~42-47pt). Original same-line inline 42/ 174cm/ 80kg/body/ 0.5, dynamic separate pill.
