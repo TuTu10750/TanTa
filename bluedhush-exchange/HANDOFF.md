@@ -1,5 +1,8 @@
 # 档案：BluedHush 逆向作业 — 新会话接手总纲（每次任务完成后更新）
 
+## EXP164 (2026-12-20) album missing-pics + flash fix, pending device
+Ai-TuTu albumcity164 87288d16; results/album-city-164.md. Budget/queue defer, true-empty-only negative persist, 1h negative expiry, sniff broaden, no-animation row update. delivery_check 164 PASS.
+
 > 这是本项目的唯一接手档案。**档案规则：每做完一次任务（结果回 + GPT 审查 + 下一任务书推上 GitHub），就把本文件第 1 节“当前状态”更新到最新，随同一推送上 GitHub。** 任何新会话、任何电脑端工具，只需一条指令——“读 TanTa 仓库 `bluedhush-exchange/HANDOFF.md`，按它接手”——就能无缝衔接，不需要旧会话的上下文。
 > **EXP163 待真机**：162 不出图进页几秒闪退（refreshVisible=0 循环已修，fetch 洪流+入库跨线程+行匹配0）。163：相册组三开关取图/相册条/行高默认开可A/B、fetch 30/min+队列16封顶、入库主线程、可见行uid兜底、持久化对齐原版 hush_album_pics_v2（300上限/空结果落盘）。结果 results/album-city-163.md。
 >
