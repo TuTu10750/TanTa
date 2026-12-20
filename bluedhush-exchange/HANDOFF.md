@@ -1,3 +1,10 @@
+## EXP182 (2026-12-20) pending device
+Base albumcity181 858a0996; Ai-TuTu albumcity182 cde566c4 (Minis).
+Deep-dive Q1/Q3: sniff only hooked completion-style dataTask, host responses use delegate didReceiveData/didCompleteWithError -> body never sniffed, AlbumSniff hit x0 in 181 log; original = passive sniff + active batch photowall fetch (pics_v2 t bursts), ours wait-template -> only visited profiles showed.
+Fix A zero-deletion: delegate-layer body sniff (runtime scan hook didReceiveData/didCompleteWithError -> SWSniffData160), active batch fetch base+auth direct GET ticktocks/users/<uid>/photowall?page=1&size=20 no template wait, keep 181 persist/negative/load, Q2 desensitized field census log AlbumCensus62. B UI row-height/pill/strip unchanged (Q4 disassembly chained-fixups unsolved, no guessing).
+Trio deb 920708 sha38ff55ab dylib 1360036 shaf367b9fd plist 76; delivery_check 182 PASS (re-verified main thread, trio fetched from sandbox /tmp/out182, exact sha match Minis report).
+Device: cold start nearby; log v182 delegate-sniff hooked >=1, AlbumSniff hit feed_pics/album >0, photowall active(no template), AlbumCensus62; unvisited public-album users strip first-time; spacing/pill unchanged this round.
+
 ## EXP181 (2026-12-20) pending device
 Base albumcity180 edff2938 (device log proved 180); Ai-TuTu albumcity181 858a0996 (Minis).
 Root (compare table): original passive-sniffs host responses (photowall/timeline feed_pics, profile album pid/url/audit_status, feed_pics_width) -> hush_album_pics_v2 persist 300 cap + u=[] negative; ours wait-template no-fetch -> only visited profiles showed.
