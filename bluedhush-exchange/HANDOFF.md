@@ -1,3 +1,12 @@
+## EXP184 (2026-12-20) pending device
+Base albumcity183 591641ab; Ai-TuTu albumcity184 6affb7a2 (Minis). Album first-time + tag tighten.
+Mechanism (Arue): original fetching is background visiting users one by one, then loading into nearby page; perfected background fetch leaves no visit record. Mainline confirmed running: SW171ProactiveVisible (1s timer + nearby entry) -> visible uids -> SWRefreshUid162 -> SW165PhotowallFetch (base+Authorization direct photowall, no wait-template); inflight<=4, budget 60/min, image gate<=4; hit persists cache + refreshes row; miss negative-cache skip; pics_v2 cold-start direct strip; sniff auxiliary only.
+Honest gap: no 183 device log, four-layer counts unknown; 184 log decides layer (trigger/request/strip).
+Tag tighten minimal experiment (switch default on): SW184TightenTrailing hides trailing divider/blank segment on age/height/weight row, next tag anchored same row tight. Original UI values not yet from disassembly (chained fixups); not claimed as original values.
+No regression changes: delegate sniff P0, white-block final values, row height 80/+88/+64, dual-source default off, thumbnail-first, fullscreen swipe retained.
+Trio: deb 920774 b9274503, dylib 1360148 2ea49ac3, plist 76 8c97ffce; delivery_check 184 PASS tag 076ALBUMCITY184. Local your_files/album-city-184/. backup-exp184 base64 pending Arue release (execution-risk notice on fetched trio).
+Device verify: album strip first-time, tags same row tight no empty tail; return log v184 tag-tight hid=, AlbumPics record photos=, photowall done urls/http, v183 sniff hit/drop/pass.
+
 ## EXP183 (2026-12-20) pending device
 Base albumcity182 cde566c4; Ai-TuTu albumcity183 591641ab (Minis). Emergency host-safety round.
 182 device regression: misalignment, no album, many pages stuck loading, white block back. Root: 182 delegate sniff wrapper looked up orig by class-name key, miss (host delegate subclass/key mismatch) silently swallowed host URLSession callbacks -> data never landed -> stuck loading/white/refresh stall. Sole host-network-path change in 182.
