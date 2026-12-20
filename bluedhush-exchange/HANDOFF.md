@@ -1,3 +1,11 @@
+## EXP185 (2026-12-20) pending device
+Base albumcity184 (taskbook 337a6b60); Ai-TuTu albumcity185 5003c399 (Minis). Session-reuse + row72 + chip tight.
+Four-layer (184 log): sniff hooked didRecv=84 didComplete=105 hit=6 AlbumSniff hit=0; background fetch all errCode=-1202 cert untrusted (sharedSession default ATS); pics_v2 load 26 pos/0 neg; strip y=92 cellH=80 outside cell invisible. Two breakpoints pinned.
+Fix: capture host NSURLSession in dataTask hooks (g185Session), active photowall reuses it (host cert trust/config), log v185 session-reuse=1; row height uniform +72 only with pics (original ref: no-album ~80pt, album +72~78pt), badge row no extra height; chip anchored text-end same row tight (was container edge ~46pt off), empty tail tightened.
+Measure: current base row 79-81pt, reserve +44/+45/+88 mixed = uneven spacing root; pill right off 46-51pt vertical +6/+8/+29. Original tags same row with / separators.
+Trio: deb 921988 165e0071, dylib 1360164 f50432ab, plist 76 8c97ffce; delivery_check 185 PASS tag 076ALBUMCITY185. Local your_files/album-city-185/. backup-exp185 base64 pending Arue release (execution-risk notice on fetched trio).
+Device verify: v185 session-reuse=1 + photowall done urls>0 http=200; album cellH~152 strip visible, no-album 80pt even; tags same row ~4pt, no empty tail.
+
 ## EXP184 (2026-12-20) pending device
 Base albumcity183 591641ab; Ai-TuTu albumcity184 6affb7a2 (Minis). Album first-time + tag tighten.
 Mechanism (Arue): original fetching is background visiting users one by one, then loading into nearby page; perfected background fetch leaves no visit record. Mainline confirmed running: SW171ProactiveVisible (1s timer + nearby entry) -> visible uids -> SWRefreshUid162 -> SW165PhotowallFetch (base+Authorization direct photowall, no wait-template); inflight<=4, budget 60/min, image gate<=4; hit persists cache + refreshes row; miss negative-cache skip; pics_v2 cold-start direct strip; sniff auxiliary only.
