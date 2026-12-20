@@ -1,5 +1,11 @@
 # 档案：BluedHush 逆向作业 — 新会话接手总纲（每次任务完成后更新）
 
+## EXP176 (2026-12-20) throttle + log sampling, pending device
+Ai-TuTu albumcity176 a496ea4a (base albumcity175 7ef3a482); results/album-city-176.md.
+Throttle only zero-deletion spacing kept (no-album orig80, album +88): budget180->60/min, album inflight4->2, image gate4->2, refresh merge 0.5s + begin/endUpdates pre-validate, strip decode336->224, log sampling SWLog/setUser/fetch/M-5 etc.
+Trio your_files/album-city-176: deb 910986 49b647f7, dylib 1343092 b6f07550, plist 76 8c97ffce; delivery_check 176 pass, tag 076ALBUMCITY176.
+Device: no crash entry/scroll, spacing, strip, paging. Log v176 budget60 inflight2.
+
 ## EXP175 (2026-12-20) album-height-only + crash guards, pending device
 Ai-TuTu albumcity175 7ef3a482 (base albumcity174 2c8c3679); results/album-city-175.md.
 Dad: no-album original spacing, album rows only +88 (orig ref img). Crash log b8132bc8 ends fetch161 record; extraction shared-state race JSON-sniff vs main + per-uid refresh burst. Fix: height cache/locked only, extraction lock, refresh batch one begin/end, img jobs outside lock. 173/174 kept.
