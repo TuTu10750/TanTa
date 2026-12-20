@@ -1,3 +1,10 @@
+## EXP188 (2026-12-21) pending device
+Base albumcity187 ad3451db (taskbook a7b71059); Ai-TuTu albumcity188 628e013c (Minis). Advance-reserve verdict + tag hide fix.
+Verdict original advance-reserve not shift-after: badge declared=894 actual=891 locked=2292 vs pics_v2 300 keys 46 positive; declared>>fetched, reserve by prior declaration, fetch only fills strip. Disassembly chained fixups unresolved/r2 timeout reported missing; hooo log no per-row height/beginUpdates timing.
+Fix: model declares album (album count>0 even urls=0) reserve 72pt on entry, fetch fills no mid-height change; SWHideEmojiPills swallowed <=4-char non-meaningful tags (body/other/1), now Chinese tags never hidden, emoji/symbol still hidden.
+Trio: deb 921938 aea6b612, dylib 1360172 a9ae3302, plist 76 8c97ffce; delivery_check 188 PASS tag 076ALBUMCITY188. Local your_files/album-city-188/. backup-exp188 base64 pending Arue release (execution-risk notice).
+Device verify: tags full row body/attr back no empty tail; declared rows reserve on entry no-pic compact no mid blank; album coverage log photowall urls/http pics load declared hits.
+
 ## EXP187 (2026-12-20) pending device
 Base albumcity186 cf74eb23 (taskbook ae76ff38); Ai-TuTu albumcity187 ad3451db (Minis). Restore tags + album self-lock fix.
 Root1 tag swallow: SWAnchorChip split info-line text on " / " and wrote back first segment, truncating body/role/number (host keeps whole row in one Label). 23:44 screenshots 18 rows only age/height/weight.
