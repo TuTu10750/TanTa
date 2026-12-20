@@ -1,5 +1,8 @@
 # 档案：BluedHush 逆向作业 — 新会话接手总纲（每次任务完成后更新）
 
+## EXP169 (2026-12-20) base-capture delegate + pill container, pending device
+Ai-TuTu albumcity169 19ef9359; results/album-city-169.md. Log44324432: no crash, zero pics, emoji pill shown, blank pill. photowall base=0 (capture hooks missed delegate-style dataTaskWithRequest:), persist pics=11 zero strip/rowHeight, emoji pill hidden inner 19x15 only. Fixes: capture on delegate entry points, cached-pics decorate deferred height recalc, pill hide whole container + blank-pill pass. delivery_check 169 PASS.
+
 ## EXP168 (2026-12-20) height-no-cellquery crash fix, pending device
 Ai-TuTu albumcity168 b100ff06; results/album-city-168.md. Log22a963fd: dual done x2 then crash, no refresh/strip log. 167 heightForRow called cellForRowAtIndexPath during begin/endUpdates height recalc -> host setUser reentry. Removed cell query from height (row->uid map only), stale-row guard moved to refresh strip step, v168 step logs. Dual/badge/strip/height default ON, zero feature deletion. delivery_check 168 PASS.
 
