@@ -78,6 +78,16 @@ python3 tools/find_livecontainer.py
   - 如果一定要手动转发，改用「此设备上端口 5556 / Android 端口 5555」，然后连 `adb connect 192.168.1.11:5556`
   - 优先方案：保持 Android 的「通过网络使用 ADB」开启，直接 `adb connect 192.168.1.11:5555`（需要 VM 前台/未被系统挂起）
 
+## 三·补：ADB 实测进度（2026-12-26 01:10）
+
+- iSH `nc` 测 `192.168.1.11:5555`、`:5556` 均 open
+- `adb -P 5038 connect 192.168.1.11:5555` 返回 `unauthorized`，`devices` 显示：
+  - `192.168.1.11:5555 unauthorized`
+  - `192.168.1.11:5556 offline`
+  - `emulator-5554 unauthorized`
+- 说明端口已通，卡在 Android 的「允许 USB 调试」授权弹窗；需在 Andarium 的 Android 画面点允许（勾选始终允许），然后重试 5555
+- 5556 先不管；5555 是正路
+
 ## 四、脚本
 
 - `tools/find_livecontainer.py`：按 marker 自动找 LiveContainer 根和 guest 容器，不依赖 UUID
