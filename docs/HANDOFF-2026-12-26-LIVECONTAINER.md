@@ -88,6 +88,18 @@ python3 tools/find_livecontainer.py
 - 说明端口已通，卡在 Android 的「允许 USB 调试」授权弹窗；需在 Andarium 的 Android 画面点允许（勾选始终允许），然后重试 5555
 - 5556 先不管；5555 是正路
 
+## 三·补二：ADB 已通 + 关注实测（2026-12-26 01:30）
+
+- iSH 使用 `adb -P 5040` 连上 `emulator-5554`，状态 `device`
+- 探他 3.9.2.5，进程 PID `5728`，包名 `bmcbik.fxhfwv.dqksfnd`
+- **关注实测成功**：搜索 `quan666` → 点结果右侧「关注」→ 按钮变「已关注」
+  - 没有进入直播间，没有触发 `Live.checkLive` 的 40018
+  - 这验证了「关注走资料/搜索结果，不走房间卡片」这条路
+- **播放地址实测**：01:15 打开房间 `1228768` 时，logcat 捕获到
+  `rtmp://pull.rovwtn.cn/live/1228768_1798209021?auth_key=...`
+  说明 App 的 IJK 播放器确实使用 RTMP pull；具体 auth_key 不写进仓库
+- 下一步：验证 `Home.getFollow` 返回里是否带 `pull`；若带，关注列表就可以替代预热池
+
 ## 四、脚本
 
 - `tools/find_livecontainer.py`：按 marker 自动找 LiveContainer 根和 guest 容器，不依赖 UUID
