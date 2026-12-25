@@ -100,6 +100,29 @@ python3 tools/find_livecontainer.py
   说明 App 的 IJK 播放器确实使用 RTMP pull；具体 auth_key 不写进仓库
 - 下一步：验证 `Home.getFollow` 返回里是否带 `pull`；若带，关注列表就可以替代预热池
 
+## 三·补三：接口实测（2026-12-26 01:45，免费时段）
+
+直接对 `127.0.0.1:41919/appapi/` 发签名请求，响应为
+`AES-128-CBC(key=iv=jtn8ZdciaS4hcp3m, PKCS7)`，可直接解密看 JSON。
+
+| 接口 | 结果 |
+|---|---|
+| `Home.getFollow` | 有列表，**没有 `pull`** |
+| `Home.getClassLiveNew` | 有列表（15 间），**没有 `pull`** |
+| `Home.getFilterLive` | 有列表（118 间），**没有 `pull`** |
+| `Home.getClassLive`（带 liveclassid） | 有列表，**没有 `pull`** |
+| `Home.getRecommendLive` | `404 no such service` |
+| `Home.getHot` | 空列表 |
+| `Live.getMicPullUrl` | 返回 `trtc://cloud.tencent.com/...`，不是 RTMP，不能给 IJK/ffmpeg |
+| `Live.enterRoomNew` | **返回 `pull`**（目前唯一 pull 来源） |
+
+### 重要实测
+
+- **`enterRoomNew` 的 `stream` 不校验**：用免费在播房 `liveuid=1228768` + 目标 `stream=1143441_1798208182`，返回了目标房的 `pull`
+- **`checkLive` 伪造 header `timestamp=22:00` 仍返回 code=0**（免费时段），说明 H1（客户端时间伪造）不成立，服务端不按 header 判断时段
+- `enterRoomNew` 同样用假 22:00 返回 code=0 + pull；但当前服务端时间是免费时段，不能据此判定付费时段门
+- **结论**：关注列表钥匙机死；唯一待验证的是 `enterRoomNew` 在 20:00–01:00 是否也被 gate
+
 ## 四、脚本
 
 - `tools/find_livecontainer.py`：按 marker 自动找 LiveContainer 根和 guest 容器，不依赖 UUID
