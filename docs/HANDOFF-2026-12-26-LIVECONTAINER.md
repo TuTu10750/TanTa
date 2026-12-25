@@ -73,8 +73,10 @@ python3 tools/find_livecontainer.py
 - 用户截图（`photo_E1B8C158.png`）显示 Android 开发者选项里「通过网络使用 ADB」，并给出 `adb connect 192.168.1.11:5555`；guest 侧已开启
 - iSH 本机 `192.168.1.11` 与 iPhone 同网，`adb` 已安装；但 `adb connect 192.168.1.11:5555` 仍返回 `Connection refused`
 - 原因：Andarium 宿主机没有把 guest 的 5555 转发到 iPhone 的 5555
-- 需要 Andarium → 端口转发 → 添加：名称 `adb`、协议 `TCP`、主机端口 `5555`、设备端口 `5555`
-- 连上后再做 Frida/Probe（`adb devices` 应出现 `192.168.1.11:5555`）
+- 2026-12-26 01:00 截图 `photo_8D2FD7AD.png` 是 Andarium「添加端口转发」表单：名称 `adb`、协议 `TCP`、Android 端口 `5555`、此设备上端口 `5555`，底部提示「端口 5555 已预留给『通过网络使用 ADB』」
+  - 不要把这条 5555→5555 保存；5555 已被内置 ADB over network 占用
+  - 如果一定要手动转发，改用「此设备上端口 5556 / Android 端口 5555」，然后连 `adb connect 192.168.1.11:5556`
+  - 优先方案：保持 Android 的「通过网络使用 ADB」开启，直接 `adb connect 192.168.1.11:5555`（需要 VM 前台/未被系统挂起）
 
 ## 四、脚本
 
