@@ -1,5 +1,8 @@
 # 交接文档 · Tanta 逆向工程
 
+> **最新补充（2026-12-26）**：LiveContainer / Andarium 沙盒定位见
+> `docs/HANDOFF-2026-12-26-LIVECONTAINER.md`；自动识别脚本 `tools/find_livecontainer.py`。
+
 **生成时间**：2026-11-25 13:30 +0800
 **交接原因**：上下文容量接近上限，转入新会话继续
 **读这份就能接上，不用回看历史对话**

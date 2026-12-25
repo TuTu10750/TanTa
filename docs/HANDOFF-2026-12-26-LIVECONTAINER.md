@@ -1,0 +1,86 @@
+# HANDOFF · 2026-12-26 · LiveContainer + Andarium 沙盒定位
+
+**给新会话：先读这一份，再读 `HANDOFF.md` / `docs/HANDOFF_2026-12-01.md`。**
+
+## 一、现场结论（2026-12-26 00:12 +0800）
+
+### LiveContainer 数据根
+
+当前挂载：
+
+```
+/var/minis/mounts/546CB868-AF80-4C77-A35E-8A6764DF5942
+```
+
+不要记 UUID（LiveContainer 重装后会变）。识别标记：
+
+- 根目录有 `LC-AutoPiP.log` / `LCAutoClick.log`
+- 根目录有 `Tweaks/`
+- `Data/Application/*/LCContainerInfo.plist` 存在
+
+用脚本自动找：
+
+```bash
+python3 tools/find_livecontainer.py
+```
+
+### 当前 guest 容器映射
+
+| 容器 | appIdentifier | 说明 |
+|---|---|---|
+| `CEF74F96-FBD5-47D2-9496-1E3F740FD196` | `com.imxieyi.andarium` | **Android 模拟器（Andarium）** |
+| `334B9464-8ACC-48C9-B36C-A0E3976B3510` | `com.danlan.xiaolan` | Blued |
+| `40E6820E-3246-4EAD-B001-13FEFC69CF89` | `com.danlan.xiaolanLL` | Blued X |
+| `4B8FA12F-B394-4B62-B358-DDEAD2F9CCB4` | `com.tutu10750.pajipaji` | PaJiPaJi |
+| `527C8A2B-8A10-4234-B772-C130F74F59FB` | `tv.rexnow.app` | Rex |
+| `78667743-13D6-4773-8815-804A11B1E4F7` | `com.baidu.youavideo` | 一刻相册 |
+| `140481A4-F6B3-495A-B8C7-A5799F5B4E18` | `com.gear.app` | Gear |
+| `2722DAB0-B4C0-478F-979C-F5F5178E1915` | `jp.co.bandainamcogames.BNGI0221` | Dokkan Battle |
+
+**当前用户提供的模拟器沙盒 = `CEF74F96-FBD5-47D2-9496-1E3F740FD196`，已核对 appIdentifier = `com.imxieyi.andarium`。**
+
+### Andarium 模拟器内部
+
+- 系统：Android 17（`lineage_andarium`，build `CP2A.260605.016/72`）
+- 配置：6 核 / 1536 MiB / 8 GiB data / root on / portForwardingOn true
+- 磁盘：`.../Library/Guest/data.img`，8 GiB GPT：
+  - partition 1 misc 1 MiB
+  - partition 2 metadata 16 MiB
+  - partition 3 userdata ext4 约 8127 MiB
+- 已安装：`com.termux`、`com.topjohnwu.magisk`、`bmcbik.fxhfwv.dqksfnd`（探他）
+- 探他数据：`/data/bmcbik.fxhfwv.dqksfnd`
+  - `shared_prefs/SharedPreferences.xml`: `uid=2067270`、`vip.type=0`、`follows=3`
+  - token 已从 prefs 读出用于排查，**不写入本文件 / GitHub**
+  - `files/` 目前只有 netshield 工作目录，**没有 `tanta_cmd`，Termux 也还没初始化**（只有 `cache/`、`code_cache/`，没有 `files/home`）
+
+## 二、付费时段“关注不了”的正确理解
+
+用户测试时是**点击直播间卡片**：客户端先走 `Live.checkLive`，20:00–01:00 返回 `40018`，弹开通 VIP 窗。这不是关注动作。
+
+真正关注路径：
+
+1. `User.setAttent`（`Api/User.php:1102`）只读 `uid`、`touid`（`roomid` 客户端带上但服务端不校验）
+2. App 侧 `CommonHttpUtil.setAttention()` 只检查 `uid/token/touid` 非空，再发 `User.setAttent`
+3. 因此**从主播头像/资料页点关注**，或直接调用 `User.setAttent`，都不走 `Live.checkLive` 的 40018
+
+下一步验证：
+
+- 20:05 后**不要点房间卡片**，点头像/昵称进资料页 → 关注
+- 再用 `Home.getFollow`（`live_type=0, p=1`）看返回 JSON 是否带 `"pull"`；如果带，关注列表就是钥匙机
+
+## 三、当前 ADB 状态
+
+- iSH 本机 `192.168.1.11` 与 iPhone 同网，`adb` 已安装
+- `adb connect 192.168.1.11:5555` 当前返回 `Connection refused`
+- 需要 Andarium 侧打开 ADB/端口转发，或在 Mac 上直接连；连上后再做 Frida/Probe
+
+## 四、脚本
+
+- `tools/find_livecontainer.py`：按 marker 自动找 LiveContainer 根和 guest 容器，不依赖 UUID
+
+## 五、下一步
+
+1. 先验证 `Home.getFollow` 是否带 `pull`（免费时段先测，20:05 复测）
+2. 若带：做“关注列表钥匙机”替代预热池
+3. 若不带：按 `docs/HANDOFF_2026-12-01.md` 的备选顺序（`Home.getRecommendLive` / `getClassLiveNew` / `getFilterLive` → auth_key → H1 → RTMP 池）
+4. 每次跑完把结果追加到本文件或新 HANDOFF，并推 GitHub
