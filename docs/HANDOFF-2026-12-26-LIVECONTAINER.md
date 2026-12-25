@@ -68,11 +68,13 @@ python3 tools/find_livecontainer.py
 - 20:05 后**不要点房间卡片**，点头像/昵称进资料页 → 关注
 - 再用 `Home.getFollow`（`live_type=0, p=1`）看返回 JSON 是否带 `"pull"`；如果带，关注列表就是钥匙机
 
-## 三、当前 ADB 状态
+## 三、当前 ADB 状态（2026-12-26 00:25 更新）
 
-- iSH 本机 `192.168.1.11` 与 iPhone 同网，`adb` 已安装
-- `adb connect 192.168.1.11:5555` 当前返回 `Connection refused`
-- 需要 Andarium 侧打开 ADB/端口转发，或在 Mac 上直接连；连上后再做 Frida/Probe
+- 用户截图（`photo_E1B8C158.png`）显示 Android 开发者选项里「通过网络使用 ADB」，并给出 `adb connect 192.168.1.11:5555`；guest 侧已开启
+- iSH 本机 `192.168.1.11` 与 iPhone 同网，`adb` 已安装；但 `adb connect 192.168.1.11:5555` 仍返回 `Connection refused`
+- 原因：Andarium 宿主机没有把 guest 的 5555 转发到 iPhone 的 5555
+- 需要 Andarium → 端口转发 → 添加：名称 `adb`、协议 `TCP`、主机端口 `5555`、设备端口 `5555`
+- 连上后再做 Frida/Probe（`adb devices` 应出现 `192.168.1.11:5555`）
 
 ## 四、脚本
 
