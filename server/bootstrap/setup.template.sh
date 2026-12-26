@@ -1,6 +1,8 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -e
 BASE='__BASE__'
+CURL=/system/bin/curl
+[ -x "$CURL" ] || CURL=curl
 echo "[tanta] installing packages..."
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -y || pkg update -y
@@ -9,7 +11,7 @@ mkdir -p "$HOME/tanta_watcher"
 cd "$HOME/tanta_watcher"
 for f in tanta_watcher.py config.json start.sh stop.sh; do
   echo "[tanta] fetch $f"
-  curl -fsSL "$BASE/$f" -o "$f"
+  "$CURL" -fsSL "$BASE/$f" -o "$f"
 done
 chmod 600 config.json
 chmod +x start.sh stop.sh
