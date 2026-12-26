@@ -77,6 +77,7 @@ python3 tools/find_livecontainer.py
   - 不要把这条 5555→5555 保存；5555 已被内置 ADB over network 占用
   - 如果一定要手动转发，改用「此设备上端口 5556 / Android 端口 5555」，然后连 `adb connect 192.168.1.11:5556`
   - 优先方案：保持 Android 的「通过网络使用 ADB」开启，直接 `adb connect 192.168.1.11:5555`（需要 VM 前台/未被系统挂起）
+- **2026-12-26 09:10**：Andarium 切回前台后 ADB 恢复，使用 `adb -P 5045 -s emulator-5554`；当前 appapi 端口为 `45259`（每次启动会变，需从 `/proc/net/tcp` 里 uid 10132 的 listener 中识别）。当前分类列表 15 间；用 `liveuid=1677658` + 目标 `stream=68065_1798243462` 调 `enterRoomNew` 成功返回目标房 `pull`。
 - **2026-12-26 09:05**：`5555/5556` 都 closed；`LC-AutoPiP.log` 当前 guest 是 `com.tutu10750.pajipaji`，Andarium 已被切到后台；`data.img` 仍有 09:02 写入，VM 没死。把 Andarium 切回前台/PiP 后 ADB 会恢复。
 
 ## 三·补：ADB 实测进度（2026-12-26 01:10）
