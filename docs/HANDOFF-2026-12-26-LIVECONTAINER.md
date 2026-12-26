@@ -127,7 +127,18 @@ python3 tools/find_livecontainer.py
 - 本次 cross-stream 实测（免费 liveuid + 目标 stream）只在免费时段成立；时段锁是账号级 `vip.type==0`，换 `liveuid` 不改变账号，不能据此推翻旧结论
 - **结论**：关注列表钥匙机死；`enterRoomNew` 在付费时段也已被旧会话验证为 40018；预热池仍是唯一已证实可用的方案
 
-## 四、脚本
+## 四、预热池 Rex 模块
+
+- `rex/tanta-v2.5.js`：新模块，`loadList` 只读外部服务器 `/rooms.json`，过滤 `live === true`，**不在播不显示**；无在播时显示提示卡。
+- `rex/tanta-pool.json`：外部预热池地址配置，填 `pool: "http://服务器IP:端口"`。
+- 外部服务器 `/rooms.json` 需返回：
+  ```json
+  {"rooms":[{"slot":"68065","url":"/68065/live.m3u8","title":"...","nums":"36378","type":0,"live":true}]}
+  ```
+  只包含仍在写切片的槽位；30 秒无切片就剔除。
+- 当前关注：原有 4 个 + 2026-12-26 补关注 15 个在播主播，共 19 个关注；`Home.getFollow` 现在返回 14 个在播（1 个在切关注时已离线）。
+
+## 五、脚本
 
 - `tools/find_livecontainer.py`：按 marker 自动找 LiveContainer 根和 guest 容器，不依赖 UUID
 
