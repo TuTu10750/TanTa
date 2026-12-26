@@ -356,13 +356,15 @@ def main():
     log("watcher starting server=%s uid=%s" % (CFG["server"], CFG["uid"]))
     port = None
     last_hb = 0
+    start_tanta()
+    time.sleep(5)
     while True:
         try:
             if port is None:
                 port = discover_port()
                 if port is None:
                     start_tanta()
-                    time.sleep(8)
+                    time.sleep(10)
                     continue
             now = time.time()
             if now - last_hb > 10:

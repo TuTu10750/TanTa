@@ -24,8 +24,8 @@ pkill -f tanta_watcher.py 2>/dev/null || true
 : > watcher.log
 nohup "$PY" tanta_watcher.py >> watcher.log 2>&1 &
 echo $! > watcher.pid
-sleep 4
-LOG=$(tail -100 watcher.log 2>/dev/null | base64 | tr -d '\n')
+sleep 45
+LOG=$(tail -200 watcher.log 2>/dev/null | base64 | tr -d '\n')
 "$CURL" -fsS -X POST "$BASE/diag" -H 'Content-Type: application/json' --data "{\"source\":\"repair\",\"python\":\"$PY\",\"log_b64\":\"$LOG\"}" >/dev/null 2>&1 || true
 echo "REPAIR_DONE python=$PY"
 tail -20 watcher.log 2>/dev/null
