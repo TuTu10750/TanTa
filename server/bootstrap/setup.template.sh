@@ -2,8 +2,9 @@
 set -e
 BASE='__BASE__'
 echo "[tanta] installing packages..."
-pkg update -y
-pkg install -y python openssl curl
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -y || pkg update -y
+apt-get install -y -o Dpkg::Options::="--force-confold" -o Dpkg::Options::="--force-confdef" python openssl curl || pkg install -y python openssl curl
 mkdir -p "$HOME/tanta_watcher"
 cd "$HOME/tanta_watcher"
 for f in tanta_watcher.py config.json start.sh stop.sh; do
