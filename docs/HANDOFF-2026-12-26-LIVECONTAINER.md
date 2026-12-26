@@ -123,9 +123,8 @@ python3 tools/find_livecontainer.py
 - **`enterRoomNew` 的 `stream` 不校验**：用免费在播房 `liveuid=1228768` + 目标 `stream=1143441_1798208182`，返回了目标房的 `pull`
 - **`checkLive` 伪造 header `timestamp=22:00` 仍返回 code=0**（免费时段），说明 H1（客户端时间伪造）不成立，服务端不按 header 判断时段
 - `enterRoomNew` 同样用假 22:00 返回 code=0 + pull；但当前服务端时间是免费时段，不能据此判定付费时段门
-- **旧记录已证实**：`docs/RELAY_ARCHITECTURE.md:39` 明确写「20:00–01:00 锁内 `enterRoomNew` 返回 40018，无 pull」；`docs/PLAN_2026-12-01.md:8` 同样写锁内 `enterRoomNew` 40018。也就是说，上个会话已经试过直接 `enterRoomNew`，最终才落预热池
-- 本次 cross-stream 实测（免费 liveuid + 目标 stream）只在免费时段成立；时段锁是账号级 `vip.type==0`，换 `liveuid` 不改变账号，不能据此推翻旧结论
-- **结论**：关注列表钥匙机死；`enterRoomNew` 在付费时段也已被旧会话验证为 40018；预热池仍是唯一已证实可用的方案
+- **旧 URL 新连接实测（11:42–11:45）**：对房间 `224907` 取 fresh pull，立即 ffprobe 成功（h264 720×1280 + aac）；2 分钟后同一房间仍在播、stream 仍是 `224907_1798130258`，但用旧 URL 重新 ffprobe 失败。说明 `auth_key` 在**新建连接时确实过期校验**；用户之前“隔一天还能看”只可能是旧连接一直没断或 HLS 缓存，不是 URL 可以复用
+- **结论**：关注列表钥匙机死；`enterRoomNew` 在付费时段也已被旧会话验证为 40018；URL 不能提前存；预热池仍是唯一已证实可用的方案
 
 ## 四、预热池 Rex 模块
 
