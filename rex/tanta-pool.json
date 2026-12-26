@@ -1,5 +1,5 @@
 {
-  "pool": "",
-  "note": "外部预热池地址，例如 http://1.2.3.4:8000；填好后 Rex 只显示 /rooms.json 中仍在出片的在播房间",
-  "updated": "2026-12-26"
+  "pool": "https://congratulations-scoop-office-partnerships.trycloudflare.com",
+  "note": "东京 tutu-tokyo 预热池；服务器 18.180.69.110:18088 的 Cloudflare 隧道",
+  "updated": "2026-12-26 12:25"
 }
