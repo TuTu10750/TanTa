@@ -1,0 +1,399 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Tanta 预热池 / 东京服务器
+- 手机 watcher 通过 /cmd 取任务，执行 App 本地 appapi，POST /rooms /pull 回来
+- Rex 读 /rooms.json；免费时段显示全部在播，付费时段只显示已预热且在出片
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import threading
+import time
+from collections import deque
+from datetime import datetime, time as dtime
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+try:
+    from zoneinfo import ZoneInfo
+except Exception:
+    ZoneInfo = None
+
+BASE = Path(__file__).resolve().parent
+HLS = Path("/var/www/hls")
+LOG_DIR = BASE / "logs"
+HLS.mkdir(parents=True, exist_ok=True)
+LOG_DIR.mkdir(parents=True, exist_ok=True)
+
+TOKEN = (BASE / "token.txt").read_text().strip() if (BASE / "token.txt").exists() else "change-me"
+PORT = int(os.environ.get("POOL_PORT", "18088"))
+MAX_FREE_SLOTS = int(os.environ.get("MAX_FREE_SLOTS", "12"))
+MAX_POOL_SLOTS = int(os.environ.get("MAX_POOL_SLOTS", "14"))
+
+LOCK = threading.Lock()
+STATE = {
+    "mode": "free",
+    "rooms_all": [],
+    "rooms_follow": [],
+    "updated_all": 0.0,
+    "updated_follow": 0.0,
+    "watcher_at": 0.0,
+}
+QUEUE = deque()
+PROCS = {}
+LAST_TASK = {}
+
+
+def now_cn():
+    if ZoneInfo:
+        return datetime.now(ZoneInfo("Asia/Shanghai"))
+    return datetime.now()
+
+
+def mode_for(dt):
+    t = dt.time()
+    if dtime(19, 40) <= t < dtime(20, 0):
+        return "warm"
+    if t >= dtime(20, 0) or t < dtime(1, 0):
+        return "paid"
+    return "free"
+
+
+def slot_of(r):
+    return str(r.get("slot") or r.get("uid") or r.get("id") or "").strip()
+
+
+def safe_slot(s):
+    s = re.sub(r"[^0-9A-Za-z_-]", "", str(s or ""))
+    return s[:64]
+
+
+def hls_alive(slot):
+    d = HLS / safe_slot(slot)
+    f = d / "live.m3u8"
+    try:
+        return f.exists() and f.stat().st_size > 0 and (time.time() - f.stat().st_mtime) < 35
+    except Exception:
+        return False
+
+
+def alive_slots():
+    return {s for s in PROCS.keys() if hls_alive(s)}
+
+
+def stop_slot(slot):
+    p = PROCS.pop(slot, None)
+    if p is not None:
+        try:
+            p.terminate()
+            p.wait(timeout=5)
+        except Exception:
+            try: p.kill()
+            except Exception: pass
+
+
+def stop_all():
+    for s in list(PROCS.keys()):
+        stop_slot(s)
+
+
+def start_ffmpeg(slot, pull):
+    slot = safe_slot(slot)
+    if not slot or not pull or not str(pull).startswith("rtmp://"):
+        return False
+    old = PROCS.get(slot)
+    if old is not None and old.poll() is None:
+        return True
+    d = HLS / slot
+    if d.exists():
+        shutil.rmtree(d, ignore_errors=True)
+    d.mkdir(parents=True, exist_ok=True)
+    log = open(LOG_DIR / f"ffmpeg-{slot}.log", "ab")
+    cmd = [
+        "ffmpeg", "-hide_banner", "-loglevel", "error",
+        "-rw_timeout", "15000000",
+        "-i", str(pull),
+        "-c", "copy", "-f", "hls",
+        "-hls_time", "4", "-hls_list_size", "20",
+        "-hls_flags", "delete_segments+omit_endlist",
+        "-hls_segment_filename", str(d / "seg%03d.ts"),
+        str(d / "live.m3u8"),
+    ]
+    try:
+        p = subprocess.Popen(cmd, stdout=log, stderr=log, start_new_session=True)
+        PROCS[slot] = p
+        return True
+    except Exception:
+        try: log.close()
+        except Exception: pass
+        return False
+
+
+def prune_free_slots():
+    # 免费时段点播只保留最近 MAX_FREE_SLOTS 路
+    dirs = []
+    for d in HLS.iterdir():
+        if d.is_dir():
+            try: dirs.append((d.stat().st_mtime, d.name))
+            except Exception: pass
+    dirs.sort(reverse=True)
+    keep = set(s for _, s in dirs[:MAX_FREE_SLOTS])
+    for _, s in dirs[MAX_FREE_SLOTS:]:
+        stop_slot(s)
+        shutil.rmtree(HLS / s, ignore_errors=True)
+
+
+def enqueue(kind, payload=None, key=None, min_interval=0):
+    key = key or kind
+    now = time.time()
+    if min_interval and now - LAST_TASK.get(key, 0) < min_interval:
+        return False
+    LAST_TASK[key] = now
+    QUEUE.append({"kind": kind, "payload": payload or {}, "ts": now})
+    return True
+
+
+def public_rooms():
+    with LOCK:
+        mode = STATE["mode"]
+        allr = list(STATE["rooms_all"])
+        foll = list(STATE["rooms_follow"])
+        ua = STATE["updated_all"]
+        uf = STATE["updated_follow"]
+    now = time.time()
+    out = []
+    if mode == "free":
+        src = allr if now - ua < 180 else []
+        for r in src:
+            item = dict(r)
+            slot = slot_of(item)
+            if not slot:
+                continue
+            item["slot"] = slot
+            item["live"] = True
+            item["prewarmed"] = hls_alive(slot)
+            item["demand"] = True
+            item["url"] = f"/hls/{slot}/live.m3u8"
+            out.append(item)
+    elif mode == "warm":
+        src = foll if now - uf < 180 else []
+        for r in src:
+            item = dict(r)
+            slot = slot_of(item)
+            if not slot:
+                continue
+            item["slot"] = slot
+            item["live"] = True
+            item["prewarmed"] = hls_alive(slot)
+            item["demand"] = True
+            item["url"] = f"/hls/{slot}/live.m3u8"
+            out.append(item)
+    else:
+        for r in foll:
+            item = dict(r)
+            slot = slot_of(item)
+            if not slot or not hls_alive(slot):
+                continue
+            item["slot"] = slot
+            item["live"] = True
+            item["prewarmed"] = True
+            item["demand"] = False
+            item["url"] = f"/hls/{slot}/live.m3u8"
+            out.append(item)
+    return {"mode": mode, "updated": max(ua, uf), "count": len(out), "rooms": out}
+
+
+def scheduler():
+    last_mode = None
+    last_free = 0.0
+    last_warm = 0.0
+    last_prune = 0.0
+    while True:
+        now = time.time()
+        dt = now_cn()
+        m = mode_for(dt)
+        with LOCK:
+            STATE["mode"] = m
+        if m != last_mode:
+            last_mode = m
+            # 进入 paid 时不杀已有连接：正在拉的 ffmpeg 必须保住，锁内无法重新拿 key
+        if m == "free":
+            if now - last_free > 30:
+                enqueue("list_all", {}, key="list_all", min_interval=20)
+                last_free = now
+            if now - last_prune > 30:
+                prune_free_slots()
+                last_prune = now
+        elif m == "warm":
+            if now - last_warm > 10:
+                enqueue("sync_follow", {}, key="sync_follow", min_interval=8)
+                last_warm = now
+        # 01:00 清池
+        if dt.hour == 1 and dt.minute < 2:
+            if now - LAST_TASK.get("daily_clean", 0) > 3600:
+                stop_all()
+                for d in list(HLS.iterdir()):
+                    if d.is_dir():
+                        shutil.rmtree(d, ignore_errors=True)
+                with LOCK:
+                    STATE["rooms_all"] = []
+                    STATE["rooms_follow"] = []
+                    STATE["updated_all"] = 0
+                    STATE["updated_follow"] = 0
+                LAST_TASK["daily_clean"] = now
+        time.sleep(2)
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "TantaPool/1.0"
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, fmt, *args):
+        pass
+
+    def cors(self):
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Pool-Token")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+
+    def send_json(self, code, obj):
+        data = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.cors()
+        self.end_headers()
+        self.wfile.write(data)
+
+    def token_ok(self):
+        return self.headers.get("X-Pool-Token", "") == TOKEN
+
+    def body_json(self):
+        n = int(self.headers.get("Content-Length", "0") or 0)
+        if n <= 0:
+            return {}
+        try:
+            return json.loads(self.rfile.read(n).decode("utf-8"))
+        except Exception:
+            return {}
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.cors()
+        self.end_headers()
+
+    def do_GET(self):
+        u = urlparse(self.path)
+        p = u.path
+        if p == "/" or p == "/health":
+            with LOCK:
+                return self.send_json(200, {
+                    "ok": True, "mode": STATE["mode"], "port": PORT,
+                    "watcher_age": int(time.time() - STATE["watcher_at"]) if STATE["watcher_at"] else -1,
+                    "rooms": len(STATE["rooms_all"]),
+                    "procs": len(PROCS),
+                })
+        if p in ("/rooms.json", "/rooms_all.json"):
+            return self.send_json(200, public_rooms())
+        if p == "/config.json":
+            return self.send_json(200, {"max_free_slots": MAX_FREE_SLOTS, "max_pool_slots": MAX_POOL_SLOTS})
+        if p == "/demand":
+            q = parse_qs(u.query)
+            slot = safe_slot((q.get("slot") or q.get("uid") or [""])[0])
+            stream = (q.get("stream") or [""])[0]
+            if not slot or not stream:
+                return self.send_json(400, {"ok": False, "error": "slot/stream required"})
+            with LOCK:
+                if STATE["mode"] == "paid":
+                    return self.send_json(403, {"ok": False, "error": "paid mode; only prewarmed rooms"})
+            if hls_alive(slot):
+                return self.send_json(200, {"ok": True, "ready": True, "url": f"/hls/{slot}/live.m3u8"})
+            enqueue("pull", {"slot": slot, "stream": stream, "uid": slot}, key="pull:" + slot, min_interval=1)
+            return self.send_json(202, {"ok": True, "ready": False, "url": f"/hls/{slot}/live.m3u8"})
+        if p == "/cmd":
+            if not self.token_ok():
+                return self.send_json(401, {"ok": False})
+            if not QUEUE:
+                self.send_response(204); self.cors(); self.end_headers(); return
+            with LOCK:
+                task = QUEUE.popleft()
+            return self.send_json(200, task)
+        if p.startswith("/hls/"):
+            rel = p[len("/hls/"):]
+            if ".." in rel or rel.startswith("/"):
+                return self.send_json(403, {"ok": False})
+            f = HLS / rel
+            if not f.is_file():
+                return self.send_json(404, {"ok": False})
+            data = f.read_bytes()
+            self.send_response(200)
+            if f.suffix == ".m3u8":
+                self.send_header("Content-Type", "application/vnd.apple.mpegurl")
+            elif f.suffix == ".ts":
+                self.send_header("Content-Type", "video/mp2t")
+            else:
+                self.send_header("Content-Type", "application/octet-stream")
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-cache")
+            self.cors()
+            self.end_headers()
+            self.wfile.write(data)
+            return
+        return self.send_json(404, {"ok": False})
+
+    def do_POST(self):
+        if not self.token_ok():
+            return self.send_json(401, {"ok": False})
+        u = urlparse(self.path)
+        p = u.path
+        body = self.body_json()
+        if p == "/heartbeat":
+            with LOCK:
+                STATE["watcher_at"] = time.time()
+            return self.send_json(200, {"ok": True, "mode": STATE["mode"]})
+        if p == "/rooms":
+            source = body.get("source", "list_all")
+            rooms = body.get("rooms") or []
+            clean = []
+            for r in rooms:
+                if not isinstance(r, dict):
+                    continue
+                slot = slot_of(r)
+                if not slot:
+                    continue
+                r = dict(r)
+                r["slot"] = slot
+                clean.append(r)
+            with LOCK:
+                if source == "follow":
+                    STATE["rooms_follow"] = clean
+                    STATE["updated_follow"] = time.time()
+                else:
+                    STATE["rooms_all"] = clean
+                    STATE["updated_all"] = time.time()
+            return self.send_json(200, {"ok": True, "count": len(clean)})
+        if p == "/pull":
+            slot = safe_slot(body.get("slot", ""))
+            pull = body.get("pull", "")
+            if body.get("error"):
+                return self.send_json(200, {"ok": False, "error": body.get("error")})
+            ok = start_ffmpeg(slot, pull)
+            return self.send_json(200, {"ok": bool(ok)})
+        if p == "/result":
+            return self.send_json(200, {"ok": True})
+        return self.send_json(404, {"ok": False})
+
+
+def main():
+    threading.Thread(target=scheduler, daemon=True).start()
+    srv = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
+    srv.daemon_threads = True
+    print(f"TantaPool listening :{PORT} mode={mode_for(now_cn())}", flush=True)
+    srv.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

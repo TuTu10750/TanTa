@@ -1,0 +1,10 @@
+{
+  "server": "https://congratulations-scoop-office-partnerships.trycloudflare.com",
+  "pool_token": "REPLACE_WITH_SERVER_TOKEN",
+  "uid": "2067270",
+  "token": "REPLACE_WITH_APP_TOKEN",
+  "app_version": "3.9.2.5",
+  "hmac_key": "jtn8ZdciaS4hcp3m",
+  "autofollow": true,
+  "max_pages": 3
+}
