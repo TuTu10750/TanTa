@@ -201,11 +201,12 @@ def discover_port():
     for p in ports:
         try:
             d = appapi_request(p, "Home.getConfig", timeout=4)
+            log("port %d -> %s" % (p, str(d)[:160]))
             if d and isinstance(d, dict) and d.get("ret") == 200:
                 log("appapi port = %d" % p)
                 return p
-        except Exception:
-            continue
+        except Exception as e:
+            log("port %d err: %s" % (p, e))
     return None
 
 
