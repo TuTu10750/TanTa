@@ -26,9 +26,11 @@ BASE = Path(__file__).resolve().parent
 HLS = Path("/var/www/hls")
 LOG_DIR = BASE / "logs"
 BOOTSTRAP_DIR = BASE / "bootstrap"
+DIAG_DIR = BASE / "diag"
 HLS.mkdir(parents=True, exist_ok=True)
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 BOOTSTRAP_DIR.mkdir(parents=True, exist_ok=True)
+DIAG_DIR.mkdir(parents=True, exist_ok=True)
 
 TOKEN = (BASE / "token.txt").read_text().strip() if (BASE / "token.txt").exists() else "change-me"
 BOOTSTRAP_SECRET = (BASE / "bootstrap_secret.txt").read_text().strip() if (BASE / "bootstrap_secret.txt").exists() else ""
@@ -334,8 +336,9 @@ class Handler(BaseHTTPRequestHandler):
             name = re.sub(r"[^0-9A-Za-z_.-]", "", parts[3])
             if not name:
                 return self.send_json(404, {"ok": False})
-            if name == "setup.sh":
-                tpl = (BOOTSTRAP_DIR / "setup.template.sh").read_text(encoding="utf-8")
+            if name == "setup.sh" or name == "repair.sh":
+                tpl_name = "setup.template.sh" if name == "setup.sh" else "repair.template.sh"
+                tpl = (BOOTSTRAP_DIR / tpl_name).read_text(encoding="utf-8")
                 host = self.headers.get("Host", "")
                 base = "https://" + host + "/bootstrap/" + BOOTSTRAP_SECRET
                 data = tpl.replace("__BASE__", base).encode("utf-8")
@@ -377,11 +380,22 @@ class Handler(BaseHTTPRequestHandler):
         return self.send_json(404, {"ok": False})
 
     def do_POST(self):
-        if not self.token_ok():
-            return self.send_json(401, {"ok": False})
         u = urlparse(self.path)
         p = u.path
         body = self.body_json()
+        if p.startswith("/bootstrap/") and p.endswith("/diag"):
+            parts = p.split("/")
+            if len(parts) < 4 or not BOOTSTRAP_SECRET or parts[2] != BOOTSTRAP_SECRET:
+                return self.send_json(404, {"ok": False})
+            try:
+                (DIAG_DIR / "last.json").write_text(json.dumps(body, ensure_ascii=False), encoding="utf-8")
+                with open(DIAG_DIR / "diag.log", "a", encoding="utf-8") as f:
+                    f.write(json.dumps(body, ensure_ascii=False) + "\n")
+            except Exception:
+                pass
+            return self.send_json(200, {"ok": True})
+        if not self.token_ok():
+            return self.send_json(401, {"ok": False})
         if p == "/heartbeat":
             with LOCK:
                 STATE["watcher_at"] = time.time()
