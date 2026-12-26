@@ -95,25 +95,58 @@ def pool_post(path, body, timeout=20):
 
 def candidate_ports():
     ports = []
-    try:
-        for line in open("/proc/net/tcp", "r", encoding="utf-8", errors="ignore"):
-            parts = line.split()
-            if len(parts) < 10:
-                continue
-            local, st = parts[1], parts[3]
-            if st != "0A" or ":" not in local:
-                continue
-            addr, p = local.rsplit(":", 1)
-            if addr != "0100007F":
-                continue
+    data = ""
+    for path in ("/proc/net/tcp", "/proc/net/tcp6"):
+        try:
+            with open(path, "r", encoding="utf-8", errors="ignore") as f:
+                data += f.read() + "\n"
+        except Exception as e:
+            log("read %s error: %s" % (path, e))
+    if not data:
+        # Android 10+ often hides /proc/net/tcp from normal apps; try root once.
+        for su in ("/product/bin/su", "/debug_ramdisk/magisk", "su"):
             try:
-                port = int(p, 16)
+                env = {"PATH": "/system/bin:/product/bin:/debug_ramdisk", "HOME": "/root"}
+                p = subprocess.run([su, "-c", "cat /proc/net/tcp /proc/net/tcp6"],
+                                   capture_output=True, text=True, timeout=8, env=env)
+                if p.returncode == 0 and p.stdout:
+                    data = p.stdout
+                    log("proc net read via %s" % su)
+                    break
+            except Exception as e:
+                log("root proc read %s: %s" % (su, e))
+    for line in data.splitlines():
+        parts = line.split()
+        if len(parts) < 10:
+            continue
+        local, st = parts[1], parts[3]
+        if st != "0A" or ":" not in local:
+            continue
+        addr, p = local.rsplit(":", 1)
+        if addr not in ("0100007F", "0000000000000000FFFF00000100007F"):
+            continue
+        try:
+            port = int(p, 16)
+        except Exception:
+            continue
+        if port > 0 and port not in ports:
+            ports.append(port)
+    if not ports:
+        # fallback: ss / netstat if present
+        for cmd in (["/system/bin/ss", "-ltn"], ["ss", "-ltn"], ["/system/bin/netstat", "-ltn"], ["netstat", "-ltn"]):
+            try:
+                p = subprocess.run(cmd, capture_output=True, text=True, timeout=5)
+                if p.returncode != 0:
+                    continue
+                for m in re.finditer(r"127\.0\.0\.1:(\d+)", p.stdout):
+                    port = int(m.group(1))
+                    if port not in ports:
+                        ports.append(port)
+                if ports:
+                    log("ports via %s" % " ".join(cmd))
+                    break
             except Exception:
                 continue
-            if port > 0 and port not in ports:
-                ports.append(port)
-    except Exception as e:
-        log("read /proc/net/tcp error: %s" % e)
     return ports
 
 
@@ -156,7 +189,7 @@ def start_tanta():
     if not pkg or not act:
         return
     try:
-        subprocess.run(["am", "start", "-n", pkg + "/" + act], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=8)
+        subprocess.run(["/system/bin/am", "start", "-n", pkg + "/" + act], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=8)
         log("launch tanta requested")
     except Exception as e:
         log("launch tanta err: %s" % e)
