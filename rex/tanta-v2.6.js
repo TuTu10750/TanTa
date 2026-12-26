@@ -72,6 +72,7 @@ async function loadList(params) {
   var mode = j.mode || 'free';
   var rooms = j.rooms || [];
   if (!rooms.length) {
+    if (j.watcher_age === -1 || j.watcher_age > 120) return [t26_hint('手机 watcher 不在线：请打开 Andarium + 探他 + Termux')];
     if (mode === 'paid') return [t26_hint('付费时段：暂无已预热的在播主播')];
     if (mode === 'warm') return [t26_hint('预热中：关注的主播还没开播')];
     return [t26_hint('免费时段：当前没有在播房间')];

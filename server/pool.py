@@ -151,6 +151,8 @@ def enqueue(kind, payload=None, key=None, min_interval=0):
     now = time.time()
     if min_interval and now - LAST_TASK.get(key, 0) < min_interval:
         return False
+    if kind in ("list_all", "sync_follow") and any(t.get("kind") == kind for t in QUEUE):
+        return False
     LAST_TASK[key] = now
     QUEUE.append({"kind": kind, "payload": payload or {}, "ts": now})
     return True
@@ -203,7 +205,7 @@ def public_rooms():
             item["demand"] = False
             item["url"] = f"/hls/{slot}/live.m3u8"
             out.append(item)
-    return {"mode": mode, "updated": max(ua, uf), "count": len(out), "rooms": out}
+    return {"mode": mode, "updated": max(ua, uf), "count": len(out), "watcher_age": int(now - STATE["watcher_at"]) if STATE["watcher_at"] else -1, "rooms": out}
 
 
 def scheduler():

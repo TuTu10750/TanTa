@@ -137,7 +137,30 @@ python3 tools/find_livecontainer.py
   只包含仍在写切片的槽位；30 秒无切片就剔除。
 - 当前关注：原有 4 个 + 2026-12-26 10:20 补关注 15 个 + 11:36 补关注 8 个新在播主播，共 **27 个关注**；当前分类 1 的 15 个在播主播全部已关注。`Home.getFollow` 只返回当前在播的关注主播。
 
-## 五、脚本
+## 六、东京预热池（2026-12-26 12:35）
+
+- 服务器：`tutu-tokyo` `ubuntu@18.180.69.110:22`，2 核 / 4G / 80G，ffmpeg 已装
+- 服务目录：`/opt/tanta-pool`；端口 `18088`；`pool.py`、`watchdog.sh`、`token.txt`
+- 公网入口：Cloudflare Quick Tunnel
+  - **当前地址**：`https://congratulations-scoop-office-partnerships.trycloudflare.com`
+  - 仅当服务器上 cloudflared 没重启时有效；重启会变，需同步 `rex/tanta-pool.json`
+- 已配 `crontab`：
+  - `@reboot /opt/tanta-pool/start.sh`
+  - `* * * * * /opt/tanta-pool/watchdog.sh`
+- `pool.py` 行为：
+  - 免费：watcher 每 30 秒推 `Home.getClassLiveNew` 全量在播；Rex 显示全部，点哪个 `/demand` 现场取 key
+  - 19:40–20:00：每 10 秒让 watcher 拉 `Home.getFollow`，逐个 `enterRoomNew` 入池
+  - 20:00–01:00：`/rooms.json` 只返回已预热且 HLS 仍在写切的房间
+  - 01:00：清池
+- 手机 watcher：`phone/tanta_watcher.py`，Termux 里跑；自动发现 appapi 端口、轮询 `/cmd`、心跳；`autofollow` 可补关注
+- **当前卡点**：Andarium 目前 ADB 5555/5556 不通（`LC-AutoPiP.log` 没有 Andarium guest，VM 可能被切后台/关闭）；Termux 还未初始化，需要把 Andarium 切回前台后一次性部署
+
+## 七、Rex 模块
+
+- 导入：`https://raw.githubusercontent.com/TuTu10750/TanTa/main/rex/tanta-v2.6.js`
+- 配置：`https://raw.githubusercontent.com/TuTu10750/TanTa/main/rex/tanta-pool.json`
+- `pool` 字段 = 上面的 Cloudflare Tunnel 地址
+- 免费时段显示全部在播；付费时段只显示已预热且在出片
 
 - `tools/find_livecontainer.py`：按 marker 自动找 LiveContainer 根和 guest 容器，不依赖 UUID
 
