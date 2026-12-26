@@ -123,7 +123,9 @@ python3 tools/find_livecontainer.py
 - **`enterRoomNew` 的 `stream` 不校验**：用免费在播房 `liveuid=1228768` + 目标 `stream=1143441_1798208182`，返回了目标房的 `pull`
 - **`checkLive` 伪造 header `timestamp=22:00` 仍返回 code=0**（免费时段），说明 H1（客户端时间伪造）不成立，服务端不按 header 判断时段
 - `enterRoomNew` 同样用假 22:00 返回 code=0 + pull；但当前服务端时间是免费时段，不能据此判定付费时段门
-- **结论**：关注列表钥匙机死；唯一待验证的是 `enterRoomNew` 在 20:00–01:00 是否也被 gate
+- **旧记录已证实**：`docs/RELAY_ARCHITECTURE.md:39` 明确写「20:00–01:00 锁内 `enterRoomNew` 返回 40018，无 pull」；`docs/PLAN_2026-12-01.md:8` 同样写锁内 `enterRoomNew` 40018。也就是说，上个会话已经试过直接 `enterRoomNew`，最终才落预热池
+- 本次 cross-stream 实测（免费 liveuid + 目标 stream）只在免费时段成立；时段锁是账号级 `vip.type==0`，换 `liveuid` 不改变账号，不能据此推翻旧结论
+- **结论**：关注列表钥匙机死；`enterRoomNew` 在付费时段也已被旧会话验证为 40018；预热池仍是唯一已证实可用的方案
 
 ## 四、脚本
 
@@ -131,7 +133,7 @@ python3 tools/find_livecontainer.py
 
 ## 五、下一步
 
-1. 先验证 `Home.getFollow` 是否带 `pull`（免费时段先测，20:05 复测）
-2. 若带：做“关注列表钥匙机”替代预热池
-3. 若不带：按 `docs/HANDOFF_2026-12-01.md` 的备选顺序（`Home.getRecommendLive` / `getClassLiveNew` / `getFilterLive` → auth_key → H1 → RTMP 池）
+1. `Home.getFollow` / `Home.getClassLiveNew` / `Home.getFilterLive` / `Home.getClassLive` 已实测全都没有 `pull`，不再重复测关注列表
+2. `Live.enterRoomNew` 在 20:00–01:00 已被旧会话验证为 40018，不重复当新方案
+3. 目前唯一已证实可用的是预热池：19:50 前灌满 6 路，锁内只切换，不重启 ffmpeg
 4. 每次跑完把结果追加到本文件或新 HANDOFF，并推 GitHub
