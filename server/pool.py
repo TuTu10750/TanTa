@@ -25,10 +25,13 @@ except Exception:
 BASE = Path(__file__).resolve().parent
 HLS = Path("/var/www/hls")
 LOG_DIR = BASE / "logs"
+BOOTSTRAP_DIR = BASE / "bootstrap"
 HLS.mkdir(parents=True, exist_ok=True)
 LOG_DIR.mkdir(parents=True, exist_ok=True)
+BOOTSTRAP_DIR.mkdir(parents=True, exist_ok=True)
 
 TOKEN = (BASE / "token.txt").read_text().strip() if (BASE / "token.txt").exists() else "change-me"
+BOOTSTRAP_SECRET = (BASE / "bootstrap_secret.txt").read_text().strip() if (BASE / "bootstrap_secret.txt").exists() else ""
 PORT = int(os.environ.get("POOL_PORT", "18088"))
 MAX_FREE_SLOTS = int(os.environ.get("MAX_FREE_SLOTS", "12"))
 MAX_POOL_SLOTS = int(os.environ.get("MAX_POOL_SLOTS", "14"))
@@ -323,6 +326,33 @@ class Handler(BaseHTTPRequestHandler):
             with LOCK:
                 task = QUEUE.popleft()
             return self.send_json(200, task)
+        if p.startswith("/bootstrap/"):
+            # /bootstrap/<secret>/<file>
+            parts = p.split("/")
+            if len(parts) < 4 or not BOOTSTRAP_SECRET or parts[2] != BOOTSTRAP_SECRET:
+                return self.send_json(404, {"ok": False})
+            name = re.sub(r"[^0-9A-Za-z_.-]", "", parts[3])
+            if not name:
+                return self.send_json(404, {"ok": False})
+            if name == "setup.sh":
+                tpl = (BOOTSTRAP_DIR / "setup.template.sh").read_text(encoding="utf-8")
+                host = self.headers.get("Host", "")
+                base = "https://" + host + "/bootstrap/" + BOOTSTRAP_SECRET
+                data = tpl.replace("__BASE__", base).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "text/x-shellscript; charset=utf-8")
+                self.send_header("Content-Length", str(len(data)))
+                self.cors(); self.end_headers(); self.wfile.write(data)
+                return
+            f = BOOTSTRAP_DIR / name
+            if not f.is_file():
+                return self.send_json(404, {"ok": False})
+            data = f.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/octet-stream")
+            self.send_header("Content-Length", str(len(data)))
+            self.cors(); self.end_headers(); self.wfile.write(data)
+            return
         if p.startswith("/hls/"):
             rel = p[len("/hls/"):]
             if ".." in rel or rel.startswith("/"):

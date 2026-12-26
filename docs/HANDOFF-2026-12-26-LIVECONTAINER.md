@@ -153,7 +153,14 @@ python3 tools/find_livecontainer.py
   - 20:00–01:00：`/rooms.json` 只返回已预热且 HLS 仍在写切的房间
   - 01:00：清池
 - 手机 watcher：`phone/tanta_watcher.py`，Termux 里跑；自动发现 appapi 端口、轮询 `/cmd`、心跳；`autofollow` 可补关注
-- **当前卡点**：Andarium 目前 ADB 5555/5556 不通（`LC-AutoPiP.log` 没有 Andarium guest，VM 可能被切后台/关闭）；Termux 还未初始化，需要把 Andarium 切回前台后一次性部署
+- **2026-12-26 14:15 路线变更**：用户关闭 Andarium 端口转发（开启时经常断流、节点网络受影响），ADB 路线作废；改用 **Termux 直接跑 watcher**，不需要 ADB、不需要端口转发
+  - 服务器已提供 `/bootstrap/<secret>/setup.sh`
+  - 在 Andarium 的 Termux 执行一条命令即可：
+    `curl -fsSL <bootstrap>/setup.sh | bash`
+  - 本机保存的完整命令：`/var/minis/workspace/tanta_livecontainer/TERMUX_BOOTSTRAP.txt`
+  - 脚本会安装 python/openssl、写入配置、配置 `.bashrc` 和 `.termux/boot`，并启动 watcher
+  - Termux 不需要 root；watcher 直接访问本机 `127.0.0.1:<appapi端口>`
+  - **待办**：在 Termux 执行一次并确认打印 `TANTA_WATCHER_SETUP_OK`，然后服务器 `/health` 的 `watcher_age` 应变为正常值
 
 ## 七、Rex 模块
 
