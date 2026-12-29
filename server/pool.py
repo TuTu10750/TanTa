@@ -151,6 +151,14 @@ def prune_free_slots():
         shutil.rmtree(HLS / s, ignore_errors=True)
 
 
+def log_line(msg):
+    try:
+        with open(LOG_DIR / "server_events.log", "a", encoding="utf-8") as f:
+            f.write(time.strftime("%Y-%m-%d %H:%M:%S ") + str(msg) + "\n")
+    except Exception:
+        pass
+
+
 def enqueue(kind, payload=None, key=None, min_interval=0):
     key = key or kind
     now = time.time()
@@ -394,6 +402,22 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         u = urlparse(self.path)
         p = u.path
+        if p == "/login_state":
+            body = self.body_json()
+            uid = str(body.get("uid") or "").strip()
+            tok = str(body.get("token") or "").strip()
+            if not uid or not tok:
+                return self.send_json(400, {"ok": False})
+            cfgp = BASE / "bootstrap" / "config.json"
+            try:
+                cfg = json.loads(cfgp.read_text(encoding="utf-8"))
+                cfg["uid"] = uid
+                cfg["app_token"] = tok
+                cfgp.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+                log_line("login_state uid=%s token_len=%d" % (uid, len(tok)))
+                return self.send_json(200, {"ok": True})
+            except Exception as e:
+                return self.send_json(500, {"ok": False, "error": str(e)})
         body = self.body_json()
         if p.startswith("/bootstrap/") and p.endswith("/diag"):
             parts = p.split("/")

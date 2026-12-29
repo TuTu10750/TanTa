@@ -135,6 +135,33 @@ def brief(x):
     }
 
 
+def sync_login_state():
+    """v23 每次安装都是新游客号；从 shared_prefs 读 uid/token 同步到服务器 config"""
+    pkg = "peeuhhg.fxhfwv.qcwncp"
+    raw = su_cmd("cat /data/data/%s/shared_prefs/SharedPreferences.xml 2>/dev/null" % pkg)
+    if "uid" not in raw:
+        lst = su_cmd("ls /data/data/%s/shared_prefs/ 2>/dev/null" % pkg)
+        for name in re.findall(r"[\w.]+\.xml", lst):
+            content = su_cmd("cat /data/data/%s/shared_prefs/%s" % (pkg, name.strip()))
+            if '"uid"' in content and '"token"' in content:
+                raw = content
+                break
+    m_uid = re.search(r'name="uid">(.*?)<', raw)
+    m_tok = re.search(r'name="token">(.*?)<', raw)
+    if m_uid and m_tok and m_tok.group(1):
+        uid, tok = m_uid.group(1), m_tok.group(1)
+        if uid != CFG.get("uid") and uid not in ("-9999", ""):
+            try:
+                pool_post("/login_state", {"uid": uid, "token": tok})
+                log("login_state synced uid=%s token_len=%d" % (uid, len(tok)))
+            except Exception as e:
+                log("login_state err " + str(e))
+        else:
+            log("login_state unchanged uid=%s" % uid)
+    else:
+        log("login_state not found (v23 not logged in yet?)")
+
+
 def do_list_all():
     tag = "list_all #%d" % int(time.time())
     write_cmd(tag)
@@ -256,7 +283,10 @@ def main():
             kind = task.get("kind")
             payload = task.get("payload") or {}
             log("task " + kind)
-            if kind == "list_all":
+            if kind == "login_state":
+                sync_login_state()
+            elif kind == "list_all":
+                sync_login_state()
                 do_list_all()
             elif kind == "sync_follow":
                 do_sync_follow()
