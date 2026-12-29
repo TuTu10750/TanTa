@@ -157,6 +157,21 @@ def appapi_request(port, service, extra=None, timeout=10):
             params[k] = str(v)
     ts, sign = sign_params(params)
     url = "http://127.0.0.1:%d/appapi/?%s&signplus=%s" % (port, urllib.parse.urlencode(params), sign)
+    # Termux 普通 app UID 连探他本地 netshield 会被 reset/timeout；改以 shell UID(2000) 调系统 curl
+    shell_cmd = ("curl -sS -m %d -H 'timestamp: %s' -H 'X-App-Version: %s' "
+                 "-H 'X-App-Source: android' -H 'User-Agent: Dalvik/2.1.0 (Linux; U; Android 17; Andarium)' '%s'") % (
+        timeout, ts, CFG["app_version"], url)
+    try:
+        p = subprocess.run(
+            ["/product/bin/su", "2000", "-c", shell_cmd],
+            env={"PATH": "/system/bin:/product/bin:/debug_ramdisk", "HOME": "/root"},
+            capture_output=True, text=True, timeout=timeout + 4)
+        if p.returncode == 0 and p.stdout.strip():
+            return decrypt(p.stdout.strip())
+        log("su2000 port %d rc=%s err=%s" % (port, p.returncode, p.stderr[:120]))
+    except Exception as e:
+        log("su2000 port %d err=%s" % (port, e))
+    # 兜底原方式
     req = urllib.request.Request(url, headers={
         "timestamp": ts,
         "X-App-Version": CFG["app_version"],
