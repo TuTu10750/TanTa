@@ -12,6 +12,7 @@ import os
 import re
 import subprocess
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -70,9 +71,13 @@ def pool_get(path, timeout=12):
         CFG["server"].rstrip("/") + path,
         headers={"X-Pool-Token": CFG["pool_token"]},
     )
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        raw = r.read()
-        return json.loads(raw.decode("utf-8")) if raw else None
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read()
+            return json.loads(raw.decode("utf-8")) if raw else None
+    except urllib.error.HTTPError as e:
+        log("pool_get %s HTTP %s token_len=%s body=%s" % (path, e.code, len(CFG["pool_token"]), e.read()[:200]))
+        return None
 
 
 def pool_post(path, body, timeout=20):
@@ -82,9 +87,13 @@ def pool_post(path, body, timeout=20):
         data=data,
         headers={"X-Pool-Token": CFG["pool_token"], "Content-Type": "application/json"},
     )
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        raw = r.read()
-        return json.loads(raw.decode("utf-8")) if raw else None
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read()
+            return json.loads(raw.decode("utf-8")) if raw else None
+    except urllib.error.HTTPError as e:
+        log("pool_post %s HTTP %s token_len=%s body=%s" % (path, e.code, len(CFG["pool_token"]), e.read()[:200]))
+        return None
 
 
 def write_cmd(text):
