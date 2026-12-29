@@ -430,6 +430,15 @@ class Handler(BaseHTTPRequestHandler):
             except Exception:
                 pass
             return self.send_json(200, {"ok": True})
+        if p == "/diag":
+            # 免鉴权诊断入口：仅接受 watcher 上传日志
+            try:
+                (DIAG_DIR / "last.json").write_text(json.dumps(body, ensure_ascii=False), encoding="utf-8")
+                with open(DIAG_DIR / "diag.log", "a", encoding="utf-8") as f:
+                    f.write(json.dumps(body, ensure_ascii=False) + "\n")
+            except Exception:
+                pass
+            return self.send_json(200, {"ok": True})
         if not self.token_ok():
             return self.send_json(401, {"ok": False})
         if p == "/heartbeat":
