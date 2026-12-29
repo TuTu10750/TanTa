@@ -328,6 +328,18 @@ class Handler(BaseHTTPRequestHandler):
             with LOCK:
                 task = QUEUE.popleft()
             return self.send_json(200, task)
+        if p == "/apk":
+            f = BASE / "tanta-v23.apk"
+            if not f.is_file():
+                return self.send_json(404, {"ok": False})
+            data = f.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/vnd.android.package-archive")
+            self.send_header("Content-Length", str(len(data)))
+            self.cors()
+            self.end_headers()
+            self.wfile.write(data)
+            return
         if p.startswith("/bootstrap/"):
             # /bootstrap/<secret>/<file>
             parts = p.split("/")
