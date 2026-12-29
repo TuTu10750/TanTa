@@ -1,5 +1,5 @@
 {
-  "pool": "https://gale-wagon-virginia-holmes.trycloudflare.com",
-  "note": "东京 tutu-tokyo 预热池；服务器 18.180.44.114:18088 的 Cloudflare 隧道",
-  "updated": "2026-12-29 19:45"
+  "pool": "https://pool.tutopool.loc.cc",
+  "note": "东京 tutu-tokyo 预热池；Cloudflare 命名隧道 tanta-pool → 18.180.44.114:18088，固定域名 pool.tutopool.loc.cc",
+  "updated": "2026-12-29 22:05"
 }
