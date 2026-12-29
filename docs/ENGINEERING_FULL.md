@@ -427,3 +427,14 @@ ffmpeg -hide_banner -loglevel error -rw_timeout 15000000 \
 | `/var/minis/workspace/tanta_livecontainer/TERMUX_REPAIR.txt` | Termux 自修复命令（含 bootstrap secret） |
 | `/var/minis/workspace/tanta_livecontainer/ENGINEERING_FULL.md` | 本文档 |
 | `/var/minis/workspace/tanta_livecontainer/live_rooms_20261226_*.json` | 两次在播房间快照 |
+
+---
+
+## 十一、2026-12-29 固定域名与服务器迁移补记
+
+- **服务器 IP 变更**：`tokyo.tutu10750.eu.cc` → `18.180.44.114`（旧 `18.180.69.110` 已弃用，22 端口 TCP 通但 SSH 立即断开）。
+- **固定入口（方案 C）**：Cloudflare 命名隧道 `tanta-pool` → 本机 `127.0.0.1:18088`（配置 `/home/ubuntu/.cloudflared/config.yml`，PID 922015）；固定域名 `https://pool.tutopool.loc.cc`（主域 `tutopool.loc.cc` 到期 2027-12-29，CF 托管）。
+- 443 被 sing-box 占、18080 是别的项目的 Quick Tunnel，都没动；此前临时 18088 Quick Tunnel（PID 897710）已停。
+- 已切换：`rex/tanta-pool.json`（commit `4e4ec77`）、服务器 `/opt/tanta-pool/bootstrap/config.json`、本机 `TERMUX_BOOTSTRAP.txt` / `TERMUX_REPAIR.txt` 全部指向 `https://pool.tutopool.loc.cc`；bootstrap 端点实测正常。
+- `pool.tutu10750.eu.cc` 的 CNAME 因 Quick Tunnel 不认自定义主机名而弃用，保留无害。
+- **状态**：`mode=paid`、`watcher_age=-1`、`rooms=0`、`procs=0`；外部进程（Termux / su 2000）调 netshield 已实测全超时，下一步按旧工程走改包 v22 探针 + watch8 扫 logcat，不另起炉灶。
