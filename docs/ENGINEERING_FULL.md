@@ -438,3 +438,31 @@ ffmpeg -hide_banner -loglevel error -rw_timeout 15000000 \
 - 已切换：`rex/tanta-pool.json`（commit `4e4ec77`）、服务器 `/opt/tanta-pool/bootstrap/config.json`、本机 `TERMUX_BOOTSTRAP.txt` / `TERMUX_REPAIR.txt` 全部指向 `https://pool.tutopool.loc.cc`；bootstrap 端点实测正常。
 - `pool.tutu10750.eu.cc` 的 CNAME 因 Quick Tunnel 不认自定义主机名而弃用，保留无害。
 - **状态**：`mode=paid`、`watcher_age=-1`、`rooms=0`、`procs=0`；外部进程（Termux / su 2000）调 netshield 已实测全超时，下一步按旧工程走改包 v22 探针 + watch8 扫 logcat，不另起炉灶。
+
+---
+
+## 十二、改包 v23 探针桥（2026-12-29 23:30）
+
+**背景**：外部进程（Termux / `su 2000`）调 netshield 本地端口全超时，且按 UID 过滤后确认那 6 个端口就是探他自己的；P1_STATUS 早已定位是 netshield 会话路由问题。按 12-01 旧工程路线，改走 App 内探针。
+
+**v23 改包**：
+- 基于 GitHub `meta/tanta-3295-sf.apk`（sha256 `82121378...`，包名 `peeuhhg.fxhfwv.qcwncp`，版本 3.9.2.5）
+- 新增 `classes3.dex`（6084B，3 个类）：`com.tanta.probe.Probe`
+- 注入点：`CommonAppContext.onCreate()` 末尾加 `invoke-static {}, Lcom/tanta/probe/Probe;->start()V`
+- Probe 在主线程 `Handler(Looper.getMainLooper())` 每 3 秒轮询 `/sdcard/Download/tanta_cmd`，用 App 自己的 `HttpClient` 调 `Home.getClassLiveNew` / `Home.getFollow` / `Live.enterRoomNew` / `User.setAttent`，把明文 JSON 写到 `/sdcard/Download/tanta_probe.json` 并打 logcat `TANTA-PROBE`
+- 重建时 apktool 2.7.0 对 `res/values-v34/colors.xml` 的 79 处 `@android:color/...` 私有引用替换为 `#FF1C1C1E`
+- 签名：新 keystore `tanta-v23.jks`（沙箱 `/tmp/tanta-probe/`），zipalign + apksigner verify 通过
+- APK：sha256 `e069ecf4a55bf8db0ba0e2c110b6ef2cfa81ad877b7315107770fb239f9516d1`，56,227,556B
+- 下载：`https://pool.tutopool.loc.cc/apk`（pool.py 新增 `/apk` 路由）
+
+**watcher v2（probe bridge）**：
+- `phone/tanta_watcher.py` 重写：不调 appapi，改为写 `/sdcard/Download/tanta_cmd`、读 `/sdcard/Download/tanta_probe.json`（均经 `su -c` 绕 Termux 存储权限），把结果 POST 给东京机 `/rooms`、`/pull`
+- 配置 `bootstrap/config.json` 精简为 server / pool_token / uid / app_version / autofollow，不再含 App token 与 hmac_key
+- 新包名与现装 `bmcbik.fxhfwv.dqksfnd` 不同且签名不同，作为独立 App 安装；关注列表由 `autofollow` 自动补回
+
+**交付步骤**：
+1. 在 Andarium 内置浏览器打开 `https://pool.tutopool.loc.cc/apk` 下载并安装 v23，打开一次
+2. Termux 跑一次 `repair.sh`（固定域名）更新 watcher
+3. 01:00 免费时段后自动跑全量列表 + 按需点播；19:40 自动预热关注列表
+
+GitHub commit `e833bcb`。
