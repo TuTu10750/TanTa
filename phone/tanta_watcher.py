@@ -106,8 +106,12 @@ def write_cmd(text):
 
 def wait_probe(expect, timeout=20):
     end = time.time() + timeout
+    seen = ""
     while time.time() < end:
         raw = su_cmd("cat " + OUT_FILE).strip()
+        if raw != seen:
+            log("probe file: " + raw[:300])
+            seen = raw
         if raw:
             try:
                 d = json.loads(raw)
@@ -162,12 +166,34 @@ def sync_login_state():
         log("login_state not found (v23 not logged in yet?)")
 
 
+def post_diag(reason):
+    try:
+        raw = su_cmd("tail -60 " + str(LOG))
+        import base64 as b64
+        pool_post_diag({"source": "watcher", "reason": reason, "log_b64": b64.b64encode(raw.encode()).decode()})
+    except Exception as e:
+        log("post_diag err " + str(e))
+
+
+def pool_post_diag(body, timeout=15):
+    data = json.dumps(body, ensure_ascii=False).encode("utf-8")
+    req = urllib.request.Request(
+        CFG["server"].rstrip("/") + "/diag",
+        data=data,
+        headers={"Content-Type": "application/json",
+                 "User-Agent": "TantaWatcher/2.0 (Android; Linux)"},
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        r.read()
+
+
 def do_list_all():
     tag = "list_all #%d" % int(time.time())
     write_cmd(tag)
     d = wait_probe(tag)
     if not d or d.get("code") != 0:
         log("list_all failed")
+        post_diag("list_all_failed")
         return
     data = d.get("data") or {}
     info = data.get("info") or []
