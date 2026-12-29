@@ -93,34 +93,51 @@ def pool_post(path, body, timeout=20):
     return http_json("POST", CFG["server"].rstrip("/") + path, body=body, headers={"X-Pool-Token": CFG["pool_token"]}, timeout=timeout)
 
 
+def tanta_uid():
+    pkg = str(CFG.get("app_package") or "bmcbik.fxhfwv.dqksfnd")
+    for su in ("/product/bin/su", "/debug_ramdisk/magisk", "su"):
+        try:
+            env = {"PATH": "/system/bin:/product/bin:/debug_ramdisk", "HOME": "/root"}
+            p = subprocess.run([su, "-c", "stat -c %u /data/data/" + pkg],
+                               capture_output=True, text=True, timeout=6, env=env)
+            if p.returncode == 0 and p.stdout.strip().isdigit():
+                return p.stdout.strip()
+        except Exception:
+            continue
+    return "10132"
+
+
 def candidate_ports():
     ports = []
     data = ""
-    for path in ("/proc/net/tcp", "/proc/net/tcp6"):
+    uid = tanta_uid()
+    log("tanta uid = %s" % uid)
+    for su in ("/product/bin/su", "/debug_ramdisk/magisk", "su"):
         try:
-            with open(path, "r", encoding="utf-8", errors="ignore") as f:
-                data += f.read() + "\n"
+            env = {"PATH": "/system/bin:/product/bin:/debug_ramdisk", "HOME": "/root"}
+            p = subprocess.run([su, "-c", "cat /proc/net/tcp /proc/net/tcp6"],
+                               capture_output=True, text=True, timeout=8, env=env)
+            if p.returncode == 0 and p.stdout:
+                data = p.stdout
+                log("proc net read via %s" % su)
+                break
         except Exception as e:
-            log("read %s error: %s" % (path, e))
+            log("root proc read %s: %s" % (su, e))
     if not data:
-        # Android 10+ often hides /proc/net/tcp from normal apps; try root once.
-        for su in ("/product/bin/su", "/debug_ramdisk/magisk", "su"):
+        for path in ("/proc/net/tcp", "/proc/net/tcp6"):
             try:
-                env = {"PATH": "/system/bin:/product/bin:/debug_ramdisk", "HOME": "/root"}
-                p = subprocess.run([su, "-c", "cat /proc/net/tcp /proc/net/tcp6"],
-                                   capture_output=True, text=True, timeout=8, env=env)
-                if p.returncode == 0 and p.stdout:
-                    data = p.stdout
-                    log("proc net read via %s" % su)
-                    break
+                with open(path, "r", encoding="utf-8", errors="ignore") as f:
+                    data += f.read() + "\n"
             except Exception as e:
-                log("root proc read %s: %s" % (su, e))
+                log("read %s error: %s" % (path, e))
     for line in data.splitlines():
         parts = line.split()
         if len(parts) < 10:
             continue
-        local, st = parts[1], parts[3]
+        local, st, owner = parts[1], parts[3], parts[7]
         if st != "0A" or ":" not in local:
+            continue
+        if owner != uid:
             continue
         addr, p = local.rsplit(":", 1)
         if addr not in ("0100007F", "0000000000000000FFFF00000100007F"):
