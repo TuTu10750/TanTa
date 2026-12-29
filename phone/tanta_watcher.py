@@ -69,7 +69,8 @@ def su_cmd(cmd):
 def pool_get(path, timeout=12):
     req = urllib.request.Request(
         CFG["server"].rstrip("/") + path,
-        headers={"X-Pool-Token": CFG["pool_token"]},
+        headers={"X-Pool-Token": CFG["pool_token"],
+                 "User-Agent": "TantaWatcher/2.0 (Android; Linux)"},
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -85,7 +86,8 @@ def pool_post(path, body, timeout=20):
     req = urllib.request.Request(
         CFG["server"].rstrip("/") + path,
         data=data,
-        headers={"X-Pool-Token": CFG["pool_token"], "Content-Type": "application/json"},
+        headers={"X-Pool-Token": CFG["pool_token"], "Content-Type": "application/json",
+                 "User-Agent": "TantaWatcher/2.0 (Android; Linux)"},
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
