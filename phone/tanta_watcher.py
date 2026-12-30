@@ -20,8 +20,8 @@ from pathlib import Path
 HOME = Path.home() / "tanta_watcher"
 CONFIG = HOME / "config.json"
 LOG = HOME / "watcher.log"
-CMD_FILE = "/sdcard/Download/tanta_cmd"
-OUT_FILE = "/sdcard/Download/tanta_probe.json"
+CMD_FILE = "/data/data/peeuhhg.fxhfwv.qcwncp/files/tanta_cmd"
+OUT_FILE = "/data/data/peeuhhg.fxhfwv.qcwncp/files/tanta_probe.json"
 
 DEFAULT = {
     "server": "https://pool.tutopool.loc.cc",
@@ -100,15 +100,27 @@ def pool_post(path, body, timeout=20):
 
 def write_cmd(text):
     esc = text.replace("'", "'\\''")
-    su_cmd("echo '%s' > %s; chmod 666 %s" % (esc, CMD_FILE, CMD_FILE))
-    log("cmd -> " + text)
+    PKGDIR = "/data/data/peeuhhg.fxhfwv.qcwncp"
+    # root 写文件会带 magisk 域 SELinux 标签，App 读不到；必须 chown+chcon 回 App 自己的上下文
+    su_cmd("mkdir -p %s/files" % PKGDIR)
+    su_cmd("echo '%s' > %s" % (esc, CMD_FILE))
+    uid = su_cmd("stat -c %%u %s 2>/dev/null" % PKGDIR).strip()
+    if uid.isdigit():
+        su_cmd("chown %s:%s %s" % (uid, uid, CMD_FILE))
+    ctx = su_cmd("ls -Zd %s/files 2>/dev/null" % PKGDIR).split()[0]
+    if ctx.startswith("u:object_r"):
+        su_cmd("chcon %s %s" % (ctx, CMD_FILE))
+    su_cmd("chmod 666 %s" % CMD_FILE)
+    back = su_cmd("cat %s 2>/dev/null" % CMD_FILE).strip()
+    log("cmd -> %s (readback: %s)" % (text, back[:120] if back else "EMPTY"))
+    return back
 
 
 def wait_probe(expect, timeout=20):
     end = time.time() + timeout
     seen = ""
     while time.time() < end:
-        raw = su_cmd("cat " + OUT_FILE).strip()
+        raw = su_cmd("cat " + OUT_FILE + " 2>/dev/null").strip()
         if raw != seen:
             log("probe file: " + raw[:300])
             seen = raw
@@ -120,7 +132,7 @@ def wait_probe(expect, timeout=20):
             except Exception:
                 pass
         time.sleep(0.7)
-    log("probe timeout: " + expect)
+    log("probe timeout: " + expect + " | app_alive=" + (app_alive() or "NO"))
     return None
 
 
@@ -166,11 +178,50 @@ def sync_login_state():
         log("login_state not found (v23 not logged in yet?)")
 
 
+def app_alive():
+    raw = su_cmd("pidof peeuhhg.fxhfwv.qcwncp 2>/dev/null").strip()
+    return raw or None
+
+
+def start_app():
+    for c in ("am start -n peeuhhg.fxhfwv.qcwncp/com.yunbao.phonelive.activity.LauncherActivity",
+              "monkey -p peeuhhg.fxhfwv.qcwncp -c android.intent.category.LAUNCHER 1"):
+        out = su_cmd(c + " 2>&1").strip()
+        log("start_app via %s -> %s" % (c.split()[0], out[:150]))
+        if out and "Error" not in out and "Exception" not in out:
+            return True
+    return False
+
+
+def probe_logcat():
+    return su_cmd("logcat -d -s TANTA-PROBE 2>/dev/null | tail -30")
+
+
+def app_info():
+    out = []
+    raw = su_cmd("pm path peeuhhg.fxhfwv.qcwncp 2>/dev/null").strip()
+    out.append("pm_path=" + raw.replace("\n", " | "))
+    path = raw.split(":")[-1].strip() if ":" in raw else ""
+    if path:
+        out.append("apk_ts=" + su_cmd("stat -c %y %s " + path + " 2>/dev/null").strip())
+        out.append("dex3=" + su_cmd("unzip -p " + path + " classes3.dex 2>/dev/null | wc -c").strip())
+    out.append("lastCmd_file=" + su_cmd("cat /sdcard/Download/tanta_cmd 2>/dev/null").strip()[:200])
+    out.append("probe_out=" + su_cmd("cat /sdcard/Download/tanta_probe.json 2>/dev/null").strip()[:200])
+    return "\n".join(out)
+
+
 def post_diag(reason):
     try:
         raw = su_cmd("tail -60 " + str(LOG))
         import base64 as b64
-        pool_post_diag({"source": "watcher", "reason": reason, "log_b64": b64.b64encode(raw.encode()).decode()})
+        body = {
+            "source": "watcher", "reason": reason,
+            "log_b64": b64.b64encode(raw.encode()).decode(),
+            "app_alive": app_alive() or "",
+            "probe_logcat_b64": b64.b64encode(probe_logcat().encode()).decode(),
+            "app_info": app_info(),
+        }
+        pool_post_diag(body)
     except Exception as e:
         log("post_diag err " + str(e))
 
@@ -302,6 +353,10 @@ def main():
                 except Exception as e:
                     log("heartbeat err " + str(e))
                 last_hb = now
+            if not app_alive():
+                log("v23 dead, trying start_app")
+                start_app()
+                time.sleep(6)
             task = pool_get("/cmd", timeout=10)
             if not task:
                 time.sleep(2)
