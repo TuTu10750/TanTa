@@ -476,3 +476,17 @@ GitHub commit `e833bcb`。
 - **关键修复**：`info[]` 每个元素就是一个房间；`User.setAttent` 是 toggle，服务器按 `isattent` 校验回拨；CF 1010 用自定义 UA 绕过；watcher UA `TantaWatcher` 在 `/cmd` 只保活不抢任务，Probe UA `TantaProbe` 取任务。
 - **服务端**（commit `0fc82c1`）：free 全量在播点播；warm 19:40–20:00 自动补关注 + 逐个预热；paid 只显示已预热；01:00 清池；crontab watchdog 每分钟保活。
 - **实测闭环**：`mode=free, rooms=15, watcher_age=1~3`；warm 模式 `followadd isattent=1`、`pull ok=True`、`prewarmed=True`、HLS 200；App 被杀后 watcher 60 秒内自动拉起。
+
+---
+
+## 十三、2026-12-31 全量房间（122 间）修复
+
+- **问题**：`list_all` 只调 `Home.getClassLiveNew(p=1)`，每页固定 15 条 → `/rooms.json` 只有 15 间。
+- **修复（v36，sha256 `81b2f22e1827ae235b589eb29aa281e1fb35c78992ed90c9f365decc8f0d32b1`）**：
+  - `list_all` 分页拉 `Home.getClassLiveNew` p=1..10（infoLen<15 时停），再调 `Home.getFilterLive` 兜底
+  - `getFilterLive` 回调不返回时 6 秒超时兜底提交（`LIST_DONE` AtomicBoolean 防重复）
+  - 分页拼接 `[a],[b]` → 合并为 `[a,b]`（之前嵌套数组导致 JSON 非法、服务器 `body_json err`）
+  - 房间 JSON 用 `org.json.JSONObject` 重新序列化（防止昵称/标题里的引号破坏 JSON）
+- **服务器**：`/probe_result` 按 slot 去重；`/diag` 免 token；`body_json` 失败保存 `logs/bad_body.bin` 便于诊断
+- **实测**：`/rooms.json` count=122（unique 122），`watcher_age=1~3`；免费时段点播 `/demand` → Probe `pull ok=True` → ffmpeg → HLS 200
+- **APK 下载**：`https://pool.tutopool.loc.cc/apk`（v36）
