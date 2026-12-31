@@ -36,7 +36,7 @@ TOKEN = (BASE / "token.txt").read_text().strip() if (BASE / "token.txt").exists(
 BOOTSTRAP_SECRET = (BASE / "bootstrap_secret.txt").read_text().strip() if (BASE / "bootstrap_secret.txt").exists() else ""
 PORT = int(os.environ.get("POOL_PORT", "18088"))
 MAX_FREE_SLOTS = int(os.environ.get("MAX_FREE_SLOTS", "12"))
-MAX_POOL_SLOTS = int(os.environ.get("MAX_POOL_SLOTS", "14"))
+MAX_POOL_SLOTS = int(os.environ.get("MAX_POOL_SLOTS", "8"))
 
 LOCK = threading.Lock()
 STATE = {
@@ -227,11 +227,19 @@ def public_rooms():
             item["url"] = f"/hls/{slot}/live.m3u8"
             out.append(item)
     else:
-        for r in foll:
-            item = dict(r)
-            slot = slot_of(item)
+        # paid 模式直接扫 HLS 目录：服务重启不丢已预热房间
+        meta = {}
+        for r in (foll + allr):
+            sl = slot_of(r)
+            if sl:
+                meta[sl] = r
+        for d in sorted(HLS.iterdir()):
+            if not d.is_dir():
+                continue
+            slot = safe_slot(d.name)
             if not slot or not hls_alive(slot):
                 continue
+            item = dict(meta.get(slot, {}))
             item["slot"] = slot
             item["live"] = True
             item["prewarmed"] = True
@@ -285,8 +293,10 @@ def scheduler():
                     foll_slots = set(slot_of(r) for r in STATE["rooms_follow"] if now - STATE["updated_follow"] < 180)
                     all_rooms = list(STATE["rooms_all"]) if now - STATE["updated_all"] < 180 else []
                 added = 0
+                if len(foll_slots) >= 20:
+                    all_rooms = []
                 for r in all_rooms:
-                    if added >= 3:
+                    if added >= 3 or len(foll_slots) + added >= 20:
                         break
                     sl = slot_of(r)
                     if not sl or sl in foll_slots:
@@ -299,15 +309,14 @@ def scheduler():
             if now - last_prewarm > 25:
                 with LOCK:
                     foll = [r for r in STATE["rooms_follow"] if now - STATE["updated_follow"] < 180]
-                used = 0
-                for r in foll:
+                used = len(alive_slots())
+                # 按在线人数降序，优先预热常驻高人气房
+                foll_sorted = sorted(foll, key=lambda x: int(x.get("nums") or 0), reverse=True)
+                for r in foll_sorted:
                     if used >= MAX_POOL_SLOTS:
                         break
                     slot = slot_of(r)
-                    if not slot:
-                        continue
-                    if hls_alive(slot) and hls_stale_since(slot) < 30:
-                        used += 1
+                    if not slot or slot in alive_slots():
                         continue
                     if PROCS.get(slot) is not None:
                         stop_slot(slot)
@@ -318,6 +327,10 @@ def scheduler():
         if dt.hour == 1 and dt.minute < 2:
             if now - LAST_TASK.get("daily_clean", 0) > 3600:
                 stop_all()
+                try:
+                    subprocess.run(["pkill", "-f", "ffmpeg.*-i rtmp://pull.rovwtn.cn"], timeout=5)
+                except Exception:
+                    pass
                 for d in list(HLS.iterdir()):
                     if d.is_dir():
                         shutil.rmtree(d, ignore_errors=True)
@@ -356,11 +369,20 @@ class Handler(BaseHTTPRequestHandler):
 
     def body_json(self):
         n = int(self.headers.get("Content-Length", "0") or 0)
-        if n <= 0:
-            return {}
+        raw = b""
+        if n > 0:
+            try:
+                raw = self.rfile.read(n)
+            except Exception:
+                raw = b""
         try:
-            return json.loads(self.rfile.read(n).decode("utf-8"))
-        except Exception:
+            return json.loads(raw.decode("utf-8"))
+        except Exception as e:
+            try:
+                open(BASE / "logs" / "bad_body.bin", "wb").write(raw)
+                log_line("body_json err len=%d n=%d %s saved bad_body.bin" % (len(raw), n, e))
+            except Exception:
+                pass
             return {}
 
     def do_OPTIONS(self):
@@ -523,9 +545,11 @@ class Handler(BaseHTTPRequestHandler):
             if kind == "list_all" and code == 0:
                 rooms = [r for r in body.get("rooms") or [] if isinstance(r, dict)]
                 clean = []
+                seen = set()
                 for r in rooms:
                     slot = slot_of(r)
-                    if not slot: continue
+                    if not slot or slot in seen: continue
+                    seen.add(slot)
                     r = dict(r); r["slot"] = slot
                     clean.append(r)
                 with LOCK:
