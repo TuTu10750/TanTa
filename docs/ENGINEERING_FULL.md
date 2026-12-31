@@ -466,3 +466,13 @@ ffmpeg -hide_banner -loglevel error -rw_timeout 15000000 \
 3. 01:00 免费时段后自动跑全量列表 + 按需点播；19:40 自动预热关注列表
 
 GitHub commit `e833bcb`。
+
+---
+
+## 十二、2026-12-31 最终闭环（App 内 Probe 直连）
+
+- **架构定案**：外部进程调 netshield、Termux 文件桥（`/sdcard` 分区限制、私有目录 SELinux 标签、UID 分类）全部放弃；改为 **App 内 Probe 直连固定域名取任务/回传**。
+- **v32 APK**（`https://pool.tutopool.loc.cc/apk`，sha256 `a825e24eb2262e17d47fe7c32d687c9fbb13c4e3a53253b7a9dd2e412ea86e53`）：`CommonAppContext.onCreate` 注入 `Probe.start()`；后台线程每 3 秒 `/cmd` 取任务、`/probe_result` 回传；反射调默认包 `j30.q()` 取 uid/token，用 App 自身 `HttpClient` 调 `Home.getClassLiveNew` / `Home.getFollow` / `Live.enterRoomNew` / `User.setAttent`；回调里再起线程 POST 避免 NetworkOnMainThreadException。
+- **关键修复**：`info[]` 每个元素就是一个房间；`User.setAttent` 是 toggle，服务器按 `isattent` 校验回拨；CF 1010 用自定义 UA 绕过；watcher UA `TantaWatcher` 在 `/cmd` 只保活不抢任务，Probe UA `TantaProbe` 取任务。
+- **服务端**（commit `0fc82c1`）：free 全量在播点播；warm 19:40–20:00 自动补关注 + 逐个预热；paid 只显示已预热；01:00 清池；crontab watchdog 每分钟保活。
+- **实测闭环**：`mode=free, rooms=15, watcher_age=1~3`；warm 模式 `followadd isattent=1`、`pull ok=True`、`prewarmed=True`、HLS 200；App 被杀后 watcher 60 秒内自动拉起。
