@@ -58,7 +58,12 @@ def now_cn():
     return datetime.now()
 
 
+MODE_OVERRIDE = os.environ.get("MODE_OVERRIDE", "").strip()
+
+
 def mode_for(dt):
+    if MODE_OVERRIDE:
+        return MODE_OVERRIDE
     t = dt.time()
     if dtime(19, 40) <= t < dtime(20, 0):
         return "warm"
@@ -105,13 +110,28 @@ def stop_all():
         stop_slot(s)
 
 
+def hls_stale_since(slot):
+    d = HLS / slot
+    m = d / "live.m3u8"
+    try:
+        return time.time() - m.stat().st_mtime
+    except Exception:
+        return 9999.0
+
+
 def start_ffmpeg(slot, pull):
     slot = safe_slot(slot)
     if not slot or not pull or not str(pull).startswith("rtmp://"):
         return False
     old = PROCS.get(slot)
     if old is not None and old.poll() is None:
-        return True
+        if hls_stale_since(slot) < 45:
+            return True
+        try:
+            old.kill()
+        except Exception:
+            pass
+        PROCS.pop(slot, None)
     d = HLS / slot
     if d.exists():
         shutil.rmtree(d, ignore_errors=True)
@@ -225,7 +245,9 @@ def scheduler():
     last_mode = None
     last_free = 0.0
     last_warm = 0.0
+    last_prewarm = 0.0
     last_prune = 0.0
+    last_repull = 0.0
     while True:
         now = time.time()
         dt = now_cn()
@@ -242,10 +264,56 @@ def scheduler():
             if now - last_prune > 30:
                 prune_free_slots()
                 last_prune = now
+            if now - last_repull > 30:
+                last_repull = now
+                with LOCK:
+                    allr = {slot_of(r): r for r in STATE["rooms_all"]}
+                for slot, r in list(allr.items()):
+                    if hls_stale_since(slot) > 30 and PROCS.get(slot) is not None:
+                        stop_slot(slot)
+                        enqueue("pull", {"slot": slot, "stream": r.get("stream", ""), "uid": slot},
+                                key="pull:" + slot, min_interval=30)
         elif m == "warm":
             if now - last_warm > 10:
                 enqueue("sync_follow", {}, key="sync_follow", min_interval=8)
+                enqueue("list_all", {}, key="list_all", min_interval=20)
                 last_warm = now
+            if now - last_prewarm > 30:
+                last_prewarm = now
+                # 自动补关注：在播但还没关注的主播，逐轮补上（每 slot 10 分钟一次）
+                with LOCK:
+                    foll_slots = set(slot_of(r) for r in STATE["rooms_follow"] if now - STATE["updated_follow"] < 180)
+                    all_rooms = list(STATE["rooms_all"]) if now - STATE["updated_all"] < 180 else []
+                added = 0
+                for r in all_rooms:
+                    if added >= 3:
+                        break
+                    sl = slot_of(r)
+                    if not sl or sl in foll_slots:
+                        continue
+                    if enqueue("followadd", {"slot": sl, "roomid": str(r.get("room_id") or "")},
+                               key="followadd:" + sl, min_interval=600):
+                        added += 1
+                if added:
+                    log_line("autofollow enqueue=%d" % added)
+            if now - last_prewarm > 25:
+                with LOCK:
+                    foll = [r for r in STATE["rooms_follow"] if now - STATE["updated_follow"] < 180]
+                used = 0
+                for r in foll:
+                    if used >= MAX_POOL_SLOTS:
+                        break
+                    slot = slot_of(r)
+                    if not slot:
+                        continue
+                    if hls_alive(slot) and hls_stale_since(slot) < 30:
+                        used += 1
+                        continue
+                    if PROCS.get(slot) is not None:
+                        stop_slot(slot)
+                    if enqueue("pull", {"slot": slot, "stream": r.get("stream", ""), "uid": slot},
+                               key="pull:" + slot, min_interval=45):
+                        used += 1
         # 01:00 清池
         if dt.hour == 1 and dt.minute < 2:
             if now - LAST_TASK.get("daily_clean", 0) > 3600:
@@ -331,6 +399,10 @@ class Handler(BaseHTTPRequestHandler):
         if p == "/cmd":
             if not self.token_ok():
                 return self.send_json(401, {"ok": False})
+            # Termux 侧 watcher 只负责保活（拉起被系统杀掉的 App），不再抢任务；
+            # 任务统一由 App 内 Probe 取走执行。
+            if "TantaWatcher" in (self.headers.get("User-Agent") or ""):
+                self.send_response(204); self.cors(); self.end_headers(); return
             if not QUEUE:
                 self.send_response(204); self.cors(); self.end_headers(); return
             with LOCK:
@@ -445,6 +517,51 @@ class Handler(BaseHTTPRequestHandler):
             with LOCK:
                 STATE["watcher_at"] = time.time()
             return self.send_json(200, {"ok": True, "mode": STATE["mode"]})
+        if p == "/probe_result":
+            kind = str(body.get("kind") or "")
+            code = body.get("code")
+            if kind == "list_all" and code == 0:
+                rooms = [r for r in body.get("rooms") or [] if isinstance(r, dict)]
+                clean = []
+                for r in rooms:
+                    slot = slot_of(r)
+                    if not slot: continue
+                    r = dict(r); r["slot"] = slot
+                    clean.append(r)
+                with LOCK:
+                    STATE["rooms_all"] = clean
+                    STATE["updated_all"] = time.time()
+                log_line("probe list_all rooms=%d raw=%s" % (len(clean), str(body.get("raw"))[:600] if body.get("raw") else "NONE"))
+                return self.send_json(200, {"ok": True, "count": len(clean)})
+            if kind == "follow" and code == 0:
+                rooms = [r for r in body.get("rooms") or [] if isinstance(r, dict)]
+                clean = []
+                for r in rooms:
+                    slot = slot_of(r)
+                    if not slot: continue
+                    r = dict(r); r["slot"] = slot
+                    clean.append(r)
+                with LOCK:
+                    STATE["rooms_follow"] = clean
+                    STATE["updated_follow"] = time.time()
+                log_line("probe follow rooms=%d" % len(clean))
+                return self.send_json(200, {"ok": True, "count": len(clean)})
+            if kind == "followadd":
+                log_line("probe followadd slot=%s code=%s isattent=%s" % (body.get("slot"), code, body.get("isattent")))
+                return self.send_json(200, {"ok": True})
+            if kind == "pull":
+                slot = safe_slot(body.get("slot", ""))
+                pull = body.get("pull", "")
+                if not slot:
+                    return self.send_json(400, {"ok": False})
+                if body.get("code") == 0 and pull:
+                    ok = start_ffmpeg(slot, pull)
+                    log_line("probe pull slot=%s ok=%s" % (slot, ok))
+                    return self.send_json(200, {"ok": bool(ok)})
+                log_line("probe pull slot=%s fail code=%s" % (slot, body.get("code")))
+                return self.send_json(200, {"ok": False})
+            log_line("probe_result kind=%s code=%s" % (kind, code))
+            return self.send_json(200, {"ok": True})
         if p == "/rooms":
             source = body.get("source", "list_all")
             rooms = body.get("rooms") or []
