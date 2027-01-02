@@ -178,14 +178,30 @@ def sync_login_state():
         log("login_state not found (v23 not logged in yet?)")
 
 
+def find_pkg():
+    """动态发现探他包名：App 每次更新包名会变（如 peeuhhg.fxhfwv.qcwncp）"""
+    cached = CFG.get("app_package")
+    if cached:
+        return cached
+    out = su_cmd("pm list packages 2>/dev/null | grep -i fxhfwv").strip()
+    cands = [x.replace("package:", "").strip() for x in out.splitlines() if x.strip()]
+    if not cands:
+        cands = ["peeuhhg.fxhfwv.qcwncp"]
+    pkg = cands[0]
+    CFG["app_package"] = pkg
+    log("detected pkg " + pkg)
+    return pkg
+
+
 def app_alive():
-    raw = su_cmd("pidof peeuhhg.fxhfwv.qcwncp 2>/dev/null").strip()
+    raw = su_cmd("pidof " + find_pkg() + " 2>/dev/null").strip()
     return raw or None
 
 
 def start_app():
-    for c in ("am start -n peeuhhg.fxhfwv.qcwncp/com.yunbao.phonelive.activity.LauncherActivity",
-              "monkey -p peeuhhg.fxhfwv.qcwncp -c android.intent.category.LAUNCHER 1"):
+    pkg = find_pkg()
+    for c in ("monkey -p " + pkg + " -c android.intent.category.LAUNCHER 1",
+              "am start -n " + pkg + "/com.yunbao.phonelive.activity.LauncherActivity"):
         out = su_cmd(c + " 2>&1").strip()
         log("start_app via %s -> %s" % (c.split()[0], out[:150]))
         if out and "Error" not in out and "Exception" not in out:
@@ -199,7 +215,7 @@ def probe_logcat():
 
 def app_info():
     out = []
-    raw = su_cmd("pm path peeuhhg.fxhfwv.qcwncp 2>/dev/null").strip()
+    raw = su_cmd("pm path " + find_pkg() + " 2>/dev/null").strip()
     out.append("pm_path=" + raw.replace("\n", " | "))
     path = raw.split(":")[-1].strip() if ":" in raw else ""
     if path:
