@@ -178,6 +178,97 @@ def sync_login_state():
         log("login_state not found (v23 not logged in yet?)")
 
 
+APK_SEEN = HOME / "apk_seen.json"
+
+
+def _load_seen():
+    try:
+        return json.loads(APK_SEEN.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _save_seen(d):
+    try:
+        APK_SEEN.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def check_new_apk():
+    """App 每次更新 = 从网址下载新 APK。发现 /sdcard/Download 里新 APK → 传服务器注入签名 → 安装"""
+    out = su_cmd("stat -c '%n|%s|%Y' /sdcard/Download/*.apk 2>/dev/null").strip()
+    if not out:
+        return
+    seen = _load_seen()
+    for line in out.splitlines():
+        parts = line.split("|")
+        if len(parts) != 3:
+            continue
+        name, size, mtime = parts[0], parts[1], parts[2]
+        try:
+            size = int(size); mtime = int(mtime)
+        except Exception:
+            continue
+        if size < 20000000:
+            continue
+        key = name + ":" + str(size) + ":" + str(mtime)
+        if key in seen:
+            continue
+        log("new apk detected: %s (%d bytes)" % (name, size))
+        try:
+            r = pool_post_raw("/patch", name)
+            if not r or not r.get("ok"):
+                log("patch failed: %s" % (r,))
+                seen[key] = "failed"
+                _save_seen(seen)
+                continue
+            log("patch ok: %s" % (r,))
+            dst = "/data/local/tmp/tanta_patched.apk"
+            if not download_file("/patched.apk", HOME / "tanta_patched.apk"):
+                log("download patched failed")
+                continue
+            su_cmd("cp %s %s; chmod 644 %s" % (HOME / "tanta_patched.apk", dst, dst))
+            res = su_cmd("pm install -r %s 2>&1" % dst)
+            log("pm install: %s" % res.strip()[:200])
+            seen[key] = "installed"
+            _save_seen(seen)
+            su_cmd("monkey -p " + find_pkg() + " -c android.intent.category.LAUNCHER 1 2>&1")
+        except Exception as e:
+            log("apk update err " + str(e))
+
+
+def pool_post_raw(path, apk_path):
+    """把 APK 原始字节 POST 到 /patch，返回 JSON"""
+    import urllib.error
+    data = open(apk_path, "rb").read()
+    req = urllib.request.Request(
+        CFG["server"].rstrip("/") + path, data=data,
+        headers={"X-Pool-Token": CFG["pool_token"],
+                 "Content-Type": "application/octet-stream",
+                 "User-Agent": "TantaWatcher/2.0 (Android; Linux)"})
+    try:
+        with urllib.request.urlopen(req, timeout=1200) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        return {"ok": False, "http": e.code, "body": e.read()[:300].decode("utf-8", "replace")}
+
+
+def download_file(path, dst):
+    import urllib.error
+    req = urllib.request.Request(CFG["server"].rstrip("/") + path,
+                                 headers={"X-Pool-Token": CFG["pool_token"],
+                                          "User-Agent": "TantaWatcher/2.0 (Android; Linux)"})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            with open(dst, "wb") as f:
+                f.write(r.read())
+        return True
+    except Exception as e:
+        log("download err " + str(e))
+        return False
+
+
 def find_pkg():
     """动态发现探他包名：App 每次更新包名会变（如 peeuhhg.fxhfwv.qcwncp）"""
     cached = CFG.get("app_package")
@@ -369,6 +460,10 @@ def main():
                 except Exception as e:
                     log("heartbeat err " + str(e))
                 last_hb = now
+            try:
+                check_new_apk()
+            except Exception as e:
+                log("check_new_apk err " + str(e))
             if not app_alive():
                 log("v23 dead, trying start_app")
                 start_app()
